@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1f5fd6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Study Hub">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Study Hub · Nền tảng ôn thi đa môn offline</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="core/css/style.css">
+</head>
+<body>
+  <noscript>
+    <div style="margin:16px;padding:14px 16px;border-radius:10px;background:#fdf3dc;border:1px solid #eed498;color:#7a4d00;font-family:system-ui,sans-serif;font-size:14px;line-height:1.55">
+      <b>Trình xem file hiện tại đang chặn JavaScript!</b><br>
+      Các trình xem nhanh như <b>Tệp (Quick Look) trên iPhone</b>, <b>Zalo / Messenger / Google Drive preview</b> hoặc <b>HTML Viewer</b> mặc định trên Android không chạy được bài tập tương tác.<br>
+      • <b>Android:</b> Lưu file về máy rồi mở bằng <b>Chrome / Firefox / Edge</b>.<br>
+      • <b>iPhone (iOS):</b> Mở bằng app <b>Documents by Readdle</b> (hoặc mở qua link web như GitHub Pages bằng Safari).
+    </div>
+  </noscript>
+  <!-- =========================================================
+       VIEW 1: HUB LAUNCHER (Subject Selector)
+       ========================================================= -->
+  <div id="hubView">
+    <div class="hub-header">
+      <div class="brand">
+        <h1 id="hubTitle">📚 Study Hub · Ôn thi đa môn</h1>
+        <div class="sub" id="hubSub">Đang tải… (Nếu treo quá 2 giây, trình xem file đang chặn JavaScript — hãy mở bằng Chrome/Firefox/Edge hoặc Documents trên iOS)</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn sm" id="btnHubExportAll">⬇ Export tất cả</button>
+        <button type="button" class="btn sm" id="btnHubImport">⬆ Import JSON</button>
+        <input type="file" id="hubImportFile" accept=".json,application/json" class="hidden">
+        <button type="button" class="btn icon-btn" id="btnHubTheme" title="Chuyển giao diện Sáng / Tối">🌙 Tối</button>
+      </div>
+    </div>
+
+    <div class="hub-wrap">
+      <section class="hub-hero">
+        <div>
+          <h2>Chọn môn học để bắt đầu ôn tập</h2>
+          <p>
+            Mỗi môn học chạy độc lập trên cùng lõi công cụ (ôn theo chương, đề cũ &amp; đổi số, flashcard, thi thử cuối kỳ, lý thuyết tổng hợp),
+            tự động lưu tiến độ riêng theo mã môn trong trình duyệt và hoạt động <b>100% offline</b>.
+          </p>
+        </div>
+        <div class="hub-kpis" id="hubKpis"></div>
+      </section>
+
+      <div class="hub-toolbar">
+        <input type="text" class="hub-search" id="hubSearch" placeholder="Tìm nhanh mã môn hoặc tên môn học…">
+        <div class="hub-cats" id="hubCats"></div>
+      </div>
+
+      <div class="hub-grid" id="hubGrid"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: SUBJECT WORKSPACE
+       ========================================================= -->
+  <div id="workspaceView" class="hidden">
+    <header>
+      <div class="brand-row">
+        <button type="button" class="btn sm btn-back-hub" id="btnBackHub" title="Quay lại màn hình chọn môn">← Chọn môn</button>
+        <div class="brand">
+          <h1 id="wsTitle">Study Hub</h1>
+          <div class="sub" id="wsSub">Đang tải dữ liệu môn học…</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="btnDrawer">📐 Công thức &amp; Máy tính</button>
+        <button type="button" class="btn icon-btn" id="btnTheme" title="Chuyển giao diện Sáng / Tối">🌙 Tối</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs"></nav>
+    <div class="tabline"><div></div></div>
+    <div class="subtabs hidden" id="subtabs"></div>
+
+    <!-- 2-column Workspace for Chapters, Old Exams, Theory Quiz, and active Mock Exam -->
+    <div class="wrap" id="quizWrap">
+      <aside>
+        <h3>Tiến độ</h3>
+        <div class="stats">
+          <div class="stat"><b id="sDone">0/0</b><span>đã làm</span></div>
+          <div class="stat"><b id="sOk" style="color:var(--ok)">0</b><span>đúng</span></div>
+          <div class="stat"><b id="sBad" style="color:var(--bad)">0</b><span>sai</span></div>
+        </div>
+        <div class="bar"><i id="bar"></i></div>
+
+        <button type="button" class="btn sm" id="btnChStats" style="width:100%;margin-top:10px">📊 Thống kê theo chương</button>
+
+        <div class="exam-timer-box hidden" id="examTimerBox">
+          <span>Thời gian còn lại:</span>
+          <span class="timer" id="timer">60:00</span>
+        </div>
+
+        <div id="filterBox">
+          <h3 id="filterChTitle">Chương</h3>
+          <select id="fChapter"></select>
+          <h3>Dạng câu hỏi</h3>
+          <select id="fType">
+            <option value="all">Tất cả dạng câu</option>
+            <option value="mc">Chọn 1 đáp án (mc)</option>
+            <option value="ms">Chọn nhiều đáp án (ms)</option>
+            <option value="sa">Trả lời ngắn (sa)</option>
+            <option value="gen">Bài tập đổi số động (gen)</option>
+          </select>
+          <h3>Trạng thái</h3>
+          <select id="fStatus">
+            <option value="all">Tất cả câu</option>
+            <option value="todo">Chưa làm</option>
+            <option value="bad">Làm sai</option>
+            <option value="flagged">Đã gắn cờ ⚑</option>
+          </select>
+        </div>
+
+        <h3>Danh sách câu hỏi</h3>
+        <div class="grid" id="grid"></div>
+        <div class="grid-legend">
+          <span><i class="dot ok"></i> Đúng</span>
+          <span><i class="dot bad"></i> Sai</span>
+          <span><i class="dot ans"></i> Đã chọn</span>
+          <span><b style="color:var(--flag)">⚑</b> Gắn cờ</span>
+        </div>
+
+        <div class="side-actions" id="sidePractice">
+          <button type="button" class="btn" id="btnShuffle">Trộn thứ tự câu</button>
+          <button type="button" class="btn danger-btn" id="btnReset">Làm lại phần đang lọc</button>
+          <div class="side-row">
+            <button type="button" class="btn sm" id="btnExport">⬇ Export .json</button>
+            <button type="button" class="btn sm" id="btnImport">⬆ Import .json</button>
+          </div>
+          <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+        </div>
+
+        <div class="side-actions hidden" id="sideExam">
+          <button type="button" class="btn pri" id="btnSubmitExam">Nộp bài</button>
+          <button type="button" class="btn" id="btnBackExamCfg">Thoát / Cấu hình đề mới</button>
+        </div>
+      </aside>
+
+      <main>
+        <div class="card" id="card"></div>
+        <div class="keys">
+          Phím tắt: <kbd>←</kbd> <kbd>→</kbd> chuyển câu · <kbd>1</kbd>–<kbd>4</kbd> chọn/bỏ chọn đáp án · <kbd>Enter</kbd> kiểm tra · <kbd>F</kbd> gắn cờ · <kbd>H</kbd> xem gợi ý · <kbd>Esc</kbd> đóng ngăn kéo
+        </div>
+      </main>
+    </div>
+
+    <!-- Tab 3: Flashcards -->
+    <div class="fc-wrap hidden" id="fcWrap"></div>
+
+    <!-- Tab 4: Exam Config -->
+    <div class="hidden" id="examCfgWrap"></div>
+
+    <!-- Tab 5: Theory Reader -->
+    <div class="wrap hidden" id="theoryWrap"></div>
+  </div>
+
+  <!-- Slide-over Formula & Calculator Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="mathDrawer" aria-label="Sổ tay công thức và Máy tính mini">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Công thức &amp; Công cụ</h2>
+      <button type="button" class="btn sm" id="drawerClose">✕ Đóng</button>
+    </div>
+    <div class="drawer-tabs">
+      <button type="button" class="dtab on" id="dTabFormulas">Sổ tay công thức</button>
+      <button type="button" class="dtab" id="dTabCalc">Máy tính nhanh</button>
+    </div>
+    <div class="drawer-body">
+      <div id="dPaneFormulas">
+        <select id="dFormulaCh" style="margin-bottom:12px"></select>
+        <div id="dFormulaList"></div>
+      </div>
+      <div id="dPaneCalc" class="hidden"></div>
+    </div>
+  </aside>
+
+  <!-- Chapter Stats Modal -->
+  <div class="modal-backdrop hidden" id="statsModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Thống kê theo chương">
+      <div class="modal-head">
+        <h2 id="statsModalTitle">Thống kê tỷ lệ đúng theo chương</h2>
+        <button type="button" class="btn sm" id="statsModalClose">✕ Đóng</button>
+      </div>
+      <div class="modal-body" id="statsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Add Subject Help Modal -->
+  <div class="modal-backdrop hidden" id="addSubjModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Hướng dẫn thêm môn học mới">
+      <div class="modal-head">
+        <h2>Thêm môn học mới vào Study Hub</h2>
+        <button type="button" class="btn sm" id="addSubjModalClose">✕ Đóng</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 12px;font-size:14px;color:var(--mute)">
+          Nền tảng tách riêng từng môn theo cấu trúc plugin chuẩn của IT4593. Để thêm môn mới, làm đúng 3 bước sau (xem chi tiết tại <code>HOW_TO_ADD_SUBJECT.md</code>):
+        </p>
+        <ol class="help-steps">
+          <li><b>Copy thư mục mẫu:</b> Nhân bản <code>subjects/_template/</code> thành thư mục mới theo mã môn (ví dụ <code>subjects/it4172/</code>).</li>
+          <li><b>Cập nhật dữ liệu &amp; cấu hình:</b> Sửa <code>config.js</code> (mã môn, tên, màu sắc, tab bật/tắt, <code>katex</code>), thêm câu hỏi (<code>mc</code>, <code>ms</code>, <code>sa</code> số/chữ, <code>gen</code>), code block / bảng / hình ảnh trong <code>data/</code> và đăng ký qua <code>data/register.js</code>.</li>
+          <li><b>Khai báo &amp; đóng gói:</b> Thêm môn vào <code>subjects/manifest.json</code> với <code>"enabled": true</code>, rồi chạy <code>python study-hub/build.py</code> để xuất cả <code>dist/Study_Hub_All.html</code> lẫn file HTML riêng cho từng môn.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Boot Config (overridden by build.py for single-subject bundles) -->
+  <script>window.STUDY_HUB_BOOT = window.STUDY_HUB_BOOT || { mode: "hub" };</script>
+
+  <!-- Offline KaTeX -->
+  <script src="vendor/katex/katex.min.js"></script>
+
+  <!-- Core Platform Modules -->
+  <script src="core/js/registry.js"></script>
+  <script src="core/js/store.js"></script>
+  <script src="core/js/grader.js"></script>
+  <script src="core/js/math-utils.js"></script>
+  <script src="core/js/media-renderer.js"></script>
+  <script src="core/js/drawer.js"></script>
+  <script src="core/js/exam-engine.js"></script>
+  <script src="core/js/app.js"></script>
+
+  <!-- SUBJECTS:START -->
+  <script src="subjects/it4593/config.js"></script>
+  <script src="subjects/it4593/renderer.js"></script>
+  <script src="subjects/it4593/calculators.js"></script>
+  <script src="subjects/it4593/data/formulas.js"></script>
+  <script src="subjects/it4593/data/chapters/ch01.js"></script>
+  <script src="subjects/it4593/data/chapters/ch02.js"></script>
+  <script src="subjects/it4593/data/chapters/ch03.js"></script>
+  <script src="subjects/it4593/data/chapters/ch04.js"></script>
+  <script src="subjects/it4593/data/chapters/ch05.js"></script>
+  <script src="subjects/it4593/data/chapters/ch06.js"></script>
+  <script src="subjects/it4593/data/chapters/ch07.js"></script>
+  <script src="subjects/it4593/data/chapters/ch08.js"></script>
+  <script src="subjects/it4593/data/chapters/ch09.js"></script>
+  <script src="subjects/it4593/data/chapters/ch10.js"></script>
+  <script src="subjects/it4593/data/chapters/ch11.js"></script>
+  <script src="subjects/it4593/data/old-exams.js"></script>
+  <script src="subjects/it4593/data/generators.js"></script>
+  <script src="subjects/it4593/data/flashcards.js"></script>
+  <script src="subjects/it4593/data/theory-notes.js"></script>
+  <script src="subjects/it4593/data/theory-quiz.js"></script>
+  <script src="subjects/it4593/data/register.js"></script>
+  <!-- SUBJECTS:END -->
+
+  <script>window.STUDY_HUB.App.init();</script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

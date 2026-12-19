@@ -1,0 +1,7 @@
+vendor/
+dist/
+graphify-out/
+icons/
+.github/
+.git/
+__pycache__/

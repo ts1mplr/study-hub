@@ -1,0 +1,48 @@
+# Hướng dẫn thêm môn học mới vào Study Hub
+
+Nền tảng **Study Hub** được tách riêng trong thư mục `study-hub/`, dùng chung lõi 5 tab, chấm điểm, thi thử, flashcard, đọc lý thuyết và lưu tiến độ tách biệt theo mã môn (`localStorage`). Bản IT4593 cũ ở ngoài (`it4593-study-app/` và `On_thi_NMKTTT_IT4593.html`) hoàn toàn không bị đụng tới.
+
+## Quy trình 3 bước thêm môn mới
+
+### Bước 1: Copy thư mục mẫu
+Sao chép `subjects/_template/` thành thư mục mới theo mã môn của bạn (ví dụ `subjects/it4172/`).
+
+### Bước 2: Chỉnh cấu hình & dữ liệu môn học
+1. Mở `config.js`: đổi `id`, `code`, `name`, `subtitle`, `category`, `icon`, `accent`, danh sách `chapters`, và bật/tắt `features`:
+   - `katex`: `true` nếu môn có công thức toán `$ ... $` / `$$ ... $$`, `false` nếu là môn thuần lý thuyết/code.
+   - `drawer`, `formulas`, `calculators`, `chapterStats`: bật/tắt từng tiện ích.
+   - `tabs`: bật/tắt hoặc đổi nhãn cho từng tab (`chapters`, `practice_exam`, `flashcards`, `mock_exam`, `theory`).
+2. Điền câu hỏi, đề cũ, generator, flashcard, lý thuyết và công thức trong `data/`:
+   - Hỗ trợ đủ 4 dạng câu hỏi: `mc` (chọn 1), `ms` (chọn nhiều), `sa` (trả lời số có sai số tương đối **hoặc** trả lời chữ với `saMode: "text"`), `gen` (bài tập đổi số động).
+   - Hỗ trợ đa loại nội dung qua trường `visual`:
+     - `{ kind: "code", lang: "python", code: "...", caption: "..." }`
+     - `{ kind: "table", headers: [...], rows: [[...]], caption: "..." }`
+     - `{ kind: "image", src: "data:image/png;base64,...", caption: "..." }`
+     - `{ kind: "html", html: "...", caption: "..." }`
+     - Hoặc vẽ SVG tùy biến trong `renderer.js` của môn đó.
+3. Nếu môn có máy tính riêng (giống dB/Shannon/erfc của IT4593), viết trong `calculators.js`. Nếu không cần, đặt `features.calculators: false`.
+4. Đổi tên biến toàn cục riêng (VD: `window.STUDY_HUB_IT4172_CONFIG`, `window.STUDY_HUB_IT4172_DATA`) và gọi `window.STUDY_HUB.registerSubject(...)` trong `data/register.js`.
+
+### Bước 3: Khai báo vào `subjects/manifest.json` và build
+Thêm 1 entry mới vào `subjects/manifest.json` với `"enabled": true`, sau đó chạy:
+
+```powershell
+# Đồng bộ index.html + build cả Study_Hub_All.html lẫn từng file môn riêng trong dist/
+python study-hub/build.py
+
+# Chỉ build 1 môn riêng lẻ (offline 1 file)
+python study-hub/build.py --subject it4593
+
+# Chỉ build file Hub gộp tất cả môn
+python study-hub/build.py --all-only
+
+# Chạy thử Hub có kèm môn mẫu _template để xem giao diện đa môn
+python study-hub/build.py --include-template
+```
+
+## Cấu trúc lưu trữ & sao lưu
+- Tiến độ tách biệt theo mã môn:
+  - Toàn cục: `study_hub_v1:global` (giao diện Sáng/Tối, môn mở gần nhất)
+  - Theo môn: `study_hub_v1:sub:<id>`
+- Tự động sao chép (migrate) tiến độ cũ của IT4593 từ `it4593_study_v1` sang `study_hub_v1:sub:it4593` trong lần mở đầu tiên (không xóa key cũ).
+- Hỗ trợ **Export / Import JSON** cho từng môn riêng lẻ, toàn bộ các môn cùng lúc, và tương thích ngược với file JSON cũ của `IT4593-StudyApp`.

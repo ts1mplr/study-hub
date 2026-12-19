@@ -1,0 +1,96 @@
+// Study Hub Service Worker (network-first for app files, cache-first for vendor/icons)
+// Only registered on https:// or localhost — never affects file:// single-file HTML bundles.
+// PRECACHE:START
+const CACHE_NAME = "study-hub-55f0dbdb";
+const PRECACHE_URLS = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icons/icon.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./vendor/katex/katex.min.css",
+  "./vendor/katex/katex.min.js",
+  "./core/css/style.css",
+  "./core/js/registry.js",
+  "./core/js/store.js",
+  "./core/js/grader.js",
+  "./core/js/math-utils.js",
+  "./core/js/media-renderer.js",
+  "./core/js/drawer.js",
+  "./core/js/exam-engine.js",
+  "./core/js/app.js",
+  "./subjects/it4593/config.js",
+  "./subjects/it4593/renderer.js",
+  "./subjects/it4593/calculators.js",
+  "./subjects/it4593/data/formulas.js",
+  "./subjects/it4593/data/chapters/ch01.js",
+  "./subjects/it4593/data/chapters/ch02.js",
+  "./subjects/it4593/data/chapters/ch03.js",
+  "./subjects/it4593/data/chapters/ch04.js",
+  "./subjects/it4593/data/chapters/ch05.js",
+  "./subjects/it4593/data/chapters/ch06.js",
+  "./subjects/it4593/data/chapters/ch07.js",
+  "./subjects/it4593/data/chapters/ch08.js",
+  "./subjects/it4593/data/chapters/ch09.js",
+  "./subjects/it4593/data/chapters/ch10.js",
+  "./subjects/it4593/data/chapters/ch11.js",
+  "./subjects/it4593/data/old-exams.js",
+  "./subjects/it4593/data/generators.js",
+  "./subjects/it4593/data/flashcards.js",
+  "./subjects/it4593/data/theory-notes.js",
+  "./subjects/it4593/data/theory-quiz.js",
+  "./subjects/it4593/data/register.js"
+];
+// PRECACHE:END
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(k => k.startsWith("study-hub-") && k !== CACHE_NAME).map(k => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", event => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isStaticAsset = url.pathname.includes("/vendor/") || url.pathname.includes("/icons/");
+  if (isStaticAsset) {
+    event.respondWith(
+      caches.match(req).then(cached => cached || fetch(req).then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(req, copy));
+        }
+        return res;
+      }))
+    );
+    return;
+  }
+
+  event.respondWith(
+    fetch(req)
+      .then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then(hit => hit || caches.match("./index.html")))
+  );
+});

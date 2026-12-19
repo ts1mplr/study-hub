@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "subjects": [
+    {
+      "id": "it4593",
+      "code": "IT4593",
+      "semester": "2026.1",
+      "dir": "subjects/it4593",
+      "enabled": true,
+      "katex": true,
+      "output": "Study_Hub_IT4593.html",
+      "scripts": [
+        "subjects/it4593/config.js",
+        "subjects/it4593/renderer.js",
+        "subjects/it4593/calculators.js",
+        "subjects/it4593/data/formulas.js",
+        "subjects/it4593/data/chapters/ch01.js",
+        "subjects/it4593/data/chapters/ch02.js",
+        "subjects/it4593/data/chapters/ch03.js",
+        "subjects/it4593/data/chapters/ch04.js",
+        "subjects/it4593/data/chapters/ch05.js",
+        "subjects/it4593/data/chapters/ch06.js",
+        "subjects/it4593/data/chapters/ch07.js",
+        "subjects/it4593/data/chapters/ch08.js",
+        "subjects/it4593/data/chapters/ch09.js",
+        "subjects/it4593/data/chapters/ch10.js",
+        "subjects/it4593/data/chapters/ch11.js",
+        "subjects/it4593/data/old-exams.js",
+        "subjects/it4593/data/generators.js",
+        "subjects/it4593/data/flashcards.js",
+        "subjects/it4593/data/theory-notes.js",
+        "subjects/it4593/data/theory-quiz.js",
+        "subjects/it4593/data/register.js"
+      ]
+    },
+    {
+      "id": "sample_cs",
+      "code": "SAMPLE101",
+      "semester": "Template",
+      "dir": "subjects/_template",
+      "enabled": false,
+      "isTemplate": true,
+      "katex": true,
+      "output": "Study_Hub_SAMPLE101.html",
+      "scripts": [
+        "subjects/_template/config.js",
+        "subjects/_template/renderer.js",
+        "subjects/_template/calculators.js",
+        "subjects/_template/data/chapters.js",
+        "subjects/_template/data/old-exams.js",
+        "subjects/_template/data/generators.js",
+        "subjects/_template/data/flashcards.js",
+        "subjects/_template/data/theory-notes.js",
+        "subjects/_template/data/theory-quiz.js",
+        "subjects/_template/data/register.js"
+      ]
+    }
+  ]
+}
