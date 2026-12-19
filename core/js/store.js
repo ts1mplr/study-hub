@@ -3,6 +3,57 @@ window.STUDY_HUB = window.STUDY_HUB || {};
 window.STUDY_HUB.Store = (function () {
   const GLOBAL_KEY = "study_hub_v1:global";
   const LEGACY_IT4593_KEY = "it4593_study_v1";
+  const saveListeners = [];
+
+  function onSave(fn) {
+    if (typeof fn === "function") saveListeners.push(fn);
+  }
+
+  function mergeSubjectData(localRaw, remoteRaw) {
+    const local = normalizeSubjectData(localRaw);
+    const remote = normalizeSubjectData(remoteRaw);
+    const merged = {
+      answers: {},
+      flags: {},
+      fcStatus: {},
+      theoryRead: {},
+      orders: Object.assign({}, remote.orders, local.orders),
+      updatedAt: null
+    };
+
+    // Answers: union by question ID; prefer checked > unchecked, newer timestamp when both exist
+    const ansKeys = new Set(Object.keys(local.answers).concat(Object.keys(remote.answers)));
+    const localNewer = (local.updatedAt || "") >= (remote.updatedAt || "");
+    ansKeys.forEach(k => {
+      const a = local.answers[k];
+      const b = remote.answers[k];
+      if (a && !b) merged.answers[k] = a;
+      else if (b && !a) merged.answers[k] = b;
+      else if (a && b) {
+        if (a.checked && !b.checked) merged.answers[k] = a;
+        else if (b.checked && !a.checked) merged.answers[k] = b;
+        else merged.answers[k] = localNewer ? a : b;
+      }
+    });
+
+    // Flags & theoryRead: union of true entries
+    Object.keys(remote.flags).forEach(k => { if (remote.flags[k]) merged.flags[k] = true; });
+    Object.keys(local.flags).forEach(k => { if (local.flags[k]) merged.flags[k] = true; });
+    Object.keys(remote.theoryRead).forEach(k => { if (remote.theoryRead[k]) merged.theoryRead[k] = true; });
+    Object.keys(local.theoryRead).forEach(k => { if (local.theoryRead[k]) merged.theoryRead[k] = true; });
+
+    // Flashcards: prefer "known" over "review" over absent
+    const fcKeys = new Set(Object.keys(local.fcStatus).concat(Object.keys(remote.fcStatus)));
+    fcKeys.forEach(k => {
+      const a = local.fcStatus[k];
+      const b = remote.fcStatus[k];
+      if (a === "known" || b === "known") merged.fcStatus[k] = "known";
+      else merged.fcStatus[k] = a || b;
+    });
+
+    merged.updatedAt = localNewer ? (local.updatedAt || remote.updatedAt) : (remote.updatedAt || local.updatedAt);
+    return merged;
+  }
 
   function subjectKey(id) {
     return "study_hub_v1:sub:" + id;
@@ -67,15 +118,20 @@ window.STUDY_HUB.Store = (function () {
     }
   }
 
-  function saveSubject(id, data) {
+  function saveSubject(id, data, opts) {
+    const normalized = normalizeSubjectData(data);
+    normalized.updatedAt = (opts && opts.preserveTimestamp && normalized.updatedAt)
+      ? normalized.updatedAt
+      : new Date().toISOString();
     try {
-      const normalized = normalizeSubjectData(data);
-      normalized.updatedAt = new Date().toISOString();
       localStorage.setItem(subjectKey(id), JSON.stringify(normalized));
-      return normalized;
-    } catch (e) {
-      return normalizeSubjectData(data);
+    } catch (e) {}
+    if (!(opts && opts.silent)) {
+      saveListeners.forEach(fn => {
+        try { fn(id, normalized); } catch (e) {}
+      });
     }
+    return normalized;
   }
 
   function migrateLegacyIT4593() {
@@ -260,6 +316,8 @@ window.STUDY_HUB.Store = (function () {
     saveGlobal,
     loadSubject,
     saveSubject,
+    mergeSubjectData,
+    onSave,
     migrateLegacyIT4593,
     computeSubjectSummary,
     buildSubjectExport,

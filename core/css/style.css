@@ -1206,3 +1206,123 @@ kbd {
   .hub-hero { padding: 18px; }
   .hub-grid { grid-template-columns: 1fr; }
 }
+
+/* =========================================================
+   Cloud Sync (Supabase) UI
+   ========================================================= */
+.sync-pill {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.sync-pill.ok {
+  border-color: var(--ok-b);
+  background: var(--ok-l);
+  color: var(--ok);
+}
+.sync-pill.busy {
+  border-color: var(--acc);
+  background: var(--acc-l);
+  color: var(--acc);
+}
+.sync-pill.err {
+  border-color: var(--bad-b);
+  background: var(--bad-l);
+  color: var(--bad);
+}
+.sync-pill.offline {
+  border-color: var(--warn-b);
+  background: var(--warn-l);
+  color: var(--warn);
+}
+
+.sync-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sync-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sync-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sync-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.sync-form input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+}
+.sync-form input:focus {
+  outline: none;
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px var(--acc-l);
+}
+.sync-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.55;
+}
+.sync-status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.sync-meta {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.sync-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mute);
+  flex-shrink: 0;
+}
+.sync-dot.ok { background: var(--ok); }
+.sync-dot.busy { background: var(--acc); }
+.sync-dot.err { background: var(--bad); }
+.sync-dot.offline { background: var(--flag); }
+
+.sync-msg {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.sync-msg.ok {
+  border-color: var(--ok-b);
+  background: var(--ok-l);
+  color: var(--ok);
+}
+.sync-msg.err {
+  border-color: var(--bad-b);
+  background: var(--bad-l);
+  color: var(--bad);
+}
+.sync-msg.info {
+  border-color: var(--line-strong);
+  background: var(--acc-l);
+  color: var(--acc);
+}

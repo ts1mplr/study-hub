@@ -42,6 +42,14 @@ CORE_PRECACHE_FILES = [
     "core/js/media-renderer.js",
     "core/js/drawer.js",
     "core/js/exam-engine.js",
+    "core/js/supabase-config.js",
+    "core/js/cloud-sync.js",
+    "shared/signal-kit/svg-renderer.js",
+    "core/js/views/hub-view.js",
+    "core/js/views/quiz-view.js",
+    "core/js/views/flashcard-view.js",
+    "core/js/views/theory-view.js",
+    "core/js/views/modals-view.js",
     "core/js/app.js",
 ]
 

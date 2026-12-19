@@ -33,6 +33,7 @@
         <div class="sub" id="hubSub">Đang tải… (Nếu treo quá 2 giây, trình xem file đang chặn JavaScript — hãy mở bằng Chrome/Firefox/Edge hoặc Documents trên iOS)</div>
       </div>
       <div class="header-actions">
+        <button type="button" class="btn sm sync-pill idle" id="btnHubSync" title="Đồng bộ tiến độ đa thiết bị">☁ Đồng bộ</button>
         <button type="button" class="btn sm" id="btnHubExportAll">⬇ Export tất cả</button>
         <button type="button" class="btn sm" id="btnHubImport">⬆ Import JSON</button>
         <input type="file" id="hubImportFile" accept=".json,application/json" class="hidden">
@@ -74,6 +75,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <button type="button" class="btn sm sync-pill idle" id="btnWsSync" title="Đồng bộ tiến độ đa thiết bị">☁ Đồng bộ</button>
         <button type="button" class="btn" id="btnDrawer">📐 Công thức &amp; Máy tính</button>
         <button type="button" class="btn icon-btn" id="btnTheme" title="Chuyển giao diện Sáng / Tối">🌙 Tối</button>
       </div>
@@ -215,6 +217,17 @@
     </div>
   </div>
 
+  <!-- Cloud Sync Modal -->
+  <div class="modal-backdrop hidden" id="syncModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Đồng bộ tiến độ qua Cloud">
+      <div class="modal-head">
+        <h2>☁ Đồng bộ tiến độ đa thiết bị (Supabase)</h2>
+        <button type="button" class="btn sm" id="syncModalClose">✕ Đóng</button>
+      </div>
+      <div class="modal-body" id="syncModalBody"></div>
+    </div>
+  </div>
+
   <!-- Optional Boot Config (overridden by build.py for single-subject bundles) -->
   <script>window.STUDY_HUB_BOOT = window.STUDY_HUB_BOOT || { mode: "hub" };</script>
 
@@ -229,6 +242,20 @@
   <script src="core/js/media-renderer.js"></script>
   <script src="core/js/drawer.js"></script>
   <script src="core/js/exam-engine.js"></script>
+  <script src="core/js/supabase-config.js"></script>
+  <script src="core/js/cloud-sync.js"></script>
+
+  <!-- Shared Subject Libraries -->
+  <script src="shared/signal-kit/svg-renderer.js"></script>
+
+  <!-- Core Views -->
+  <script src="core/js/views/hub-view.js"></script>
+  <script src="core/js/views/quiz-view.js"></script>
+  <script src="core/js/views/flashcard-view.js"></script>
+  <script src="core/js/views/theory-view.js"></script>
+  <script src="core/js/views/modals-view.js"></script>
+
+  <!-- App Coordinator -->
   <script src="core/js/app.js"></script>
 
   <!-- SUBJECTS:START -->
