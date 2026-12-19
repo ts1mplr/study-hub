@@ -139,6 +139,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
         }
         state.cur = i;
         state.hintOpen = false;
+        if (ctx.closeSidePanel) ctx.closeSidePanel(true);
         drawQuiz(ctx);
       };
       el.grid.appendChild(b);

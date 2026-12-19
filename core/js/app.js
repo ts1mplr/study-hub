@@ -98,8 +98,50 @@ window.STUDY_HUB.App = (function () {
       addSubjModalClose: E("addSubjModalClose"),
       syncModalBackdrop: E("syncModalBackdrop"),
       syncModalBody: E("syncModalBody"),
-      syncModalClose: E("syncModalClose")
+      syncModalClose: E("syncModalClose"),
+      sideBackdrop: E("sideBackdrop"),
+      sideRailBtn: E("sideRailBtn"),
+      sideRailChev: E("sideRailChev")
     };
+  }
+
+  function isMobileLayout() {
+    return typeof window !== "undefined" && typeof window.innerWidth === "number" && window.innerWidth <= 900;
+  }
+
+  function syncSideRail() {
+    if (!el.sideRailBtn || !el.sideRailChev) return;
+    const hasSide = appState.view === "workspace"
+      && ((el.quizWrap && !el.quizWrap.classList.contains("hidden"))
+        || (el.theoryWrap && !el.theoryWrap.classList.contains("hidden")));
+    el.sideRailBtn.classList.toggle("hidden", !hasSide);
+    if (!hasSide) {
+      if (document.body && document.body.classList) document.body.classList.remove("side-open");
+      return;
+    }
+    const mobile = isMobileLayout();
+    const isOpen = mobile
+      ? (document.body && document.body.classList && document.body.classList.contains("side-open"))
+      : !(document.body && document.body.classList && document.body.classList.contains("side-collapsed"));
+    el.sideRailChev.textContent = mobile ? (isOpen ? ">" : "<") : (isOpen ? "<" : ">");
+    el.sideRailBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  }
+
+  function toggleSidePanel() {
+    if (!document.body || !document.body.classList) return;
+    if (isMobileLayout()) {
+      document.body.classList.toggle("side-open");
+    } else {
+      document.body.classList.toggle("side-collapsed");
+    }
+    syncSideRail();
+  }
+
+  function closeSidePanel(mobileOnly) {
+    if (!document.body || !document.body.classList) return;
+    document.body.classList.remove("side-open");
+    if (!mobileOnly) document.body.classList.add("side-collapsed");
+    syncSideRail();
   }
 
   function applyTheme() {
@@ -255,6 +297,7 @@ window.STUDY_HUB.App = (function () {
       renderMain: renderMain,
       updateDrawerLock: updateDrawerLock,
       refreshAfterSync: refreshAfterSync,
+      closeSidePanel: closeSidePanel,
       openAddSubjectModal: () => Views.Modals.openAddSubjectModal(ctx)
     };
     return ctx;
@@ -264,6 +307,7 @@ window.STUDY_HUB.App = (function () {
     appState.view = "hub";
     clearInterval(appState.examTimer);
     Drawer.close();
+    closeSidePanel(true);
     Views.Modals.closeStatsModal(ctx);
     Views.Modals.closeAddSubjectModal(ctx);
     el.hubView.classList.remove("hidden");
@@ -272,6 +316,7 @@ window.STUDY_HUB.App = (function () {
     applyAccent();
     Views.Hub.renderHub(ctx);
     updateSyncButtons();
+    syncSideRail();
   }
 
   function openSubject(subjectId, updateHash) {
@@ -416,6 +461,7 @@ window.STUDY_HUB.App = (function () {
     appState.tab = tabId;
     appState.cur = 0;
     appState.hintOpen = false;
+    closeSidePanel(true);
     updateDrawerLock();
     renderTabs();
     renderMain();
@@ -435,6 +481,7 @@ window.STUDY_HUB.App = (function () {
     el.fcWrap.classList.toggle("hidden", appState.tab !== "flashcards");
     el.examCfgWrap.classList.toggle("hidden", !(appState.tab === "mock_exam" && !appState.exam));
     el.theoryWrap.classList.toggle("hidden", !isTheoryRead);
+    syncSideRail();
 
     if (appState.tab === "flashcards") { Views.Flashcard.renderFlashcards(ctx); return; }
     if (isTheoryRead) { Views.Theory.renderTheoryReader(ctx); return; }
@@ -456,6 +503,11 @@ window.STUDY_HUB.App = (function () {
 
     if (el.btnHubSync) el.btnHubSync.onclick = () => Views.Modals.openSyncModal(ctx);
     if (el.btnWsSync) el.btnWsSync.onclick = () => Views.Modals.openSyncModal(ctx);
+    if (el.sideRailBtn) el.sideRailBtn.onclick = toggleSidePanel;
+    if (el.sideBackdrop) el.sideBackdrop.onclick = () => closeSidePanel(true);
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("resize", syncSideRail);
+    }
     if (el.syncModalClose) el.syncModalClose.onclick = () => Views.Modals.closeSyncModal(ctx);
     if (el.syncModalBackdrop) {
       el.syncModalBackdrop.onclick = ev => { if (ev.target === el.syncModalBackdrop) Views.Modals.closeSyncModal(ctx); };
@@ -547,6 +599,7 @@ window.STUDY_HUB.App = (function () {
     document.addEventListener("keydown", ev => {
       if (ev.key === "Escape") {
         Drawer.close();
+        closeSidePanel(true);
         Views.Modals.closeStatsModal(ctx);
         Views.Modals.closeAddSubjectModal(ctx);
         Views.Modals.closeSyncModal(ctx);
@@ -640,5 +693,5 @@ window.STUDY_HUB.App = (function () {
     }
   }
 
-  return { init, renderHub, openSubject, backToHub };
+  return { init, renderHub, openSubject, backToHub, toggleSidePanel, closeSidePanel };
 })();

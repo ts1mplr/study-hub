@@ -88,6 +88,7 @@ window.STUDY_HUB.Views.Theory = (function () {
     el.theoryWrap.querySelectorAll(".theory-nav-btn").forEach(b => {
       b.onclick = () => {
         state.theoryCh = +b.dataset.ch;
+        if (ctx.closeSidePanel) ctx.closeSidePanel(true);
         renderTheoryReader(ctx);
         window.scrollTo({ top: 0 });
       };

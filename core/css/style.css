@@ -815,19 +815,119 @@ kbd {
 /* KaTeX dark mode tweak */
 [data-theme="dark"] .katex { color: var(--ink); }
 
+/* ---------- Collapsible Side Panel Edge Tab (< / >) ---------- */
+.side-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 28, 0.42);
+  z-index: 44;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.side-rail-btn {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 58px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  background: var(--card);
+  color: var(--acc);
+  box-shadow: 2px 3px 10px rgba(15, 23, 42, 0.14);
+  z-index: 35;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  transition: background 0.16s ease, color 0.16s ease, right 0.24s cubic-bezier(0.22, 1, 0.36, 1), left 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.side-rail-btn:hover { background: var(--acc-l); }
+.rail-chev { display: block; transform: translateY(-1px); }
+
+body.side-collapsed .wrap {
+  grid-template-columns: 1fr;
+}
+body.side-collapsed .wrap > aside {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .wrap { grid-template-columns: 1fr; }
-  aside { position: static; max-height: none; }
-  .grid { grid-template-columns: repeat(9, 1fr); }
+  .wrap > aside {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(330px, 86vw);
+    max-height: none;
+    z-index: 45;
+    border-radius: 14px 0 0 14px;
+    border-right: none;
+    transform: translateX(100%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: var(--shadow);
+    padding: 16px 16px 28px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.side-open .wrap > aside {
+    transform: translateX(0);
+  }
+  body.side-open .side-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  body.side-collapsed .wrap > aside {
+    display: block;
+  }
+  .side-rail-btn {
+    left: auto;
+    right: 0;
+    width: 28px;
+    height: 64px;
+    border: none;
+    border-radius: 12px 0 0 12px;
+    background: var(--acc);
+    color: #fff;
+    box-shadow: -2px 4px 14px rgba(15, 23, 42, 0.25);
+    z-index: 46;
+    font-size: 18px;
+  }
+  .side-rail-btn:hover { background: var(--acc-h); }
+  body.side-open .side-rail-btn {
+    right: min(330px, 86vw);
+  }
+  .wrap > aside .grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .wrap > aside .grid button {
+    padding: 8px 0;
+    font-size: 13px;
+  }
   .card { padding: 18px; }
   .exam-cfg-grid { grid-template-columns: 1fr; }
   .fc-face { padding: 20px; }
   .ch-stat-row { grid-template-columns: 1fr 80px 58px; }
 }
 @media (max-width: 560px) {
-  header { padding: 10px 14px; }
+  header { padding: 8px 12px; gap: 8px; }
+  .brand h1 { font-size: 15px; line-height: 1.25; }
+  .brand .sub { font-size: 11.5px; }
+  .tabs { margin-top: 10px; }
+  .tab { padding: 8px 11px; font-size: 13px; }
   .wrap, .tabs, .tabline, .subtabs, .fc-wrap, .exam-cfg-wrap { padding-left: 12px; padding-right: 12px; }
-  .grid { grid-template-columns: repeat(6, 1fr); }
+  .wrap { margin-top: 12px; }
   .calc-grid { grid-template-columns: 1fr; }
 }
 
