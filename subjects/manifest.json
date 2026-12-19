@@ -34,6 +34,37 @@
       ]
     },
     {
+      "id": "it4785",
+      "code": "IT4785",
+      "semester": "2026.1",
+      "dir": "subjects/it4785",
+      "enabled": true,
+      "katex": false,
+      "output": "Study_Hub_IT4785.html",
+      "scripts": [
+        "subjects/it4785/config.js",
+        "subjects/it4785/renderer.js",
+        "subjects/it4785/calculators.js",
+        "subjects/it4785/data/formulas.js",
+        "subjects/it4785/data/chapters/ch01.js",
+        "subjects/it4785/data/chapters/ch02.js",
+        "subjects/it4785/data/chapters/ch03.js",
+        "subjects/it4785/data/chapters/ch04.js",
+        "subjects/it4785/data/chapters/ch05.js",
+        "subjects/it4785/data/chapters/ch06.js",
+        "subjects/it4785/data/chapters/ch07.js",
+        "subjects/it4785/data/chapters/ch08.js",
+        "subjects/it4785/data/chapters/ch09.js",
+        "subjects/it4785/data/chapters/ch10.js",
+        "subjects/it4785/data/old-exams.js",
+        "subjects/it4785/data/generators.js",
+        "subjects/it4785/data/flashcards.js",
+        "subjects/it4785/data/theory-notes.js",
+        "subjects/it4785/data/theory-quiz.js",
+        "subjects/it4785/data/register.js"
+      ]
+    },
+    {
       "id": "sample_cs",
       "code": "SAMPLE101",
       "semester": "Template",

@@ -1,7 +1,7 @@
 // Study Hub Service Worker (network-first for app files, cache-first for vendor/icons)
 // Only registered on https:// or localhost — never affects file:// single-file HTML bundles.
 // PRECACHE:START
-const CACHE_NAME = "study-hub-e70aa409";
+const CACHE_NAME = "study-hub-4e47009d";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -48,7 +48,27 @@ const PRECACHE_URLS = [
   "./subjects/it4593/data/flashcards.js",
   "./subjects/it4593/data/theory-notes.js",
   "./subjects/it4593/data/theory-quiz.js",
-  "./subjects/it4593/data/register.js"
+  "./subjects/it4593/data/register.js",
+  "./subjects/it4785/config.js",
+  "./subjects/it4785/renderer.js",
+  "./subjects/it4785/calculators.js",
+  "./subjects/it4785/data/formulas.js",
+  "./subjects/it4785/data/chapters/ch01.js",
+  "./subjects/it4785/data/chapters/ch02.js",
+  "./subjects/it4785/data/chapters/ch03.js",
+  "./subjects/it4785/data/chapters/ch04.js",
+  "./subjects/it4785/data/chapters/ch05.js",
+  "./subjects/it4785/data/chapters/ch06.js",
+  "./subjects/it4785/data/chapters/ch07.js",
+  "./subjects/it4785/data/chapters/ch08.js",
+  "./subjects/it4785/data/chapters/ch09.js",
+  "./subjects/it4785/data/chapters/ch10.js",
+  "./subjects/it4785/data/old-exams.js",
+  "./subjects/it4785/data/generators.js",
+  "./subjects/it4785/data/flashcards.js",
+  "./subjects/it4785/data/theory-notes.js",
+  "./subjects/it4785/data/theory-quiz.js",
+  "./subjects/it4785/data/register.js"
 ];
 // PRECACHE:END
 
