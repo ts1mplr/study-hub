@@ -41,7 +41,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     "topic": "ViewModel & UI State",
     "source": "Google Android Quiz · Các thành phần cấu trúc",
     "type": "ms",
-    "q": "Tr ở lại lộ trình (https://developer.android.com/courses/pathways/android-basics-kotlin-unit-3- Cần sử dụng ViewModel vì lý do nào sau đây? Chọn số lượng đáp án tuỳ ý.",
+    "q": "Cần sử dụng ViewModel vì lý do nào sau đây? Chọn số lượng đáp án tuỳ ý.",
     "opts": [
       "ViewModel và dữ liệu có thể duy trì thay đổi hướng trong phần Hoạt động/Mảnh.",
       "ViewModel cho phép bạn tách mã cập nhật giao diện người dùng khỏi mã không cần dựa vào giao diện người dùng hoặc vòng đời của mã.",
@@ -93,7 +93,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     "type": "mc",
     "q": "Tại sao bạn nên khởi động và lưu trữ LiveData trong ViewModel thay vì Trình điều khiển giao diện người dùng?",
     "opts": [
-      "Cả ViewModel và LiveData đề nhận biết được vòng đời.",
+      "Cả ViewModel và LiveData đều nhận biết được vòng đời.",
       "Để đảm bảo LiveData không bị huỷ khi Trình điều khiển giao diện người dùng bị huỷ.",
       "Để ẩn hoặc tách biệt các chi tiết triển khai, giúp ứng dụng của bạn linh hoạt hơn.",
       "Tất cả các câu trên"
@@ -140,7 +140,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     "topic": "Kiến trúc MVVM / App Architecture",
     "source": "Google Android Quiz · Bài học 8: Cấu trúc ứng dụng (lớp giao diện người dùng)",
     "type": "mc",
-    "q": "Bài học 8: Cấu trúc ứng dụng (lớp gia Tr ở lại lộ trình (https://developer.android.com/courses/pathways/android-development-with-k Để tránh bị mất dữ liệu trong quá trình thay đổi cấu hình thiết bị , bạn nên lưu dữ liệu ứng dụng vào lớp nào?",
+    "q": "Để tránh bị mất dữ liệu trong quá trình thay đổi cấu hình thiết bị, bạn nên lưu dữ liệu ứng dụng vào lớp nào?",
     "opts": [
       "ViewModel",
       "LiveData",
@@ -257,7 +257,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     "topic": "LiveData & StateFlow",
     "source": "Google Android Quiz · Bài học 8: Cấu trúc ứng dụng (lớp giao diện người dùng)",
     "type": "mc",
-    "q": "Để chuyển đổi LiveData sang giá tṛ hoặc định dạng khác, bạn nên thêm logic định dạng dữ liệu bằng phương thức Transformations.map() trong lớp nào?",
+    "q": "Để chuyển đổi LiveData sang giá trị hoặc định dạng khác, bạn nên thêm logic định dạng dữ liệu bằng phương thức Transformations.map() trong lớp nào?",
     "opts": [
       "ViewModel",
       "Fragment",
@@ -308,16 +308,16 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     "topic": "Kiến trúc MVVM / App Architecture",
     "source": "Google Android Quiz · Bài học 8: Cấu trúc ứng dụng (lớp giao diện người dùng)",
     "type": "mc",
-    "q": "Hàm lambda đã chuyển vào phương thức Transformations.map() được thực thi trong chuỗi nào?",
+    "q": "Hàm lambda đã chuyển vào phương thức Transformations.map() được thực thi trong luồng nào?",
     "opts": [
-      "Luồng chính",
+      "Luồng chính (Main / UI thread)",
       "Luồng trong nền",
-      "Luồng giao diện người dùng",
+      "Luồng Worker (Worker thread)",
       "Trong coroutine"
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Kiến trúc MVVM / App Architecture\" (Chương 8).",
-    "exp": "Đáp án chính xác là: <b>Luồng chính</b>.",
+    "exp": "Đáp án chính xác là: <b>Luồng chính (Main / UI thread)</b>.",
     "id": "it4785_ch08_019"
   },
   {

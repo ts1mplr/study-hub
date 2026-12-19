@@ -209,7 +209,7 @@ window.IT4593.THEORY_QUIZ = [
     opts: [
       "Được đặc trưng bởi dãy các bit $u_T[i]$ và xung đồng hồ truyền tần số $R_b$.",
       "Các bit độc lập thống kê: $P(u_T[i] \\mid u_T[j]) = P(u_T[i])$ với $i \\ne j$.",
-      "Xác suất bit `0` và `1` đồng nhau: $P(0) = P(1) = 0.5$.",
+      "Xác suất bit <code>0</code> và <code>1</code> đồng nhau: $P(0) = P(1) = 0.5$.",
       "Tổng kỳ vọng $E\\{u_T[i]^2\\} = 0.25$."
     ],
     ans: [0, 1, 2],
@@ -244,10 +244,10 @@ window.IT4593.THEORY_QUIZ = [
     q: "Chọn tất cả các ghép nối <b>ĐÚNG</b> giữa tên dạng sóng và đặc điểm miền tần số / biên độ:",
     svg: null,
     opts: [
-      "NRZ lưỡng cực: bit `1` là $+V$, bit `0` là $-V$ suốt cả chu kỳ $T_b$.",
+      "NRZ lưỡng cực: bit <code>1</code> là $+V$, bit <code>0</code> là $-V$ suốt cả chu kỳ $T_b$.",
       "RZ lưỡng cực: xung chỉ kéo dài nửa chu kỳ $T_b/2$, nửa sau về mức $0$.",
       "4-PAM: 4 mức biên độ xung băng gốc (không nhân sóng mang).",
-      "2-FSK: mã hóa bit `0`/`1` bằng hai góc pha khác nhau của cùng một tần số."
+      "2-FSK: mã hóa bit <code>0</code>/<code>1</code> bằng hai góc pha khác nhau của cùng một tần số."
     ],
     ans: [0, 1, 2],
     hint: "FSK thay đổi tần số, PSK mới thay đổi góc pha.",

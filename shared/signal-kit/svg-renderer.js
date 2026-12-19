@@ -243,8 +243,8 @@ window.STUDY_HUB.Shared.SignalSVG = (function () {
       out += `<line x1="${sx(b[0])}" y1="${sy(b[1])}" x2="${sx(b[2])}" y2="${sy(b[3])}" stroke="var(--ok)" stroke-width="1.3" stroke-dasharray="5 4"/>`;
     });
 
-    // Connector from rx to nearest constellation point
-    if (spec.rx && pts.length > 0) {
+    // Connector from rx to nearest constellation point (suppressed when showNearest === false to avoid spoiling ML answers)
+    if (spec.rx && spec.showNearest !== false && pts.length > 0) {
       let best = pts[0], bd = Infinity;
       pts.forEach(p => {
         const d = Math.hypot(p.x - spec.rx.x, p.y - spec.rx.y);

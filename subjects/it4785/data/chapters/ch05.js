@@ -9,14 +9,14 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
     "type": "mc",
     "q": "Bạn cần implement interface nào để lắng nghe và phản hồi các user clicks trong RecyclerView?",
     "opts": [
-      "RecyclerView.onClickListener",
-      "ViewHolder.onClickListener",
-      "View.onClickListener",
+      "RecyclerView.OnClickListener",
+      "ViewHolder.OnClickListener",
+      "View.OnClickListener",
       "View.OnKeyListener"
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>View.onClickListener</b>.",
+    "exp": "Đáp án chính xác là: <b>View.OnClickListener</b>.",
     "id": "it4785_ch05_001"
   },
   {
@@ -179,7 +179,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
       "Giảm số lần sử dụng phương thức findViewById",
       "Giảm số lần tạo view từ file XML",
       "Không bắt buộc sử dụng với danh sách kiểu ListView",
-      "Bắt buộc sử dụng với danh sách thuộc kiểu RecylerView"
+      "Bắt buộc sử dụng với danh sách thuộc kiểu RecyclerView"
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
@@ -208,7 +208,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
     "topic": "RecyclerView & Adapter",
     "source": "Ngân hàng IT4785 · Câu 16489",
     "type": "mc",
-    "q": "Phát biểu nào sau đây và lớp ScrollView là không chính xác?",
+    "q": "Phát biểu nào sau đây về lớp ScrollView là không chính xác?",
     "opts": [
       "Cho phép cuộn cả theo chiều dọc và chiều ngang",
       "Cho phép cuộn khi nội dung lớn hơn kích thước màn hình hiển thị",
@@ -229,7 +229,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
     "opts": [
       "Int",
       "scrollable",
-      "soed",
+      "sorted",
       "mutable"
     ],
     "ans": 3,
@@ -347,7 +347,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
     "topic": "RecyclerView & Adapter",
     "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
     "type": "ms",
-    "q": "Bài học 10: Trường hợp sử dụng nâng Tr ở lại lộ trình (https://developer.android.com/courses/pathways/android-development-with-k RecyclerView hiển tḥ các mục như thế nào? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
+    "q": "RecyclerView hiển thị các mục như thế nào? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
     "opts": [
       "Hiển thị các mục trong một danh sách hoặc một lưới.",
       "Cuộn theo chiều dọc hoặc chiều ngang.",
@@ -433,7 +433,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
     "type": "ms",
     "q": "Điều nào sau đây là cần thiết để sử dụng DiffUtil ? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
     "opts": [
-      "Mở rộng lớp ItemCallBack .",
+      "Mở rộng lớp ItemCallback .",
       "Ghi đè areItemsTheSame() .",
       "Ghi đè areContentsTheSame() .",
       "Sử dụng liên kết dữ liệu để theo dõi những khác biệt giữa các mục."
@@ -444,7 +444,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
       2
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Mở rộng lớp ItemCallBack .</b>; <b>Ghi đè areItemsTheSame() .</b>; <b>Ghi đè areContentsTheSame() .</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Mở rộng lớp ItemCallback .</b>; <b>Ghi đè areItemsTheSame() .</b>; <b>Ghi đè areContentsTheSame() .</b>.",
     "id": "it4785_ch05_024"
   },
   {
@@ -494,7 +494,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
     "topic": "RecyclerView & Adapter",
     "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
     "type": "mc",
-    "q": "Khoảng cách trong GridLayoutManager là gì?",
+    "q": "Span (khoảng cách/số cột) trong GridLayoutManager là gì?",
     "opts": [
       "Kích thước của lưới sẽ do GridLayoutManager tạo.",
       "Chiều rộng của cột trong lưới.",
@@ -519,12 +519,11 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
       "Luôn thêm vào tệp bố cục cho MainActivity ."
     ],
     "ans": [
-      0,
       1,
       2
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Trong tệp bố cục hiển thị RecyclerView , hãy thêm tệp đó vào &lt;androidx.recyclerview.widget.RecyclerView&gt;</b>; <b>Thêm vào tệp bố cục cho một mục trong hàng. Nếu bạn muốn toàn bộ mục có thể nhấp vào được, hãy thêm mục đó vào chế độ xem gốc chứa các mục trong hàng.</b>; <b>Thêm vào tệp bố cục cho một mục trong hàng. Nếu bạn muốn nhấp được một TextView trong mục, hãy thêm vào &lt;TextView&gt; .</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Thêm vào tệp bố cục cho một mục trong hàng. Nếu bạn muốn toàn bộ mục có thể nhấp vào được, hãy thêm mục đó vào chế độ xem gốc chứa các mục trong hàng.</b>; <b>Thêm vào tệp bố cục cho một mục trong hàng. Nếu bạn muốn nhấp được một TextView trong mục, hãy thêm vào &lt;TextView&gt; .</b>.",
     "id": "it4785_ch05_028"
   },
   {

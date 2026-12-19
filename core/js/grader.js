@@ -73,7 +73,7 @@ window.STUDY_HUB.Grader = (function () {
     const v = parseNum(pick);
     if (v === null) return null;
     const tol = typeof q.tol === "number" ? q.tol : 0.01;
-    const bound = Math.max(1e-6, tol * Math.abs(q.ans));
+    const bound = q.ans === 0 ? 1e-6 : Math.max(1e-12, tol * Math.abs(q.ans));
     return Math.abs(v - q.ans) <= bound;
   }
 

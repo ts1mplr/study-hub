@@ -4,10 +4,10 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions = window.STUDY_HUB_IT4785_DATA.cha
 window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
   {
     "chapter": 2,
-    "topic": "Lớp, Đối tượng & Kế thừa Kotlin",
+    "topic": "Hàm, Lambda & Bộ lọc",
     "source": "Google Android Quiz · Bài học 2: Hàm",
     "type": "mc",
-    "q": "Tr ở lại lộ trình (https://developer.android.com/courses/pathways/android-development-with-k Các hàm trong Kotlin được tạo bằng từ khoá sau?",
+    "q": "Các hàm trong Kotlin được tạo bằng từ khoá nào sau đây?",
     "opts": [
       "void",
       "fun",
@@ -15,7 +15,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
       "def"
     ],
     "ans": 1,
-    "hint": "Liên hệ kiến thức mục \"Lớp, Đối tượng & Kế thừa Kotlin\" (Chương 2).",
+    "hint": "Liên hệ kiến thức mục \"Hàm, Lambda & Bộ lọc\" (Chương 2).",
     "exp": "Đáp án chính xác là: <b>fun</b>.",
     "id": "it4785_ch02_001"
   },
@@ -58,7 +58,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
     "topic": "Lớp, Đối tượng & Kế thừa Kotlin",
     "source": "Google Android Quiz · Bài học 2: Hàm",
     "type": "mc",
-    "q": "Câu lệnh \"when\" trong Kotlin có tương tự như câu lệnh trong các ngôn ngữ lập trình khác?",
+    "q": "Câu lệnh \"when\" trong Kotlin tương tự như câu lệnh nào trong các ngôn ngữ lập trình khác?",
     "opts": [
       "if",
       "break",
@@ -92,16 +92,16 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
     "topic": "Lớp, Đối tượng & Kế thừa Kotlin",
     "source": "Google Android Quiz · Bài học 3: Lớp và Đối tượng",
     "type": "mc",
-    "q": "Tr ở lại lộ trình (https://developer.android.com/courses/pathways/android-development-with-k Hành vi mặc định của lớp trong Kotlin là gì?",
+    "q": "Hành vi mặc định của lớp trong Kotlin là gì?",
     "opts": [
       "Tất cả lớp đều ở chế độ riêng tư",
       "Tất cả các lớp đều kín",
-      "Tất cả các lớp đều là cuối cùng",
+      "Tất cả các lớp đều là cuối cùng (final)",
       "Tất cả các lớp đều được bảo vệ"
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Lớp, Đối tượng & Kế thừa Kotlin\" (Chương 2).",
-    "exp": "Đáp án chính xác là: <b>Tất cả các lớp đều là cuối cùng</b>.",
+    "exp": "Đáp án chính xác là: <b>Tất cả các lớp đều là cuối cùng (final)</b>.",
     "id": "it4785_ch02_006"
   },
   {
@@ -151,14 +151,14 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
       "Bạn bắt buộc phải triển khai phương thức toString()",
       "Không cần tham số cho hàm dựng chính",
       "Dùng cho các lớp lưu trữ dữ liệu",
-      "Hệ thống sẽ tự động tạo phương thức geer giúp bạn (và phương thức seer cho các biến có thể thay đổi)"
+      "Hệ thống sẽ tự động tạo phương thức getter giúp bạn (và phương thức setter cho các biến có thể thay đổi)"
     ],
     "ans": [
       2,
       3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Dùng cho các lớp lưu trữ dữ liệu</b>; <b>Hệ thống sẽ tự động tạo phương thức geer giúp bạn (và phương thức seer cho các biến có thể thay đổi)</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Dùng cho các lớp lưu trữ dữ liệu</b>; <b>Hệ thống sẽ tự động tạo phương thức getter giúp bạn (và phương thức setter cho các biến có thể thay đổi)</b>.",
     "id": "it4785_ch02_009"
   },
   {

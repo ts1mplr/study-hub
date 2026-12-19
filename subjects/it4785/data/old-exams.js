@@ -299,7 +299,7 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     opts: ["centerInside", "fitXY", "centerCrop", "center"],
     ans: 0,
     hint: "fitXY làm méo ảnh; centerCrop cắt bớt rìa ảnh; center không co giãn.",
-    exp: "<b>centerInside</b> thu nhỏ/phóng vừa ảnh nằm trọn bên trong ImageView mà vẫn giữ đúng tỷ lệ gốc (aspect ratio) và không cắt mất nội dung ảnh."
+    exp: "<b>centerInside</b> thu nhỏ ảnh vừa khung (giữ nguyên kích thước nếu ảnh đã nhỏ hơn khung) mà vẫn giữ đúng tỷ lệ gốc (aspect ratio) và không cắt mất nội dung ảnh."
   },
   {
     id: "it4785_old_017",
@@ -308,7 +308,7 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     source: "Đề GK IT4785 · 2023.1 (#b9bc89)",
     type: "sa",
     saMode: "text",
-    q: "Để một <code>EditText</code> hiển thị dạng mật khẩu (ẩn ký tự thành dấu <code>•</code> hoặc <code>*</code>), cần gán thuộc tính <code>android:inputType</code> giá trị là gì? (Phân biệt chữ hoa/thường)",
+    q: "Để một <code>EditText</code> hiển thị dạng mật khẩu (ẩn ký tự thành dấu <code>•</code> hoặc <code>*</code>), cần gán thuộc tính <code>android:inputType</code> giá trị là gì?",
     ans: "textPassword",
     acceptText: ["textpassword"],
     disp: "textPassword",
@@ -411,7 +411,7 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     source: "Đề GK IT4785 · 2023.1 (#7dc5ec)",
     type: "sa",
     saMode: "text",
-    q: "Phương thức nào cần được ghi đè (override) trong Host Activity để nút mũi tên quay lại (Up button) trên App Bar hoạt động đúng với Jetpack Navigation (Fragment)? (Phân biệt hoa/thường)",
+    q: "Phương thức nào cần được ghi đè (override) trong Host Activity để nút mũi tên quay lại (Up button) trên App Bar hoạt động đúng với Jetpack Navigation (Fragment)?",
     ans: "onSupportNavigateUp",
     acceptText: ["onsupportnavigateup", "onsupportnavigateup()"],
     disp: "onSupportNavigateUp()",
@@ -549,7 +549,7 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
       "tvA được căn giữa màn hình theo chiều ngang."
     ],
     ans: 0,
-    hint: "Đọc từng ràng buộc: constraint<Cạnh của View này>_to<Cạnh của View đích>Of.",
+    hint: "Đọc từng ràng buộc: constraint&lt;Cạnh của View này&gt;_to&lt;Cạnh của View đích&gt;Of.",
     exp: "<code>Start_toStartOf=\"parent\"</code> neo mép trái (bắt đầu) của <code>tvA</code> sát parent; <code>Top_toTopOf=\"@id/tvA\"</code> căn đỉnh của <code>tvB</code> ngang bằng đỉnh của <code>tvA</code>."
   },
   {

@@ -216,9 +216,9 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
       "Toast thông tin cần debug lên màn hình thiết bị và quan sát",
       "Log thông tin cần debug ra file lưu trên thiết bị"
     ],
-    "ans": 3,
+    "ans": 1,
     "hint": "Ôn lại mục \"Gỡ lỗi & Logcat\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Log thông tin cần debug ra file lưu trên thiết bị</b>.",
+    "exp": "Đáp án chính xác là: <b>Ghi thông tin cần debug ra cửa sổ logcat và quan sát cửa sổ logcat</b>. Logcat sử dụng bộ đệm log hệ thống an toàn đa tiến trình/đa luồng, tự động gắn PID, TID và timestamp theo thời gian thực mà không gây xung đột ghi file hay làm sai lệch thời gian thực thi như breakpoint.",
     "id": "it4785_ch03_013"
   },
   {
@@ -245,7 +245,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     "q": "Việc thiết lập activity mở đầu khi chạy ứng dụng được thực hiện trong file nào?",
     "opts": [
       "Thiết lập trong file AndroidManifest.xml",
-      "Thiết lập trong file MainAcitivity.java",
+      "Thiết lập trong file MainActivity.java",
       "Thiết lập trong file build.config",
       "Thiết lập trong file strings.xml"
     ],
@@ -311,7 +311,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     "topic": "Cấu trúc Project & Tài nguyên",
     "source": "Google Android Quiz · Tạo ứng dụng Android đầu tiên của bạn",
     "type": "mc",
-    "q": "Tạo ứng dụng Android đầu tiên của b IDE nghĩa là gì?",
+    "q": "IDE nghĩa là gì?",
     "opts": [
       "Integrated Development Environment (Môi trường phát triển tích hợp)",
       "Independent Design Environment (Môi trường thiết kế độc lập)",
@@ -409,7 +409,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     "opts": [
       "A. Đăng xuất khỏi Android Studio, rồi chuyển đến thư mục dự án của bạn để tìm hướng dẫn.",
       "B. Nếu bạn đã có sẵn một dự án đang mở, hãy chọn File (Tệp) &gt; New (Mới) &gt; New Project (Dự án mới) trong trình đơn của Android Studio.",
-      "C. Trong cửa sổ \"Welcome to Android Studio\" (Chào mừng bạn đến với Android Studio), hãy nhấp vào \"Sta a new Android Studio project\" (Bắt đầu dự án Android Studio mới).",
+      "C. Trong cửa sổ \"Welcome to Android Studio\" (Chào mừng bạn đến với Android Studio), hãy nhấp vào \"Start a new Android Studio project\" (Bắt đầu dự án Android Studio mới).",
       "D. Tạo một tệp mới trên máy tính của bạn và đặt tiêu đề là \"New Android Studio Project\" (Dự án Android Studio mới).",
       "Cả B và C đều là cách tạo dự án mới trong Android Studio.",
       "Không lựa chọn nào trong số trên"
@@ -424,7 +424,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     "topic": "Cấu trúc Project & Tài nguyên",
     "source": "Google Android Quiz · Bài 4: Xây dựng ứng dụng Android đầu tiên",
     "type": "mc",
-    "q": "Bài 4: Xây dựng ứng dụng Android đ Phương thức nào trên Activity làm tăng cường bố cục của ứng dụng và làm xuất hiện các thành phần hiển tḥ dưới dạng đối tượng?",
+    "q": "Phương thức nào trên Activity làm tăng cường (inflate) bố cục của ứng dụng và làm xuất hiện các thành phần hiển thị dưới dạng đối tượng?",
     "opts": [
       "onCreate()",
       "setClickListener()",
@@ -441,7 +441,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     "topic": "Cấu trúc Project & Tài nguyên",
     "source": "Google Android Quiz · Bài 4: Xây dựng ứng dụng Android đầu tiên",
     "type": "mc",
-    "q": "Bạn sử dụng thuộc tính thành phần hiển tḥ nào để thiết lập chiều rộng của một View sao cho vừa với nội dung bên trong?",
+    "q": "Bạn sử dụng thuộc tính thành phần hiển thị nào để thiết lập chiều rộng của một View sao cho vừa với nội dung bên trong?",
     "opts": [
       "android:view_width=\"wrap\"",
       "android:layout_width=\"wrap_content\"",
@@ -511,7 +511,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     "type": "mc",
     "q": "Công cụ hỗ trợ tiếp cận nào sau đây được tích hợp trong hầu hết thiết bị Android?",
     "opts": [
-      "Trong Android Studio, Refactor (Tái cấu trúc) &gt; Add RTL suppo where possible (Thêm tính năng hỗ trợ RTL nếu có)",
+      "Trong Android Studio, Refactor (Tái cấu trúc) &gt; Add RTL support where possible (Thêm tính năng hỗ trợ RTL nếu có)",
       "Accessibility Scanner (Trình quét hỗ trợ tiếp cận)",
       "TalkBack",
       "Lint (Tìm lỗi mã nguồn)"

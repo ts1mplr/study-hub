@@ -269,19 +269,19 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
   },
   {
     "chapter": 1,
-    "topic": "Tổng quan nền tảng Android",
+    "topic": "Cơ bản ngôn ngữ Kotlin",
     "source": "Google Android Quiz · Giới thiệu về Kotlin",
     "type": "mc",
     "q": "Bạn sẽ sửa đổi hàm main() này như thế nào để in ra bánh 6 lớp nhân dịp sinh nhật lần thứ 4 của ai đó?",
     "opts": [
-      "Đặt tuổi val thành 6, đặt các lớp val thành 4",
-      "Đặt tuổi val thành \"4\" , đặt các lớp val thành \"6\"",
-      "Đặt tuổi val thành 4, đặt các lớp val thành 6",
+      "Đặt val age thành 6, đặt val layers thành 4",
+      "Đặt val age thành \"4\", đặt val layers thành \"6\"",
+      "Đặt val age thành 4, đặt val layers thành 6",
       "Giữ nguyên trạng mã"
     ],
     "ans": 2,
-    "hint": "Liên hệ kiến thức mục \"Tổng quan nền tảng Android\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Đặt tuổi val thành 4, đặt các lớp val thành 6</b>.",
+    "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
+    "exp": "Đáp án chính xác là: <b>Đặt val age thành 4, đặt val layers thành 6</b>.",
     "visual": {
       "kind": "code",
       "lang": "kotlin",
@@ -307,7 +307,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     "visual": {
       "kind": "code",
       "lang": "kotlin",
-      "code": "fun createMessage(name:  String, location:  String, age:  Int)  {\nprintln(\"My name is ${name}. I am from ${location}, and I am ${age} years\n}"
+      "code": "fun createMessage(name: String, location: String, age: Int) {\n    println(\"My name is ${name}. I am from ${location}, and I am ${age} years old.\")\n}"
     },
     "id": "it4785_ch01_017"
   },
@@ -337,7 +337,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     "opts": [
       "var",
       "val",
-      "immulvar",
+      "immutvar",
       "immutableVar"
     ],
     "ans": 1,

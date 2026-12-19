@@ -310,7 +310,7 @@ window.STUDY_HUB_IT4785_DATA = window.STUDY_HUB_IT4785_DATA || {};
           q: "<b>Tình huống:</b> " + c.prompt + "<br>Chuỗi phương thức callback nào được hệ thống gọi đúng thứ tự?",
           visual: {
             kind: "lifecycle",
-            highlight: c.hl,
+            highlight: [],
             caption: "Sơ đồ tham chiếu vòng đời Activity"
           },
           opts: opts,

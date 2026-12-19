@@ -26,7 +26,7 @@ window.IT4593.CHAPTER_QUESTIONS[4] = [
     ans: 5,
     tol: 0.01,
     unit: "J",
-    disp: "5",
+    disp: "5 J",
     hint: "Vì $\\mathcal{B}$ trực chuẩn nên $E_s = s_1^2 + s_2^2$.",
     exp: "Tọa độ vector của $s(t)$ là $\\mathbf{s} = (1, 2)$.<br>$$E_s = \\|\\mathbf{s}\\|^2 = 1^2 + 2^2 = 5$$"
   },

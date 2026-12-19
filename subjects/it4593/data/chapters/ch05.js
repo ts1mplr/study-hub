@@ -111,6 +111,7 @@ window.IT4593.CHAPTER_QUESTIONS[5] = [
         { x: 0, y: -1, label: "(0,-1)" }
       ],
       rx: { x: 0.2, y: 0.7, label: "r" },
+      showNearest: false,
       boundaries: [[-1.5, -1.5, 1.5, 1.5], [-1.5, 1.5, 1.5, -1.5]],
       caption: "Chòm sao hình thoi, đường biên Voronoi y = ±x và vector thu r = (0.2, 0.7)"
     },
@@ -209,6 +210,7 @@ window.IT4593.CHAPTER_QUESTIONS[5] = [
         { x: 0.707, y: -0.707, label: "s8" }
       ],
       rx: { x: 0.2, y: 0.7, label: "r" },
+      showNearest: false,
       caption: "Chòm sao 8-PSK bán kính đơn vị và vector thu r = (0.2, 0.7)"
     },
     opts: ["$s_3 = (0, 1)$", "$s_2 = (\\sqrt{2}/2,\\; \\sqrt{2}/2)$", "$s_4 = (-\\sqrt{2}/2,\\; \\sqrt{2}/2)$", "$s_1 = (1, 0)$"],

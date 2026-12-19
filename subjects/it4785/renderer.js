@@ -48,7 +48,7 @@ window.STUDY_HUB_IT4785_RENDERER = (function () {
       ? spec.highlight.map(function (x) { return String(x).toLowerCase().replace(/\(\)$/, ""); })
       : [];
     function isHl(name) {
-      return hlArr.indexOf(name.toLowerCase()) >= 0;
+      return hlArr.indexOf(name.toLowerCase().replace(/\(\)$/, "")) >= 0;
     }
     function node(x, y, w, h, text, sub, kind) {
       var active = isHl(text);

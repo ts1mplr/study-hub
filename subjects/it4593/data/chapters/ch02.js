@@ -44,16 +44,15 @@ window.IT4593.CHAPTER_QUESTIONS[2] = [
     topic: "Phép biến đổi tín hiệu",
     source: "LectureNotes Bài tập 2.3 (mở rộng)",
     type: "mc",
-    q: "Cho xung chữ nhật $x(t) = \\mathrm{rect}(t)$ bằng $1$ trên $[-1, 1]$ và bằng $0$ ở ngoài như hình vẽ. Tín hiệu $y(t) = x(2t)$ khác $0$ trên khoảng nào?",
+    q: "Cho xung chữ nhật $x(t) = \\mathrm{rect}(t/2)$ bằng $1$ trên $[-1, 1]$ và bằng $0$ ở ngoài như hình vẽ. Tín hiệu $y(t) = x(2t)$ khác $0$ trên khoảng nào?",
     svg: {
       kind: "transform",
       title: "x(t)",
       xMin: -2.5, xMax: 2.5, yMin: -0.5, yMax: 1.8,
       series: [
-        { label: "x(t)", color: "primary", points: [[-2.5, 0], [-1, 0], [-1, 1], [1, 1], [1, 0], [2.5, 0]] },
-        { label: "x(2t)", color: "bad", dashed: true, points: [[-2.5, 0], [-0.5, 0], [-0.5, 1], [0.5, 1], [0.5, 0], [2.5, 0]] }
+        { label: "x(t)", color: "primary", points: [[-2.5, 0], [-1, 0], [-1, 1], [1, 1], [1, 0], [2.5, 0]] }
       ],
-      caption: "So sánh xung gốc x(t) (xanh liền) và xung nén x(2t) (đỏ nét đứt)"
+      caption: "Tín hiệu gốc x(t) trên [-1, 1]"
     },
     opts: ["$[-2,\\; 2]$", "$[-0.5,\\; 0.5]$", "$[0,\\; 2]$", "$[-1,\\; 0]$"],
     ans: 1,

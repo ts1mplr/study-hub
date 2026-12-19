@@ -75,7 +75,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Mã đường truyền — Unipolar NRZ",
     source: "LectureNotes Mục 10.4",
     type: "mc",
-    q: "Dạng sóng biểu diễn chuỗi bit `10110` dưới đây thuộc loại mã đường truyền nào?",
+    q: "Dạng sóng biểu diễn chuỗi bit <code>10110</code> dưới đây thuộc loại mã đường truyền nào?",
     svg: {
       kind: "waveform",
       mode: "unipolar_nrz",
@@ -85,7 +85,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     opts: ["Unipolar NRZ", "Bipolar NRZ", "Manchester", "AMI"],
     ans: 0,
     hint: "Tín hiệu chỉ dùng 2 mức $0$ và $+A$, giữ nguyên trong suốt chu kỳ bit.",
-    exp: "Dạng sóng chỉ dùng mức dương $+A$ (bit `1`) và mức $0$ (bit `0`), không quay về $0$ giữa chu kỳ: đây là <b>Unipolar NRZ</b>."
+    exp: "Dạng sóng chỉ dùng mức dương $+A$ (bit <code>1</code>) và mức $0$ (bit <code>0</code>), không quay về $0$ giữa chu kỳ: đây là <b>Unipolar NRZ</b>."
   },
   {
     id: "ch10_006",
@@ -93,7 +93,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Mã đường truyền — Bipolar RZ",
     source: "LectureNotes Mục 10.4",
     type: "mc",
-    q: "Dạng sóng biểu diễn chuỗi bit `10110` dưới đây thuộc loại mã đường truyền nào?",
+    q: "Dạng sóng biểu diễn chuỗi bit <code>10110</code> dưới đây thuộc loại mã đường truyền nào?",
     svg: {
       kind: "waveform",
       mode: "bipolar_rz",
@@ -103,7 +103,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     opts: ["Unipolar NRZ", "Bipolar NRZ", "Bipolar RZ (Polar RZ)", "Manchester"],
     ans: 2,
     hint: "Nửa đầu chu kỳ mang cực tính $+A$/$-A$, nửa sau quay về mức $0$.",
-    exp: "Mã <b>Bipolar RZ</b> dùng mức $+A$ (bit `1`) và $-A$ (bit `0`) trong nửa đầu chu kỳ bit, rồi quay về $0$ ở nửa sau giúp hỗ trợ tự đồng bộ tốt hơn NRZ."
+    exp: "Mã <b>Bipolar RZ</b> dùng mức $+A$ (bit <code>1</code>) và $-A$ (bit <code>0</code>) trong nửa đầu chu kỳ bit, rồi quay về $0$ ở nửa sau giúp hỗ trợ tự đồng bộ tốt hơn NRZ."
   },
   {
     id: "ch10_007",
@@ -111,7 +111,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Mã đường truyền — AMI",
     source: "LectureNotes Mục 10.4",
     type: "mc",
-    q: "Dạng sóng biểu diễn chuỗi bit `101101` dưới đây (bit `0` ở mức $0$, các bit `1` luân phiên $+A, -A, +A, -A$) là loại mã đường truyền nào?",
+    q: "Dạng sóng biểu diễn chuỗi bit <code>101101</code> dưới đây (bit <code>0</code> ở mức $0$, các bit <code>1</code> luân phiên $+A, -A, +A, -A$) là loại mã đường truyền nào?",
     svg: {
       kind: "waveform",
       mode: "ami",
@@ -120,8 +120,8 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     },
     opts: ["Unipolar NRZ", "Unipolar RZ", "Manchester", "AMI (Alternate Mark Inversion)"],
     ans: 3,
-    hint: "Chú ý sự luân phiên dấu giữa các bit `1` liên tiếp.",
-    exp: "<b>AMI</b> (Alternate Mark Inversion) biểu diễn bit `0` bằng mức $0$, còn các bit `1` luân phiên đảo dấu $+A / -A$, nhờ đó triệt tiêu thành phần DC."
+    hint: "Chú ý sự luân phiên dấu giữa các bit <code>1</code> liên tiếp.",
+    exp: "<b>AMI</b> (Alternate Mark Inversion) biểu diễn bit <code>0</code> bằng mức $0$, còn các bit <code>1</code> luân phiên đảo dấu $+A / -A$, nhờ đó triệt tiêu thành phần DC."
   },
   {
     id: "ch10_008",
@@ -135,7 +135,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
       "Unipolar NRZ có thành phần DC khác $0$ và khả năng tự đồng bộ kém.",
       "Mã Manchester luôn có chuyển mức ở giữa mỗi bit nên tự đồng bộ rất tốt và DC $= 0$.",
       "Mã Manchester cần băng thông gấp đôi mã NRZ ở cùng tốc độ bit.",
-      "Bipolar NRZ tự đồng bộ tốt hơn Manchester khi gặp chuỗi dài bit `1`."
+      "Bipolar NRZ tự đồng bộ tốt hơn Manchester khi gặp chuỗi dài bit <code>1</code>."
     ],
     ans: [0, 1, 2],
     hint: "NRZ giữ nguyên mức khi gặp chuỗi bit giống nhau liên tiếp.",
@@ -201,7 +201,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     tol: 0.02,
     unit: "",
     disp: "1.91e-4",
-    hint: "Dùng $P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{E_b/N_0})$. Nhập `1.91e-4`.",
+    hint: "Dùng $P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{E_b/N_0})$. Có thể nhập dạng khoa học như <code>1.23e-4</code>.",
     exp: "$$P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{6.310}) \\approx \\frac{3.818\\times 10^{-4}}{2} \\approx 1.91\\times 10^{-4}$$"
   },
   {
@@ -527,12 +527,12 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
       dim: 1,
       xRange: [-4, 4],
       points: [
-        { x: -3, label: "-3α (00)" },
-        { x: -1, label: "-α (01)" },
-        { x: 1, label: "α (11)" },
-        { x: 3, label: "3α (10)" }
+        { x: -3, label: "-3α" },
+        { x: -1, label: "-α" },
+        { x: 1, label: "α" },
+        { x: 3, label: "3α" }
       ],
-      caption: "Chòm sao 4-PAM đối xứng và gán nhãn Gray"
+      caption: "Chòm sao 4-PAM đối xứng"
     },
     opts: [
       "Nhãn Gray khả thi là $00 \\leftrightarrow -3\\alpha,\\; 01 \\leftrightarrow -\\alpha,\\; 11 \\leftrightarrow \\alpha,\\; 10 \\leftrightarrow 3\\alpha$.",

@@ -150,9 +150,9 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       "FrameLayout",
       "GridLayout"
     ],
-    "ans": 1,
+    "ans": 2,
     "hint": "Ôn lại mục \"Layout XML & Thuộc tính\" ở tab Học lý thuyết (Chương 4).",
-    "exp": "Đáp án chính xác là: <b>RelativeLayout</b>.",
+    "exp": "Đáp án chính xác là: <b>FrameLayout</b>. FrameLayout được thiết kế chuyên biệt để xếp chồng các View con lên nhau theo thứ tự khai báo.",
     "id": "it4785_ch04_009"
   },
   {
@@ -278,7 +278,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Widget & Tương tác",
     "source": "Ngân hàng IT4785 · Câu 15382",
     "type": "mc",
-    "q": "Nếu các đối tượng button trong 1 activity có thiết lập phương thức setOnClickListener(this) thì trong hàm callback onClick của acitivity làm thế nào để phân biệt đối tượng button nào được nhấn?",
+    "q": "Nếu các đối tượng button trong 1 activity có thiết lập phương thức setOnClickListener(this) thì trong hàm callback onClick của activity làm thế nào để phân biệt đối tượng button nào được nhấn?",
     "opts": [
       "Phân biệt dựa vào định danh của đối tượng",
       "Phân biệt dựa vào tên của đối tượng",
@@ -315,7 +315,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "q": "Đối tượng nào có thể được sử dụng để tạo một nút bấm với nội dung là ảnh?",
     "opts": [
       "Button",
-      "ImageButon",
+      "ImageButton",
       "ImageView",
       "Các đáp án đều chính xác"
     ],
@@ -412,7 +412,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
   },
   {
     "chapter": 4,
-    "topic": "Bố cục Jetpack Compose",
+    "topic": "Widget & Tương tác",
     "source": "Ngân hàng IT4785 · Câu 15386",
     "type": "mc",
     "q": "Phương thức nào được sử dụng để kiểm tra xem một đối tượng CheckBox hoặc RadioButton có đang được chọn hay không?",
@@ -423,7 +423,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       "getSelected()"
     ],
     "ans": 0,
-    "hint": "Ôn lại mục \"Bố cục Jetpack Compose\" ở tab Học lý thuyết (Chương 4).",
+    "hint": "Ôn lại mục \"Widget & Tương tác\" ở tab Học lý thuyết (Chương 4).",
     "exp": "Đáp án chính xác là: <b>isChecked()</b>.",
     "id": "it4785_ch04_025"
   },
@@ -517,7 +517,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Layout XML & Thuộc tính",
     "source": "Google Android Quiz · Tạo bố cục cơ bản",
     "type": "mc",
-    "q": "Phần tử nào sau đây được xem là Thành phần hiển tḥ trong một ứng dụng Android?",
+    "q": "Phần tử nào sau đây được xem là Thành phần hiển thị trong một ứng dụng Android?",
     "opts": [
       "Một hình ảnh",
       "Nút có thể nhấn",
@@ -535,7 +535,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Layout XML & Thuộc tính",
     "source": "Google Android Quiz · Tạo bố cục cơ bản",
     "type": "mc",
-    "q": "Mục đích chính của Nhóm thành phần hiển tḥ (ViewGroup) là gì?",
+    "q": "Mục đích chính của Nhóm thành phần hiển thị (ViewGroup) là gì?",
     "opts": [
       "Nhóm các thành phần hiển thị phổ biến nhất mà nhà phát triển sử dụng trong ứng dụng Android.",
       "Có vai trò như một vùng chứa dành cho các đối tượng Thành phần hiển thị và chịu trách nhiệm sắp xếp các đối tượng thành phần hiển thị trong đó.",
@@ -552,7 +552,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Layout XML & Thuộc tính",
     "source": "Google Android Quiz · Tạo bố cục cơ bản",
     "type": "mc",
-    "q": "Nhóm thành phần hiển tḥ (ViewGroup) giúp bạn sắp xếp các thành phần hiển tḥ bên trong đó một cách linh hoạt được gọi là ___.",
+    "q": "Nhóm thành phần hiển thị (ViewGroup) giúp bạn sắp xếp các thành phần hiển thị bên trong đó một cách linh hoạt được gọi là ___.",
     "opts": [
       "ImageView",
       "ConstraintLayout",
@@ -590,7 +590,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Layout XML & Thuộc tính",
     "source": "Google Android Quiz · Tạo bố cục cơ bản",
     "type": "ms",
-    "q": "Điền vào chỗ trống Nhập một hoặc nhiều từ để hoàn thành câu. Trong Android, một đồ họa có thể được vẽ lên màn hình thường được gọi là Drawble . Ví dụ nào sau đây là ví dụ về \"quy tắc ràng buộc\" có thể được áp dụng cho một thành phần hiển tḥ trong một ConstraintLayout ViewGroup ở Trình chỉnh sửa bố cục? Chọn số lượng đáp án tuỳ ý.",
+    "q": "Ví dụ nào sau đây là ví dụ về \"quy tắc ràng buộc\" có thể được áp dụng cho một thành phần hiển thị trong một ConstraintLayout ViewGroup ở Trình chỉnh sửa bố cục? Chọn số lượng đáp án tuỳ ý.",
     "opts": [
       "Một thành phần hiển thị phải luôn cách cạnh của vùng chứa một khoảng cách tối thiểu",
       "Một thành phần hiển thị phải luôn không có tam giác cảnh báo",
@@ -695,7 +695,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Layout XML & Thuộc tính",
     "source": "Google Android Quiz · Thêm một nút vào ứng dụng",
     "type": "mc",
-    "q": "Đối với mỗi loại thông tin sau đây, hãy chọn xem thông tin đó là một phần của lớp hay một bản sao. Mỗi đáp án chỉ đúng với một câu hỏi. Thông tin về các thuộc tính do mọi \"sự vật\" thuộc lớp chia sẻ, chẳng hạn như số cạnh, số chân hoặc sự vật có màu. Lớ p Nội dung cụ thể về một thuộc tính, chẳng hạn như màu cụ thể của \"sự vật\" có màu. Bả n sao Đúng hay sai? Mỗi lớp MainActivity trong Android phải có một hàm main().",
+    "q": "Đúng hay sai? Mỗi lớp MainActivity trong Android phải có một hàm main().",
     "opts": [
       "Đúng",
       "Sai"
@@ -792,17 +792,17 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "type": "ms",
     "q": "Từ khoá nào sau đây là hợp lệ khi dùng trong các câu lệnh có điều kiện trong Kotlin? Chọn số lượng đáp án tuỳ ý.",
     "opts": [
-      "nếu đúng, ngược lại sẽ",
-      "nếu, thì, dừng",
-      "khi",
-      "lặp lại, kết thúc"
+      "if, else",
+      "if, then, stop",
+      "when",
+      "repeat, finish"
     ],
     "ans": [
       0,
       2
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>nếu đúng, ngược lại sẽ</b>; <b>khi</b>.",
+    "exp": "Các đáp án đúng gồm: <b>if, else</b>; <b>when</b>.",
     "id": "it4785_ch04_045"
   },
   {
@@ -810,7 +810,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Layout XML & Thuộc tính",
     "source": "Google Android Quiz · Nhận hoạt động đầu vào của người dùng trong một ứng dụng: Phần 1",
     "type": "mc",
-    "q": "Nhận hoạt động đầu vào của người d Câu nào sau đây đúng về tính kế thừa của lớp?",
+    "q": "Câu nào sau đây đúng về tính kế thừa của lớp?",
     "opts": [
       "Tính kế thừa của lớp cho phép bạn dùng lại mã và duy trì chương trình dễ dàng hơn.",
       "Thuộc tính và hàm của (các) lớp chính sẽ dành cho lớp con.",
@@ -851,7 +851,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Layout XML & Thuộc tính",
     "source": "Google Android Quiz · Nhận hoạt động đầu vào của người dùng trong một ứng dụng: Phần 1",
     "type": "mc",
-    "q": "Điền vào chỗ trống Nhập một hoặc nhiều từ để hoàn thành câu. Constructor được gọi khi bạn tạo một bản sao của lớp. Chưa chính xác. Làm thế nào để bạn đánh dấu một thuộc tính sẽ chỉ dùng trong lớp hiện tại?",
+    "q": "Làm thế nào để bạn đánh dấu một thuộc tính sẽ chỉ dùng trong lớp hiện tại?",
     "opts": [
       "Sử dụng từ khoá override .",
       "Sử dụng từ khoá val .",
@@ -869,7 +869,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Layout XML & Thuộc tính",
     "source": "Google Android Quiz · Nhận hoạt động đầu vào của người dùng trong một ứng dụng: Phần 1",
     "type": "ms",
-    "q": "Hãy chọn tất cả các câu trả lời đúng về bố cục XML này khi hiển tḥ trên màn hình. (Trước tiên, bạn có thể phác hoạ ý tưởng trên một mẩu giấy, nếu cần thiết.) Chọn số lượng đáp án tuỳ ý.",
+    "q": "Hãy chọn tất cả các câu trả lời đúng về bố cục XML này khi hiển thị trên màn hình. (Trước tiên, bạn có thể phác hoạ ý tưởng trên một mẩu giấy, nếu cần thiết.) Chọn số lượng đáp án tuỳ ý.",
     "opts": [
       "TextView A hiển thị theo chiều dọc xếp chồng lên TextView B .",
       "Cạnh bắt đầu của TextView A được căn chỉnh theo cạnh bắt đầu của chế độ xem gốc.",
@@ -896,7 +896,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Widget & Tương tác",
     "source": "Google Android Quiz · Lấy hoạt động đầu vào của người dùng trong một ứng dụng: Phần 2",
     "type": "ms",
-    "q": "Lấy hoạt động đầu vào của người dù Tr ở lại lộ trình (https://developer.android.com/courses/pathways/android-basics-kotlin-unit-2- (Các) dòng mã XML nào sẽ gây ra lỗi? 1 &lt;TextView 2 android:layout_width=\"wrap_content\" 3 android:layout_height\"wrap_content\" 4 android:padding=\"8dp\" 5 android:text=\"@string/title\" 6 android:textSize=18sp /&gt; Chọn số lượng đáp án tuỳ ý.",
+    "q": "(Các) dòng mã XML nào sẽ gây ra lỗi? Chọn số lượng đáp án tuỳ ý.",
     "opts": [
       "Dòng 1 – Thiếu thẻ đóng &gt; sau &lt;TextView .",
       "Dòng 3 – Thiếu biểu tượng = sau thuộc tính android:layout_height .",
@@ -910,7 +910,12 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
     "exp": "Các đáp án đúng gồm: <b>Dòng 3 – Thiếu biểu tượng = sau thuộc tính android:layout_height .</b>; <b>Dòng 6 – Thiếu dấu ngoặc kép xung quanh giá trị thuộc tính 18sp .</b>.",
-    "id": "it4785_ch04_050"
+    "id": "it4785_ch04_050",
+    "visual": {
+      "kind": "code",
+      "lang": "xml",
+      "code": "1 <TextView\n2     android:layout_width=\"wrap_content\"\n3     android:layout_height\"wrap_content\"\n4     android:padding=\"8dp\"\n5     android:text=\"@string/title\"\n6     android:textSize=18sp />"
+    }
   },
   {
     "chapter": 4,
@@ -1053,14 +1058,14 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Layout XML & Thuộc tính",
     "source": "Google Android Quiz · Bài học 5: Bố cục",
     "type": "mc",
-    "q": "View có thể chứa bất kỳ số View hoặc ViewGroup nào dưới dạng phần tử con. Đúng hay sai?",
+    "q": "ScrollView có thể chứa bất kỳ số View hoặc ViewGroup nào dưới dạng phần tử con. Đúng hay sai?",
     "opts": [
-      "Đúng, View có thể chứa bất kỳ số View hoặc ViewGroup nào.",
-      "Sai, View chỉ có thể chứa đúng 1 phần tử con."
+      "Đúng, ScrollView có thể chứa bất kỳ số View hoặc ViewGroup nào.",
+      "Sai, ScrollView chỉ có thể chứa đúng 1 phần tử con."
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Layout XML & Thuộc tính\" (Chương 4).",
-    "exp": "Đáp án chính xác là: <b>Sai, View chỉ có thể chứa đúng 1 phần tử con.</b>.",
+    "exp": "Đáp án chính xác là: <b>Sai, ScrollView chỉ có thể chứa đúng 1 phần tử con.</b>",
     "id": "it4785_ch04_058"
   },
   {
@@ -1085,16 +1090,16 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "topic": "Layout XML & Thuộc tính",
     "source": "Google Android Quiz · Bài học 5: Bố cục",
     "type": "mc",
-    "q": "Nếu được đặt trong một chế độ xem, giá tṛ thuộc tính chế độ hiển tḥ nào sau đây sẽ ẩn chế độ xem và không chiếm bất kỳ không gian nào trong bố cục?",
+    "q": "Nếu được đặt trong một chế độ xem, giá trị thuộc tính chế độ hiển thị (android:visibility) nào sau đây sẽ ẩn chế độ xem và không chiếm bất kỳ không gian nào trong bố cục?",
     "opts": [
-      "hiển thị",
-      "không hiển thị",
-      "không tồn tại",
-      "ẩn"
+      "visible (hiển thị)",
+      "invisible (không hiển thị)",
+      "gone (không tồn tại)",
+      "hidden (ẩn)"
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Layout XML & Thuộc tính\" (Chương 4).",
-    "exp": "Đáp án chính xác là: <b>không tồn tại</b>.",
+    "exp": "Đáp án chính xác là: <b>gone (không tồn tại)</b>.",
     "id": "it4785_ch04_060"
   },
   {
@@ -1276,5 +1281,22 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     "hint": "Tạo ra stateless Composable dễ tái sử dụng và kiểm thử.",
     "exp": "<b>State Hoisting</b> đưa state lên tầng gọi (caller) bằng 2 tham số: giá trị hiện tại <code>value: T</code> (chảy xuống) và lambda <code>onValueChange: (T) -&gt; Unit</code> (sự kiện chảy lên).",
     "id": "it4785_ch04_070"
+  },
+  {
+    "chapter": 4,
+    "topic": "Widget & Tương tác",
+    "source": "Ngân hàng IT4785 · Câu 16393",
+    "type": "mc",
+    "q": "Muốn thiết lập 1 đối tượng button có nội dung gồm ảnh ở bên trái và chữ ở bên phải thì các thuộc tính nào cần được thiết lập trong file XML?",
+    "opts": [
+      "text và drawableLeft",
+      "textRight và drawableLeft",
+      "text và imageLeft",
+      "textRight và imageLeft"
+    ],
+    "ans": 0,
+    "hint": "Ôn lại mục \"Widget & Tương tác\" ở tab Học lý thuyết (Chương 4).",
+    "exp": "Đáp án chính xác là: <b>text và drawableLeft</b>.",
+    "id": "it4785_ch04_071"
   }
 ];

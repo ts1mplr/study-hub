@@ -460,7 +460,13 @@ window.IT4593 = window.IT4593 || {};
         }
         // Asymptotic / exact BER calculation given erfc value
         const mod = pick(["2-PSK", "4-PSK", "4-PAM", "8-PSK"]);
-        const db = pick([6, 8, 10, 12, 14]);
+        const dbPools = {
+          "2-PSK": [4, 5, 6, 7, 8, 9],
+          "4-PSK": [4, 5, 6, 7, 8, 9],
+          "4-PAM": [6, 8, 10, 12],
+          "8-PSK": [6, 8, 10, 12]
+        };
+        const db = pick(dbPools[mod]);
         const g = Math.pow(10, db / 10);
         let arg = 0, mult = 0.5, formula = "";
         if (mod === "2-PSK" || mod === "4-PSK") {
@@ -480,7 +486,7 @@ window.IT4593 = window.IT4593 || {};
           source: "Bài tập động #12 · Lec05–11", type: "gen", inputType: "sa",
           q: `Hệ thống <b>${mod}</b> (mã Gray) hoạt động ở $E_b/N_0 = ${db}\\,\\text{dB}$. Biết $\\operatorname{erfc}(${r3(arg)}) \\approx ${fmtSci(erfcVal)}$. Tính xác suất lỗi bit (BER) của hệ thống?`,
           svg: null, ans: ber, tol: 0.03, unit: "", disp: fmtSci(ber),
-          hint: `Dùng công thức $${formula}$. Có thể nhập dạng khoa học như \`${fmtSci(ber)}\`.`,
+          hint: `Dùng công thức $${formula}$. Có thể nhập dạng khoa học như <code>1.23e-4</code>.`,
           exp: `$$${formula} = ${r4(mult)}\\times ${fmtSci(erfcVal)} \\approx ${fmtSci(ber)}$$`
         };
       }

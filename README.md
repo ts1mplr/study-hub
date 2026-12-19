@@ -30,3 +30,20 @@ Xem hướng dẫn thêm môn học mới tại [`HOW_TO_ADD_SUBJECT.md`](./HOW_
 ## Về dữ liệu tiến độ (Database)
 - Hiện tại **chưa cần backend/DB**: toàn bộ tiến độ lưu tự động trong `localStorage` của trình duyệt (tách riêng theo từng môn) và có nút **Export / Import JSON** để sao lưu hoặc chuyển máy.
 - Khi cần đồng bộ tiến độ tự động giữa máy tính và điện thoại, có thể gắn thêm **Supabase** (gói miễn phí, chỉ cần 1 bảng `user_progress`).
+
+## Kiểm định & Proof bắt buộc trước khi push
+Mọi thay đổi về câu hỏi, đáp án, `grader.js`, `svg-renderer.js` hoặc `manifest.json` đều phải vượt qua kiểm định và có bằng chứng trong [`PROOF_AUDIT.md`](./PROOF_AUDIT.md) (được ép tự động bởi hook `.git/hooks/pre-push`):
+
+```powershell
+# 1. Cài hook pre-push (chỉ cần 1 lần trên máy mới)
+Copy-Item scripts\pre-push .git\hooks\pre-push -Force
+
+# 2. Build & đồng bộ sw.js / index.html / dist/
+python build.py
+
+# 3. Chạy kiểm định toàn bộ câu hỏi & cập nhật PROOF_AUDIT.md (sau khi rà soát bằng Neon)
+node scripts/audit_and_proof.mjs --write-proof
+
+# 4. Kiểm tra cổng pre-push
+node scripts/audit_and_proof.mjs --check-proof
+```

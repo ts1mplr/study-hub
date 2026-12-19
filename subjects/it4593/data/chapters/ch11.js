@@ -235,7 +235,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     topic: "Ánh xạ Gray 8-PSK",
     source: "LectureNotes Bài tập 11.5",
     type: "mc",
-    q: "Khi gán nhãn Gray vòng tròn 8-PSK theo chiều ngược kim đồng hồ bắt đầu từ pha $0$: `000 → 001 → 011 → 010 → 110 → ? → ? → 100`. Hai nhãn tiếp theo còn thiếu lần lượt là:",
+    q: "Khi gán nhãn Gray vòng tròn 8-PSK theo chiều ngược kim đồng hồ bắt đầu từ pha $0$: <code>000 → 001 → 011 → 010 → 110 → ? → ? → 100</code>. Hai nhãn tiếp theo còn thiếu lần lượt là:",
     svg: {
       kind: "constellation",
       dim: 2,
@@ -253,10 +253,10 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
       ],
       caption: "Vòng tròn gán nhãn Gray 8-PSK (hai điểm góc dưới trái và dưới cần điền)"
     },
-    opts: ["`111` và `101`", "`101` và `111`", "`111` và `011`", "`001` và `101`"],
+    opts: ["<code>111</code> và <code>101</code>", "<code>101</code> và <code>111</code>", "<code>111</code> và <code>011</code>", "<code>001</code> và <code>101</code>"],
     ans: 0,
-    hint: "Mỗi bước nhảy chỉ được phép đảo đúng 1 bit, và phần tử cuối phải nối vòng được về `100` rồi `000`.",
-    exp: "Kiểm tra: `110` → **`111`** (khác bit cuối) → **`101`** (khác bit giữa) → `100` (khác bit cuối) → `000` (khác bit đầu)."
+    hint: "Mỗi bước nhảy chỉ được phép đảo đúng 1 bit, và phần tử cuối phải nối vòng được về <code>100</code> rồi <code>000</code>.",
+    exp: "Kiểm tra: <code>110</code> → <b><code>111</code></b> (khác bit cuối) → <b><code>101</code></b> (khác bit giữa) → <code>100</code> (khác bit cuối) → <code>000</code> (khác bit đầu)."
   },
   {
     id: "ch11_015",
@@ -330,8 +330,8 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     chapter: 11,
     topic: "Mục đích của điều chế",
     source: "Quiz 2025.1 · Ch.11",
-    type: "mc",
-    q: "Mục đích quan trọng của việc điều chế tín hiệu lên sóng mang cao tần là:",
+    type: "ms",
+    q: "Chọn tất cả các mục đích quan trọng của việc điều chế tín hiệu lên sóng mang cao tần:",
     svg: null,
     opts: [
       "Truyền tải các tín hiệu khác nhau một cách riêng biệt (ghép kênh tần số).",
@@ -339,8 +339,8 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
       "Cho phép sử dụng ăng-ten có kích thước khả thi.",
       "Giảm băng thông xuống bằng 0."
     ],
-    ans: 2,
-    hint: "Chiều dài ăng-ten tỷ lệ thuận với bước sóng $\\lambda = c/f_0$. Trong các phương án kinh điển của đề HUST, lựa chọn nào là lý do vật lý đặc trưng nhất?",
+    ans: [0, 1, 2],
+    hint: "Điều chế đưa tín hiệu lên tần số cao giúp thu nhỏ ăng-ten, truyền xa và ghép kênh FDM — nhưng không làm giảm băng thông.",
     exp: "Điều chế lên sóng mang cao tần giúp thu nhỏ kích thước ăng-ten ($L \\sim \\lambda/2 = c/(2f_0)$) để khả thi về vật lý, đồng thời hỗ trợ truyền xa và ghép kênh tần số (FDM). Tuy nhiên nó <b>không</b> làm giảm băng thông (mà chuyển phổ lên $\\pm f_0$)."
   },
   {
@@ -489,7 +489,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
       "Cơ sở trực chuẩn là $b(t) = \\frac{10}{\\sqrt{50T}}\\cos(2\\pi f_0 t) = \\sqrt{\\frac{2}{T}}\\cos(2\\pi f_0 t)$.",
       "Năng lượng của $s_1$ là $E_{s_1} = 100T$.",
       "Năng lượng của $s_2$ là $E_{s_2} = 50T$.",
-      "Xác suất lỗi ký hiệu là $P_s(e) = \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{50T}{4N_0}}\\right)$ (lưu ý đề LMS in nhầm mẫu $2N_0$)."
+      "Xác suất lỗi ký hiệu là $P_s(e) = \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{50T}{4N_0}}\\right)$."
     ],
     ans: [0, 2, 3],
     hint: "Tính $E_s = \\int_0^T 100\\cos^2(2\\pi f_0 t)\\,dt = 50T$, và chú ý đổi $Q(d/(2\\sigma)) = \\frac{1}{2}\\operatorname{erfc}(d/(2\\sqrt{2}\\sigma))$.",

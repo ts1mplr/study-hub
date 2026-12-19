@@ -261,7 +261,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     tol: 0.03,
     unit: "",
     disp: "9.01e-9",
-    hint: "Dùng $P_b \\approx \\frac{1}{2}P_e = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{E_b/N_0})$. Nhập `9.01e-9`.",
+    hint: "Dùng $P_b \\approx \\frac{1}{2}P_e = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{E_b/N_0})$. Có thể nhập dạng khoa học như <code>1.23e-9</code>.",
     exp: "$$P_e \\approx 2\\cdot\\frac{1}{2}\\operatorname{erfc}(\\sqrt{15.849}) = 1.801\\times 10^{-8}$$<br>$$P_b \\approx \\frac{P_e}{2} \\approx 9.01\\times 10^{-9}$$"
   },
   {
@@ -472,7 +472,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
         { x: 1, y: -1, label: "10 (A,-A)" }
       ],
       voronoi: "quadrants",
-      caption: "Chòm sao 4-PSK gán nhãn Gray (d_min = 2A, A_min = 2, w_min = 1)"
+      caption: "Chòm sao 4-PSK với gán nhãn Gray"
     },
     opts: [
       "$d_{\\min} = 2A$",

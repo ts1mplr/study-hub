@@ -190,7 +190,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     "topic": "Vòng đời Activity & Lifecycle",
     "source": "Google Android Quiz · Bài học 7: Vòng đời của hoạt động và mảnh",
     "type": "mc",
-    "q": "Bài học 7: Vòng đời của hoạt động và Ứng dụng của bạn chứa một hoạt động mô phỏng thực tế yêu cầu sử dụng phép tính phức tạp để hiển tḥ . Sau đó, người dùng sẽ nhận được một cuộc gọi điện thoại. Câu nào sau đây là đúng?",
+    "q": "Ứng dụng của bạn chứa một hoạt động mô phỏng thực tế yêu cầu sử dụng phép tính phức tạp để hiển thị. Sau đó, người dùng sẽ nhận được một cuộc gọi điện thoại. Câu nào sau đây là đúng?",
     "opts": [
       "Trong cuộc gọi điện thoại, bạn nên tiếp tục tính toán vị trí của các vật thể trong hoạt động mô phỏng thực tế.",
       "Trong cuộc gọi điện thoại, bạn nên ngừng tính toán vị trí của các vật thể trong hoạt động mô phỏng thực tế."
@@ -256,7 +256,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     "topic": "Vòng đời Activity & Lifecycle",
     "source": "Google Android Quiz · Bài học 7: Vòng đời của hoạt động và mảnh",
     "type": "mc",
-    "q": "Phương thức vòng đời nào được gọi để hiển tḥ hoạt động?",
+    "q": "Phương thức vòng đời nào được gọi để hiển thị hoạt động?",
     "opts": [
       "onPause()",
       "onVisible()",

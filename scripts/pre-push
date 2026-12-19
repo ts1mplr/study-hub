@@ -1,0 +1,11 @@
+#!/bin/sh
+# Study Hub pre-push hook: blocks push unless all automated checks & PROOF_AUDIT.md hash match!
+echo "[Study Hub pre-push] Checking audit proof..."
+node scripts/audit_and_proof.mjs --check-proof
+STATUS=$?
+if [ $STATUS -ne 0 ]; then
+  echo ""
+  echo "[Study Hub pre-push] BLOCKED! Run full review + 'node scripts/audit_and_proof.mjs --write-proof' before pushing."
+  exit 1
+fi
+exit 0

@@ -38,7 +38,12 @@ python study-hub/build.py --all-only
 
 # Chạy thử Hub có kèm môn mẫu _template để xem giao diện đa môn
 python study-hub/build.py --include-template
+
+# Bắt buộc trước khi git push: chạy rà soát đáp án + xuất PROOF_AUDIT.md
+node scripts/audit_and_proof.mjs --write-proof
 ```
+
+Hook `scripts/pre-push` (cài tại `.git/hooks/pre-push`) sẽ tự động chặn `git push` nếu kiểm tra tự động có lỗi hoặc `Content SHA-256` trong `PROOF_AUDIT.md` không khớp với dữ liệu hiện tại.
 
 ## Cấu trúc lưu trữ & sao lưu
 - Tiến độ tách biệt theo mã môn:

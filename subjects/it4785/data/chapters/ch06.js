@@ -25,14 +25,14 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "type": "mc",
     "q": "Kiểu dữ liệu trả về của hàm startActivityForResult() trong android là gì?",
     "opts": [
-      "RESULT_CANCEL",
+      "RESULT_CANCELED",
       "RESULT_OK",
       "RESULT_CRASH",
-      "RESULT_OK hoặc RESULT_CANCEL"
+      "RESULT_OK hoặc RESULT_CANCELED"
     ],
     "ans": 3,
     "hint": "Ôn lại mục \"Fragment & Điều hướng\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>RESULT_OK hoặc RESULT_CANCEL</b>.",
+    "exp": "Đáp án chính xác là: <b>RESULT_OK hoặc RESULT_CANCELED</b> (mã kết quả trả về trong <code>onActivityResult()</code>).",
     "id": "it4785_ch06_002"
   },
   {
@@ -180,12 +180,12 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "opts": [
       "Button",
       "EditText",
-      "RecycleView",
+      "RecyclerView",
       "Checkbox"
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Menu (Options/Context/Popup)\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>RecycleView</b>.",
+    "exp": "Đáp án chính xác là: <b>RecyclerView</b>.",
     "id": "it4785_ch06_011"
   },
   {
@@ -235,7 +235,13 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "ans": 0,
     "hint": "Ôn lại mục \"Menu (Options/Context/Popup)\" ở tab Học lý thuyết (Chương 6).",
     "exp": "Đáp án chính xác là: <b>Đọc file menu_main.xml, tạo các đối tượng trong menu và gắn với đối tượng menu để sử dụng về sau.</b>.",
-    "id": "it4785_ch06_014"
+    "id": "it4785_ch06_014",
+    "visual": {
+      "kind": "code",
+      "lang": "java",
+      "title": "MainActivity.java",
+      "code": "@Override\npublic boolean onCreateOptionsMenu(Menu menu) {\n    getMenuInflater().inflate(R.menu.menu_main, menu);\n    return true;\n}"
+    }
   },
   {
     "chapter": 6,
@@ -326,7 +332,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "topic": "Menu (Options/Context/Popup)",
     "source": "Ngân hàng IT4785 · Câu 15391",
     "type": "mc",
-    "q": "Phương thức onCreateOptionMenu() được sử dụng khi tạo menu dạng nào sau đây?",
+    "q": "Phương thức onCreateOptionsMenu() được sử dụng khi tạo menu dạng nào sau đây?",
     "opts": [
       "Popup Menu",
       "ActionBar Menu",
@@ -479,14 +485,14 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "type": "mc",
     "q": "Phương thức nào được sử dụng để mở một activity mới từ activity hiện tại?",
     "opts": [
-      "startAcitivity()",
-      "newAcitivity()",
-      "openAcitivity()",
-      "beginAcitivity()"
+      "startActivity()",
+      "newActivity()",
+      "openActivity()",
+      "beginActivity()"
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Fragment & Điều hướng\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>startAcitivity()</b>.",
+    "exp": "Đáp án chính xác là: <b>startActivity()</b>.",
     "id": "it4785_ch06_029"
   },
   {
@@ -499,7 +505,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
       "setResult",
       "setData",
       "setIntent",
-      "setAcitivity"
+      "setActivity"
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Fragment & Điều hướng\" ở tab Học lý thuyết (Chương 6).",
@@ -562,7 +568,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "topic": "Fragment & Điều hướng",
     "source": "Google Android Quiz · Di chuyển giữa các màn hình",
     "type": "mc",
-    "q": "Tr ở lại lộ trình (https://developer.android.com/courses/pathways/android-basics-kotlin-unit-3- Câu nào sau đây là sai về tuyển tập (collection) và hàm có thứ tự cao hơn trong Kotlin?",
+    "q": "Câu nào sau đây là sai về tuyển tập (collection) và hàm có thứ tự cao hơn trong Kotlin?",
     "opts": [
       "Danh sách, bản đồ và tập hợp đều có thể sử dụng các hàm có thứ tự cao hơn.",
       "Danh sách không có thứ tự, trong khi bản đồ và tập hợp là loại dữ liệu được sắp xếp theo thứ tự.",
@@ -592,7 +598,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "visual": {
       "kind": "code",
       "lang": "kotlin",
-      "code": "val cities = listOf(\"Jeddah\",  \"Bengaluru\",  \"Shenzhen\",  \"Abu Dhabi\",  \"Mountai\nval oneWordCities = cities.toSet().toList().filter {  !it.contains(\" \")}.sort"
+      "code": "val cities = listOf(\"Jeddah\", \"Bengaluru\", \"Shenzhen\", \"Abu Dhabi\", \"Mountain View\", \"Tripoli\", \"Bengaluru\", \"Lima\", \"Mandalay\", \"Tripoli\")\nval oneWordCities = cities.toSet().toList().filter { !it.contains(\" \") }.sorted()"
     },
     "id": "it4785_ch06_035"
   },
@@ -601,7 +607,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "topic": "Fragment & Điều hướng",
     "source": "Google Android Quiz · Di chuyển giữa các màn hình",
     "type": "mc",
-    "q": "Điền vào chỗ trống Nhập một hoặc nhiều từ để hoàn thành câu. Extra là một phần dữ liệu được truyền giữa các hoạt động khi khởi chạy một ý định. Nếu bạn mở một ứng dụng rồi thoát khỏi ứng dụng đó bằng nút quay lại, các phương thức vòng đời hoạt động sau đây được gọi theo thứ tự nào?",
+    "q": "Nếu bạn mở một ứng dụng rồi thoát khỏi ứng dụng đó bằng nút quay lại, các phương thức vòng đời hoạt động sau đây được gọi theo thứ tự nào?",
     "opts": [
       "onStart(), onCreate(), onDestroy(), onStop()",
       "onDestroy(), onStart(), onCreate(), onStop()",
@@ -685,7 +691,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "visual": {
       "kind": "code",
       "lang": "kotlin",
-      "code": "val message = intent.extras?.getString(\"message\"\n).toString()"
+      "code": "val message = intent.extras?.getString(\"message\").toString()"
     },
     "id": "it4785_ch06_040"
   },
@@ -731,7 +737,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "topic": "Fragment & Điều hướng",
     "source": "Google Android Quiz · Giới thiệu về Thành phần điều hướng",
     "type": "mc",
-    "q": "Tr ở lại lộ trình (https://developer.android.com/courses/pathways/android-basics-kotlin-unit-3- Đúng hay dai: onCreateView() chỉ được gọi một lần cho toàn bộ vòng đời của một mảnh.",
+    "q": "Đúng hay sai: onCreateView() chỉ được gọi một lần cho toàn bộ vòng đời của một mảnh.",
     "opts": [
       "Đúng",
       "Sai"
@@ -800,7 +806,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "topic": "Navigation & Back Stack",
     "source": "Google Android Quiz · Giới thiệu về Thành phần điều hướng",
     "type": "mc",
-    "q": "Điền vào chỗ trống Nhập một hoặc nhiều từ để hoàn thành câu. Phương thức onSuppoNavigateUp() cần được ghi đè trong hoạt động lưu trữ để đảm bảo thành phần điều hướng theo mảnh của ứng dụng phản hồi lại nút \"Up\" (\"Lên\") trong ứng dụng. Cho trước mã để điều hướng giữa 2 mảnh trong một ứng dụng ghi chú, một danh mục sách và một danh sách ghi chú, câu nào sau đây là đúng về tệp sơ đồ điều hướng?",
+    "q": "Cho trước mã để điều hướng giữa 2 mảnh trong một ứng dụng ghi chú, một danh mục sách và một danh sách ghi chú, câu nào sau đây là đúng về tệp sơ đồ điều hướng?",
     "opts": [
       "A: Cả danh mục sách và danh sách ghi chú đều là đích đến.",
       "B: Mảnh danh mục sách có một đối số gọi là bookIndex .",
@@ -814,7 +820,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "visual": {
       "kind": "code",
       "lang": "kotlin",
-      "code": "val action =  BooksListFragmentsDirections.actionBooksListToNotesList(bookInde\nholder.view.findNavController().navigate(action)"
+      "code": "val action = BooksListFragmentDirections.actionBooksListToNotesList(bookIndex = index)\nholder.view.findNavController().navigate(action)"
     },
     "id": "it4785_ch06_047"
   },
@@ -823,7 +829,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "topic": "Navigation & Back Stack",
     "source": "Google Android Quiz · Ví dụ về ứng dụng điều hướng nâng cao",
     "type": "mc",
-    "q": "Ví dụ về ứng dụng điều hướng nâng Đúng hay sai: Bạn có thể sử dụng cùng một ViewModel cho nhiều Hoạt động hoặc Mảnh để chia sẻ dữ liệu.",
+    "q": "Đúng hay sai: Bạn có thể sử dụng cùng một ViewModel cho nhiều Hoạt động hoặc Mảnh để chia sẻ dữ liệu.",
     "opts": [
       "Đúng",
       "Sai"
@@ -838,7 +844,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "topic": "Fragment & Điều hướng",
     "source": "Google Android Quiz · Ví dụ về ứng dụng điều hướng nâng cao",
     "type": "mc",
-    "q": "Đâu là cách chính xác để truy cập vào mô hình thành phần hiển tḥ dùng chung bằng phương pháp uỷ quyền thuộc tính Kotin?",
+    "q": "Đâu là cách chính xác để truy cập vào mô hình thành phần hiển thị dùng chung bằng phương pháp uỷ quyền thuộc tính Kotlin?",
     "opts": [
       "val viewModel: OrderViewModel by viewModels()",
       "val viewModel: OrderViewModel by activityViewModels()",
@@ -855,7 +861,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "topic": "Fragment & Điều hướng",
     "source": "Google Android Quiz · Ví dụ về ứng dụng điều hướng nâng cao",
     "type": "mc",
-    "q": "Điền vào chỗ trống Nhập một hoặc nhiều từ để hoàn thành câu. Sử dụng LiveData Transformation để trả về một phiên bản LiveData khác dựa trên giá tṛ của một phiên bản khác. Làm cách nào để sử dụng hàm apply trong Kotlin để định cấu hình một đối tượng?",
+    "q": "Làm cách nào để sử dụng hàm apply trong Kotlin để định cấu hình một đối tượng?",
     "opts": [
       "Có thể trực tiếp áp dụng đối tượng.",
       "Có thể áp dụng một tập hợp yêu cầu gán vào đối tượng.",
@@ -894,7 +900,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "topic": "Fragment & Điều hướng",
     "source": "Google Android Quiz · Bài học 6: Di chuyển trong ứng dụng",
     "type": "ms",
-    "q": "Tr ở lại lộ trình (https://developer.android.com/courses/pathways/android-development-with-k Câu nào sau đây là đúng về các mảnh? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
+    "q": "Câu nào sau đây là đúng về các mảnh? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
     "opts": [
       "Bạn có thể dùng Fragment trong nhiều Activity .",
       "Một Activity có thể chứa nhiều mảnh.",
@@ -920,11 +926,11 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
       "Đảm bảo mọi lớp Activity đều mở rộng lớp NavigationActivity .",
       "Sử dụng lớp NavigationController làm hoạt động khởi chạy.",
       "Thêm uses-navigation vào tệp AndroidManifest.xml .",
-      "Thêm các phần phụ thuộc cho navigation-fragment-ktx và navigation- ui-ktx trong tệp (mô-đun) build.gradle ."
+      "Thêm các phần phụ thuộc cho navigation-fragment-ktx và navigation-ui-ktx trong tệp (mô-đun) build.gradle ."
     ],
     "ans": 3,
     "hint": "Liên hệ kiến thức mục \"Navigation & Back Stack\" (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Thêm các phần phụ thuộc cho navigation-fragment-ktx và navigation- ui-ktx trong tệp (mô-đun) build.gradle .</b>.",
+    "exp": "Đáp án chính xác là: <b>Thêm các phần phụ thuộc cho navigation-fragment-ktx và navigation-ui-ktx trong tệp (mô-đun) build.gradle .</b>.",
     "id": "it4785_ch06_053"
   },
   {
@@ -937,7 +943,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
       "Trong một tệp (thường được gọi là navigation.xml ) nằm trong thư mục res &gt; layout .",
       "Trong một tệp (thường được gọi là navigation.xml ) nằm trong thư mục app &gt; navigation .",
       "Trong một tệp (thường được gọi là navigation.xml ) nằm trong thư mục res &gt; navigation .",
-      "Trong tệp AndroidManifest.xml , ở bên dưới phần tử."
+      "Trong tệp AndroidManifest.xml , ở bên dưới phần tử &lt;navigation&gt;."
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Fragment & Điều hướng\" (Chương 6).",
@@ -1003,7 +1009,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     "topic": "Menu (Options/Context/Popup)",
     "source": "Google Android Quiz · Bài học 6: Di chuyển trong ứng dụng",
     "type": "ms",
-    "q": "Bạn cần phải làm gì để kích hoạt trìn h đơn mục bổ sung (còn được gọi là trình đơn tuỳ chọn)? Bạn có thể giả định rằng bạn đã xác định các mục trong trình đơn. Chọn số lượng đáp án tuỳ ý.",
+    "q": "Bạn cần phải làm gì để kích hoạt trình đơn mục bổ sung (còn được gọi là trình đơn tuỳ chọn)? Bạn có thể giả định rằng bạn đã xác định các mục trong trình đơn. Chọn số lượng đáp án tuỳ ý.",
     "opts": [
       "Gọi setHasOptionsMenu(true) trong onCreate() cho Activity hoặc trong onCreateView() cho Fragment .",
       "Việc triển khai onCreateOptionsMenu() trong Activity hoặc Fragment sẽ tạo ra trình đơn.",
@@ -1033,10 +1039,11 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": [
       0,
-      2
+      2,
+      3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Tạo các lớp đối tượng và trình tạo đơn giản để truy cập theo cách an toàn theo loại vào các đối số được chỉ định cho đích và hành động.</b>; <b>Tạo một phương thức cho từng hành động mà bạn đã xác định trong biểu đồ điều hướng.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Tạo các lớp đối tượng và trình tạo đơn giản để truy cập theo cách an toàn theo loại vào các đối số được chỉ định cho đích và hành động.</b>; <b>Tạo một phương thức cho từng hành động mà bạn đã xác định trong biểu đồ điều hướng.</b>; <b>Ngăn mã sử dụng khoá không chính xác khi trích xuất dữ liệu từ bundle.</b>.",
     "id": "it4785_ch06_059"
   },
   {

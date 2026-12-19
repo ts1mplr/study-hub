@@ -277,7 +277,7 @@ window.IT4593.OLD_EXAMS = [
     topic: "Tần số tín hiệu & số bit/chu kỳ",
     source: "Chữa đề CK · tr.10",
     type: "mc",
-    q: "Nếu tốc độ ký hiệu (tần số tín hiệu) $R_s$ bằng $1/m$ lần tốc độ dòng bit $R_b$ thì trong mỗi chu kỳ ký hiệu $T$ có bao nhiêu bit được truyền? (Hoặc ngược lại: nếu $f_s = m\\cdot R_b$ thì trong mỗi chu kỳ tín hiệu truyền $\\frac{1}{m}$ bit.)",
+    q: "Chọn nhận định đúng về mối liên hệ giữa tốc độ ký hiệu $R_s$, tốc độ bit $R_b$ và số bit truyền trong mỗi chu kỳ ký hiệu $T$:",
     svg: null,
     opts: [
       "Nếu $R_s = R_b / m$ thì mỗi ký hiệu mang $m$ bit.",
@@ -1030,13 +1030,12 @@ window.IT4593.OLD_EXAMS = [
     q: "Cho xung dốc lên $s(t) = t/T$ trên $[0, T]$ (đỉnh bằng $1$ tại $t = T$). Đáp ứng xung $h(t) = s(T - t)$ của bộ lọc phối hợp nhân quả là:",
     svg: {
       kind: "transform",
-      title: "s(t) & h(t)",
+      title: "s(t)",
       xMin: -0.3, xMax: 1.4, yMin: -0.2, yMax: 1.3,
       series: [
-        { label: "s(t) dốc lên", color: "primary", points: [[-0.2, 0], [0, 0], [1, 1], [1, 0], [1.3, 0]] },
-        { label: "h(t) dốc xuống", color: "bad", dashed: true, points: [[-0.2, 0], [0, 0], [0, 1], [1, 0], [1.3, 0]] }
+        { label: "s(t) dốc lên", color: "primary", points: [[-0.2, 0], [0, 0], [1, 1], [1, 0], [1.3, 0]] }
       ],
-      caption: "Xung s(t) dốc lên (xanh) và đáp ứng xung MF h(t) = s(T-t) dốc xuống (đỏ)"
+      caption: "Xung đầu vào s(t) = t/T trên [0, T]"
     },
     opts: [
       "Xung dốc xuống từ $1$ (tại $t = 0$) về $0$ (tại $t = T$).",
@@ -1060,7 +1059,7 @@ window.IT4593.OLD_EXAMS = [
     tol: 0.02,
     unit: "",
     disp: "7.83e-4",
-    hint: "$E_b/N_0 = 5$, áp dụng $P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{5})$. Nhập `7.83e-4`.",
+    hint: "$E_b/N_0 = 5$, áp dụng $P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{5})$. Có thể nhập dạng khoa học như <code>1.23e-4</code>.",
     exp: "$$P_b = \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{5\\times 10^{-6}}{10^{-6}}}\\right) = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{5}) \\approx 7.83\\times 10^{-4}$$"
   },
   {
@@ -1588,7 +1587,7 @@ window.IT4593.OLD_EXAMS = [
     opts: [
       "$2M(1+\\alpha)\\,\\text{kHz}$",
       "$M(1+\\alpha)\\,\\text{kHz}$",
-      "$2M(1+\\alpha)/2\\,\\text{kHz}$",
+      "$M(1+\\alpha)/2\\,\\text{kHz}$",
       "$M(1+\\alpha)/4\\,\\text{kHz}$"
     ],
     ans: 3,
@@ -1689,14 +1688,14 @@ window.IT4593.OLD_EXAMS = [
     svg: {
       kind: "constellation",
       dim: 2,
-      xRange: [-1.5, 1.5],
-      yRange: [-1.5, 1.5],
+      xRange: [-2.5, 2.5],
+      yRange: [-2.5, 2.5],
       points: [
-        { x: 0, y: 1, label: "s₁" },
-        { x: -1, y: 0, label: "s₂" },
-        { x: 0.5, y: -0.866, label: "s₃" }
+        { x: 0, y: 2, label: "s₁" },
+        { x: -2, y: 0, label: "s₂" },
+        { x: 1, y: -1.732, label: "s₃" }
       ],
-      caption: "Biểu diễn vector của chòm sao M (bán kính √(A²T/2))"
+      caption: "Biểu diễn vector của chòm sao M với A = 2, T = 2 s (bán kính r = √(A²T/2) = 2)"
     },
     ans: 4,
     tol: 0.01,

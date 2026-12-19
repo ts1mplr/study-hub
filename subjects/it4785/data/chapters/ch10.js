@@ -146,7 +146,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
       "Cần phải kết nối đến server",
       "Cần phải khai báo file lưu trữ dữ liệu",
       "Dữ liệu có thể truy nhập bởi các ứng dụng khác",
-      "Không cần phải khai báo thêm thư viện trong file graddle"
+      "Không cần phải khai báo thêm thư viện trong file gradle"
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
@@ -326,26 +326,9 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
   {
     "chapter": 10,
     "topic": "Lưu trữ File (Internal/External)",
-    "source": "Ngân hàng IT4785 · Câu 16393",
-    "type": "mc",
-    "q": "Muốn thiết lập 1 đối tượng button có nội dung gồm ảnh ở bên trái và chữ ở bên phải thì các thuộc tính nào cần được thiết lập trong file XML?",
-    "opts": [
-      "text và drawableLeft",
-      "textRight và drawableLeft",
-      "text và imageLeft",
-      "textRight và imageLeft"
-    ],
-    "ans": 0,
-    "hint": "Ôn lại mục \"Lưu trữ File (Internal/External)\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>text và drawableLeft</b>.",
-    "id": "it4785_ch10_020"
-  },
-  {
-    "chapter": 10,
-    "topic": "Lưu trữ File (Internal/External)",
     "source": "Google Android Quiz · Bài 12: Mẫu kho lưu trữ và WorkManager",
     "type": "mc",
-    "q": "Bài 12: Mẫu kho lưu trữ và WorkMana Thành phần nào trong Bộ thành phần cấu trúc Android cḥ u trách nhiệm duy trì cập nhật dữ liệu trong bộ nhớ đệm khi không có kết nối mạng và nhận dữ liệu qua mạng?",
+    "q": "Thành phần nào trong Bộ thành phần cấu trúc Android chịu trách nhiệm duy trì cập nhật dữ liệu trong bộ nhớ đệm khi không có kết nối mạng và nhận dữ liệu qua mạng?",
     "opts": [
       "ViewModel",
       "LiveData",
@@ -355,24 +338,24 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Lưu trữ File (Internal/External)\" (Chương 10).",
     "exp": "Đáp án chính xác là: <b>Kho lưu trữ</b>.",
-    "id": "it4785_ch10_021"
+    "id": "it4785_ch10_020"
   },
   {
     "chapter": 10,
     "topic": "Lưu trữ File (Internal/External)",
     "source": "Google Android Quiz · Bài 12: Mẫu kho lưu trữ và WorkManager",
     "type": "mc",
-    "q": "Nếu cần lưu vào bộ nhớ đệm khi không có kết nối mạng, đâu là cách tốt nhất để lưu dữ liệu có cấu trúc vào hệ thống tệp của thiết bị ?",
+    "q": "Nếu cần lưu vào bộ nhớ đệm khi không có kết nối mạng, đâu là cách tốt nhất để lưu dữ liệu có cấu trúc vào hệ thống tệp của thiết bị?",
     "opts": [
       "Room",
       "Tệp",
       "Lựa chọn ưu tiên dùng chung",
-      "Lưu vào bộ nhớ đệm trong Retrot"
+      "Lưu vào bộ nhớ đệm trong Retrofit"
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Lưu trữ File (Internal/External)\" (Chương 10).",
     "exp": "Đáp án chính xác là: <b>Room</b>.",
-    "id": "it4785_ch10_022"
+    "id": "it4785_ch10_021"
   },
   {
     "chapter": 10,
@@ -389,7 +372,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"SQLite & Lưu trữ dữ liệu\" (Chương 10).",
     "exp": "Đáp án chính xác là: <b>LiveData</b>.",
-    "id": "it4785_ch10_023"
+    "id": "it4785_ch10_022"
   },
   {
     "chapter": 10,
@@ -406,11 +389,11 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Lưu trữ File (Internal/External)\" (Chương 10).",
     "exp": "Đáp án chính xác là: <b>Tạo từng lớp riêng để đại diện cho đối tượng mạng, đối tượng miền và đối tượng cơ sở dữ liệu.</b>.",
-    "id": "it4785_ch10_024"
+    "id": "it4785_ch10_023"
   },
   {
     "chapter": 10,
-    "topic": "SQLite & Lưu trữ dữ liệu",
+    "topic": "WorkManager & Tác vụ nền",
     "source": "Google Android Quiz · Bài 12: Mẫu kho lưu trữ và WorkManager",
     "type": "mc",
     "q": "Đâu là cách triển khai cụ thể của lớp WorkRequest ?",
@@ -421,13 +404,13 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
       "OneTimeOffWorkRequest và RecurringWorkRequest"
     ],
     "ans": 1,
-    "hint": "Liên hệ kiến thức mục \"SQLite & Lưu trữ dữ liệu\" (Chương 10).",
+    "hint": "Ôn lại mục \"WorkManager & Tác vụ nền\" ở tab Học lý thuyết (Chương 10).",
     "exp": "Đáp án chính xác là: <b>OneTimeWorkRequest và PeriodicWorkRequest</b>.",
-    "id": "it4785_ch10_025"
+    "id": "it4785_ch10_024"
   },
   {
     "chapter": 10,
-    "topic": "SQLite & Lưu trữ dữ liệu",
+    "topic": "WorkManager & Tác vụ nền",
     "source": "Google Android Quiz · Bài 12: Mẫu kho lưu trữ và WorkManager",
     "type": "mc",
     "q": "Bạn sử dụng API nào để thêm các điều kiện ràng buộc vào WorkRequest ?",
@@ -438,9 +421,9 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
       "addConstraintsToWorkRequest()"
     ],
     "ans": 0,
-    "hint": "Liên hệ kiến thức mục \"SQLite & Lưu trữ dữ liệu\" (Chương 10).",
+    "hint": "Ôn lại mục \"WorkManager & Tác vụ nền\" ở tab Học lý thuyết (Chương 10).",
     "exp": "Đáp án chính xác là: <b>setConstraints()</b>.",
-    "id": "it4785_ch10_026"
+    "id": "it4785_ch10_025"
   },
   {
     "chapter": 10,
@@ -461,7 +444,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "hint": "Lần lượt đại diện cho bảng dữ liệu, giao diện truy vấn và lớp CSDL trừu tượng.",
     "exp": "Room gồm 3 thành phần cốt lõi: <b>@Entity</b> (bảng), <b>@Dao</b> (Data Access Object chứa <code>@Insert/@Query/@Update/@Delete</code>), và <b>@Database</b> (lớp kế thừa <code>RoomDatabase</code>).",
-    "id": "it4785_ch10_027"
+    "id": "it4785_ch10_026"
   },
   {
     "chapter": 10,
@@ -478,7 +461,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     "ans": 0,
     "hint": "Flow là luồng dữ liệu bất đồng bộ (cold asynchronous stream).",
     "exp": "Khi hàm <code>@Query</code> trả về <code>Flow&lt;T&gt;</code>, Room tự thực thi truy vấn ở background thread và tự động cập nhật UI mỗi khi bảng dữ liệu thay đổi.",
-    "id": "it4785_ch10_028"
+    "id": "it4785_ch10_027"
   },
   {
     "chapter": 10,
@@ -495,7 +478,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     "ans": 1,
     "hint": "Có 2 phiên bản: Preferences DataStore (key-value) và Proto DataStore (typed objects).",
     "exp": "<b>Jetpack DataStore</b> (Preferences DataStore / Proto DataStore) lưu dữ liệu bất đồng bộ bằng Coroutines &amp; Flow, tránh chặn Main Thread và tránh lỗi nhất quán của <code>SharedPreferences</code>.",
-    "id": "it4785_ch10_029"
+    "id": "it4785_ch10_028"
   },
   {
     "chapter": 10,
@@ -512,6 +495,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     "ans": 0,
     "hint": "WorkManager hỗ trợ ràng buộc như chỉ chạy khi có Wi-Fi hoặc đang sạc pin.",
     "exp": "<b>WorkManager</b> là thư viện chuẩn cho các tác vụ nền <b>có thể trì hoãn nhưng cần đảm bảo thực thi</b> (deferrable, guaranteed work), hỗ trợ Constraints (mạng, pin, dung lượng).",
-    "id": "it4785_ch10_030"
+    "id": "it4785_ch10_029"
   }
 ];

@@ -259,12 +259,12 @@ window.IT4593.CHAPTER_QUESTIONS[3] = [
     topic: "Điều chế 2-FSK",
     source: "LectureNotes Câu 3.17",
     type: "mc",
-    q: "Trong phương pháp điều chế nào hai giá trị nhị phân `0` và `1` được biểu diễn bằng hai tần số sóng mang $f_1, f_2$ khác nhau?",
+    q: "Trong phương pháp điều chế nào hai giá trị nhị phân <code>0</code> và <code>1</code> được biểu diễn bằng hai tần số sóng mang $f_1, f_2$ khác nhau?",
     svg: null,
     opts: ["Điều chế dịch pha 2-PSK.", "Điều chế biên độ 2-ASK.", "Điều chế dịch tần số 2-FSK.", "Điều chế biên độ xung PAM."],
     ans: 2,
     hint: "Frequency Shift Keying.",
-    exp: "<b>2-FSK</b> (Frequency Shift Keying) ánh xạ bit `0`/`1` vào hai tín hiệu sóng mang có tần số $f_1 \\ne f_2$."
+    exp: "<b>2-FSK</b> (Frequency Shift Keying) ánh xạ bit <code>0</code>/<code>1</code> vào hai tín hiệu sóng mang có tần số $f_1 \\ne f_2$."
   },
   {
     id: "ch03_017",
@@ -293,7 +293,7 @@ window.IT4593.CHAPTER_QUESTIONS[3] = [
     tol: 0.01,
     unit: "",
     disp: "0.125 (= 1/8 = 12.5%)",
-    hint: "$\\mathrm{BER} = d_H(\\mathbf{u}, \\hat{\\mathbf{u}}) / N$. Có thể nhập `1/8`.",
+    hint: "$\\mathrm{BER} = d_H(\\mathbf{u}, \\hat{\\mathbf{u}}) / N$. Có thể nhập <code>1/8</code>.",
     exp: "Hai chuỗi chỉ khác nhau 1 bit (vị trí thứ 5), nên $d_H = 1$.<br>$$\\mathrm{BER} = \\frac{1}{8} = 0.125$$"
   }
 ];

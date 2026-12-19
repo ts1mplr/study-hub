@@ -101,13 +101,12 @@ window.IT4593.CHAPTER_QUESTIONS[6] = [
     q: "Cho xung tam giác $s(t) = t$ với $0 \\le t < 1$ (và bằng $0$ ở ngoài). Đáp ứng xung $h(t)$ của bộ lọc phối hợp nhân quả (lấy mẫu tại $T = 1$) là:",
     svg: {
       kind: "transform",
-      title: "s(t) & h(t)",
+      title: "s(t)",
       xMin: -0.3, xMax: 1.4, yMin: -0.2, yMax: 1.3,
       series: [
-        { label: "s(t) = t", color: "primary", points: [[-0.2, 0], [0, 0], [1, 1], [1, 0], [1.3, 0]] },
-        { label: "h(t) = 1-t", color: "bad", dashed: true, points: [[-0.2, 0], [0, 0], [0, 1], [1, 0], [1.3, 0]] }
+        { label: "s(t) = t", color: "primary", points: [[-0.2, 0], [0, 0], [1, 1], [1, 0], [1.3, 0]] }
       ],
-      caption: "Xung đầu vào s(t) = t (xanh) và bộ lọc phối hợp h(t) = s(1-t) = 1-t (đỏ nét đứt)"
+      caption: "Xung tam giác đầu vào s(t) = t trên [0, 1)"
     },
     opts: [
       "$h(t) = t,\\; 0 \\le t < 1$",

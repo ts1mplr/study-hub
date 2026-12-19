@@ -94,14 +94,14 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     "type": "mc",
     "q": "Quyền nào sau đây cần xin để truy cập GPS?",
     "opts": [
-      "&lt;uses-permission android:name=\"android.permission.ACCESS_MOCK_LOCATION\"/&gt;;",
-      "&lt;uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" /&gt;;",
+      "&lt;uses-permission android:name=\"android.permission.ACCESS_MOCK_LOCATION\"/&gt",
+      "&lt;uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" /&gt",
       "&lt;uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" /&gt;",
       "&lt;uses-permission android:name=\"android.permission.ACCESS_GPS_STATE\" /&gt;"
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Kết nối Internet & Quyền\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>&lt;uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" /&gt;;</b>.",
+    "exp": "Đáp án chính xác là: <b>&lt;uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" /&gt</b>.",
     "id": "it4785_ch09_006"
   },
   {
@@ -243,7 +243,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     "topic": "Kết nối Internet & Quyền",
     "source": "Google Android Quiz · Bài 11: Kết nối Internet",
     "type": "mc",
-    "q": "Tr ở lại lộ trình (https://developer.android.com/courses/pathways/android-development-with-k Đâu là 2 yếu tố chính mà Retrot cần để xây dựng API ḍ ch vụ web?",
+    "q": "Đâu là 2 yếu tố chính mà Retrofit cần để xây dựng API dịch vụ web?",
     "opts": [
       "URI cơ sở dành cho dịch vụ web và hoạt động truy vấn GET.",
       "URI cơ sở dành cho dịch vụ web và nhà máy chuyển đổi.",
@@ -263,7 +263,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     "q": "Thư viện Moshi dùng để làm gì?",
     "opts": [
       "Để khôi phục dữ liệu của một dịch vụ web.",
-      "Để tương tác với Retrot nhằm đưa ra yêu cầu dịch vụ web.",
+      "Để tương tác với Retrofit nhằm đưa ra yêu cầu dịch vụ web.",
       "Để phân tích cú pháp phản hồi JSON qua một dịch vụ web thành các đối tượng dữ liệu Kotlin.",
       "Để đổi tên các đối tượng Kotlin nhằm khớp với khoá trong phản hồi JSON."
     ],
@@ -294,7 +294,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     "topic": "Kết nối Internet & Quyền",
     "source": "Google Android Quiz · Bài 11: Kết nối Internet",
     "type": "mc",
-    "q": "Bạn chỉ định hình ảnh của phần giữ chỗ cần hiển tḥ khi Glide đang tải theo cách nào?",
+    "q": "Bạn chỉ định hình ảnh của phần giữ chỗ cần hiển thị khi Glide đang tải theo cách nào?",
     "opts": [
       "Sử dụng phương thức into() với một đối tượng có thể vẽ.",
       "Sử dụng RequestOptions() rồi gọi phương thức placeholder() bằng một đối tượng có thể vẽ.",
@@ -311,12 +311,12 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     "topic": "Kết nối Internet & Quyền",
     "source": "Google Android Quiz · Bài 11: Kết nối Internet",
     "type": "mc",
-    "q": "Bạn có thể làm cách nào để thêm lựa chọn truy vấn vào lệnh gọi ḍ ch vụ web Kiến trúc chuyển trạng thái đại diện (REST) trong Retrot?",
+    "q": "Bạn có thể làm cách nào để thêm lựa chọn truy vấn vào lệnh gọi dịch vụ web Kiến trúc chuyển trạng thái đại diện (REST) trong Retrofit?",
     "opts": [
       "Thêm truy vấn vào cuối URL yêu cầu.",
       "Thêm một tham số cho truy vấn vào hàm tạo yêu cầu và chú giải tham số đó bằng @Query .",
       "Sử dụng lớp Truy vấn để tạo yêu cầu.",
-      "Sử dụng phương thức addQuery() trong trình tạo Retrot."
+      "Sử dụng phương thức addQuery() trong trình tạo Retrofit."
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Kết nối Internet & Quyền\" (Chương 9).",

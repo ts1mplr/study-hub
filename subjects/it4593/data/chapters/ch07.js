@@ -119,7 +119,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     tol: 0.015,
     unit: "dB",
     disp: "9.59 dB",
-    hint: "Có thể dùng ngăn kéo Máy tính nhanh (tra `erfc`/`Q` tại `Eb/N0 = 9.59 dB` để kiểm tra $\\approx 10^{-5}$).",
+    hint: "Dùng ngăn kéo Máy tính nhanh <code>erfc</code>/<code>Q</code> để giải phương trình $\\operatorname{erfc}(\\sqrt{E_b/N_0}) = 2\\times 10^{-5}$ rồi đổi sang dB.",
     exp: "Cần $\\operatorname{erfc}(x) = 2\\times 10^{-5} \\Rightarrow x = \\sqrt{E_b/N_0} \\approx 3.0157$.<br>Vậy $E_b/N_0 = x^2 \\approx 9.095$ (tuyến tính).<br>Đổi sang dB: $10\\log_{10}(9.095) \\approx 9.59\\,\\text{dB}$."
   },
   {
@@ -149,7 +149,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     tol: 0.02,
     unit: "",
     disp: "3.87e-6",
-    hint: "$E_b/N_0 = 10\\,\\text{dB} \\iff E_b/N_0 = 10$ (tuyến tính). Nhập dạng khoa học `3.87e-6`.",
+    hint: "$E_b/N_0 = 10\\,\\text{dB} \\iff E_b/N_0 = 10$ (tuyến tính). Có thể nhập dạng khoa học như <code>1.23e-6</code>.",
     exp: "$$P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{10}) \\approx \\frac{7.744\\times 10^{-6}}{2} \\approx 3.87\\times 10^{-6}$$"
   },
   {
@@ -280,7 +280,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     tol: 0.02,
     unit: "",
     disp: "3.51e-3 (≈ 0.00351)",
-    hint: "Dùng công thức $P_e = \\frac{3}{4}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{2}{5}\\frac{E_b}{N_0}}\\right)$. Nhập `3.51e-3`.",
+    hint: "Dùng công thức $P_e = \\frac{3}{4}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{2}{5}\\frac{E_b}{N_0}}\\right)$. Có thể nhập dạng khoa học như <code>1.23e-3</code>.",
     exp: "$$P_e = \\frac{3}{4}\\operatorname{erfc}(2) \\approx 0.75 \\times 4.6777\\times 10^{-3} \\approx 3.51\\times 10^{-3}$$"
   },
   {

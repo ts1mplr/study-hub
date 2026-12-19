@@ -487,7 +487,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     q: "Những kết luận nào sau đây là <b>ĐÚNG</b>?",
     svg: null,
     opts: [
-      "Bộ lọc cos nâng <b>RC</b> (Raised Cosine; đề LMS ghi nhầm là RRC) thỏa mãn tiêu chuẩn Nyquist với mọi $\\alpha \\in [0, 1]$.",
+      "Bộ lọc cos nâng <b>RC</b> (Raised Cosine) thỏa mãn tiêu chuẩn Nyquist với mọi $\\alpha \\in [0, 1]$.",
       "Với xung vuông $s(t) = 1$ trên $[0, T)$ và bộ lọc phối hợp $h(t) = s(T - t)$, đầu ra $y(t) = s(t) * h(t)$ thỏa mãn điều kiện Nyquist trong miền thời gian.",
       "Tín hiệu phức $x(t) = A e^{j(2\\pi f_0 t + \\theta)}$ có công suất trung bình bằng $A^2$.",
       "Tín hiệu phức $x(t) = A e^{j(2\\pi f_0 t + \\theta)}$ có năng lượng bằng $A^2$."
