@@ -358,25 +358,32 @@ for (const subj of Registry.getSubjects()) {
     });
   }
 
-  // Theory notes full audit (text hygiene, KaTeX, visuals & section counts)
+  // Theory notes & Full Lecture Notes audit (text hygiene, KaTeX, visuals & section counts)
   let subjTheorySections = 0;
-  for (const tn of subj.data.theoryNotes) {
-    checkText(tn.summary, `theory_ch${tn.chapter}.summary`);
-    checkLatex(tn.summary, `theory_ch${tn.chapter}.summary`);
-    for (let si = 0; si < (tn.sections || []).length; si++) {
-      const sec = tn.sections[si];
-      subjTheorySections++;
-      checkText(sec.heading, `theory_ch${tn.chapter}.sec[${si}].heading`);
-      checkLatex(sec.heading, `theory_ch${tn.chapter}.sec[${si}].heading`);
-      checkText(sec.bodyHtml, `theory_ch${tn.chapter}.sec[${si}].bodyHtml`);
-      checkLatex(sec.bodyHtml, `theory_ch${tn.chapter}.sec[${si}].bodyHtml`);
-      checkVisual(sec.visual || sec.svg, `theory_ch${tn.chapter}.sec[${si}].visual`);
+  let subjLectureSections = 0;
+  function auditNoteList(list, prefix) {
+    let secCount = 0;
+    for (const tn of list || []) {
+      checkText(tn.summary, `${prefix}_ch${tn.chapter}.summary`);
+      checkLatex(tn.summary, `${prefix}_ch${tn.chapter}.summary`);
+      for (let si = 0; si < (tn.sections || []).length; si++) {
+        const sec = tn.sections[si];
+        secCount++;
+        checkText(sec.heading, `${prefix}_ch${tn.chapter}.sec[${si}].heading`);
+        checkLatex(sec.heading, `${prefix}_ch${tn.chapter}.sec[${si}].heading`);
+        checkText(sec.bodyHtml, `${prefix}_ch${tn.chapter}.sec[${si}].bodyHtml`);
+        checkLatex(sec.bodyHtml, `${prefix}_ch${tn.chapter}.sec[${si}].bodyHtml`);
+        checkVisual(sec.visual || sec.svg, `${prefix}_ch${tn.chapter}.sec[${si}].visual`);
+      }
+      for (let ti = 0; ti < (tn.examTraps || []).length; ti++) {
+        checkText(tn.examTraps[ti], `${prefix}_ch${tn.chapter}.traps[${ti}]`);
+        checkLatex(tn.examTraps[ti], `${prefix}_ch${tn.chapter}.traps[${ti}]`);
+      }
     }
-    for (let ti = 0; ti < (tn.examTraps || []).length; ti++) {
-      checkText(tn.examTraps[ti], `theory_ch${tn.chapter}.traps[${ti}]`);
-      checkLatex(tn.examTraps[ti], `theory_ch${tn.chapter}.traps[${ti}]`);
-    }
+    return secCount;
   }
+  subjTheorySections = auditNoteList(subj.data.theoryNotes, "theory");
+  subjLectureSections = auditNoteList(subj.data.lectureNotes, "lecture");
 
   subjectReports.push({
     code: subj.code,
@@ -392,6 +399,8 @@ for (const subj of Registry.getSubjects()) {
     flashcards: subj.data.flashcards.length,
     theoryNotes: subj.data.theoryNotes.length,
     theorySections: subjTheorySections,
+    lectureNotes: (subj.data.lectureNotes || []).length,
+    lectureSections: subjLectureSections,
     katexExprs: subjKatex,
     visuals: subjVisuals,
     chStats,
@@ -434,7 +443,7 @@ const contentHash = computeContentHash();
 // Print concise stdout summary
 console.log(`\n=== STUDY HUB AUDIT SUMMARY (hash=${contentHash}) ===`);
 for (const r of subjectReports) {
-  console.log(`  ${r.code}: ${r.totalStatic} static Qs (Ch=${r.chQ}, Old=${r.oldQ}, Theory=${r.theoryQ}) | ${r.genCount} gens (${r.genRuns} runs) | ${r.theoryNotes} theory ch (${r.theorySections} secs) | ${r.flashcards} FC | ${r.visuals} visuals | ${r.katexExprs} KaTeX exprs`);
+  console.log(`  ${r.code}: ${r.totalStatic} static Qs (Ch=${r.chQ}, Old=${r.oldQ}, Theory=${r.theoryQ}) | ${r.genCount} gens (${r.genRuns} runs) | ${r.theoryNotes} theory ch (${r.theorySections} secs) | ${r.lectureNotes} lecture ch (${r.lectureSections} secs) | ${r.flashcards} FC | ${r.visuals} visuals | ${r.katexExprs} KaTeX exprs`);
 }
 for (const b of bundleResults) {
   console.log(`  Bundle ${b.name}: ${b.kb} KB | extLinks=${b.extLinks} | extScripts=${b.extScripts} | katex=${b.hasKatex}`);
@@ -470,7 +479,7 @@ if (MODE === "write") {
 > **Content SHA-256:** \`${contentHash}\`
 > **Generated At:** \`${now}\`
 > **Automated Audit Status:** **PASS (0 errors)**
-> **Static Questions Verified:** **${totalStaticAll}** · **Dynamic Generators:** **${totalGensAll}** (${totalGenRunsAll} test runs) · **Theory Sections:** **${subjectReports.reduce((a, r) => a + r.theorySections, 0)}** · **KaTeX Expressions:** **${totalKatexExprs}** · **Visuals/SVGs:** **${totalVisualsAll}**
+> **Static Questions Verified:** **${totalStaticAll}** · **Dynamic Generators:** **${totalGensAll}** (${totalGenRunsAll} test runs) · **Theory Sections:** **${subjectReports.reduce((a, r) => a + r.theorySections, 0)}** · **Full Lecture Sections:** **${subjectReports.reduce((a, r) => a + r.lectureSections, 0)}** · **KaTeX Expressions:** **${totalKatexExprs}** · **Visuals/SVGs:** **${totalVisualsAll}**
 
 Tệp này là **bằng chứng bắt buộc (proof)** trước mỗi lần \`git push\`. Git hook \`.git/hooks/pre-push\` tự động chạy:
 
@@ -494,8 +503,10 @@ Nếu dữ liệu câu hỏi, \`grader.js\`, \`svg-renderer.js\` hoặc \`manife
 | IT4785 Chapters 8–10, Old Exams, Theory Quiz & 8 Gens | 154 | 0 | 3 (\`ch08_019\`, \`ch10_020\` → Ch.4, \`it4785_gen_07\`) | 15 | PASS |
 | IT4593 Full Theory \`th01\`–\`th06\` (from 269p LectureNotes) | 6 ch | — | 3 math/SVG fixes (\`th02\` table, \`th03\` 3/6 dB & 4-PSK Voronoi) | 4 notes | PASS |
 | IT4593 Full Theory \`th07\`–\`th11\` (from 269p LectureNotes) | 5 ch | — | 5 math/example fixes (\`th08\`, \`th09\` 4-PAM, \`th10\` DC/3–6 dB/\`x/4\`, \`th11\` \`3/2\` & \`1.545e-3\`) | 4 notes | PASS |
+| IT4593 Verbatim Lecture Notes \`ln01\`–\`ln06\` (incl. essay exercises) | 6 ch | — | 8 textbook typo/ref fixes (\`ln01\` VR/AR, \`ln02\` Eq 2.10/2.14/2.16/2.17, \`ln05\` Eq 5.22/\`j≠l\`) | 4 notes | PASS |
+| IT4593 Verbatim Lecture Notes \`ln07\`–\`ln12\` (incl. Ch.12 MATLAB labs) | 6 ch | — | 4 fixes (\`ln09\` \`P*(f)\`, \`ln10\` Thm 10.1 norm, \`ln11\` raw \`>\`/\`<\`, \`ln12\` MATLAB \`reshape\`) | 1 note | PASS |
 | **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\` | — | PASS |
-| **Total** | **851 Qs/gens + 11 full theory ch** | **5 fixed → 0 remaining** | **36 fixed → 0 remaining** | **87 fixed → 0 remaining** | **ALL PASS** |
+| **Total** | **851 Qs/gens + 11 short + 12 full LN ch** | **5 fixed → 0 remaining** | **48 fixed → 0 remaining** | **92 fixed → 0 remaining** | **ALL PASS** |
 
 ---
 

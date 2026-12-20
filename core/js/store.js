@@ -17,6 +17,7 @@ window.STUDY_HUB.Store = (function () {
       flags: {},
       fcStatus: {},
       theoryRead: {},
+      lectureRead: {},
       orders: Object.assign({}, remote.orders, local.orders),
       updatedAt: null
     };
@@ -41,6 +42,8 @@ window.STUDY_HUB.Store = (function () {
     Object.keys(local.flags).forEach(k => { if (local.flags[k]) merged.flags[k] = true; });
     Object.keys(remote.theoryRead).forEach(k => { if (remote.theoryRead[k]) merged.theoryRead[k] = true; });
     Object.keys(local.theoryRead).forEach(k => { if (local.theoryRead[k]) merged.theoryRead[k] = true; });
+    Object.keys(remote.lectureRead).forEach(k => { if (remote.lectureRead[k]) merged.lectureRead[k] = true; });
+    Object.keys(local.lectureRead).forEach(k => { if (local.lectureRead[k]) merged.lectureRead[k] = true; });
 
     // Flashcards: prefer "known" over "review" over absent
     const fcKeys = new Set(Object.keys(local.fcStatus).concat(Object.keys(remote.fcStatus)));
@@ -70,6 +73,7 @@ window.STUDY_HUB.Store = (function () {
       flags: {},
       fcStatus: {},
       theoryRead: {},
+      lectureRead: {},
       orders: {},
       updatedAt: null
     };
@@ -82,6 +86,7 @@ window.STUDY_HUB.Store = (function () {
       flags: raw.flags && typeof raw.flags === "object" ? raw.flags : {},
       fcStatus: raw.fcStatus && typeof raw.fcStatus === "object" ? raw.fcStatus : {},
       theoryRead: raw.theoryRead && typeof raw.theoryRead === "object" ? raw.theoryRead : {},
+      lectureRead: raw.lectureRead && typeof raw.lectureRead === "object" ? raw.lectureRead : {},
       orders: raw.orders && typeof raw.orders === "object" ? raw.orders : {},
       updatedAt: raw.updatedAt || null
     };

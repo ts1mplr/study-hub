@@ -55,6 +55,7 @@ window.STUDY_HUB.Registry = (function () {
     const generators = Array.isArray(rawData.generators) ? rawData.generators.slice() : [];
     const flashcards = Array.isArray(rawData.flashcards) ? rawData.flashcards.slice() : [];
     const theoryNotes = Array.isArray(rawData.theoryNotes) ? rawData.theoryNotes.slice() : [];
+    const lectureNotes = Array.isArray(rawData.lectureNotes) ? rawData.lectureNotes.slice() : [];
     const theoryQuiz = Array.isArray(rawData.theoryQuiz) ? rawData.theoryQuiz.slice() : [];
     const formulas = rawData.formulas && typeof rawData.formulas === "object" ? rawData.formulas : {};
 
@@ -86,6 +87,7 @@ window.STUDY_HUB.Registry = (function () {
         generators,
         flashcards,
         theoryNotes,
+        lectureNotes,
         theoryQuiz,
         formulas
       },

@@ -24,10 +24,13 @@ window.STUDY_HUB.App = (function () {
     tab5Sub: "read",
     theoryCh: 1,
     theoryQuery: "",
+    lectureCh: 1,
+    lectureQuery: "",
     answers: {},
     flags: {},
     fcStatus: {},
     theoryRead: {},
+    lectureRead: {},
     orders: {},
     filters: { ch: "all", type: "all", status: "all" },
     cur: 0,
@@ -179,6 +182,7 @@ window.STUDY_HUB.App = (function () {
       flags: appState.flags,
       fcStatus: appState.fcStatus,
       theoryRead: appState.theoryRead,
+      lectureRead: appState.lectureRead,
       orders: appState.orders
     });
   }
@@ -242,6 +246,7 @@ window.STUDY_HUB.App = (function () {
       appState.flags = fresh.flags;
       appState.fcStatus = fresh.fcStatus;
       appState.theoryRead = fresh.theoryRead;
+      appState.lectureRead = fresh.lectureRead;
       appState.orders = fresh.orders;
       renderMain();
     } else {
@@ -331,6 +336,10 @@ window.STUDY_HUB.App = (function () {
     appState.filters = { ch: "all", type: "all", status: "all" };
     appState.theoryQuery = "";
     appState.theoryCh = subject.chapters.length ? subject.chapters[0].num : 1;
+    appState.lectureQuery = "";
+    appState.lectureCh = (subject.data.lectureNotes && subject.data.lectureNotes.length)
+      ? subject.data.lectureNotes[0].chapter
+      : (subject.chapters.length ? subject.chapters[0].num : 1);
     appState.tab2Sub = "all";
     appState.tab5Sub = "read";
 
@@ -339,6 +348,7 @@ window.STUDY_HUB.App = (function () {
     appState.flags = stored.flags;
     appState.fcStatus = stored.fcStatus;
     appState.theoryRead = stored.theoryRead;
+    appState.lectureRead = stored.lectureRead;
     appState.orders = stored.orders;
     appState.fc = {
       ch: "all", mastery: "all", idx: 0, flipped: false,
@@ -422,18 +432,31 @@ window.STUDY_HUB.App = (function () {
       el.subtabs.querySelectorAll(".pill").forEach(p => {
         p.onclick = () => { appState.tab2Sub = p.dataset.sub; appState.cur = 0; appState.hintOpen = false; renderTabs(); renderMain(); };
       });
-    } else if (appState.tab === "theory" && d.theoryNotes.length > 0 && d.theoryQuiz.length > 0) {
-      el.subtabs.classList.remove("hidden");
-      el.subtabs.innerHTML = `
-        <button type="button" class="pill${appState.tab5Sub === "read" ? " on" : ""}" data-sub="read">📖 Lý thuyết tổng hợp</button>
-        <button type="button" class="pill${appState.tab5Sub === "quiz" ? " on" : ""}" data-sub="quiz">📝 Trắc nghiệm lý thuyết (${d.theoryQuiz.length} câu)</button>
-        <span class="subtabs-note">Đọc tóm tắt lý thuyết rồi chuyển ngay sang làm câu hỏi trắc nghiệm tương ứng.</span>
-      `;
-      el.subtabs.querySelectorAll(".pill").forEach(p => {
-        p.onclick = () => { appState.tab5Sub = p.dataset.sub; appState.cur = 0; appState.hintOpen = false; renderTabs(); renderMain(); };
-      });
+    } else if (appState.tab === "theory") {
+      const hasNotes = (d.theoryNotes || []).length > 0;
+      const hasLecture = (d.lectureNotes || []).length > 0;
+      const hasQuiz = (d.theoryQuiz || []).length > 0;
+      const branchCount = (hasNotes ? 1 : 0) + (hasLecture ? 1 : 0) + (hasQuiz ? 1 : 0);
+      if (appState.tab5Sub === "read" && !hasNotes) appState.tab5Sub = hasLecture ? "lecture" : "quiz";
+      if (appState.tab5Sub === "lecture" && !hasLecture) appState.tab5Sub = hasNotes ? "read" : "quiz";
+      if (appState.tab5Sub === "quiz" && !hasQuiz) appState.tab5Sub = hasNotes ? "read" : "lecture";
+      if (branchCount >= 2) {
+        el.subtabs.classList.remove("hidden");
+        const pills = [];
+        if (hasNotes) pills.push(`<button type="button" class="pill${appState.tab5Sub === "read" ? " on" : ""}" data-sub="read">📖 Lý thuyết rút gọn</button>`);
+        if (hasLecture) pills.push(`<button type="button" class="pill${appState.tab5Sub === "lecture" ? " on" : ""}" data-sub="lecture">📚 Giáo trình đầy đủ (${d.lectureNotes.length} chương)</button>`);
+        if (hasQuiz) pills.push(`<button type="button" class="pill${appState.tab5Sub === "quiz" ? " on" : ""}" data-sub="quiz">📝 Trắc nghiệm lý thuyết (${d.theoryQuiz.length} câu)</button>`);
+        const noteText = hasLecture
+          ? "Ôn nhanh ở <b>Rút gọn</b>, đọc nguyên bản chi tiết ở <b>Giáo trình đầy đủ</b>, rồi luyện <b>Trắc nghiệm</b>."
+          : "Đọc tóm tắt lý thuyết rồi chuyển ngay sang làm câu hỏi trắc nghiệm tương ứng.";
+        el.subtabs.innerHTML = `${pills.join("")}<span class="subtabs-note">${noteText}</span>`;
+        el.subtabs.querySelectorAll(".pill").forEach(p => {
+          p.onclick = () => { appState.tab5Sub = p.dataset.sub; appState.cur = 0; appState.hintOpen = false; renderTabs(); renderMain(); };
+        });
+      } else {
+        el.subtabs.classList.add("hidden");
+      }
     } else {
-      if (appState.tab === "theory") appState.tab5Sub = d.theoryNotes.length > 0 ? "read" : "quiz";
       el.subtabs.classList.add("hidden");
     }
 
@@ -471,7 +494,7 @@ window.STUDY_HUB.App = (function () {
   function renderMain() {
     if (!appState.subject) return;
     updateDrawerLock();
-    const isTheoryRead = appState.tab === "theory" && appState.tab5Sub === "read";
+    const isTheoryRead = appState.tab === "theory" && (appState.tab5Sub === "read" || appState.tab5Sub === "lecture");
     const isQuiz = appState.tab === "chapters"
       || appState.tab === "practice_exam"
       || (appState.tab === "theory" && appState.tab5Sub === "quiz")
@@ -609,7 +632,7 @@ window.STUDY_HUB.App = (function () {
       const tag = ev.target && ev.target.tagName;
       if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
 
-      if (appState.tab === "theory" && appState.tab5Sub === "read") {
+      if (appState.tab === "theory" && (appState.tab5Sub === "read" || appState.tab5Sub === "lecture")) {
         if (ev.key === "ArrowRight") { const b = E("thNext"); if (b && !b.disabled) b.click(); }
         else if (ev.key === "ArrowLeft") { const b = E("thPrev"); if (b && !b.disabled) b.click(); }
         return;

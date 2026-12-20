@@ -9,6 +9,7 @@
       generators: legacy.GENERATORS || [],
       flashcards: legacy.FLASHCARDS || [],
       theoryNotes: legacy.THEORY_NOTES || [],
+      lectureNotes: legacy.LECTURE_NOTES || [],
       theoryQuiz: legacy.THEORY_QUIZ || [],
       formulas: legacy.FORMULAS || {}
     },
