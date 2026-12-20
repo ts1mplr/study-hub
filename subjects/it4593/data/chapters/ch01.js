@@ -287,7 +287,7 @@ window.IT4593.CHAPTER_QUESTIONS[1] = [
     topic: "So sánh dung lượng kênh",
     source: "LectureNotes Bài tập 1.3",
     type: "mc",
-    q: "So sánh hai hệ thống: <b>Hệ thống A</b> có $B = 20\\,\\text{MHz},\\; \\mathrm{SNR} = 10\\,\\text{dB}$ và <b>Hệ thống B</b> có $B = 10\\,\\text{MHz},\\; \\mathrm{SNR} = 20\\,\\text{dB}$. Kết luận nào đúng?",
+    q: "So sánh hai hệ thống sau:<br>• <b>Hệ thống A</b>: $B = 20\\,\\text{MHz}$, $\\mathrm{SNR} = 10\\,\\text{dB}$.<br>• <b>Hệ thống B</b>: $B = 10\\,\\text{MHz}$, $\\mathrm{SNR} = 20\\,\\text{dB}$.<br>Kết luận nào đúng?",
     svg: null,
     opts: [
       "$C_A \\approx 69.19\\,\\text{Mbps} > C_B \\approx 66.58\\,\\text{Mbps}$ (A lớn hơn).",

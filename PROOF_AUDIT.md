@@ -1,9 +1,9 @@
 # Study Hub — Proof of Audit & Answer Verification
 
-> **Content SHA-256:** `9e3c1107e889a28f`
-> **Generated At:** `2026-12-20T10:52:29.080Z`
+> **Content SHA-256:** `a2967bc01d8dbcf3`
+> **Generated At:** `2026-12-20T12:22:31.435Z`
 > **Automated Audit Status:** **PASS (0 errors)**
-> **Static Questions Verified:** **831** · **Dynamic Generators:** **20** (600 test runs) · **Theory Sections:** **120** · **Full Lecture Sections:** **104** · **KaTeX Expressions:** **12899** · **Visuals/SVGs:** **363**
+> **Static Questions Verified:** **831** · **Dynamic Generators:** **20** (600 test runs) · **Theory Sections:** **120** · **Full Lecture Sections:** **104** · **KaTeX Expressions:** **12804** · **Visuals/SVGs:** **359**
 
 Tệp này là **bằng chứng bắt buộc (proof)** trước mỗi lần `git push`. Git hook `.git/hooks/pre-push` tự động chạy:
 
@@ -74,8 +74,8 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 - [x] Unique question / generator / flashcard IDs across every subject
 - [x] `Grader.grade()` tested on all **831** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
 - [x] All **20** dynamic generators executed **30×** each (**600/600** valid)
-- [x] All **12899** KaTeX expressions parsed strictly with zero errors
-- [x] All **363** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
+- [x] All **12804** KaTeX expressions parsed strictly with zero errors
+- [x] All **359** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
 - [x] Zero duplicate `mc` options, zero `exp` vs `opts[ans]` mismatches
 - [x] Zero leaked PDF headers/URLs, zero combining-dot OCR artifacts (`U+0323`), zero raw Markdown backticks/bold in HTML fields
 
@@ -83,9 +83,9 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 
 | Bundle | Size | External Links | External Scripts | KaTeX Included |
 |---|---:|---:|---:|---|
-| `dist/Study_Hub_All.html` | 2401.2 KB | 0 | 0 | true |
-| `dist/Study_Hub_IT4593.html` | 2032.8 KB | 0 | 0 | true |
-| `dist/Study_Hub_IT4785.html` | 582.0 KB | 0 | 0 | false |
+| `dist/Study_Hub_All.html` | 2407.3 KB | 0 | 0 | true |
+| `dist/Study_Hub_IT4593.html` | 2038.9 KB | 0 | 0 | true |
+| `dist/Study_Hub_IT4785.html` | 586.8 KB | 0 | 0 | false |
 
 ---
 

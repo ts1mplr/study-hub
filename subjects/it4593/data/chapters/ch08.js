@@ -26,7 +26,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "PSD tín hiệu đối cực băng gốc",
     source: "LectureNotes Mục 8.5 & 8.6",
     type: "mc",
-    q: "PSD của tín hiệu điều chế số băng gốc $s(t) = \\sum a[n]p(t-nT)$ có dạng $G_s(f) = \\frac{\\sigma_a^2}{T}|P(f)|^2 + \\frac{\\mu_a^2}{T^2}\\sum_m |P(m/T)|^2\\delta(f - m/T)$. Khi nào tín hiệu <b>KHÔNG</b> chứa các vạch phổ rời rạc (bao gồm thành phần DC)?",
+    q: "PSD của tín hiệu điều chế số băng gốc $s(t) = \\sum a[n]p(t-nT)$ có dạng: $$G_s(f) = \\frac{\\sigma_a^2}{T}|P(f)|^2 + \\frac{\\mu_a^2}{T^2}\\sum_m |P(m/T)|^2\\delta\\!\\left(f - \\frac{m}{T}\\right).$$ Khi nào tín hiệu <b>KHÔNG</b> chứa các vạch phổ rời rạc (bao gồm thành phần DC)?",
     svg: null,
     opts: [
       "Khi phương sai $\\sigma_a^2 = 0$.",
@@ -79,7 +79,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "PSD của xung sinc(t/T)",
     source: "LectureNotes Mục 8.9 & Bài tập 8.6",
     type: "mc",
-    q: "Cho xung phát $p(t) = \\dfrac{1}{\\sqrt{T}}\\dfrac{\\sin(\\pi t/T)}{\\pi t/T}$ ($\\mu_a = 0,\\; \\sigma_a^2 = A^2 T$). Mật độ phổ công suất $G_s(f)$ của tín hiệu truyền là:",
+    q: "Cho xung phát (với $\\mu_a = 0,\\; \\sigma_a^2 = A^2 T$): $$p(t) = \\dfrac{1}{\\sqrt{T}}\\dfrac{\\sin(\\pi t/T)}{\\pi t/T}.$$ Mật độ phổ công suất $G_s(f)$ của tín hiệu truyền là:",
     svg: {
       kind: "psd",
       mode: "ideal",
@@ -155,7 +155,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Công thức tiệm cận BER",
     source: "LectureNotes Mục 8.2",
     type: "mc",
-    q: "Trong xấp xỉ BER tiệm cận ở SNR cao $P_b \\approx \\dfrac{A_{\\min}}{\\log_2 m}\\,Q\\!\\left(\\dfrac{d_{\\min}}{\\sqrt{2N_0}}\\right)$, đại lượng $A_{\\min}$ có ý nghĩa gì?",
+    q: "Trong xấp xỉ BER tiệm cận ở SNR cao: $$P_b \\approx \\dfrac{A_{\\min}}{\\log_2 m}\\,Q\\!\\left(\\dfrac{d_{\\min}}{\\sqrt{2N_0}}\\right),$$ đại lượng $A_{\\min}$ có ý nghĩa gì?",
     svg: null,
     opts: [
       "Khoảng cách Euclid lớn nhất trong chòm sao.",
@@ -255,7 +255,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Xấp xỉ BER tiệm cận 4-PSK",
     source: "LectureNotes Bài tập 8.2",
     type: "sa",
-    q: "Cho hệ thống 4-PSK mã Gray ở $E_b/N_0 = 12\\,\\text{dB}$ ($\\approx 15.849$ tuyến tính). Biết $\\operatorname{erfc}(\\sqrt{15.849}) \\approx 1.801\\times 10^{-8}$. Tính BER tiệm cận của 4-PSK?",
+    q: "Cho hệ thống 4-PSK mã Gray ở $E_b/N_0 = 12\\,\\text{dB}$ ($\\approx 15.849$ tuyến tính). Biết $$\\operatorname{erfc}(\\sqrt{15.849}) \\approx 1.801\\times 10^{-8}.$$ Tính BER tiệm cận của 4-PSK?",
     svg: null,
     ans: 9.006e-9,
     tol: 0.03,
@@ -357,7 +357,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Gán nhãn Gray cho 16-PAM",
     source: "Quiz 2025.1 · Ch.8",
     type: "ms",
-    q: "Xét chòm sao 16-PAM $\\overline{\\mathcal{M}} = \\{s_k = (2k-1-16)\\alpha,\\; k = 1,\\dots,16\\}$. Đâu là những cách gán nhãn Gray hợp lệ (mỗi cặp ký hiệu liền kề chỉ khác đúng 1 bit)?",
+    q: "Xét chòm sao 16-PAM: $$\\overline{\\mathcal{M}} = \\{s_k = (2k - 1 - 16)\\alpha,\\; k = 1,\\dots,16\\}.$$ Đâu là những cách gán nhãn Gray hợp lệ (mỗi cặp ký hiệu liền kề chỉ khác đúng 1 bit)?",
     svg: null,
     opts: [
       "$s_1 \\to 0000,\\; s_2 \\to 0001,\\; s_3 \\to 0010,\\; \\dots,\\; s_{16} \\to 1111$ (mã nhị phân tự nhiên)",
@@ -375,7 +375,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Xác suất lỗi chòm sao 8 điểm",
     source: "Quiz 2025.1 · Ch.8",
     type: "mc",
-    q: "Xét chòm sao 2 chiều gồm 8 điểm nằm trên biên hình vuông: $\\overline{\\mathcal{M}} = \\{(\\alpha,\\alpha), (\\alpha,0), (\\alpha,-\\alpha), (0,-\\alpha), (-\\alpha,-\\alpha), (-\\alpha,0), (-\\alpha,\\alpha), (0,\\alpha)\\}$ ($\\alpha > 0$) qua kênh AWGN có $\\sigma^2 = N_0/2$ mỗi trục. Khi $E_b/N_0 \\to +\\infty$, xấp xỉ $P_s(e)$ theo $E_b/N_0$ là:",
+    q: "Xét chòm sao 2 chiều gồm 8 điểm nằm trên biên hình vuông ($\\alpha > 0$): $$\\begin{aligned} \\overline{\\mathcal{M}} = \\{ &(\\alpha,\\alpha),\\; (\\alpha,0),\\; (\\alpha,-\\alpha),\\; (0,-\\alpha), \\\\ &(-\\alpha,-\\alpha),\\; (-\\alpha,0),\\; (-\\alpha,\\alpha),\\; (0,\\alpha) \\} \\end{aligned}$$ qua kênh AWGN có $\\sigma^2 = N_0/2$ mỗi trục. Khi $E_b/N_0 \\to +\\infty$, xấp xỉ $P_s(e)$ theo $E_b/N_0$ là:",
     svg: {
       kind: "constellation",
       dim: 2,
@@ -423,7 +423,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "PSD tín hiệu PAM tổng quát",
     source: "Quiz 2025.1 · Ch.8",
     type: "mc",
-    q: "Cho tín hiệu $s(t) = \\sum_{n=-\\infty}^{\\infty} a[n]\\,p(t - nT)$, trong đó chuỗi $a[n]$ độc lập, kỳ vọng $0$ và phương sai $\\sigma_a^2$, $P(f) = \\mathcal{F}\\{p(t)\\}$. Mật độ phổ công suất $G_s(f)$ của $s(t)$ là:",
+    q: "Cho tín hiệu $$s(t) = \\sum_{n=-\\infty}^{\\infty} a[n]\\,p(t - nT),$$ trong đó chuỗi $a[n]$ độc lập, kỳ vọng $0$ và phương sai $\\sigma_a^2$, $P(f) = \\mathcal{F}\\{p(t)\\}$. Mật độ phổ công suất $G_s(f)$ của $s(t)$ là:",
     svg: null,
     opts: [
       "$G_s(f) = \\frac{\\sigma_a^2}{T}|P(f)|^2$",
@@ -459,7 +459,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Tiệm cận BER 4-PSK mã Gray",
     source: "Quiz 2025.1 · Ch.8",
     type: "ms",
-    q: "Cho chòm sao 4-PSK $s_1 = (A, A), s_2 = (-A, A), s_3 = (-A, -A), s_4 = (A, -A)$ với gán nhãn Gray $s_1 \\leftrightarrow 00, s_2 \\leftrightarrow 01, s_3 \\leftrightarrow 11, s_4 \\leftrightarrow 10$ (nhiễu $\\sigma^2 = N_0/2$ mỗi trục). Khi $E_b/N_0 \\to \\infty$, những kết luận nào sau đây là <b>ĐÚNG</b>?",
+    q: "Cho chòm sao 4-PSK với gán nhãn Gray (nhiễu $\\sigma^2 = N_0/2$ mỗi trục): $$\\begin{aligned} &s_1 = (A, A) \\leftrightarrow 00, &&s_2 = (-A, A) \\leftrightarrow 01, \\\\ &s_3 = (-A, -A) \\leftrightarrow 11, &&s_4 = (A, -A) \\leftrightarrow 10. \\end{aligned}$$ Khi $E_b/N_0 \\to \\infty$, những kết luận nào sau đây là <b>ĐÚNG</b>?",
     svg: {
       kind: "constellation",
       dim: 2,
@@ -490,7 +490,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Ảnh hưởng đổi nhãn đến BER",
     source: "Quiz 2025.1 · Ch.8",
     type: "mc",
-    q: "Vẫn với chòm sao 4-PSK $s_1=(A,A), s_2=(-A,A), s_3=(-A,-A), s_4=(A,-A)$ ở trên, nhưng nếu <b>đổi nhãn</b> của $s_3$ và $s_4$ ($s_1\\to 00, s_2\\to 01, s_3\\to 10, s_4\\to 11$), xác suất lỗi bit tiệm cận $P_b(e)$ là:",
+    q: "Vẫn với chòm sao 4-PSK ở trên, nhưng nếu <b>đổi nhãn</b> của $s_3$ và $s_4$: $$\\begin{aligned} &s_1 = (A, A) \\to 00, &&s_2 = (-A, A) \\to 01, \\\\ &s_3 = (-A, -A) \\to 10, &&s_4 = (A, -A) \\to 11, \\end{aligned}$$ xác suất lỗi bit tiệm cận $P_b(e)$ là:",
     svg: null,
     opts: [
       "$\\frac{3}{4}\\operatorname{erfc}\\!\\left(\\frac{A}{\\sqrt{N_0}}\\right)$",

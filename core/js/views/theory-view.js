@@ -2,6 +2,27 @@ window.STUDY_HUB = window.STUDY_HUB || {};
 window.STUDY_HUB.Views = window.STUDY_HUB.Views || {};
 
 window.STUDY_HUB.Views.Theory = (function () {
+  let _resizeWrap = null;
+  let _resizeBound = false;
+
+  function syncHeaderOffset(wrap) {
+    if (!wrap) return;
+    const hdr = document.querySelector("#workspaceView > header");
+    const h = hdr ? Math.ceil(hdr.getBoundingClientRect().height) : 64;
+    wrap.style.setProperty("--hdr-h", `${h > 0 ? h : 64}px`);
+  }
+
+  function bindHeaderResize(wrap) {
+    _resizeWrap = wrap;
+    syncHeaderOffset(wrap);
+    if (!_resizeBound) {
+      _resizeBound = true;
+      window.addEventListener("resize", () => {
+        if (_resizeWrap) syncHeaderOffset(_resizeWrap);
+      });
+    }
+  }
+
   function countMatches(hay, needle) {
     if (!needle || needle.length < 2) return 0;
     const h = hay.toLowerCase();
@@ -146,15 +167,23 @@ window.STUDY_HUB.Views.Theory = (function () {
       ? `<div class="theory-traps" id="th-traps-${active.chapter}"><h4>⚠ Lưu ý &amp; bẫy hay gặp khi thi (Ch.${active.chapter})</h4><ul>${active.examTraps.map(t => `<li>${t}</li>`).join("")}</ul></div>`
       : "";
 
+    const tocOpen = state.theoryTocOpen !== false;
     const tocHtml = sections.length >= 3
-      ? `<div class="theory-toc" aria-label="Mục lục chương">
-          <div class="theory-toc-lbl">Mục lục nhanh</div>
+      ? `<div class="theory-toc${tocOpen ? "" : " collapsed"}" id="theoryToc" aria-label="Mục lục chương">
+          <div class="theory-toc-head">
+            <button type="button" class="theory-toc-toggle" id="btnTocToggle" aria-expanded="${tocOpen ? "true" : "false"}">
+              <span class="theory-toc-arrow" aria-hidden="true">▾</span>
+              <span class="theory-toc-lbl">Mục lục nhanh</span>
+              <span class="theory-toc-meta" id="theoryTocMeta">(${sections.length} mục)</span>
+            </button>
+            <button type="button" class="theory-toc-top" id="btnTocTop" title="Lên đầu chương">↑ Đầu</button>
+          </div>
           <div class="theory-toc-list">
             ${sections.map((s, idx) => {
               const shortH = String(s.heading || "").replace(/<[^>]+>/g, "");
-              return `<button type="button" class="theory-toc-chip" data-jump="th-sec-${isLecture ? "ln" : "th"}-${active.chapter}-${idx}">${Media.esc(shortH)}</button>`;
+              return `<button type="button" class="theory-toc-chip" data-jump="th-sec-${isLecture ? "ln" : "th"}-${active.chapter}-${idx}" data-label="${Media.esc(shortH)}">${Media.esc(shortH)}</button>`;
             }).join("")}
-            ${hasTraps ? `<button type="button" class="theory-toc-chip warn" data-jump="th-traps-${active.chapter}">⚠ Lưu ý thi</button>` : ""}
+            ${hasTraps ? `<button type="button" class="theory-toc-chip warn" data-jump="th-traps-${active.chapter}" data-label="Lưu ý thi">⚠ Lưu ý thi</button>` : ""}
           </div>
         </div>`
       : "";
@@ -251,8 +280,35 @@ window.STUDY_HUB.Views.Theory = (function () {
       }
     }
 
+    bindHeaderResize(el.theoryWrap);
+
+    const tocEl = E("theoryToc");
+    const tocToggleBtn = E("btnTocToggle");
+    const tocTopBtn = E("btnTocTop");
+    const tocMetaEl = E("theoryTocMeta");
+    if (tocEl && tocToggleBtn) {
+      tocToggleBtn.onclick = () => {
+        const nextOpen = tocEl.classList.contains("collapsed");
+        state.theoryTocOpen = nextOpen;
+        tocEl.classList.toggle("collapsed", !nextOpen);
+        tocToggleBtn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+      };
+    }
+    if (tocTopBtn) {
+      tocTopBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+    }
     el.theoryWrap.querySelectorAll(".theory-toc-chip").forEach(btn => {
       btn.onclick = () => {
+        el.theoryWrap.querySelectorAll(".theory-toc-chip.active").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        if (tocMetaEl) {
+          tocMetaEl.textContent = `· ${btn.dataset.label || btn.textContent.trim()}`;
+        }
+        if (tocEl && tocToggleBtn) {
+          state.theoryTocOpen = false;
+          tocEl.classList.add("collapsed");
+          tocToggleBtn.setAttribute("aria-expanded", "false");
+        }
         const target = document.getElementById(btn.dataset.jump);
         if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
       };

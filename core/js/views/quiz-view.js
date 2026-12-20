@@ -263,7 +263,11 @@ window.STUDY_HUB.Views.Quiz = (function () {
       const unitHtml = q.unit ? `<span class="sa-unit">${q.unit}</span>` : "";
       const noUnitCls = q.unit ? "" : "no-unit";
       const tolVal = typeof q.tol === "number" ? q.tol : 0.01;
-      h += `<p class="sa-hint">Chấp nhận dấu phẩy (<code>,</code>) hoặc chấm (<code>.</code>), phân số <code>a/b</code>, ký hiệu khoa học <code>1e-3</code>. Sai số cho phép mặc định ±${(tolVal * 100).toFixed(1)}%.</p>`;
+      const isExactInt = typeof q.ans === "number" && Number.isInteger(q.ans) && tolVal <= 0.001;
+      const hintText = isExactInt
+        ? "Nhập đáp án số nguyên chính xác."
+        : `Chấp nhận dấu phẩy (<code>,</code>) hoặc chấm (<code>.</code>), phân số <code>a/b</code>, ký hiệu khoa học <code>1e-3</code>. Sai số cho phép mặc định ±${(tolVal * 100).toFixed(1)}%.`;
+      h += `<p class="sa-hint">${hintText}</p>`;
       h += `<div class="sa-row"><input type="text" id="saIn" class="${noUnitCls}" inputmode="decimal" placeholder="Nhập đáp án số…" value="${val}" ${locked ? "disabled" : ""}>${unitHtml}</div>`;
       h += `<div class="err" id="err"></div>`;
     }

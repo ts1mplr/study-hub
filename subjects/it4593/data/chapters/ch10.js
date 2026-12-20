@@ -195,7 +195,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "BER của 2-PAM tại 8 dB",
     source: "LectureNotes Bài tập 10.4",
     type: "sa",
-    q: "Xét điều chế 2-PAM trên kênh AWGN với $E_b/N_0 = 8\\,\\text{dB}$ ($\\approx 6.310$ tuyến tính). Biết $\\operatorname{erfc}(\\sqrt{6.310}) \\approx 3.818\\times 10^{-4}$. Tính xác suất lỗi bit (BER) của 2-PAM?",
+    q: "Xét điều chế 2-PAM trên kênh AWGN với $E_b/N_0 = 8\\,\\text{dB}$ ($\\approx 6.310$ tuyến tính). Biết $$\\operatorname{erfc}(\\sqrt{6.310}) \\approx 3.818\\times 10^{-4}.$$ Tính xác suất lỗi bit (BER) của 2-PAM?",
     svg: null,
     ans: 1.909e-4,
     tol: 0.02,
@@ -503,7 +503,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Trực giao và năng lượng xung PAM",
     source: "Quiz 2025.1 · Ch.10",
     type: "ms",
-    q: "Cho ba xung trên $[0, 4]$: $s_1(t) = +\\frac{1}{2}$ trên $[0,2)$ và $-\\frac{1}{2}$ trên $[2,4)$; $s_2(t) = +\\frac{1}{2}$ trên $[0,4)$; $s_3(t) = +\\frac{1}{2}$ trên $[0,1]\\cup[2,3]$ và $-\\frac{1}{2}$ trên $(1,2)\\cup(3,4)$ (bằng $0$ ngoài $[0,4]$). Chọn các phát biểu <b>ĐÚNG</b>:",
+    q: "Cho ba xung trên $[0, 4]$ (đều bằng $0$ ngoài $[0, 4]$): $$\\begin{aligned} s_1(t) &= \\begin{cases} +\\tfrac{1}{2}, & t \\in [0, 2), \\\\ -\\tfrac{1}{2}, & t \\in [2, 4), \\end{cases} & s_2(t) &= +\\tfrac{1}{2}, \\quad t \\in [0, 4), \\\\ s_3(t) &= \\begin{cases} +\\tfrac{1}{2}, & t \\in [0, 1] \\cup [2, 3], \\\\ -\\tfrac{1}{2}, & t \\in (1, 2) \\cup (3, 4). \\end{cases} \\end{aligned}$$ Chọn các phát biểu <b>ĐÚNG</b>:",
     svg: null,
     opts: [
       "Năng lượng $E_{s_1} = 1$.",
@@ -521,7 +521,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Mã Gray và BER của 4-PAM",
     source: "Quiz 2025.1 · Ch.10",
     type: "ms",
-    q: "Cho tín hiệu 4-PAM $\\overline{\\mathcal{M}} = \\{-3\\alpha, -\\alpha, \\alpha, 3\\alpha\\}$ qua kênh AWGN có $\\sigma^2 = N_0/2$. Những kết luận nào sau đây là <b>ĐÚNG</b>?",
+    q: "Cho tín hiệu 4-PAM qua kênh AWGN có $\\sigma^2 = N_0/2$: $$\\overline{\\mathcal{M}} = \\{-3\\alpha,\\; -\\alpha,\\; \\alpha,\\; 3\\alpha\\}.$$ Những kết luận nào sau đây là <b>ĐÚNG</b>?",
     svg: {
       kind: "constellation",
       dim: 1,

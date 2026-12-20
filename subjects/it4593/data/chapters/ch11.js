@@ -122,7 +122,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     topic: "Vùng Voronoi của 4-PSK",
     source: "LectureNotes Bài tập 11.3",
     type: "mc",
-    q: "Cho chòm sao 4-PSK đặt trên trục tọa độ: $s_0(A,0),\\; s_1(0,A),\\; s_2(-A,0),\\; s_3(0,-A)$ ($A > 0$) như hình vẽ. Vùng Voronoi $\\mathcal{V}(s_0)$ là:",
+    q: "Cho chòm sao 4-PSK đặt trên trục tọa độ ($A > 0$) như hình vẽ: $$s_0(A, 0),\\quad s_1(0, A),\\quad s_2(-A, 0),\\quad s_3(0, -A).$$ Vùng Voronoi $\\mathcal{V}(s_0)$ là:",
     svg: {
       kind: "constellation",
       dim: 2,
@@ -220,7 +220,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     topic: "BER xấp xỉ của 8-PSK & 16-PSK",
     source: "LectureNotes Bài tập 11.6 & PT (11.87)",
     type: "sa",
-    q: "Theo công thức (11.87) trong Lecture Notes, BER của 16-PSK mã Gray xấp xỉ $P_b \\approx \\frac{1}{4}\\operatorname{erfc}\\!\\left(\\sqrt{0.152\\cdot E_b/N_0}\\right)$. Với $E_b/N_0 = 12\\,\\text{dB}$ ($\\approx 15.849$), biết $\\operatorname{erfc}(\\sqrt{0.152\\times 15.849}) \\approx 0.02816$. Tính BER xấp xỉ?",
+    q: "Theo công thức (11.87) trong Lecture Notes, BER của 16-PSK mã Gray xấp xỉ: $$P_b \\approx \\frac{1}{4}\\operatorname{erfc}\\!\\left(\\sqrt{0.152\\cdot \\frac{E_b}{N_0}}\\right).$$ Với $E_b/N_0 = 12\\,\\text{dB}$ ($\\approx 15.849$), biết $\\operatorname{erfc}(\\sqrt{0.152\\times 15.849}) \\approx 0.02816$. Tính BER xấp xỉ?",
     svg: null,
     ans: 0.00704,
     tol: 0.02,
@@ -483,7 +483,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     topic: "Cơ sở và BER của 2-PSK",
     source: "Quiz 2025.1 · Ch.11",
     type: "ms",
-    q: "Cho chòm sao 2-PSK trên $[0, T]$: $\\mathcal{M} = \\{s_1(t) = 10\\cos(2\\pi f_0 t),\\; s_2(t) = 10\\cos(2\\pi f_0 t - \\pi)\\}$ (với $f_0 T \\gg 1$ hoặc nguyên). Xét nhiễu chiếu lên cơ sở có phương sai $\\sigma^2 = 2N_0$ ($n \\sim \\mathcal{N}(0, 2N_0)$). Những phát biểu nào sau đây là <b>ĐÚNG</b>?",
+    q: "Cho chòm sao 2-PSK trên $[0, T]$ (với $f_0 T \\gg 1$ hoặc nguyên): $$\\begin{aligned} \\mathcal{M} = \\{ &s_1(t) = 10\\cos(2\\pi f_0 t), \\\\ &s_2(t) = 10\\cos(2\\pi f_0 t - \\pi) \\}. \\end{aligned}$$ Xét nhiễu chiếu lên cơ sở có phương sai $\\sigma^2 = 2N_0$ ($n \\sim \\mathcal{N}(0, 2N_0)$). Những phát biểu nào sau đây là <b>ĐÚNG</b>?",
     svg: null,
     opts: [
       "Cơ sở trực chuẩn là $b(t) = \\frac{10}{\\sqrt{50T}}\\cos(2\\pi f_0 t) = \\sqrt{\\frac{2}{T}}\\cos(2\\pi f_0 t)$.",
@@ -501,7 +501,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     topic: "Xác suất lỗi chính xác 4-PSK",
     source: "Quiz 2025.1 · Ch.11",
     type: "ms",
-    q: "Cho chòm sao 4-PSK $s_1 = (\\alpha_1, \\beta_1), s_2 = (-\\alpha_1, \\beta_1), s_3 = (-\\alpha_1, -\\beta_1), s_4 = (\\alpha_1, -\\beta_1)$ với nhiễu độc lập $n_{b1} \\sim \\mathcal{N}(0, N_0/2)$ và $n_{b2} \\sim \\mathcal{N}(0, N_0/2)$. Những kết luận nào sau đây là <b>ĐÚNG</b>?",
+    q: "Cho chòm sao 4-PSK với nhiễu độc lập $n_{b1} \\sim \\mathcal{N}(0, N_0/2)$ và $n_{b2} \\sim \\mathcal{N}(0, N_0/2)$: $$\\begin{aligned} &s_1 = (\\alpha_1, \\beta_1), &&s_2 = (-\\alpha_1, \\beta_1), \\\\ &s_3 = (-\\alpha_1, -\\beta_1), &&s_4 = (\\alpha_1, -\\beta_1). \\end{aligned}$$ Những kết luận nào sau đây là <b>ĐÚNG</b>?",
     svg: {
       kind: "constellation",
       dim: 2,

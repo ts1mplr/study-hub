@@ -795,7 +795,7 @@ kbd {
   font-size: 14.5px;
   line-height: 1.65;
 }
-.theory-sec { margin: 20px 0; padding-top: 16px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+.theory-sec { margin: 20px 0; padding-top: 16px; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--hdr-h, 64px) + 56px); }
 .theory-sec:first-of-type { border-top: none; padding-top: 4px; }
 .theory-sec h3 { margin: 0 0 10px; font-size: 16.5px; color: var(--acc); font-weight: 700; }
 .theory-sec h4 { margin: 14px 0 6px; font-size: 15px; color: var(--ink); font-weight: 700; }
@@ -805,21 +805,88 @@ kbd {
 .theory-sec .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 2px; max-width: 100%; }
 
 .theory-toc {
-  margin: 14px 0 6px;
-  padding: 10px 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  position: sticky;
+  top: calc(var(--hdr-h, 64px) + 6px);
+  z-index: 15;
+  margin: 14px 0 8px;
+  padding: 8px 12px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
   border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.theory-toc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theory-toc-toggle {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  padding: 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  text-align: left;
+}
+.theory-toc-toggle:hover .theory-toc-lbl { color: var(--acc); }
+.theory-toc-arrow {
+  flex: 0 0 auto;
+  font-size: 13px;
+  color: var(--acc);
+  display: inline-block;
+  transition: transform 0.16s ease;
 }
 .theory-toc-lbl {
+  flex: 0 0 auto;
   font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.4px;
   color: var(--mute);
-  margin-bottom: 8px;
 }
-.theory-toc-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.theory-toc-meta {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--mute);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.theory-toc-top {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.theory-toc-top:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-l); }
+.theory-toc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  max-height: 42vh;
+  overflow-y: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.theory-toc.collapsed .theory-toc-list { display: none; }
+.theory-toc.collapsed .theory-toc-arrow { transform: rotate(-90deg); }
 .theory-toc-chip {
   appearance: none;
   border: 1px solid var(--line);
@@ -834,6 +901,7 @@ kbd {
   transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
 .theory-toc-chip:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-l); }
+.theory-toc-chip.active { border-color: var(--acc); background: var(--acc-l); color: var(--acc); font-weight: 600; }
 .theory-toc-chip.warn { border-color: var(--warn-b); color: var(--warn); background: var(--warn-l); }
 
 .th-def, .th-thm, .th-note {
@@ -902,7 +970,7 @@ details.th-ex > .th-ex-body {
   border-left: 4px solid var(--flag);
   border-radius: 10px;
   padding: 14px 16px;
-  scroll-margin-top: 72px;
+  scroll-margin-top: calc(var(--hdr-h, 64px) + 56px);
 }
 .theory-traps h4 { margin: 0 0 8px; font-size: 14.5px; color: var(--warn); }
 .theory-traps ul { margin: 0; padding-left: 20px; line-height: 1.68; font-size: 14px; }
@@ -949,7 +1017,24 @@ mark.th-hl.cur {
 .theory-sec .code-block { margin: 12px 0; }
 .theory-sec .code-block pre { overflow-x: auto; }
 
-/* KaTeX dark mode tweak */
+/* KaTeX wrapping, display scroll & dark mode tweaks */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+  margin: 0.65em 0;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.qtext .katex:not(.katex-display .katex),
+.opt-txt .katex:not(.katex-display .katex),
+.fb-exp .katex:not(.katex-display .katex),
+.hint-box .katex:not(.katex-display .katex) {
+  white-space: nowrap;
+}
+.qtext, .opt-txt, .fb-exp, .hint-box { min-width: 0; overflow-wrap: break-word; }
+.qtext, .opt-txt { overflow-x: auto; }
+.opt-txt { flex: 1; }
 [data-theme="dark"] .katex { color: var(--ink); }
 
 /* ---------- Collapsible Side Panel Edge Tab (< / >) ---------- */

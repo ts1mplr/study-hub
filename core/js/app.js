@@ -24,6 +24,7 @@ window.STUDY_HUB.App = (function () {
     tab5Sub: "read",
     theoryCh: 1,
     theoryQuery: "",
+    theoryTocOpen: true,
     lectureCh: 1,
     lectureQuery: "",
     answers: {},

@@ -299,7 +299,7 @@ window.IT4593.THEORY_QUIZ = [
   },
   {
     id: "th04_004", chapter: 4, topic: "Thuật toán Gram–Schmidt", source: "Slide Lec04.1 (tr.23–28)", type: "mc",
-    q: "Trong bước thứ $i$ của thuật toán Gram–Schmidt, nếu thu được hiệu $\\tilde{b}_i(t) = s_i(t) - \\sum_{j=1}^{i-1} s_{ij}b_j(t) = 0$ thì điều đó có nghĩa gì?",
+    q: "Trong bước thứ $i$ của thuật toán Gram–Schmidt, nếu thu được hiệu $$\\tilde{b}_i(t) = s_i(t) - \\sum_{j=1}^{i-1} s_{ij}b_j(t) = 0$$ thì điều đó có nghĩa gì?",
     svg: null,
     opts: [
       "$s_i(t)$ phụ thuộc tuyến tính vào các hàm cơ sở trước đó, nên không sinh thêm hàm cơ sở mới.",

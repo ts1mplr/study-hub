@@ -8,7 +8,7 @@ window.IT4593.CHAPTER_QUESTIONS[4] = [
     topic: "Số chiều không gian tín hiệu",
     source: "LectureNotes Câu 4.1",
     type: "mc",
-    q: "Xét không gian tín hiệu $\\mathcal{S}$ sinh bởi chùm tín hiệu $\\mathcal{M} = \\{\\pm 3VP_T(t)\\cos(2\\pi f_0 t),\\; \\pm VP_T(t)\\cos(2\\pi f_0 t)\\}$. Số chiều của $\\mathcal{S}$ là:",
+    q: "Xét không gian tín hiệu $\\mathcal{S}$ sinh bởi chùm tín hiệu $$\\mathcal{M} = \\{\\pm 3VP_T(t)\\cos(2\\pi f_0 t),\\; \\pm VP_T(t)\\cos(2\\pi f_0 t)\\}.$$ Số chiều của $\\mathcal{S}$ là:",
     svg: null,
     opts: ["$4$", "$2$", "$1$", "$3$"],
     ans: 2,
@@ -49,7 +49,7 @@ window.IT4593.CHAPTER_QUESTIONS[4] = [
     topic: "Cơ sở trực chuẩn",
     source: "LectureNotes Câu 4.4",
     type: "mc",
-    q: "Cho chùm $\\mathcal{M} = \\{VP_T(t)\\cos(2\\pi f_0 t),\\; VP_T(t)\\sin(2\\pi f_0 t),\\; -VP_T(t)\\cos(2\\pi f_0 t),\\; -3VP_T(t)\\cos(2\\pi f_0 t)\\}$ với $f_0 = 1/T$. Một cơ sở trực chuẩn của không gian $\\mathcal{S}$ là:",
+    q: "Cho chùm tín hiệu (với $f_0 = 1/T$): $$\\begin{aligned} \\mathcal{M} = \\{ &VP_T(t)\\cos(2\\pi f_0 t),\\; VP_T(t)\\sin(2\\pi f_0 t), \\\\ &-VP_T(t)\\cos(2\\pi f_0 t),\\; -3VP_T(t)\\cos(2\\pi f_0 t) \\}. \\end{aligned}$$ Một cơ sở trực chuẩn của không gian $\\mathcal{S}$ là:",
     svg: null,
     opts: [
       "$\\left\\{\\sqrt{\\dfrac{2}{T}}P_T(t)\\cos(2\\pi f_0 t),\\; \\sqrt{\\dfrac{2}{T}}P_T(t)\\sin(2\\pi f_0 t)\\right\\}$",
@@ -219,7 +219,7 @@ window.IT4593.CHAPTER_QUESTIONS[4] = [
     topic: "Năng lượng chùm tín hiệu 2D",
     source: "LectureNotes Bài tập 4.7",
     type: "sa",
-    q: "Một chùm tín hiệu 8-QAM gồm 8 điểm đồng xác suất $\\mathcal{M} = \\{(\\pm 1, \\pm 1),\\; (\\pm 3, \\pm 1)\\}$ như hình vẽ. Tính năng lượng trung bình trên mỗi bit $E_b$?",
+    q: "Một chùm tín hiệu 8-QAM gồm 8 điểm đồng xác suất như hình vẽ: $$\\mathcal{M} = \\{(\\pm 1, \\pm 1),\\; (\\pm 3, \\pm 1)\\}.$$ Tính năng lượng trung bình trên mỗi bit $E_b$?",
     svg: {
       kind: "constellation",
       dim: 2,

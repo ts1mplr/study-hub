@@ -199,6 +199,31 @@ for (const subj of Registry.getSubjects()) {
     }
   }
 
+  // Helper: enforce readable display math instead of dense inline equations
+  function checkQuestionMathReadability(str, label) {
+    if (!useKatex || !str) return;
+    const s = String(str);
+    if (/\$\s*\(mod\s+\d+\)/i.test(s)) {
+      fail(`${subj.code} ${label}: trailing '(mod N)' outside math — wrap each equation in \\begin{cases}...\\end{cases} with \\;(\\text{mod } N)`);
+    }
+    const stripped = s.replace(/\$\$[\s\S]*?\$\$/g, " ");
+    if (/\$[^$]+=[^$]+\$,\s*\$[^$]+=[^$]+\$,\s*\$[^$]+=[^$]+\$/.test(stripped)) {
+      fail(`${subj.code} ${label}: 3+ inline equations chained with commas — move into $$...$$ block`);
+    }
+    const inlRe = /\$([^$]+)\$/g;
+    let m;
+    while ((m = inlRe.exec(stripped)) !== null) {
+      const expr = m[1];
+      if (/\\begin\{(?:cases|aligned)\}/.test(expr)) {
+        fail(`${subj.code} ${label}: \\begin{cases/aligned} must use display math $$...$$`);
+      }
+      const eqCount = (expr.match(/=/g) || []).length;
+      if (eqCount >= 2 && expr.length > 55) {
+        fail(`${subj.code} ${label}: dense multi-equation inline math (${expr.length} chars, ${eqCount} '=') — move into $$...$$`);
+      }
+    }
+  }
+
   // Helper: text quality checks
   function checkText(str, label) {
     if (!str) return;
@@ -304,6 +329,7 @@ for (const subj of Registry.getSubjects()) {
     (q.opts || []).forEach((o, i) => checkText(o, `${q.id}.opts[${i}]`));
 
     checkLatex(q.q, `${q.id}.q`);
+    checkQuestionMathReadability(q.q, `${q.id}.q`);
     checkLatex(q.hint, `${q.id}.hint`);
     checkLatex(q.exp, `${q.id}.exp`);
     (q.opts || []).forEach((o, i) => checkLatex(o, `${q.id}.opts[${i}]`));
@@ -326,6 +352,7 @@ for (const subj of Registry.getSubjects()) {
       checkText(q.hint, `${g.id}.hint`);
       checkText(q.exp, `${g.id}.exp`);
       checkLatex(q.q, `${g.id}.q`);
+      checkQuestionMathReadability(q.q, `${g.id}.q`);
       checkLatex(q.hint, `${g.id}.hint`);
       checkLatex(q.exp, `${g.id}.exp`);
       checkVisual(q.visual || q.svg, `${g.id}.visual`);

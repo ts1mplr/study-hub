@@ -315,7 +315,7 @@ window.IT4593 = window.IT4593 || {};
         return {
           id: "gen_09_ml_euclid", chapter: 5, topic: "Quyết định ML 2D (Đổi số)",
           source: "Bài tập động #9 · Lec04.2", type: "gen", inputType: "sa",
-          q: `Cho 4 điểm chòm sao $s_0(${a},${a}),\\; s_1(-${a},${a}),\\; s_2(-${a},-${a}),\\; s_3(${a},-${a})$ và vector thu $\\boldsymbol{\\rho} = (${rx},\\; ${ry})$. Tính bình phương khoảng cách Euclid nhỏ nhất $\\min_i \\|\\boldsymbol{\\rho} - \\mathbf{s}_i\\|^2$?`,
+          q: `Cho 4 điểm chòm sao và vector thu $\\boldsymbol{\\rho} = (${rx},\\; ${ry})$: $$s_0(${a}, ${a}),\\quad s_1(-${a}, ${a}),\\quad s_2(-${a}, -${a}),\\quad s_3(${a}, -${a}).$$ Tính bình phương khoảng cách Euclid nhỏ nhất $\\min_i \\|\\boldsymbol{\\rho} - \\mathbf{s}_i\\|^2$?`,
           svg: {
             kind: "constellation", dim: 2, xRange: [-lim, lim], yRange: [-lim, lim],
             points: pts, rx: { x: rx, y: ry, label: "ρ" }, voronoi: "quadrants",
@@ -349,7 +349,7 @@ window.IT4593 = window.IT4593 || {};
           return {
             id: "gen_10_mf_correlator", chapter: 6, topic: "Lọc phối hợp & Tương quan (Đổi số)",
             source: "Bài tập động #10 · Lec04.3", type: "gen", inputType: "sa",
-            q: `Cho xung phát $s(t) = ${A}$ trên $[0, ${w1}]$ và $[${t2}, ${t3}]$ (bằng $0$ ở ngoài) như hình vẽ. Nhiễu AWGN có mật độ phổ hai phía $N_0/2$ với $N_0 = ${N0}$. Tính $\\mathrm{SNR}_{\\max}$ tại đầu ra bộ lọc phối hợp?`,
+            q: `Cho xung phát như hình vẽ: $$s(t) = \\begin{cases} ${A}, & t \\in [0, ${w1}] \\cup [${t2}, ${t3}], \\\\ 0, & \\text{ngược lại.} \\end{cases}$$ Nhiễu AWGN có mật độ phổ hai phía $N_0/2$ với $N_0 = ${N0}$. Tính $\\mathrm{SNR}_{\\max}$ tại đầu ra bộ lọc phối hợp?`,
             svg: {
               kind: "transform", title: "s(t)",
               xMin: -0.5, xMax: t3 + 0.5, yMin: -0.5, yMax: A + 1,
@@ -372,7 +372,7 @@ window.IT4593 = window.IT4593 || {};
         return {
           id: "gen_10_mf_correlator", chapter: 6, topic: "Lọc phối hợp & Tương quan (Đổi số)",
           source: "Bài tập động #10 · Lec04.3", type: "gen", inputType: "sa",
-          q: `Bộ thu tương quan cho 3 ký hiệu có $E_{s_1}=${Es[0]},\\; E_{s_2}=${Es[1]},\\; E_{s_3}=${Es[2]}$ và các giá trị tương quan đo được $R_1=${R[0]},\\; R_2=${R[1]},\\; R_3=${R[2]}$. Tính giá trị chỉ số quyết định ML lớn nhất $\\max_i\\left(R_i - \\dfrac{1}{2}E_{s_i}\\right)$?`,
+          q: `Bộ thu tương quan cho 3 ký hiệu có năng lượng và giá trị tương quan đo được: $$\\begin{aligned} &E_{s_1} = ${Es[0]},\\quad E_{s_2} = ${Es[1]},\\quad E_{s_3} = ${Es[2]}, \\\\ &R_1 = ${R[0]},\\quad R_2 = ${R[1]},\\quad R_3 = ${R[2]}. \\end{aligned}$$ Tính giá trị chỉ số quyết định ML lớn nhất $\\max_i\\left(R_i - \\dfrac{1}{2}E_{s_i}\\right)$?`,
           svg: null, ans: M[best], tol: 0.015, unit: "", disp: `${M[best]} (chọn s${best + 1})`,
           hint: `Tính $M_i = R_i - E_{s_i}/2$ cho từng $i = 1, 2, 3$ rồi lấy giá trị lớn nhất.`,
           exp: `$M_1 = ${R[0]} - ${Es[0] / 2} = ${M[0]}$<br>$M_2 = ${R[1]} - ${Es[1] / 2} = ${M[1]}$<br>$M_3 = ${R[2]} - ${Es[2] / 2} = ${M[2]}$<br>Giá trị lớn nhất là <b>${M[best]}</b> (bộ thu chọn $s_${best + 1}$).`

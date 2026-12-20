@@ -98,7 +98,7 @@ window.IT4593.CHAPTER_QUESTIONS[5] = [
     topic: "Quyết định ML 2D",
     source: "LectureNotes Bài tập 5.5",
     type: "mc",
-    q: "Cho tập tín hiệu $\\mathcal{M} = \\{(-1,0),\\; (1,0),\\; (0,1),\\; (0,-1)\\}$ và vector nhận $\\mathbf{r} = (0.2,\\; 0.7)$ trong kênh AWGN. Bộ thu ML quyết định tín hiệu nào?",
+    q: "Cho tập tín hiệu $$\\mathcal{M} = \\{(-1,0),\\; (1,0),\\; (0,1),\\; (0,-1)\\}$$ và vector nhận $\\mathbf{r} = (0.2,\\; 0.7)$ trong kênh AWGN. Bộ thu ML quyết định tín hiệu nào?",
     svg: {
       kind: "constellation",
       dim: 2,
@@ -126,7 +126,7 @@ window.IT4593.CHAPTER_QUESTIONS[5] = [
     topic: "Quyết định ML 2D",
     source: "LectureNotes Câu 5.6",
     type: "mc",
-    q: "Với cùng chùm tín hiệu $\\mathcal{M} = \\{(-1,0),\\; (1,0),\\; (0,1),\\; (0,-1)\\}$, nếu tín hiệu nhận được là $\\mathbf{r} = (0.5,\\; 0.4)$, bộ thu ML chọn tín hiệu nào?",
+    q: "Với cùng chùm tín hiệu $$\\mathcal{M} = \\{(-1,0),\\; (1,0),\\; (0,1),\\; (0,-1)\\},$$ nếu tín hiệu nhận được là $\\mathbf{r} = (0.5,\\; 0.4)$, bộ thu ML chọn tín hiệu nào?",
     svg: null,
     opts: ["$(-1, 0)$", "$(1, 0)$", "$(0, 1)$", "$(0, -1)$"],
     ans: 1,
@@ -175,7 +175,7 @@ window.IT4593.CHAPTER_QUESTIONS[5] = [
     topic: "Xác định vùng Voronoi 2D",
     source: "LectureNotes Câu 5.9",
     type: "mc",
-    q: "Cho 8 điểm chòm sao trên lưới $\\mathcal{M} = \\{(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1),(0,-1),(1,-1)\\}$. Vùng Voronoi của $s_4 = (-1, 1)$ thỏa mãn quan hệ bao hàm nào?",
+    q: "Cho 8 điểm chòm sao trên lưới: $$\\begin{aligned} \\mathcal{M} = \\{ &(1,0),\\; (1,1),\\; (0,1),\\; (-1,1), \\\\ &(-1,0),\\; (-1,-1),\\; (0,-1),\\; (1,-1) \\}. \\end{aligned}$$ Vùng Voronoi của $s_4 = (-1, 1)$ thỏa mãn quan hệ bao hàm nào?",
     svg: null,
     opts: [
       "$\\mathcal{V}(s_4) \\subseteq \\{(x, y) \\in \\mathbb{R}^2 : x \\le -1/2,\\; y \\ge 1/2\\}$",
@@ -193,7 +193,7 @@ window.IT4593.CHAPTER_QUESTIONS[5] = [
     topic: "Quyết định ML cho 8-PSK",
     source: "LectureNotes Câu 5.10",
     type: "mc",
-    q: "Cho chòm sao 8-PSK bán kính đơn vị: $s_1(1,0),\\; s_2(\\frac{\\sqrt{2}}{2},\\frac{\\sqrt{2}}{2}),\\; s_3(0,1),\\; \\dots$. Nhận được $\\mathbf{r} = (0.2,\\; 0.7)$ qua kênh AWGN. Quyết định ML là:",
+    q: "Cho chòm sao 8-PSK bán kính đơn vị: $$s_1(1,0),\\quad s_2\\!\\left(\\tfrac{\\sqrt{2}}{2},\\; \\tfrac{\\sqrt{2}}{2}\\right),\\quad s_3(0,1),\\; \\dots$$ Nhận được $\\mathbf{r} = (0.2,\\; 0.7)$ qua kênh AWGN. Quyết định ML là:",
     svg: {
       kind: "constellation",
       dim: 2,
@@ -224,7 +224,7 @@ window.IT4593.CHAPTER_QUESTIONS[5] = [
     topic: "Vùng Voronoi 1D",
     source: "LectureNotes Câu 5.11",
     type: "mc",
-    q: "Xét chòm sao 1D $\\mathcal{M} = \\{s_1 = +\\alpha,\\; s_2 = -\\alpha\\}$ với $\\alpha > 0$. Vùng Voronoi của $s_2$ (theo quy tắc ML) là:",
+    q: "Xét chòm sao 1D (với $\\alpha > 0$): $$\\mathcal{M} = \\{s_1 = +\\alpha,\\; s_2 = -\\alpha\\}.$$ Vùng Voronoi của $s_2$ (theo quy tắc ML) là:",
     svg: null,
     opts: [
       "$\\mathcal{V}(s_2) = \\{x \\in \\mathbb{R} : x \\ge 0\\}$",

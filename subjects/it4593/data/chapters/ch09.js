@@ -260,7 +260,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Nhận dạng xung Raised Cosine",
     source: "LectureNotes Bài tập 9.8 & 9.9",
     type: "mc",
-    q: "Biểu thức đáp ứng xung miền thời gian $x(t) = \\dfrac{\\sin(\\pi t/T)}{\\pi t/T}\\cdot\\dfrac{\\cos(\\pi t/T)}{1 - (2t/T)^2}$ tương ứng với bộ lọc Raised Cosine có hệ số roll-off $\\alpha$ bằng:",
+    q: "Biểu thức đáp ứng xung miền thời gian $$x(t) = \\dfrac{\\sin(\\pi t/T)}{\\pi t/T}\\cdot\\dfrac{\\cos(\\pi t/T)}{1 - (2t/T)^2}$$ tương ứng với bộ lọc Raised Cosine có hệ số roll-off $\\alpha$ bằng:",
     svg: null,
     opts: ["$\\alpha = 0$", "$\\alpha = 0.25$", "$\\alpha = 0.5$", "$\\alpha = 1$"],
     ans: 3,
