@@ -795,12 +795,106 @@ kbd {
   font-size: 14.5px;
   line-height: 1.65;
 }
-.theory-sec { margin: 20px 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.theory-sec { margin: 20px 0; padding-top: 16px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
 .theory-sec:first-of-type { border-top: none; padding-top: 4px; }
 .theory-sec h3 { margin: 0 0 10px; font-size: 16.5px; color: var(--acc); font-weight: 700; }
-.theory-sec p { margin: 7px 0; line-height: 1.7; font-size: 15px; }
+.theory-sec h4 { margin: 14px 0 6px; font-size: 15px; color: var(--ink); font-weight: 700; }
+.theory-sec p { margin: 7px 0; line-height: 1.72; font-size: 15px; }
 .theory-sec ul, .theory-sec ol { margin: 6px 0 10px; padding-left: 22px; line-height: 1.72; font-size: 15px; }
 .theory-sec li { margin-bottom: 4px; }
+.theory-sec .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 2px; max-width: 100%; }
+
+.theory-toc {
+  margin: 14px 0 6px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.theory-toc-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--mute);
+  margin-bottom: 8px;
+}
+.theory-toc-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.theory-toc-chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.2px;
+  line-height: 1.3;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.theory-toc-chip:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-l); }
+.theory-toc-chip.warn { border-color: var(--warn-b); color: var(--warn); background: var(--warn-l); }
+
+.th-def, .th-thm, .th-note {
+  margin: 11px 0;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  line-height: 1.68;
+}
+.th-def {
+  background: var(--acc-l);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--acc);
+}
+.th-thm {
+  background: var(--ok-l);
+  border: 1px solid var(--ok-b);
+  border-left: 4px solid var(--ok);
+}
+.th-note {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line-strong);
+}
+.th-def > b:first-child, .th-thm > b:first-child, .th-note > b:first-child { display: inline-block; margin-bottom: 2px; }
+
+details.th-ex {
+  margin: 12px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gen);
+  border-radius: 8px;
+  overflow: hidden;
+}
+details.th-ex > summary {
+  cursor: pointer;
+  padding: 9px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--gen);
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+details.th-ex > summary::-webkit-details-marker { display: none; }
+details.th-ex > summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.15s ease;
+  font-size: 12px;
+}
+details.th-ex[open] > summary::before { transform: rotate(90deg); }
+details.th-ex > .th-ex-body {
+  padding: 8px 14px 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 14.4px;
+  line-height: 1.68;
+}
+
 .theory-traps {
   margin-top: 22px;
   background: var(--warn-l);
@@ -808,6 +902,7 @@ kbd {
   border-left: 4px solid var(--flag);
   border-radius: 10px;
   padding: 14px 16px;
+  scroll-margin-top: 72px;
 }
 .theory-traps h4 { margin: 0 0 8px; font-size: 14.5px; color: var(--warn); }
 .theory-traps ul { margin: 0; padding-left: 20px; line-height: 1.68; font-size: 14px; }

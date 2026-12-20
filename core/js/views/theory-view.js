@@ -35,17 +35,32 @@ window.STUDY_HUB.Views.Theory = (function () {
       </button>`;
     }).join("") || `<div class="empty" style="padding:18px 8px;font-size:13px">Không tìm thấy chương khớp từ khóa.</div>`;
 
-    const secHtml = (active.sections || []).map(s => {
+    const sections = active.sections || [];
+    const secHtml = sections.map((s, idx) => {
       const visual = s.visual || s.svg;
-      return `<div class="theory-sec">
+      return `<div class="theory-sec" id="th-sec-${active.chapter}-${idx}">
         <h3>${s.heading}</h3>
         ${s.bodyHtml || ""}
         ${visual ? Media.render(visual, state.subject) : ""}
       </div>`;
     }).join("");
 
-    const trapsHtml = (active.examTraps && active.examTraps.length)
-      ? `<div class="theory-traps"><h4>⚠ Lưu ý &amp; bẫy hay gặp khi thi (Ch.${active.chapter})</h4><ul>${active.examTraps.map(t => `<li>${t}</li>`).join("")}</ul></div>`
+    const hasTraps = !!(active.examTraps && active.examTraps.length);
+    const trapsHtml = hasTraps
+      ? `<div class="theory-traps" id="th-traps-${active.chapter}"><h4>⚠ Lưu ý &amp; bẫy hay gặp khi thi (Ch.${active.chapter})</h4><ul>${active.examTraps.map(t => `<li>${t}</li>`).join("")}</ul></div>`
+      : "";
+
+    const tocHtml = sections.length >= 3
+      ? `<div class="theory-toc" aria-label="Mục lục chương">
+          <div class="theory-toc-lbl">Mục lục nhanh</div>
+          <div class="theory-toc-list">
+            ${sections.map((s, idx) => {
+              const shortH = String(s.heading || "").replace(/<[^>]+>/g, "");
+              return `<button type="button" class="theory-toc-chip" data-jump="th-sec-${active.chapter}-${idx}">${Media.esc(shortH)}</button>`;
+            }).join("")}
+            ${hasTraps ? `<button type="button" class="theory-toc-chip warn" data-jump="th-traps-${active.chapter}">⚠ Lưu ý thi</button>` : ""}
+          </div>
+        </div>`
       : "";
 
     el.theoryWrap.innerHTML = `
@@ -72,6 +87,7 @@ window.STUDY_HUB.Views.Theory = (function () {
             </div>
           </div>
           ${active.summary ? `<div class="theory-summary"><b>Trọng tâm:</b> ${active.summary}</div>` : ""}
+          ${tocHtml}
           ${secHtml}
           ${trapsHtml}
           <div class="actions" style="margin-top:24px">
@@ -85,6 +101,12 @@ window.STUDY_HUB.Views.Theory = (function () {
     `;
     ctx.renderMath(el.theoryWrap);
 
+    el.theoryWrap.querySelectorAll(".theory-toc-chip").forEach(btn => {
+      btn.onclick = () => {
+        const target = document.getElementById(btn.dataset.jump);
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    });
     el.theoryWrap.querySelectorAll(".theory-nav-btn").forEach(b => {
       b.onclick = () => {
         state.theoryCh = +b.dataset.ch;

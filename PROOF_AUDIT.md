@@ -1,9 +1,9 @@
 # Study Hub — Proof of Audit & Answer Verification
 
-> **Content SHA-256:** `2692e0ea2edfd36b`
-> **Generated At:** `2026-12-19T10:43:32.425Z`
+> **Content SHA-256:** `f42cc2883e75a6ce`
+> **Generated At:** `2026-12-20T10:21:18.033Z`
 > **Automated Audit Status:** **PASS (0 errors)**
-> **Static Questions Verified:** **831** · **Dynamic Generators:** **20** (600 test runs) · **KaTeX Expressions:** **6407** · **Visuals/SVGs:** **340**
+> **Static Questions Verified:** **831** · **Dynamic Generators:** **20** (600 test runs) · **Theory Sections:** **120** · **KaTeX Expressions:** **9508** · **Visuals/SVGs:** **359**
 
 Tệp này là **bằng chứng bắt buộc (proof)** trước mỗi lần `git push`. Git hook `.git/hooks/pre-push` tự động chạy:
 
@@ -25,8 +25,10 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 | IT4785 Chapters 1–4 | 136 | 3 (`ch03_013`, `ch04_009`, `ch04_058`) | 11 (leaked PDF headers, truncated code, Kotlin keywords) | 17 | PASS |
 | IT4785 Chapters 5–7 | 110 | 2 (`ch05_028`, `ch06_059`) | 3 (`ch06_014`, `ch06_035`, `ch06_047`) | 25 | PASS |
 | IT4785 Chapters 8–10, Old Exams, Theory Quiz & 8 Gens | 154 | 0 | 3 (`ch08_019`, `ch10_020` → Ch.4, `it4785_gen_07`) | 15 | PASS |
+| IT4593 Full Theory `th01`–`th06` (from 269p LectureNotes) | 6 ch | — | 3 math/SVG fixes (`th02` table, `th03` 3/6 dB & 4-PSK Voronoi) | 4 notes | PASS |
+| IT4593 Full Theory `th07`–`th11` (from 269p LectureNotes) | 5 ch | — | 5 math/example fixes (`th08`, `th09` 4-PAM, `th10` DC/3–6 dB/`x/4`, `th11` `3/2` & `1.545e-3`) | 4 notes | PASS |
 | **Core / Renderer Fixes** | — | — | `grader.js` relative tolerance floor (`<1e-6`); `svg-renderer.js` `showNearest: false`; `it4785/renderer.js` `isHl` | — | PASS |
-| **Total** | **851** | **5 fixed → 0 remaining** | **28 fixed → 0 remaining** | **79 fixed → 0 remaining** | **ALL PASS** |
+| **Total** | **851 Qs/gens + 11 full theory ch** | **5 fixed → 0 remaining** | **36 fixed → 0 remaining** | **87 fixed → 0 remaining** | **ALL PASS** |
 
 ---
 
@@ -65,13 +67,13 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 
 ## 3. Automated Checks Verified (0 Errors)
 
-- [x] `node --check` syntax check across all 48 core, shared & enabled subject scripts
+- [x] `node --check` syntax check across all 59 core, shared & enabled subject scripts
 - [x] Zero `??` nullish coalescing operators (safe for older mobile WebViews)
 - [x] Unique question / generator / flashcard IDs across every subject
 - [x] `Grader.grade()` tested on all **831** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
 - [x] All **20** dynamic generators executed **30×** each (**600/600** valid)
-- [x] All **6407** KaTeX expressions parsed strictly with zero errors
-- [x] All **340** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
+- [x] All **9508** KaTeX expressions parsed strictly with zero errors
+- [x] All **359** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
 - [x] Zero duplicate `mc` options, zero `exp` vs `opts[ans]` mismatches
 - [x] Zero leaked PDF headers/URLs, zero combining-dot OCR artifacts (`U+0323`), zero raw Markdown backticks/bold in HTML fields
 
@@ -79,9 +81,9 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 
 | Bundle | Size | External Links | External Scripts | KaTeX Included |
 |---|---:|---:|---:|---|
-| `dist/Study_Hub_All.html` | 1675.2 KB | 0 | 0 | true |
-| `dist/Study_Hub_IT4593.html` | 1306.8 KB | 0 | 0 | true |
-| `dist/Study_Hub_IT4785.html` | 568.4 KB | 0 | 0 | false |
+| `dist/Study_Hub_All.html` | 1958.9 KB | 0 | 0 | true |
+| `dist/Study_Hub_IT4593.html` | 1590.5 KB | 0 | 0 | true |
+| `dist/Study_Hub_IT4785.html` | 572.1 KB | 0 | 0 | false |
 
 ---
 

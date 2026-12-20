@@ -146,7 +146,7 @@ const Media = sandbox.STUDY_HUB.Media;
 // 3. Per-subject deep audit
 const OCR_LEAK_RE = /Tr\s*ở\s*lại\s*lộ\s*trình|developer\.android\.com\/courses\/pathways|Bài học \d+:.*Tr\s*ở|Điền vào chỗ trống Nhập một hoặc nhiều từ|\u0323|Retrot(?![a-z])|hiển th(?![ịi])|giá tr(?![ịiự])|d\s+ch vụ|RecylerView|RecycleView|Acitivity|ImageButon|graddle|trìn h đơn|Sta a new Android|Add RTL suppo(?![a-z])|Đúng hay dai:/i;
 const RAW_MD_RE = /`[^`]+`|\*\*[^*]+\*\*/;
-const ALLOWED_HTML_TAG = /^<\/?(?:b|i|code|br|ul|ol|li|p|span|strong|em|sup|sub)\b/i;
+const ALLOWED_HTML_TAG = /^<\/?(?:b|i|code|br|ul|ol|li|p|span|strong|em|sup|sub|div|h[1-6]|table|thead|tbody|tr|th|td|details|summary|hr)\b/i;
 
 const subjectReports = [];
 let totalStaticAll = 0;
@@ -169,7 +169,10 @@ for (const subj of Registry.getSubjects()) {
   let subjKatex = 0;
   let subjGenRuns = 0;
 
-  // Helper: check LaTeX expressions in string
+  // Helper: check LaTeX expressions in string (decode HTML entities like &lt;/&gt;/&amp; inside math just like DOM textContent does)
+  function decodeMathEntities(expr) {
+    return expr.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  }
   function checkLatex(str, label) {
     if (!useKatex || !str) return;
     const s = String(str);
@@ -177,7 +180,7 @@ for (const subj of Registry.getSubjects()) {
     const dispRe = /\$\$([\s\S]*?)\$\$/g;
     let stripped = s.replace(dispRe, (_, expr) => {
       try {
-        katex.renderToString(expr, { displayMode: true, throwOnError: true, strict: false });
+        katex.renderToString(decodeMathEntities(expr), { displayMode: true, throwOnError: true, strict: false });
         subjKatex++;
       } catch (e) {
         fail(`${subj.code} ${label}: KaTeX display error '${expr.slice(0, 40)}': ${e.message}`);
@@ -188,7 +191,7 @@ for (const subj of Registry.getSubjects()) {
     let m;
     while ((m = inlRe.exec(stripped)) !== null) {
       try {
-        katex.renderToString(m[1], { displayMode: false, throwOnError: true, strict: false });
+        katex.renderToString(decodeMathEntities(m[1]), { displayMode: false, throwOnError: true, strict: false });
         subjKatex++;
       } catch (e) {
         fail(`${subj.code} ${label}: KaTeX inline error '${m[1].slice(0, 40)}': ${e.message}`);
@@ -355,10 +358,23 @@ for (const subj of Registry.getSubjects()) {
     });
   }
 
-  // Theory notes visuals
+  // Theory notes full audit (text hygiene, KaTeX, visuals & section counts)
+  let subjTheorySections = 0;
   for (const tn of subj.data.theoryNotes) {
-    for (const sec of tn.sections || []) {
-      checkVisual(sec.visual || sec.svg, `theory_ch${tn.chapter}`);
+    checkText(tn.summary, `theory_ch${tn.chapter}.summary`);
+    checkLatex(tn.summary, `theory_ch${tn.chapter}.summary`);
+    for (let si = 0; si < (tn.sections || []).length; si++) {
+      const sec = tn.sections[si];
+      subjTheorySections++;
+      checkText(sec.heading, `theory_ch${tn.chapter}.sec[${si}].heading`);
+      checkLatex(sec.heading, `theory_ch${tn.chapter}.sec[${si}].heading`);
+      checkText(sec.bodyHtml, `theory_ch${tn.chapter}.sec[${si}].bodyHtml`);
+      checkLatex(sec.bodyHtml, `theory_ch${tn.chapter}.sec[${si}].bodyHtml`);
+      checkVisual(sec.visual || sec.svg, `theory_ch${tn.chapter}.sec[${si}].visual`);
+    }
+    for (let ti = 0; ti < (tn.examTraps || []).length; ti++) {
+      checkText(tn.examTraps[ti], `theory_ch${tn.chapter}.traps[${ti}]`);
+      checkLatex(tn.examTraps[ti], `theory_ch${tn.chapter}.traps[${ti}]`);
     }
   }
 
@@ -375,6 +391,7 @@ for (const subj of Registry.getSubjects()) {
     genRuns: subjGenRuns,
     flashcards: subj.data.flashcards.length,
     theoryNotes: subj.data.theoryNotes.length,
+    theorySections: subjTheorySections,
     katexExprs: subjKatex,
     visuals: subjVisuals,
     chStats,
@@ -417,7 +434,7 @@ const contentHash = computeContentHash();
 // Print concise stdout summary
 console.log(`\n=== STUDY HUB AUDIT SUMMARY (hash=${contentHash}) ===`);
 for (const r of subjectReports) {
-  console.log(`  ${r.code}: ${r.totalStatic} static Qs (Ch=${r.chQ}, Old=${r.oldQ}, Theory=${r.theoryQ}) | ${r.genCount} gens (${r.genRuns} runs) | ${r.flashcards} FC | ${r.visuals} visuals | ${r.katexExprs} KaTeX exprs`);
+  console.log(`  ${r.code}: ${r.totalStatic} static Qs (Ch=${r.chQ}, Old=${r.oldQ}, Theory=${r.theoryQ}) | ${r.genCount} gens (${r.genRuns} runs) | ${r.theoryNotes} theory ch (${r.theorySections} secs) | ${r.flashcards} FC | ${r.visuals} visuals | ${r.katexExprs} KaTeX exprs`);
 }
 for (const b of bundleResults) {
   console.log(`  Bundle ${b.name}: ${b.kb} KB | extLinks=${b.extLinks} | extScripts=${b.extScripts} | katex=${b.hasKatex}`);
@@ -453,7 +470,7 @@ if (MODE === "write") {
 > **Content SHA-256:** \`${contentHash}\`
 > **Generated At:** \`${now}\`
 > **Automated Audit Status:** **PASS (0 errors)**
-> **Static Questions Verified:** **${totalStaticAll}** · **Dynamic Generators:** **${totalGensAll}** (${totalGenRunsAll} test runs) · **KaTeX Expressions:** **${totalKatexExprs}** · **Visuals/SVGs:** **${totalVisualsAll}**
+> **Static Questions Verified:** **${totalStaticAll}** · **Dynamic Generators:** **${totalGensAll}** (${totalGenRunsAll} test runs) · **Theory Sections:** **${subjectReports.reduce((a, r) => a + r.theorySections, 0)}** · **KaTeX Expressions:** **${totalKatexExprs}** · **Visuals/SVGs:** **${totalVisualsAll}**
 
 Tệp này là **bằng chứng bắt buộc (proof)** trước mỗi lần \`git push\`. Git hook \`.git/hooks/pre-push\` tự động chạy:
 
@@ -475,8 +492,10 @@ Nếu dữ liệu câu hỏi, \`grader.js\`, \`svg-renderer.js\` hoặc \`manife
 | IT4785 Chapters 1–4 | 136 | 3 (\`ch03_013\`, \`ch04_009\`, \`ch04_058\`) | 11 (leaked PDF headers, truncated code, Kotlin keywords) | 17 | PASS |
 | IT4785 Chapters 5–7 | 110 | 2 (\`ch05_028\`, \`ch06_059\`) | 3 (\`ch06_014\`, \`ch06_035\`, \`ch06_047\`) | 25 | PASS |
 | IT4785 Chapters 8–10, Old Exams, Theory Quiz & 8 Gens | 154 | 0 | 3 (\`ch08_019\`, \`ch10_020\` → Ch.4, \`it4785_gen_07\`) | 15 | PASS |
+| IT4593 Full Theory \`th01\`–\`th06\` (from 269p LectureNotes) | 6 ch | — | 3 math/SVG fixes (\`th02\` table, \`th03\` 3/6 dB & 4-PSK Voronoi) | 4 notes | PASS |
+| IT4593 Full Theory \`th07\`–\`th11\` (from 269p LectureNotes) | 5 ch | — | 5 math/example fixes (\`th08\`, \`th09\` 4-PAM, \`th10\` DC/3–6 dB/\`x/4\`, \`th11\` \`3/2\` & \`1.545e-3\`) | 4 notes | PASS |
 | **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\` | — | PASS |
-| **Total** | **851** | **5 fixed → 0 remaining** | **28 fixed → 0 remaining** | **79 fixed → 0 remaining** | **ALL PASS** |
+| **Total** | **851 Qs/gens + 11 full theory ch** | **5 fixed → 0 remaining** | **36 fixed → 0 remaining** | **87 fixed → 0 remaining** | **ALL PASS** |
 
 ---
 
