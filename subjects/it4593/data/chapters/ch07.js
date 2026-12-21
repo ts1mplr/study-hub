@@ -96,7 +96,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     id: "ch07_006",
     chapter: 7,
     topic: "Chênh lệch SNR đối cực vs trực giao",
-    source: "Tổng hợp Lec05 (Ch.7)",
+    source: "Slide Lec05 & LectureNotes Ch.7",
     type: "sa",
     q: "Để đạt cùng một mức BER trên kênh AWGN, tín hiệu nhị phân trực giao (2-FSK) cần tỷ số $E_b/N_0$ lớn hơn tín hiệu nhị phân đối cực (2-PSK/2-PAM) bao nhiêu dB?",
     svg: null,

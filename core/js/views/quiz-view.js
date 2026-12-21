@@ -5,6 +5,16 @@ window.STUDY_HUB.Views.Quiz = (function () {
   const LETTERS = "ABCDEFGH";
   let submitArmed = false;
 
+  const EXAM_SRC_RE = /Đề\s+(?:CK|GK|Ôn|mẫu)|Quiz\s+20\d{2}|Chữa\s+đề|Thi\s+thử|Ngân\s+hàng|Google\s+Android\s+Quiz/i;
+  function formatSourceHtml(src) {
+    const parts = String(src || "").split(/\s*·\s*/).filter(Boolean);
+    if (!parts.length) return "";
+    return parts.map(part => {
+      const cls = EXAM_SRC_RE.test(part) ? "src-chip is-exam" : "src-chip";
+      return `<span class="${cls}">${Media.esc(part)}</span>`;
+    }).join("");
+  }
+
   function poolForTab(state) {
     const s = state.subject;
     if (!s) return [];
@@ -212,7 +222,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
     }
     h += `</div></div>`;
 
-    if (q.source) h += `<div class="q-source-line">Nguồn: ${q.source}</div>`;
+    if (q.source) h += `<div class="q-source-line"><span class="src-lbl">Nguồn:</span>${formatSourceHtml(q.source)}</div>`;
     if (!examLive && state.hintOpen && q.hint) {
       h += `<div class="hint-box"><b>Gợi ý:</b> ${q.hint}</div>`;
     }

@@ -340,6 +340,14 @@ for (const subj of Registry.getSubjects()) {
     checkText(q.exp, `${q.id}.exp`);
     (q.opts || []).forEach((o, i) => checkText(o, `${q.id}.opts[${i}]`));
 
+    // Enforce non-empty, non-circular source provenance on every static question
+    const qSrc = String(q.source || "").trim();
+    if (!qSrc) {
+      fail(`${subj.code} ${q.id}: missing source provenance`);
+    } else if (/^(?:Theory Quiz|Đề thi cũ|Tổng hợp)$/i.test(qSrc) || /^Theory Quiz\s*·\s*Ch\.\d+$/i.test(qSrc)) {
+      fail(`${subj.code} ${q.id}: circular/vague source provenance '${qSrc}'`);
+    }
+
     checkLatex(q.q, `${q.id}.q`);
     checkQuestionMathReadability(q.q, `${q.id}.q`);
     checkLatex(q.hint, `${q.id}.hint`);
@@ -354,6 +362,7 @@ for (const subj of Registry.getSubjects()) {
     for (let i = 0; i < 30; i++) {
       const q = g.generate();
       if (!q || !q.q || q.type !== "gen") { fail(`${subj.code} ${g.id}: invalid generated item`); continue; }
+      if (!String(q.source || g.source || "").trim()) fail(`${subj.code} ${g.id} run ${i}: missing source provenance`);
       const et = Grader.effectiveType(q);
       const val = et === "sa" ? String(q.ans) : q.ans;
       if (!Grader.grade(q, val)) fail(`${subj.code} ${g.id} run ${i}: ans failed grade()`);

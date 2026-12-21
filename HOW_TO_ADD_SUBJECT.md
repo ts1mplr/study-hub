@@ -48,7 +48,15 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
 - **Tiện ích tự động có sẵn từ lõi**: Mục lục nhanh `.theory-toc` dính dưới header, đóng/mở bằng mũi tên `▾` + nút `↑ Đầu` + tự thu gọn khi bấm nhảy mục; sidebar mobile thu gọn `< / >`; tìm kiếm & highlight từ khóa an toàn (bỏ qua `.katex`/`.theory-toc`); tiến độ đọc tách riêng `theoryRead` & `lectureRead`.
 - **Callout HTML chuẩn**: `.th-def` (định nghĩa), `.th-thm` (định lý/tính chất), `.th-note` (ghi chú/đính chính), `details.th-ex` (ví dụ/bài tập gập mở), `.code-block` (khối code).
 
-### 2.4. Đa loại nội dung & Quy tắc kỹ thuật JS
+### 2.4. Chuẩn ghi chú nguồn & năm đề thi (Question Provenance Standard)
+- **Bắt buộc** có trường `source` rõ ràng trên MỌI câu hỏi (`chapters/`, `old-exams.js`, `theory-quiz.js`, `generators.js`) — bị kiểm tra tự động bởi `scripts/audit_and_proof.mjs`.
+- **Cú pháp chuẩn (phân tách bằng ` · `)**: `<Nguồn gốc chính> [· Đề GK/CK/Quiz <Năm.Kỳ>]`
+  - Ví dụ: `LectureNotes Câu 1.1 · Quiz 2025.1`, `Đề CK 2024.1 · #3285`, `Đề GK 2023.1 · #ba6075`.
+  - Giao diện (`quiz-view.js` + `.src-chip.is-exam`) tự động tách từng phần và **tô nổi màu hổ phách** cho các chip có nguồn đề thi/năm thi (`Đề GK`, `Đề CK`, `Quiz 20XX`, `Chữa đề`, `Ngân hàng`, `Thi thử`).
+- Với tài liệu tổng hợp nhiều kỳ không ghi năm từng câu trong PDF gốc, ghi rõ tên tài liệu tổng hợp (VD: `Chữa đề CK các kỳ · #c0c15d`, `Tài liệu Ôn tập trắc nghiệm · Câu 3`); với câu đổi số ghi `(biến thể đổi số)`. **Tuyệt đối không bịa năm thi.**
+- Với `theory-quiz.js`, ghi rõ chương Lecture Notes / Slide nguồn (VD: `IT4785 Lecture Notes Ch.1 & Slide Lec01`), **không** ghi vòng lặp kiểu `"Theory Quiz · Ch.X"`.
+
+### 2.5. Đa loại nội dung & Quy tắc kỹ thuật JS
 - Hỗ trợ 4 dạng câu hỏi: `mc` (chọn 1), `ms` (chọn nhiều), `sa` (số có sai số tương đối hoặc chữ với `saMode: "text"`), `gen` (bài tập đổi số động).
 - Hỗ trợ trường `visual`: `{ kind: "code" }`, `{ kind: "table" }`, `{ kind: "image" }`, `{ kind: "html" }`, hoặc SVG tùy biến trong `renderer.js` (câu hỏi ML bắt buộc đặt `showNearest: false` để không lộ đáp án).
 - **Tuyệt đối không dùng toán tử ` ?? `** trong các script lõi/môn (đảm bảo tương thích WebView cũ; `audit_and_proof.mjs` chặn tự động).
@@ -77,9 +85,10 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
      - `data/theory-quiz.js`
      - `data/register.js` (nối đủ cả `lectureNotes`)
    - Khai báo môn mới trong `subjects/manifest.json` (`"enabled": true`).
-3. **Bước 3 — Kiểm chứng nguyên văn & tính toán bằng Python:**
+3. **Bước 3 — Kiểm chứng nguyên văn, đối chiếu chéo năm đề thi & tính toán bằng Python:**
    - Đối chiếu từng câu chữ PDF vs `lnXX.js` (mục tiêu ≥ 99%–100% nguyên văn, không lược đoạn).
    - Kiểm đếm `N/N` câu `Câu X.Y` tồn tại 1-1 với đủ 4 phương án A/B/C/D.
+   - **Đối chiếu chéo ở mức block câu hỏi** giữa `chapters/` và toàn bộ đề thi có text chọn được để gắn đầy đủ nhãn năm/kỳ thi (`· Quiz 2025.1`, `· Đề GK 2024.2`, `· Đề CK ...`) vào trường `source`.
    - Kiểm chứng toàn bộ đáp án tính toán bằng script Python.
 4. **Bước 4 — Rà soát kỹ thuật & đáp án bằng Gemini Neon (High):**
    - Kiểm tra chéo câu hỏi, đáp án (`ans`), lời giải (`exp`), mã nguồn, giáo trình (`lnXX.js`) và hình SVG trước khi xuất proof.

@@ -293,7 +293,7 @@ window.IT4593.CHAPTER_QUESTIONS[5] = [
     id: "ch05_016",
     chapter: 5,
     topic: "Ngưỡng quyết định MAP 1D",
-    source: "Tổng hợp Lec04.2 (Ch.5)",
+    source: "Slide Lec04.2 & LectureNotes Ch.5",
     type: "mc",
     q: "Với 2 ký hiệu $s_1 = -A$ và $s_2 = +A$ truyền qua kênh AWGN (phương sai nhiễu $\\sigma^2 = N_0/2$) với xác suất tiên nghiệm $P(s_1) = 0.75$ và $P(s_2) = 0.25$, ngưỡng quyết định tối ưu $\\gamma_{\\mathrm{MAP}}$ là:",
     svg: null,
