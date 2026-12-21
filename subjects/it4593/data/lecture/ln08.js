@@ -58,6 +58,7 @@ e &: \\mathcal{H}^2 \\leftrightarrow \\mathcal{M} \\\\
     <div class="th-note"><b>Hình 8.2:</b> Gray labelling 4-PSK.</div>
     <p>Chúng ta có tín hiệu $\\mathbf{s}_0$ và $\\mathbf{s}_2$ là hàng xóm của tín hiệu $\\mathbf{s}_1$ với khoảng cách tối thiểu $d_{\\min}$ được tính như sau</p>
 $$d_{\\min} = \\|\\mathbf{s}_1 - \\mathbf{s}_0\\| = \\|\\mathbf{s}_2 - \\mathbf{s}_1\\| = 2a. \\qquad (8.14)$$
+    <div class="th-note"><b>Lưu ý biên tập:</b> Trong bản gốc giáo trình, hạng tử thứ hai của (8.14) bị in nhầm là $\\|\\mathbf{s}_2 - \\mathbf{s}_0\\|$; đúng khoảng cách giữa $\\mathbf{s}_1$ và láng giềng $\\mathbf{s}_2$ là $\\|\\mathbf{s}_2 - \\mathbf{s}_1\\| = 2a$.</div>
     <p>Bởi vì 2 tín hiệu cho khoảng cách $d_{\\min}$ nên chúng ta có $A_{\\min} = 2$. Tín hiệu $\\mathbf{s}_2$ và $\\mathbf{s}_0$ có khoảng cách Hamming $d_H(\\mathbf{v}_2, \\mathbf{v}_1) = d_H(\\mathbf{v}_0, \\mathbf{v}_1) = 1$, do đó $w_{\\min}$ được tính</p>
 $$w_{\\min} = d_H(\\mathbf{v}_2, \\mathbf{v}_1) + d_H(\\mathbf{v}_0, \\mathbf{v}_1) = 2. \\qquad (8.15)$$
     <p>Sử dụng các kết quả $d_{\\min}$, $A_{\\min}$, và $w_{\\min}$, chúng ta có xác suất lỗi ký hiệu (SER) và xác suất lỗi bit được tính như sau</p>

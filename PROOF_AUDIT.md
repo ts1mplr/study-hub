@@ -1,9 +1,9 @@
 # Study Hub — Proof of Audit & Answer Verification
 
-> **Content SHA-256:** `e161d0dcfb74fc3f`
-> **Generated At:** `2026-12-21T12:19:29.166Z`
+> **Content SHA-256:** `7a01807d31e65188`
+> **Generated At:** `2026-12-21T12:32:29.633Z`
 > **Automated Audit Status:** **PASS (0 errors)**
-> **Static Questions Verified:** **831** · **Dynamic Generators:** **20** (600 test runs) · **Theory Sections:** **120** · **Full Lecture Sections:** **172** · **KaTeX Expressions:** **12811** · **Visuals/SVGs:** **358**
+> **Static Questions Verified:** **839** · **Dynamic Generators:** **20** (600 test runs) · **Theory Sections:** **120** · **Full Lecture Sections:** **172** · **KaTeX Expressions:** **13115** · **Visuals/SVGs:** **358**
 
 Tệp này là **bằng chứng bắt buộc (proof)** trước mỗi lần `git push`. Git hook `.git/hooks/pre-push` tự động chạy:
 
@@ -40,12 +40,12 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 
 | Chương | Câu ôn | MC | MS | SA | Theory Quiz | Flashcard | Công thức | Lý thuyết |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Ch.1 | 22 | 14 | 3 | 5 | 6 | 4 | 5 | 1 |
-| Ch.2 | 21 | 11 | 7 | 3 | 6 | 3 | 6 | 1 |
-| Ch.3 | 18 | 8 | 5 | 5 | 6 | 3 | 5 | 1 |
-| Ch.4 | 16 | 8 | 5 | 3 | 6 | 2 | 6 | 1 |
-| Ch.5 | 16 | 8 | 6 | 2 | 6 | 2 | 6 | 1 |
-| Ch.6 | 17 | 8 | 7 | 2 | 6 | 2 | 5 | 1 |
+| Ch.1 | 23 | 17 | 3 | 3 | 6 | 4 | 5 | 1 |
+| Ch.2 | 22 | 14 | 8 | 0 | 6 | 3 | 6 | 1 |
+| Ch.3 | 20 | 10 | 7 | 3 | 6 | 3 | 5 | 1 |
+| Ch.4 | 19 | 11 | 6 | 2 | 6 | 2 | 6 | 1 |
+| Ch.5 | 16 | 7 | 7 | 2 | 6 | 2 | 6 | 1 |
+| Ch.6 | 18 | 9 | 7 | 2 | 6 | 2 | 5 | 1 |
 | Ch.7 | 26 | 15 | 5 | 6 | 6 | 2 | 6 | 1 |
 | Ch.8 | 27 | 19 | 5 | 3 | 6 | 2 | 5 | 1 |
 | Ch.9 | 30 | 21 | 5 | 4 | 6 | 2 | 5 | 1 |
@@ -72,9 +72,9 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 - [x] `node --check` syntax check across all 84 core, shared & enabled subject scripts
 - [x] Zero `??` nullish coalescing operators (safe for older mobile WebViews)
 - [x] Unique question / generator / flashcard IDs across every subject
-- [x] `Grader.grade()` tested on all **831** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
+- [x] `Grader.grade()` tested on all **839** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
 - [x] All **20** dynamic generators executed **30×** each (**600/600** valid)
-- [x] All **12811** KaTeX expressions parsed strictly with zero errors
+- [x] All **13115** KaTeX expressions parsed strictly with zero errors
 - [x] All **358** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
 - [x] Zero duplicate `mc` options, zero `exp` vs `opts[ans]` mismatches
 - [x] Zero leaked PDF headers/URLs, zero combining-dot OCR artifacts (`U+0323`), zero raw Markdown backticks/bold in HTML fields
@@ -83,9 +83,9 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 
 | Bundle | Size | External Links | External Scripts | KaTeX Included |
 |---|---:|---:|---:|---|
-| `dist/Study_Hub_All.html` | 2696.6 KB | 0 | 0 | true |
-| `dist/Study_Hub_IT4593.html` | 2040.5 KB | 0 | 0 | true |
-| `dist/Study_Hub_IT4785.html` | 875.9 KB | 0 | 0 | false |
+| `dist/Study_Hub_All.html` | 2735.3 KB | 0 | 0 | true |
+| `dist/Study_Hub_IT4593.html` | 2079.2 KB | 0 | 0 | true |
+| `dist/Study_Hub_IT4785.html` | 876.1 KB | 0 | 0 | false |
 
 ---
 

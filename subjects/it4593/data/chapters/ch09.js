@@ -62,7 +62,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Kiểm tra Nyquist cho xung chữ nhật",
     source: "LectureNotes Bài tập 9.4",
     type: "mc",
-    q: "Cho xung phát chữ nhật $p(t) = \\frac{1}{\\sqrt{T}}$ trên $[0, T)$ và bộ lọc phối hợp $q(t) = p(T-t)$. Đáp ứng tổng $x(t) = (p*q)(t)$ có gây ISI tại các điểm lấy mẫu $t = iT$ không?",
+    q: "Một hệ thống truyền sử dụng bộ lọc phối hợp tại phía thu. Giả sử tín hiệu truyền $s(t)$ được biểu diễn như sau: $$s(t) = \\sum_{n=-\\infty}^{+\\infty} a[n]\\,p(t - nT),$$ với $p(t)$ là xung hình chữ nhật chuẩn hóa trong khoảng $[0, T]$: $$p(t) = \\begin{cases} \\frac{1}{\\sqrt{T}}, & 0 \\le t < T, \\\\ 0, & \\text{ngược lại.} \\end{cases}$$ Bộ lọc phối hợp có đáp ứng xung $q(t) = p(T - t)$. Đáp ứng tổng $x(t) = p(t) * q(t)$ có gây ra nhiễu liên ký hiệu (ISI) tại các điểm lấy mẫu $t = iT$ ($i \\in \\mathbb{Z}$) không?",
     svg: null,
     opts: [
       "Có gây ISI rất nặng.",
@@ -80,7 +80,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Kiểm tra Nyquist cho xung độ rộng 2T",
     source: "LectureNotes Bài tập 9.1",
     type: "mc",
-    q: "Cho xung phát chữ nhật rộng $2T$: $p(t) = \\frac{1}{\\sqrt{2T}}P_{2T}(t)$ và bộ lọc phối hợp $q(t) = p(2T-t)$. Hệ thống có thỏa mãn tiêu chuẩn Nyquist (không ISI) ở chu kỳ ký hiệu $T$ không?",
+    q: "Cho hệ thống điều chế tín hiệu một chiều được xây dựng từ cơ sở trực chuẩn $$\\mathcal{B} = \\left\\{b_1(t) = \\frac{1}{\\sqrt{2T}} P_{2T}(t)\\right\\}$$ (với xung phát $p(t) = b_1(t)$). Phía thu sử dụng bộ lọc phối hợp $q(t) = p(2T - t)$ để khôi phục tín hiệu. Hệ thống có thỏa mãn tiêu chuẩn Nyquist trong miền thời gian (không gây ISI) ở chu kỳ ký hiệu $T$ hay không?",
     svg: null,
     opts: [
       "Có, hoàn toàn không có ISI.",
@@ -98,7 +98,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Xung sinc & Băng thông Nyquist tối thiểu",
     source: "LectureNotes Bài tập 9.5",
     type: "ms",
-    q: "Xét xung $x(t) = \\dfrac{\\sin(\\pi t/T)}{\\pi t/T}$. Chọn tất cả các khẳng định <b>ĐÚNG</b>:",
+    q: "Giả sử tín hiệu (đáp ứng xung tổng thể) $x(t)$ có dạng: $$x(t) = \\dfrac{\\sin(\\pi t/T)}{\\pi t/T}.$$ Xét giá trị $x(iT)$ với $i \\in \\mathbb{Z}$, điều kiện Nyquist loại bỏ ISI và băng thông chiếm dụng của tín hiệu $x(t)$. Chọn tất cả các khẳng định <b>ĐÚNG</b>:",
     svg: {
       kind: "psd",
       mode: "ideal",
@@ -133,7 +133,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Bộ lọc Raised Cosine (RC)",
     source: "LectureNotes Mục 9.5 & Bài tập 9.6",
     type: "mc",
-    q: "Với tốc độ ký hiệu $R_s = 1/T = 1\\,\\text{MBaud}$, nếu sử dụng bộ lọc Raised Cosine (RC) có hệ số roll-off $\\alpha = 0.5$, băng thông băng gốc chiếm dụng $B$ là:",
+    q: "Giả sử hệ thống truyền sử dụng bộ lọc tổng thể có đáp ứng xung $x(t)$ là bộ lọc cos nâng (Raised Cosine — RC) với hệ số cuốn $\\alpha = 0.5$ và tốc độ ký hiệu $R = 1/T = 1\\,\\text{MHz}$. Băng thông băng gốc chiếm dụng $B$ của hệ thống là:",
     svg: {
       kind: "psd",
       mode: "rc",
@@ -166,7 +166,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Hệ số α tối đa (trường hợp bão hòa)",
     source: "LectureNotes Bài tập 9.7",
     type: "sa",
-    q: "Trong Bài tập 9.7 Lecture Notes: hệ thống băng gốc RC có $R_s = 1\\,\\text{MBaud}$ và yêu cầu băng thông không vượt quá $2.5\\,\\text{MHz}$. Vì hệ số roll-off thỏa $0 \\le \\alpha \\le 1$, giá trị $\\alpha$ tối đa hợp lệ là bao nhiêu?",
+    q: "Một hệ thống truyền băng gốc được yêu cầu không gây nhiễu liên ký hiệu và sử dụng băng thông không vượt quá $2.5\\,\\text{MHz}$. Nếu tốc độ ký hiệu $R = 1/T = 1\\,\\text{MHz}$, xác định giá trị hệ số cuốn $\\alpha$ tối đa ($0 \\le \\alpha \\le 1$) mà bộ lọc Raised Cosine có thể sử dụng?",
     svg: null,
     ans: 1,
     tol: 0.01,
@@ -260,7 +260,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Nhận dạng xung Raised Cosine",
     source: "LectureNotes Bài tập 9.8 & 9.9",
     type: "mc",
-    q: "Biểu thức đáp ứng xung miền thời gian $$x(t) = \\dfrac{\\sin(\\pi t/T)}{\\pi t/T}\\cdot\\dfrac{\\cos(\\pi t/T)}{1 - (2t/T)^2}$$ tương ứng với bộ lọc Raised Cosine có hệ số roll-off $\\alpha$ bằng:",
+    q: "Giả sử tín hiệu đáp ứng xung tổng thể $x(t)$ có dạng $$x(t) = \\dfrac{\\sin(\\pi t/T)}{\\pi t/T}\\cdot\\dfrac{\\cos(\\pi t/T)}{1 - (2t/T)^2},$$ tương ứng với bộ lọc Raised Cosine có hệ số roll-off $\\alpha$ bằng:",
     svg: null,
     opts: ["$\\alpha = 0$", "$\\alpha = 0.25$", "$\\alpha = 0.5$", "$\\alpha = 1$"],
     ans: 3,
@@ -291,7 +291,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Nguyên nhân gây ISI",
     source: "Quiz 2025.1 · Ch.9",
     type: "mc",
-    q: "Đâu có thể là nguyên nhân dẫn tới hiện tượng nhiễu liên ký hiệu (ISI)?",
+    q: "Trong các phát biểu dưới đây, đâu có thể là nguyên nhân khiến xảy ra hiện tượng nhiễu liên ký hiệu (ISI)?",
     svg: null,
     opts: [
       "Do lọc tín hiệu phù hợp kênh truyền.",
@@ -327,13 +327,13 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Tiêu chuẩn Nyquist miền thời gian",
     source: "Quiz 2025.1 · Ch.9",
     type: "mc",
-    q: "Tiêu chuẩn Nyquist triệt tiêu ISI trong <b>miền thời gian</b> phát biểu rằng:",
+    q: "Tiêu chuẩn Nyquist triệt tiêu ISI trong <b>miền thời gian</b> là gì?",
     svg: null,
     opts: [
-      "Phổ tín hiệu phải giới hạn hoàn toàn trong băng tần hữu hạn để tránh chồng phổ.",
-      "Đáp ứng xung tổng hợp $x(t)$ tại các thời điểm lấy mẫu $t = kT$ phải bằng $0$ với mọi $k \\neq 0$ và khác $0$ tại $k = 0$.",
+      "Phổ của tín hiệu phải bị giới hạn hoàn toàn trong băng tần hữu hạn để tránh hiện tượng chồng phổ.",
+      "Tín hiệu sau khi qua bộ lọc phải có đáp ứng xung $x(t)$ sao cho tại các thời điểm lấy mẫu $t = kT$, giá trị bằng $0$ với mọi ký hiệu khác ($k \\neq 0$) ngoại trừ tại thời điểm trung tâm ($k = 0$).",
       "Chu kỳ lấy mẫu phải lớn hơn hai lần tần số cao nhất của tín hiệu.",
-      "Đáp ứng biên độ bộ lọc phải bằng phẳng hoàn toàn trong dải thông."
+      "Đáp ứng biên độ của bộ lọc phải bằng phẳng hoàn toàn trong dải thông."
     ],
     ans: 1,
     hint: "Xét điều kiện $x(kT) = \\delta[k]$ (hoặc $x(0) \\neq 0, x(kT) = 0\\; \\forall k \\neq 0$).",
@@ -363,13 +363,13 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Tính không thực hiện được của LPF lý tưởng",
     source: "Quiz 2025.1 · Ch.9",
     type: "ms",
-    q: "Tại sao bộ lọc thông thấp lý tưởng không thể được thực hiện trực tiếp trong thực tế?",
+    q: "Tại sao bộ lọc thông thấp lý tưởng không thể được thực hiện trên thực tế?",
     svg: null,
     opts: [
-      "Có đáp ứng xung kéo dài vô hạn theo thời gian (cả phía âm $t < 0$, không nhân quả) nên không thể thực hiện vật lý.",
-      "Là hệ thống nhân quả nên có thể thực hiện được trong thực tế.",
-      "Có băng thông quá hẹp so với tín hiệu thực tế.",
-      "Đòi hỏi sườn cắt tần số thẳng đứng (độ dốc vô hạn), không thể tạo ra bằng linh kiện thực."
+      "Bộ lọc thông thấp lý tưởng có đáp ứng xung kéo dài vô hạn theo thời gian (cả phía âm $t < 0$, không nhân quả) nên không thể thực hiện được về mặt vật lý.",
+      "Bộ lọc thông thấp lý tưởng là hệ thống nhân quả nên có thể thực hiện được trong thực tế.",
+      "Bộ lọc thông thấp lý tưởng có băng thông quá hẹp so với tín hiệu thực tế.",
+      "Bộ lọc thông thấp lý tưởng yêu cầu khả năng cắt tần số tuyệt đối (độ dốc vô hạn), điều này không thể đạt được với linh kiện thực."
     ],
     ans: [0, 3],
     hint: "Hàm $\\operatorname{sinc}$ không tắt khi $t \\to \\pm\\infty$ và cửa sổ chữ nhật nhảy bậc tại $\\pm f_0$.",
@@ -417,7 +417,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Băng thông tối thiểu không ISI",
     source: "Quiz 2025.1 · Ch.9",
     type: "mc",
-    q: "Cho bộ lọc phối hợp $h(t) = p(T - t)$ và đáp ứng tổng $x(t) = p(t) * h(t)$. Nếu sử dụng xung Nyquist tối thiểu (thông thấp lý tưởng), trường hợp nào đảm bảo không có ISI?",
+    q: "Cho không gian tín hiệu $\\mathcal{M}$ được sinh bởi cơ sở trực chuẩn $\\mathcal{B} = \\{b(t)\\}$. Giả sử ta sử dụng bộ lọc phối hợp với đáp ứng xung $h(t) = p(T - t)$ và xét $x(t) = p(t) * h(t)$. Nếu sử dụng xung Nyquist tối thiểu (bộ lọc thông thấp lý tưởng), trong trường hợp nào dưới đây thì hệ thống truyền thông không có nhiễu liên ký hiệu (ISI)?",
     svg: null,
     opts: [
       "Tần số lớn nhất trong phổ $X(f)$ bằng $\\frac{1}{4T}$.",
@@ -435,13 +435,13 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Tiêu chuẩn Nyquist miền tần số",
     source: "Quiz 2025.1 · Ch.9",
     type: "mc",
-    q: "Để hệ thống truyền dẫn không xảy ra ISI (Zero ISI), đáp ứng tần số tổng hợp $X(f)$ phải thỏa mãn điều kiện nào theo tiêu chuẩn Nyquist trong miền tần số?",
+    q: "Để hệ thống truyền dẫn không xảy ra hiện tượng nhiễu liên ký hiệu (Zero ISI), đáp ứng tần số tổng hợp $X(f)$ của hệ thống phải thỏa mãn điều kiện nào sau đây theo tiêu chuẩn Nyquist (trong miền tần số)?",
     svg: null,
     opts: [
-      "Tổng các bản dịch phổ $\\sum_{k=-\\infty}^{\\infty} X\\!\\left(f - \\frac{k}{T}\\right)$ là một hằng số (bằng $T$).",
-      "Phổ $X(f)$ bắt buộc phải là hình chữ nhật lý tưởng độ rộng $\\frac{1}{T}$.",
-      "Phổ $X(f)$ bằng 0 với mọi $f > \\frac{1}{2T}$.",
-      "Tổng các mẫu tín hiệu trong miền thời gian bằng 1."
+      "Tổng các phiên bản dịch chuyển của phổ $X(f)$ theo các khoảng $\\frac{1}{T}$, tức $\\sum_{k=-\\infty}^{\\infty} X\\!\\left(f - \\frac{k}{T}\\right)$, phải là một hằng số (cụ thể là $T$).",
+      "Phổ $X(f)$ phải có dạng hình chữ nhật lý tưởng với độ rộng là $\\frac{1}{T}$.",
+      "Phổ $X(f)$ phải bằng $0$ tại tất cả các tần số $f > \\frac{1}{2T}$.",
+      "Tổng các mẫu của tín hiệu trong miền thời gian phải bằng $1$."
     ],
     ans: 0,
     hint: "Điều kiện tổng quát (folded spectrum) cho phép nhiều dạng bộ lọc khác nhau như Raised Cosine.",
@@ -453,7 +453,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Tính băng thông Raised Cosine",
     source: "Quiz 2025.1 · Ch.9",
     type: "mc",
-    q: "Một hệ thống dùng bộ lọc Raised Cosine định hình xung với tốc độ ký hiệu $R = \\frac{1}{T} = 2\\,\\text{MHz}$ và hệ số cuốn $\\alpha = 0.25$. Băng thông dải cơ sở tuyệt đối cần thiết là:",
+    q: "Một hệ thống truyền thông sử dụng bộ lọc Raised Cosine để định hình xung nhằm giảm thiểu ISI. Biết tốc độ truyền ký hiệu là $R = \\frac{1}{T} = 2\\,\\text{MHz}$ và hệ số cuốn (roll-off factor) $\\alpha = 0.25$. Băng thông dải cơ sở (baseband bandwidth) tuyệt đối cần thiết cho bộ lọc này là bao nhiêu?",
     svg: null,
     opts: ["$1\\,\\text{MHz}$", "$1.25\\,\\text{MHz}$", "$2\\,\\text{MHz}$", "$2.25\\,\\text{MHz}$"],
     ans: 1,
@@ -466,13 +466,13 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     topic: "Lý do chia đều RRC ở Tx và Rx",
     source: "Quiz 2025.1 · Ch.9",
     type: "mc",
-    q: "Trong thực tế, tại sao người ta chia đều bộ lọc Root Raised Cosine (RRC) cho cả phía phát và phía thu thay vì đặt một bộ lọc Raised Cosine (RC) duy nhất ở một phía?",
+    q: "Trong các hệ thống thực tế, tại sao người ta thường sử dụng bộ lọc Root Raised Cosine (RRC) chia đều cho cả phía phát và phía thu, thay vì dùng một bộ lọc Raised Cosine duy nhất ở phía phát hoặc phía thu?",
     svg: null,
     opts: [
       "Để giảm độ phức tạp tính toán tại phía thu.",
-      "Để khôi phục sóng mang dễ dàng hơn.",
-      "Để đáp ứng tổng thể vừa thỏa mãn tiêu chuẩn Nyquist (không ISI), vừa đóng vai trò bộ lọc phối hợp (Matched Filter) tối đa hóa SNR tại bộ thu.",
-      "Để loại bỏ hoàn toàn nhiễu màu từ kênh truyền."
+      "Để đảm bảo phía thu có thể khôi phục được sóng mang (carrier recovery) dễ dàng hơn.",
+      "Để hệ thống vừa thỏa mãn điều kiện Nyquist (không có ISI) cho đáp ứng tổng thể, vừa đóng vai trò là bộ lọc phối hợp (Matched Filter) giúp tối đa hóa tỷ số tín hiệu trên nhiễu (SNR) tại bộ thu.",
+      "Để loại bỏ hoàn toàn nhiễu màu (colored noise) sinh ra từ kênh truyền."
     ],
     ans: 2,
     hint: "$H_{\\text{tx}}(f) \\cdot H_{\\text{rx}}(f) = \\sqrt{H_{\\text{RC}}(f)} \\cdot \\sqrt{H_{\\text{RC}}(f)} = H_{\\text{RC}}(f)$.",
@@ -487,10 +487,10 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     q: "Những kết luận nào sau đây là <b>ĐÚNG</b>?",
     svg: null,
     opts: [
-      "Bộ lọc cos nâng <b>RC</b> (Raised Cosine) thỏa mãn tiêu chuẩn Nyquist với mọi $\\alpha \\in [0, 1]$.",
-      "Với xung vuông $s(t) = 1$ trên $[0, T)$ và bộ lọc phối hợp $h(t) = s(T - t)$, đầu ra $y(t) = s(t) * h(t)$ thỏa mãn điều kiện Nyquist trong miền thời gian.",
-      "Tín hiệu phức $x(t) = A e^{j(2\\pi f_0 t + \\theta)}$ có công suất trung bình bằng $A^2$.",
-      "Tín hiệu phức $x(t) = A e^{j(2\\pi f_0 t + \\theta)}$ có năng lượng bằng $A^2$."
+      "Bộ lọc cos nâng <b>RC</b> (Raised Cosine) thỏa mãn tiêu chuẩn Nyquist với mọi hệ số cuốn (roll-off factor) $\\alpha$ trong khoảng từ $0$ đến $1$.",
+      "Tín hiệu $y(t) = s(t) * h(t)$ (với $h(t) = s(T - t)$ là bộ lọc phối hợp (matched filter) và $s(t)$ là tín hiệu truyền đi: $s(t) = 1$ với $0 \\le t < T$, bằng $0$ ngược lại) sẽ thỏa mãn định lý Nyquist trong miền thời gian.",
+      "Tín hiệu $x(t) = A e^{j(2\\pi f_0 t + \\theta)}$ có công suất trung bình bằng $A^2$.",
+      "Tín hiệu $x(t) = A e^{j(2\\pi f_0 t + \\theta)}$ có năng lượng bằng $A^2$."
     ],
     ans: [0, 1, 2],
     hint: "Lưu ý $y(t) = s(t)*s(T-t)$ là tam giác trên $[0, 2T]$ đạt đỉnh tại $t = T$ và bằng 0 tại mọi $T + kT$ ($k \\neq 0$).",

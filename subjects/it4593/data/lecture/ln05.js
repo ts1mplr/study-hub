@@ -165,7 +165,7 @@ $$d(y) = \\arg\\max_x \\Pr(Y = y \\mid X = x). \\tag{5.31}$$
 
 <p>Ở đây ta tiến hành quyết định $x'$ sao cho xác suất xảy ra giá trị $y$ biết $x$ là cao nhất. Mặc dù công thức (5.31) có biểu thức đối lập so với công thức của MAP (5.22) về mặt thứ tự điều kiện, nhưng hai công thức này là tương đương. Thật vậy, theo định lý Bayes, ta có:</p>
 $$\\Pr(X = x \\mid Y = y) = \\frac{\\Pr(Y = y \\mid X = x) \\Pr(X = x)}{\\Pr(Y = y)}. \\tag{5.32}$$
-<p>Khi tính $d(y)$, chúng ta dễ dàng thiết lập $\\Pr(Y = y) = 1$ do biết trước $Y = y$ <i>(lưu ý kỹ thuật: chính xác là $\\Pr(Y = y) > 0$ là hằng số không phụ thuộc vào $x$ nên không ảnh hưởng tới $\\arg\\max_x$)</i>. Do đó, từ (5.22) và (5.32), chúng ta rút ra:</p>
+<p>Khi tính $d(y)$, chúng ta dễ dàng thiết lập $\\Pr(Y = y) = 1$ do biết trước $Y = y$ <i>(lưu ý kỹ thuật: chính xác là $\\Pr(Y = y) > 0$ là hằng số không phụ thuộc vào $x$ nên không ảnh hưởng tới $\\arg\\max_x$)</i>. Do đó, từ (5.22) <i>(nguyên bản ghi (5.21))</i> và (5.32), chúng ta rút ra:</p>
 $$d(y) = \\arg\\max_x \\Pr(Y = y \\mid X = x) P(X = x). \\tag{5.33}$$
 <p>Giả thiết khi kích thước mẫu đủ lớn, xác suất xuất hiện của mỗi giá trị $x$ trong tập mẫu $\\mathcal{X}$ được coi là bằng nhau, tức là:</p>
 $$\\Pr(X = x) = \\frac{1}{m}. \\tag{5.34}$$

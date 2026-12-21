@@ -116,7 +116,7 @@ $$y(t = (n + 1)T) = \\int_{-\\infty}^{+\\infty} \\rho(\\tau) b_j(\\tau - nT)\\,d
 </details>
 
 <p>Tại bộ thu, đầu ra của bộ lọc cũng phải được lấy mẫu với tần suất $R$. Lưu ý, giá trị danh nghĩa của $R$ là đã biết, nhưng giá trị thực tế thì không phải chính xác như vậy do liên quan đến yếu tố về giới hạn về việc không lý tưởng của phần cứng. Trong thực tế rất khó để tạo ra các bộ tạo dao động (oscillators) ở máy phát và máy thu cho giá trị giống hệt nhau về tốc độ ký hiệu $R$. Do vậy ta cần khôi phục lại tốc độ lấy mẫu chính xác từ tín hiệu nhận được. Bộ lọc phối hợp phải được lấy mẫu chính xác tại thời điểm $t = (n + 1)T$. Do đó, thông tin tham chiếu thời gian phải được định nghĩa dựa trên chu kỳ lấy mẫu ký hiệu $T$.</p>
-<p>Một tiêu chí kỹ thuật quan trọng chính là việc đồng bộ ký tự. Cụ thể, bắt đầu từ tín hiệu nhận được, tốc độ ký hiệu và pha của tín hiệu phải được khôi phục lại chính xác. Việc đồng bộ ký tự là điều quan trọng để tính chính xác các phép chiếu và phát hiện tín hiệu truyền. Hình 6.8 minh họa đồng bộ ký hiệu sử dụng bộ lọc phối hợp và tín hiệu xung chữ nhật trong trường hợp không có nhiễu.</p>
+<p>Một tiêu chí kỹ thuật quan trọng chính là việc đồng bộ ký hiệu. Cụ thể, bắt đầu từ tín hiệu nhận được, tốc độ ký hiệu và pha của tín hiệu phải được khôi phục lại chính xác. Việc đồng bộ ký tự là điều quan trọng để tính chính xác các phép chiếu và phát hiện tín hiệu truyền. Hình 6.8 minh họa đồng bộ ký hiệu sử dụng bộ lọc phối hợp và tín hiệu xung chữ nhật trong trường hợp không có nhiễu.</p>
 
 <div class="th-note">
 <b>[Hình 6.8]</b> Đồng bộ ký hiệu trong trường hợp không nhiễu.

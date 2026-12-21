@@ -342,7 +342,7 @@ window.STUDY_HUB.App = (function () {
       ? subject.data.lectureNotes[0].chapter
       : (subject.chapters.length ? subject.chapters[0].num : 1);
     appState.tab2Sub = "all";
-    appState.tab5Sub = "read";
+    appState.tab5Sub = (subject.data.lectureNotes && subject.data.lectureNotes.length) ? "lecture" : "read";
 
     const stored = Store.loadSubject(subject.id);
     appState.answers = stored.answers;
@@ -412,7 +412,7 @@ window.STUDY_HUB.App = (function () {
       practice_exam: `${d.oldExams.length + d.generators.length} bài`,
       flashcards: `${d.flashcards.length} thẻ`,
       mock_exam: appState.exam && !appState.exam.submitted ? "Đang thi" : `${tCfg.mock_exam.defaultCount || 40} câu`,
-      theory: `${d.theoryNotes.length} ch · ${d.theoryQuiz.length} câu`
+      theory: `${(d.lectureNotes && d.lectureNotes.length) ? d.lectureNotes.length : d.theoryNotes.length} ch · ${d.theoryQuiz.length} câu`
     };
 
     el.tabs.innerHTML = enabled.map((id, idx) =>
@@ -444,11 +444,11 @@ window.STUDY_HUB.App = (function () {
       if (branchCount >= 2) {
         el.subtabs.classList.remove("hidden");
         const pills = [];
-        if (hasNotes) pills.push(`<button type="button" class="pill${appState.tab5Sub === "read" ? " on" : ""}" data-sub="read">📖 Lý thuyết rút gọn</button>`);
         if (hasLecture) pills.push(`<button type="button" class="pill${appState.tab5Sub === "lecture" ? " on" : ""}" data-sub="lecture">📚 Giáo trình đầy đủ (${d.lectureNotes.length} chương)</button>`);
+        if (hasNotes) pills.push(`<button type="button" class="pill${appState.tab5Sub === "read" ? " on" : ""}" data-sub="read">📖 Lý thuyết rút gọn</button>`);
         if (hasQuiz) pills.push(`<button type="button" class="pill${appState.tab5Sub === "quiz" ? " on" : ""}" data-sub="quiz">📝 Trắc nghiệm lý thuyết (${d.theoryQuiz.length} câu)</button>`);
         const noteText = hasLecture
-          ? "Ôn nhanh ở <b>Rút gọn</b>, đọc nguyên bản chi tiết ở <b>Giáo trình đầy đủ</b>, rồi luyện <b>Trắc nghiệm</b>."
+          ? "Mặc định mở <b>Giáo trình đầy đủ</b> nguyên bản; chuyển sang <b>Rút gọn</b> để ôn nhanh hoặc <b>Trắc nghiệm</b> để kiểm tra."
           : "Đọc tóm tắt lý thuyết rồi chuyển ngay sang làm câu hỏi trắc nghiệm tương ứng.";
         el.subtabs.innerHTML = `${pills.join("")}<span class="subtabs-note">${noteText}</span>`;
         el.subtabs.querySelectorAll(".pill").forEach(p => {

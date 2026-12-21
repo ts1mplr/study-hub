@@ -61,8 +61,9 @@ window.IT4593.LECTURE_NOTES.push({
     <p>Chuỗi dữ liệu nhị phân $\\mathbf{u}_T = (1101001\\dots)$.</p>
   </div>
 </details>
-<p>Xem xét chuỗi dữ liệu nhị phân $\\mathbf{u}_T = (u_T[0], u_T[1], \\dots, u_T[i], \\dots)$ có tốc độ bit $R_b$ [bps]. Các bit dữ liệu trong chuỗi nhị phân $\\mathbf{u}_T$, mỗi bit được đánh chỉ số $i$. Điều này chỉ ra rằng chuỗi nhị phân $\\mathbf{u}_T$ bao gồm các bit dữ liệu được sắp xếp theo thứ tự từ $u_T[0]$ đến $u_T[n-1]$, với $n$ là số lượng bit trong chuỗi. Mỗi bit $u_T[i]$ sẽ tồn tại trong khoảng $T_b = 1/R_b$ giây thỏa mãn điều kiện</p>
+<p>Xem xét chuỗi dữ liệu nhị phân $\\mathbf{u}_T = (u_T[0], u_T[1], \\dots, u_T[i], \\dots)$ có tốc độ bit $R_b$ [bps]. Các bit dữ liệu trong chuỗi nhị phân $\\mathbf{u}_T$, mỗi bit được đánh chỉ số $i$. Điều này chỉ ra rằng chuỗi nhị phân $\\mathbf{u}_T$ bao gồm các bit dữ liệu được sắp xếp theo thứ tự từ $u_T[0]$ đến $u_T[n]$, với $n$ là số lượng bit trong chuỗi. Mỗi bit $u_T[i]$ sẽ tồn tại trong khoảng $T_b = 1/R_b$ giây thỏa mãn điều kiện</p>
 $$iT_b \\leq t < (i + 1)T_b \\tag{3.1}$$
+<div class="th-note"><b>Lưu ý ký hiệu:</b> Với chuỗi đánh chỉ số từ $0$ gồm đúng $n$ bit, phần tử cuối cùng chính xác là $u_T[n-1]$ (từ $u_T[0]$ đến $u_T[n]$ thực tế có $n+1$ bit).</div>
 <p>Tốc độ bit $R_b$ còn được xem như tần số của xung đồng hồ sử dụng để truyền chuỗi dữ liệu nhị phân $\\mathbf{u}_T$. Tần số $R_b$ xác định tần suất truyền dữ liệu qua mạng hoặc kênh truyền. Việc đồng bộ hóa tần số này giữa các thiết bị truyền nhận đóng vai trò rất quan trọng để đảm bảo dữ liệu được truyền đi và nhận về chính xác.</p>
 <details class="th-ex" open>
   <summary>Ví dụ 3.3.</summary>
@@ -98,8 +99,8 @@ $$iT_b \\leq t < (i + 1)T_b \\tag{3.1}$$
   <summary>Ví dụ 3.6.</summary>
   <div class="th-ex-body">
     <p>Xem xét chuỗi nhị phân $\\mathbf{u}_T = (1101001\\dots)$ và xung hình chữ nhật $P_{T_b}(t)$ được định nghĩa như sau</p>
-    $$P_{T_b}(t) = \\begin{cases} 1, & 0 < t \\leq T_b, \\\\ 0, & \\text{otherwise}, \\end{cases} \\tag{3.3}$$
-    <p>(bằng $1$ nếu $0 < t \\leq T_b$, và bằng $0$ trong trường hợp khác). Thực hiện phép gán $u_T[i] = 1$ cho sóng $+V P_{T_b}(t)$ và $u_T[i] = 0$ cho sóng $-V P_{T_b}(t)$. Dạng sóng truyền $s(t)$ được biểu diễn như trong Hình 3.4.</p>
+    $$P_{T_b}(t) = \\begin{cases} 1, & \\text{nếu } 0 < t \\leq T_b, \\\\ 0, & \\text{trường hợp khác}. \\end{cases} \\tag{3.3}$$
+    <p>Thực hiện phép gán $u_T[i] = 1$ cho sóng $+V P_{T_b}(t)$ và $u_T[i] = 0$ cho sóng $-V P_{T_b}(t)$. Dạng sóng truyền $s(t)$ được biểu diễn như trong Hình 3.4.</p>
   </div>
 </details>
 <div class="th-note">[Hình 3.4: Ví dụ biểu diễn các dạng sóng truyền — Xung hình chữ nhật $P_{T_b}(t)$ trong khoảng thời gian $T_b$; hai tín hiệu tồn tại: $u_T(i)=1 \\to +V P_{T_b}(t - iT_b)$ và $u_T(i)=0 \\to -V P_{T_b}(t - iT_b)$]</div>

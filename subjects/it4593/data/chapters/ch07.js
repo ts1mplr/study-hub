@@ -8,7 +8,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Hàm erfc(x)",
     source: "LectureNotes Bài tập 7.1",
     type: "mc",
-    q: "Tại sao trong phân tích xác suất lỗi trên kênh AWGN, ta chỉ quan tâm giá trị hàm $\\operatorname{erfc}(x)$ với $x \\ge 0$?",
+    q: "Tại sao trong tính toán xác suất lỗi của hệ thống truyền thông với kênh AWGN chúng ta không quan tâm giá trị của hàm $\\operatorname{erfc}(x)$ với miền xác định $x \\in (-\\infty, 0)$?",
     svg: null,
     opts: [
       "Vì hàm $\\operatorname{erfc}(x)$ không xác định khi $x < 0$.",
@@ -44,7 +44,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Đuôi phân phối Gaussian",
     source: "LectureNotes Bài tập 7.4",
     type: "mc",
-    q: "Cho biến ngẫu nhiên Gaussian $n \\sim \\mathcal{N}(0, \\sigma^2)$ với $\\sigma^2 = N_0/2$. Xác suất $\\Pr(n > a)$ ($a > 0$) bằng:",
+    q: "Cho biến ngẫu nhiên có phân phối Gaussian $n \\sim \\mathcal{N}(0, \\sigma^2)$ trên kênh AWGN với phương sai nhiễu $\\sigma^2 = N_0/2$. Xác suất đuôi $\\Pr(n > a)$ ($a > 0$) có thể được viết dưới dạng hàm $\\operatorname{erfc}(\\cdot)$ là:",
     svg: null,
     opts: [
       "$\\dfrac{1}{2}\\operatorname{erfc}\\!\\left(\\dfrac{a}{\\sqrt{N_0}}\\right)$",
@@ -80,7 +80,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Tín hiệu trực giao nhị phân (2-FSK)",
     source: "LectureNotes Bài tập 7.3",
     type: "mc",
-    q: "Cho 2 tín hiệu trực giao đồng năng lượng $E_b$: $$s_1(t) = \\sqrt{\\frac{2E_b}{T}}\\cos(2\\pi f_0 t), \\qquad s_2(t) = \\sqrt{\\frac{2E_b}{T}}\\cos(2\\pi f_1 t)$$ qua kênh AWGN. Xác suất lỗi bit $P_b$ của hệ thống là:",
+    q: "Cho chùm tín hiệu gồm 2 tín hiệu trực giao $s_1(t)$ và $s_2(t)$ được định nghĩa trên chu kỳ $[0, T]$ như sau: $$\\mathcal{M} = \\left\\{ s_1(t) = \\sqrt{\\frac{2E_b}{T}}\\cos(2\\pi f_0 t),\\qquad s_2(t) = \\sqrt{\\frac{2E_b}{T}}\\cos(2\\pi f_1 t) \\right\\}$$ với ràng buộc $|f_1 - f_0| = 1/T$ ($f_0 T, f_1 T \\gg 1$) để đảm bảo tính trực giao của hai tín hiệu (lưu ý: đề gốc PDF ghi nhầm $f_2 - f_1 = 1/T$). Xét hệ thống rời rạc $\\mathbf{r} = \\mathbf{s} + \\mathbf{n}$ với $\\mathbf{s}$ là tín hiệu trực giao dạng véc-tơ rời rạc và nhiễu AWGN có phương sai $N_0/2$ trên mỗi chiều trực chuẩn. Xác suất lỗi bit $P_b$ của hệ thống là:",
     svg: null,
     opts: [
       "$P_b = \\dfrac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\dfrac{E_b}{N_0}}\\right)$",
@@ -113,7 +113,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Tính Eb/N0 từ BER mục tiêu",
     source: "LectureNotes Bài tập 7.5",
     type: "sa",
-    q: "Một hệ thống 2-PSK có $$P_b = \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right).$$ Tính giá trị $E_b/N_0$ (đơn vị dB) cần thiết để đạt $\\mathrm{BER} = 10^{-5}$?",
+    q: "Một hệ thống điều chế nhị phân đối cực (2-PSK/2-PAM) có xác suất lỗi bit (BER) được cho bởi công thức: $$\\Pr_b(e) = \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right).$$ Tính giá trị $E_b/N_0$ (theo đơn vị dB) cần thiết để đạt $\\mathrm{BER} = 10^{-5}$?",
     svg: null,
     ans: 9.59,
     tol: 0.015,
@@ -128,7 +128,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Tính Eb/N0 từ BER mục tiêu",
     source: "LectureNotes Bài tập 7.5",
     type: "sa",
-    q: "Tương tự, với hệ thống 2-PSK, cần tỷ số $E_b/N_0$ (dB) xấp xỉ bao nhiêu để đạt $\\mathrm{BER} = 10^{-3}$?",
+    q: "Một hệ thống điều chế nhị phân đối cực (2-PSK/2-PAM) có xác suất lỗi bit (BER) được cho bởi công thức: $$\\Pr_b(e) = \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right).$$ Tính giá trị $E_b/N_0$ (theo đơn vị dB) cần thiết để đạt $\\mathrm{BER} = 10^{-3}$?",
     svg: null,
     ans: 6.79,
     tol: 0.02,
@@ -173,7 +173,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "SER của hệ thống 4-PAM",
     source: "LectureNotes Bài tập 7.2 & 7.7",
     type: "mc",
-    q: "Với điều chế 4-PAM gồm 4 mức đồng xác suất $\\{-3A, -A, +A, +3A\\}$ trên kênh AWGN ($n \\sim \\mathcal{N}(0, N_0/2)$), công thức xác suất lỗi ký hiệu (SER) chính xác là:",
+    q: "Một không gian tín hiệu điều chế 4-PAM gồm bốn tín hiệu đồng xác suất ($A > 0$): $$\\mathcal{M} = \\{s_1 = -3A,\\; s_2 = -A,\\; s_3 = +A,\\; s_4 = +3A\\}.$$ Hệ thống truyền thông có dạng $r = s + n$, với $s \\in \\mathcal{M}$ và nhiễu AWGN $n \\sim \\mathcal{N}(0, N_0/2)$. Dựa trên các vùng quyết định Voronoi (tiêu chuẩn ML), công thức tính xác suất lỗi ký hiệu (SER) chính xác của hệ thống là:",
     svg: {
       kind: "constellation",
       dim: 1,
@@ -202,7 +202,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "SER của 4-PAM theo Eb/N0",
     source: "LectureNotes Bài tập 7.7",
     type: "mc",
-    q: "Với 4-PAM $\\{-3A, -A, +A, +3A\\}$, biểu diễn SER theo tỷ số năng lượng bit $E_b/N_0$ là:",
+    q: "Giả sử một hệ thống truyền thông số sử dụng điều chế 4-PAM với các mức tín hiệu đồng xác suất $\\mathcal{M} = \\{-3A,\\; -A,\\; +A,\\; +3A\\}$ ($A > 0$) qua kênh AWGN ($r = s + n$, với $n \\sim \\mathcal{N}(0, N_0/2)$). Biểu thức xác suất lỗi ký hiệu (SER) của hệ thống theo tỷ số $E_b/N_0$ và hàm $\\operatorname{erfc}(\\cdot)$ là:",
     svg: null,
     opts: [
       "$P_e = \\dfrac{3}{4}\\operatorname{erfc}\\!\\left(\\sqrt{\\dfrac{2}{5}\\cdot\\dfrac{E_b}{N_0}}\\right)$",
@@ -274,7 +274,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Đường cong BER 4-PAM tại 10 dB",
     source: "LectureNotes Bài tập 7.7",
     type: "sa",
-    q: "Với 4-PAM mã Gray, khi $E_b/N_0 = 10\\,\\text{dB}$ (tuyến tính $= 10$), biết $$\\operatorname{erfc}(\\sqrt{0.4\\times 10}) = \\operatorname{erfc}(2) \\approx 4.6777\\times 10^{-3}.$$ Tính xác suất lỗi ký hiệu (SER) của 4-PAM?",
+    q: "Giả sử một hệ thống truyền thông số sử dụng điều chế 4-PAM với các mức tín hiệu đồng xác suất $\\{-3A, -A, +A, +3A\\}$ ($A > 0$) và ánh xạ Gray qua kênh AWGN ($n \\sim \\mathcal{N}(0, N_0/2)$). Khi $E_b/N_0 = 10\\,\\text{dB}$ (tuyến tính $= 10$), biết $$\\operatorname{erfc}(\\sqrt{0.4\\times 10}) = \\operatorname{erfc}(2) \\approx 4.6777\\times 10^{-3}.$$ Tính xác suất lỗi ký hiệu (SER) của hệ thống 4-PAM?",
     svg: null,
     ans: 0.003508,
     tol: 0.02,
@@ -289,7 +289,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "SER từ chuỗi bit",
     source: "Quiz 2025.1 · Ch.7",
     type: "mc",
-    q: "Cho hệ thống có chòm sao điều chế $\\mathcal{M} = \\{s_1(t), s_2(t), s_3(t), s_4(t)\\}$ (2 bit/ký hiệu), với chuỗi bit phát và thu: $$\\mathbf{u}_T = (00\\,01\\,10\\,11), \\qquad \\mathbf{u}_R = (01\\,01\\,11\\,10).$$ Xác suất lỗi ký hiệu (SER) thực nghiệm là:",
+    q: "Cho hệ thống có chòm sao điều chế $\\mathcal{M} = \\{s_1(t), s_2(t), s_3(t), s_4(t)\\}$ (2 bit/ký hiệu), với chuỗi bit phát và chuỗi bit thu lần lượt là: $$\\mathbf{u}_T = (00011011), \\qquad \\mathbf{u}_R = (01011110).$$ Xác suất lỗi ký hiệu (SER) là:",
     svg: null,
     opts: ["$\\frac{3}{4}$", "$\\frac{3}{8}$", "$\\frac{1}{4}$", "$\\frac{5}{8}$"],
     ans: 0,
@@ -305,10 +305,10 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     q: "Cho hai biểu thức xác suất lỗi bit: $$\\begin{aligned} P_b(e)\\big|_{\\text{orthogonal}} &= \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{2N_0}}\\right), \\\\ P_b(e)\\big|_{\\text{antipodal}} &= \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right). \\end{aligned}$$ Những phát biểu nào sau đây là <b>ĐÚNG</b>?",
     svg: null,
     opts: [
-      "Cố định BER, hệ thống tín hiệu trực giao yêu cầu $\\frac{E_b}{N_0}$ gấp 2 lần so với hệ thống tín hiệu đối cực.",
-      "Cố định $\\frac{E_b}{N_0}$, hệ thống đối cực có xác suất lỗi bit lớn hơn so với hệ thống trực giao.",
-      "Cố định $\\frac{E_b}{N_0}$, hệ thống đối cực có xác suất lỗi bit thấp hơn so với hệ thống trực giao.",
-      "Cố định BER, hệ thống trực giao yêu cầu $\\frac{E_b}{N_0}$ bằng một nửa so với hệ thống đối cực."
+      "Cố định BER, hệ thống với không gian tín hiệu trực giao sẽ yêu cầu $\\frac{E_b}{N_0}$ bằng 2 lần so với hệ thống với không gian tín hiệu đối cực.",
+      "Cố định $\\frac{E_b}{N_0}$, hệ thống với không gian tín hiệu đối cực sẽ có xác suất lỗi bit lớn hơn so với hệ thống với không gian tín hiệu trực giao.",
+      "Cố định $\\frac{E_b}{N_0}$, hệ thống với không gian tín hiệu đối cực sẽ có xác suất lỗi bit thấp hơn so với hệ thống với không gian tín hiệu trực giao.",
+      "Cố định BER, hệ thống với không gian tín hiệu trực giao sẽ yêu cầu $\\frac{E_b}{N_0}$ bằng một nửa so với hệ thống với không gian tín hiệu đối cực."
     ],
     ans: [0, 2],
     hint: "Hàm $\\operatorname{erfc}(x)$ nghịch biến chặt trên $\\mathbb{R}$.",
@@ -320,7 +320,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Hàm lỗi bù erfc",
     source: "Quiz 2025.1 · Ch.7",
     type: "mc",
-    q: "Định nghĩa đúng của hàm lỗi bù $\\operatorname{erfc}(x)$ là:",
+    q: "Công thức tính hàm lỗi bù $\\operatorname{erfc}(x)$ là:",
     svg: null,
     opts: [
       "$\\frac{1}{\\sqrt{2\\pi\\sigma^2}} e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$",
@@ -338,7 +338,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Công thức xác suất lỗi ký hiệu",
     source: "Quiz 2025.1 · Ch.7",
     type: "ms",
-    q: "Khi tất cả $m$ ký hiệu $s_i$ đều có xác suất xuất hiện như nhau ($P(s_T = s_i) = 1/m$), những công thức nào dưới đây biểu diễn đúng xác suất lỗi ký hiệu $P_s(e)$?",
+    q: "Công thức tính xác suất lỗi ký hiệu $P_s(e)$ là (giả sử tất cả $m$ ký hiệu $s_i$ đều có xác suất xuất hiện như nhau, tức $P(s_T = s_i) = 1/m$):",
     svg: null,
     opts: [
       "$P_s(e) = \\sum_{i=1}^{m} P_s(e \\mid s_T = s_i)\\,P(s_T = s_i)$",
@@ -356,7 +356,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Xác suất lỗi 2-PAM",
     source: "Quiz 2025.1 · Ch.7",
     type: "ms",
-    q: "Cho chòm sao điều chế (với $P_T(t) = 1$ trên $[0, T]$): $$\\mathcal{M} = \\{s_1(t) = 5 P_T(t),\\; s_2(t) = -5 P_T(t)\\}.$$ Nhiễu chiếu lên cơ sở có phân phối Gaussian $n \\sim \\mathcal{N}(0, N_0)$ (phương sai $\\sigma^2 = N_0$). Những phát biểu nào sau đây là <b>ĐÚNG</b>?",
+    q: "Tính xác suất lỗi của hệ thống biết hệ thống có chòm sao điều chế (với $P_T(t) = 1$ trên $[0, T]$ và bằng $0$ ngoài $[0, T]$): $$\\mathcal{M} = \\{s_1(t) = 5 P_T(t),\\; s_2(t) = -5 P_T(t)\\}.$$ Nhiễu chiếu lên cơ sở tuân theo phân phối Gaussian $n \\sim \\mathcal{N}(0, N_0)$ (phương sai $\\sigma^2 = N_0$). Những phát biểu nào sau đây là <b>ĐÚNG</b>?",
     svg: null,
     opts: [
       "$P_b(e) = \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{25T}{2N_0}}\\right)$",
@@ -374,13 +374,13 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Hàm mật độ Gaussian",
     source: "Quiz 2025.1 · Ch.7",
     type: "mc",
-    q: "Cho biến ngẫu nhiên Gaussian $X \\sim \\mathcal{N}(\\mu, \\sigma^2)$ (kỳ vọng $\\mu$, độ lệch chuẩn $\\sigma$). Phát biểu nào sau đây là đúng về hàm mật độ xác suất (PDF) của $X$?",
+    q: "Cho biến ngẫu nhiên Gaussian $X \\sim \\mathcal{N}(\\mu, \\sigma^2)$ (kỳ vọng $\\mu$, độ lệch chuẩn $\\sigma$; đề gốc ký hiệu $\\mathcal{N}(\\mu, \\sigma)$). Trong những phát biểu sau đây, phát biểu nào là đúng về hàm mật độ xác suất (pdf) của $X$?",
     svg: null,
     opts: [
-      "$f_X(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} \\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)$",
-      "Hàm mật độ xác suất đạt giá trị lớn nhất tại $x = \\mu + \\sigma$.",
-      "Hàm mật độ xác suất là một hàm đa thức bậc hai.",
-      "Hàm mật độ xác suất không phụ thuộc vào giá trị của $\\sigma$."
+      "Hàm mật độ xác suất của $X$ được cho bởi $f_X(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} \\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)$.",
+      "Hàm mật độ xác suất của $X$ có giá trị lớn nhất tại $x = \\mu + \\sigma$.",
+      "Hàm mật độ xác suất của $X$ là một hàm đa thức bậc hai.",
+      "Hàm mật độ xác suất của $X$ không phụ thuộc vào giá trị của $\\sigma$."
     ],
     ans: 0,
     hint: "PDF Gaussian đối xứng qua $x = \\mu$ và đạt cực đại tại đó.",
@@ -392,7 +392,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Xác suất đuôi Gaussian",
     source: "Quiz 2025.1 · Ch.7",
     type: "mc",
-    q: "Với biến ngẫu nhiên Gaussian $X \\sim \\mathcal{N}(\\mu, \\sigma^2)$, xác suất $P(X > x)$ được biểu diễn qua hàm $\\operatorname{erfc}(\\cdot)$ như thế nào?",
+    q: "Cho hàm $\\operatorname{erfc}(x)$ được định nghĩa như sau: $$\\operatorname{erfc}(x) = \\frac{2}{\\sqrt{\\pi}} \\int_x^{\\infty} e^{-t^2}\\,dt.$$ Xét biến ngẫu nhiên Gaussian $X \\sim \\mathcal{N}(\\mu, \\sigma^2)$ (kỳ vọng $\\mu$, độ lệch chuẩn $\\sigma$; đề gốc ký hiệu $\\mathcal{N}(\\mu, \\sigma)$). Xác suất $P(X > x)$ được biểu diễn như thế nào dưới dạng hàm $\\operatorname{erfc}(\\cdot)$?",
     svg: null,
     opts: [
       "$P(X > x) = \\operatorname{erfc}\\!\\left(\\frac{x-\\mu}{\\sigma\\sqrt{2}}\\right)$",
@@ -410,7 +410,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Xác suất lỗi 4-PAM",
     source: "Quiz 2025.1 · Ch.7",
     type: "mc",
-    q: "Xét chòm sao 4-PAM một chiều ($\\alpha > 0$): $$\\overline{\\mathcal{M}} = \\{-3\\alpha,\\; -\\alpha,\\; \\alpha,\\; 3\\alpha\\}$$ qua kênh AWGN có $r = s_T + n$, $n \\sim \\mathcal{N}(0, N_0/2)$. Theo tiêu chuẩn ML, xác suất lỗi ký hiệu $P_s(e)$ là:",
+    q: "Xét một hệ thống có chùm tín hiệu trong cơ sở trực chuẩn một chiều ($d = 1$) gồm bốn tín hiệu ($m = 4$), đối xứng qua gốc tọa độ: $$\\overline{\\mathcal{M}} = \\{s_1 = -3\\alpha,\\; s_2 = -\\alpha,\\; s_3 = \\alpha,\\; s_4 = 3\\alpha\\},$$ trong đó $\\alpha > 0$. Khi gửi tín hiệu $s_T \\in \\overline{\\mathcal{M}}$ qua kênh AWGN với mật độ phổ công suất nhiễu $N_0/2$, nhận được tín hiệu $r = s_T + n$, trong đó $n$ là nhiễu Gaussian với phương sai $\\sigma^2 = N_0/2$. Sử dụng tiêu chuẩn ML, xác suất lỗi ký hiệu $P_s(e)$ được biểu diễn dưới dạng hàm của $\\alpha$ và $N_0$ là bao nhiêu?",
     svg: null,
     opts: [
       "$P_s(e) = 2\\operatorname{erfc}\\!\\left(\\frac{2\\alpha}{\\sqrt{N_0}}\\right)$",
@@ -428,7 +428,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Xác suất lỗi 16-PAM",
     source: "Quiz 2025.1 · Ch.7",
     type: "mc",
-    q: "Xét chòm sao 16-PAM đối xứng ($\\alpha > 0$): $$\\overline{\\mathcal{M}} = \\{(2k - 1 - 16)\\alpha,\\; k = 1,\\dots,16\\}$$ qua kênh AWGN có $\\sigma^2 = N_0/2$. Theo tiêu chuẩn ML, $P_s(e)$ theo $E_b/N_0$ là:",
+    q: "Xét một hệ thống có chùm tín hiệu trong cơ sở trực chuẩn một chiều ($d = 1$) gồm 16 tín hiệu ($m = 16$), đối xứng qua gốc tọa độ: $$\\overline{\\mathcal{M}} = \\{s_k = (2k - 1 - m)\\alpha,\\; k = 1, 2, \\dots, m\\},$$ trong đó $\\alpha > 0$. Khi gửi tín hiệu $s_T \\in \\overline{\\mathcal{M}}$ qua kênh AWGN với mật độ phổ công suất nhiễu $N_0/2$, nhận được $r = s_T + n$, với $n$ là nhiễu Gaussian có phương sai $\\sigma^2 = N_0/2$. Sử dụng tiêu chuẩn ML, xác suất lỗi ký hiệu $P_s(e)$ dưới dạng hàm của tỉ số $E_b/N_0$ là bao nhiêu?",
     svg: null,
     opts: [
       "$P_s(e) = \\frac{15}{8}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{2E_b}{5N_0}}\\right)$",
@@ -446,7 +446,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Xác suất lỗi 4-PSK",
     source: "Quiz 2025.1 · Ch.7",
     type: "mc",
-    q: "Xét chòm sao 4-PSK 2 chiều ($\\alpha > 0$): $$\\overline{\\mathcal{M}} = \\{(\\alpha, 0),\\; (0, \\alpha),\\; (-\\alpha, 0),\\; (0, -\\alpha)\\}$$ qua kênh AWGN có phương sai $\\sigma^2 = N_0/2$ trên mỗi trục. Khi $E_b/N_0 \\to +\\infty$, xấp xỉ $P_s(e)$ theo $E_b/N_0$ là:",
+    q: "Xét một hệ thống có chùm tín hiệu trong cơ sở trực chuẩn hai chiều ($d = 2$) gồm bốn tín hiệu ($m = 4$), được biểu diễn như sau: $$\\overline{\\mathcal{M}} = \\{s_1 = (\\alpha, 0),\\; s_2 = (0, \\alpha),\\; s_3 = (-\\alpha, 0),\\; s_4 = (0, -\\alpha)\\},$$ trong đó $\\alpha > 0$. Khi gửi tín hiệu $s_T \\in \\overline{\\mathcal{M}}$ qua kênh AWGN với mật độ phổ công suất nhiễu $N_0/2$, nhận được $r = s_T + n$, với $n$ là nhiễu Gaussian có phương sai $\\sigma^2 = N_0/2$ trên mỗi trục. Sử dụng tiêu chuẩn ML, xác suất lỗi ký hiệu $P_s(e)$ biểu diễn dưới dạng hàm của tỉ số $E_b/N_0$ là bao nhiêu khi $E_b/N_0 \\to +\\infty$?",
     svg: {
       kind: "constellation",
       dim: 2,

@@ -167,7 +167,10 @@ $$s_{ij} = \\int_0^T s_i(t) b_j(t)\\,dt. \\tag{4.28}$$
 <p>Bên cạnh đó, tín hiệu $s_i(t)$ được khôi phục từ $\\mathbf{s}_i$ như sau:</p>
 $$s_i(t) = \\sum_{j=1}^{d} s_{ij} b_j(t). \\tag{4.29}$$
 <p>Chùm tín hiệu $M = \\{s_1(t), \\ldots, s_i(t), \\ldots, s_m(t)\\}$ được biểu diễn trong miền rời rạc là một tập các véc-tơ:</p>
-$$\\bar{M} = \\{\\mathbf{s}_1, \\ldots, \\mathbf{s}_i, \\ldots, \\mathbf{s}_m\\} \\subseteq \\mathbb{R}^{d}. \\tag{4.30}$$
+$$\\bar{M} = \\{\\mathbf{s}_1, \\ldots, \\mathbf{s}_i, \\ldots, \\mathbf{s}_m\\} \\in \\mathbb{R}^{d \\times m}. \\tag{4.30}$$
+<div class="th-note">
+<b>Lưu ý in ấn (4.30):</b> Nguyên bản ghi $\\bar{M} \\in \\mathbb{R}^{d \\times m}$; khi xem $\\bar{M}$ là tập hợp $m$ véc-tơ $d$ chiều thì ký hiệu chính xác là $\\bar{M} \\subseteq \\mathbb{R}^d$ (còn khi xếp thành ma trận gồm $m$ cột mỗi cột $d$ phần tử thì ma trận thuộc $\\mathbb{R}^{d \\times m}$).
+</div>
 <p>Ta thấy, không gian tín hiệu $S$ trong miền rời rạc có thể biểu diễn sử dụng không gian Euclid $\\mathbb{R}^d$ bao gồm tập hợp của tất cả các véc-tơ có chiều dài $d$ với các thành phần thực. Cụ thể, nếu $d = 1$, $S$ được biểu diễn trên trục số và có thể vẽ như một đường thẳng hay không gian Euclid 1 chiều (1D) như Hình 4.4. Nếu $d = 2$, $S$ được biểu diễn trên không gian Euclid 2 chiều (2D) như Hình 4.5.</p>
 
 <div class="th-note">

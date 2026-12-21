@@ -81,7 +81,7 @@ window.IT4593.OLD_EXAMS = [
     tol: 0.015,
     unit: "dB",
     disp: "14.91 dB",
-    hint: "Giải $12\\log_2(1 + \\mathrm{SNR}) = 60 \\Rightarrow \\mathrm{SNR} = 2^5 - 1 = 31$, rồi đổi $10\\log_{10}(31)$.",
+    hint: "Giải $12\\log_2(1 + \\mathrm{SNR}) = 60$, suy ra $\\mathrm{SNR} = 2^5 - 1 = 31$, rồi đổi $10\\log_{10}(31)$.",
     exp: "Từ $C = B\\log_2(1 + \\mathrm{SNR})$:<br>$$\\log_2(1 + \\mathrm{SNR}) = \\frac{60}{12} = 5 \\implies \\mathrm{SNR} = 2^5 - 1 = 31$$<br>Đổi sang dB: $\\mathrm{SNR}_{\\mathrm{dB}} = 10\\log_{10}(31) \\approx 14.91\\,\\text{dB}$."
   },
   {
@@ -108,12 +108,12 @@ window.IT4593.OLD_EXAMS = [
     topic: "Khái niệm viễn thông & số hóa",
     source: "Đề GK 2024.2 · #49f945",
     type: "mc",
-    q: "Quy trình chuyển mẫu tín hiệu tương tự sang dạng chuỗi số (nhị phân) gọi chung là gì?",
+    q: "Quy trình chuyển mẫu tín hiệu tương tự sang dạng số được gọi là?",
     svg: null,
-    opts: ["Rời rạc hóa.", "Điều chế.", "Số hóa (Digitization).", "Lọc thông thấp."],
+    opts: ["Rời rạc hóa.", "Điều chế.", "Số hóa (Digitization).", "Lượng tử hóa."],
     ans: 2,
     hint: "Bao gồm lấy mẫu, lượng tử hóa và mã hóa.",
-    exp: "Toàn bộ quá trình chuyển tín hiệu tương tự sang dạng số gọi là <b>số hóa (digitization)</b>."
+    exp: "Toàn bộ quá trình chuyển mẫu tín hiệu tương tự sang dạng số gọi là <b>số hóa (digitization)</b>, gồm 3 bước: lấy mẫu, lượng tử hóa và mã hóa (lượng tử hóa chỉ là một bước con)."
   },
   // ---------- Chương 2 ----------
   {
@@ -140,13 +140,13 @@ window.IT4593.OLD_EXAMS = [
     topic: "Tín hiệu công suất phức",
     source: "Ôn tập trắc nghiệm · Câu 3",
     type: "mc",
-    q: "Tín hiệu phức $x(t) = A e^{j(2\\pi f_0 t + \\Theta)}$ ($A > 0$, $\\Theta$ hằng số) thuộc loại nào?",
+    q: "Tín hiệu $x(t) = A\\exp\\!\\big(j(2\\pi f_0 t + \\Theta)\\big)$ ($A > 0$, $\\Theta$ hằng số) là:",
     svg: null,
     opts: [
       "Tín hiệu năng lượng với năng lượng $A^2$.",
-      "Tín hiệu công suất với công suất $P_x = A^2$.",
-      "Tín hiệu năng lượng với năng lượng $0.5A^2$.",
-      "Không phải tín hiệu công suất vì có số phức $j$."
+      "Tín hiệu công suất với công suất $A^2$.",
+      "Tín hiệu $x(t)$ là tín hiệu năng lượng với năng lượng $0.5A^2$.",
+      "Tín hiệu $x(t)$ không phải là tín hiệu công suất do nó không tuần hoàn."
     ],
     ans: 1,
     hint: "Tính mô-đun bình phương $|x(t)|^2 = |A|^2 |e^{j\\phi}|^2 = A^2$.",
@@ -171,13 +171,13 @@ window.IT4593.OLD_EXAMS = [
     topic: "Hiện tượng aliasing",
     source: "Đề GK 2024.2 · #337ac6 & Ôn tập Câu 21",
     type: "mc",
-    q: "Theo định lý lấy mẫu Nyquist–Shannon, hiện tượng <b>aliasing</b> (chồng phổ) xuất hiện khi nào?",
+    q: "Theo định lý lấy mẫu Nyquist–Shannon, hiện tượng <b>aliasing</b> (chồng phổ) xuất hiện nếu:",
     svg: null,
     opts: [
-      "Tốc độ lấy mẫu nhỏ hơn hai lần tần số lớn nhất (băng thông) của tín hiệu ($f_s < 2f_{\\max}$).",
-      "Tốc độ lấy mẫu ít nhất gấp đôi băng thông ($f_s \\ge 2f_{\\max}$).",
+      "Tốc độ lấy mẫu nhỏ hơn hai lần băng thông hệ thống ($f_s < 2f_{\\max}$).",
+      "Tốc độ lấy mẫu ít nhất gấp đôi băng thông hệ thống ($f_s \\ge 2f_{\\max}$).",
       "Tín hiệu được lấy mẫu dư (oversampling).",
-      "Tần số sóng mang quá lớn."
+      "Hiệu ứng aliasing được hỗ trợ bởi một định lý khác, không phải định lý Nyquist–Shannon."
     ],
     ans: 0,
     hint: "Ngược lại với điều kiện Nyquist $f_s \\ge 2f_{\\max}$.",
@@ -241,13 +241,13 @@ window.IT4593.OLD_EXAMS = [
     topic: "Tốc độ truyền dữ liệu",
     source: "Đề GK 2024.2 · #80c493 & #b8a95f",
     type: "mc",
-    q: "Số lượng bit dữ liệu được truyền đi trong một giây được gọi là:",
+    q: "Số lượng bit truyền trong một giây được gọi là gì?",
     svg: null,
     opts: [
-      "Tốc độ truyền dữ liệu / tốc độ bit ($R_b$, bps).",
+      "Tốc độ truyền dữ liệu.",
       "Tốc độ mã hóa.",
-      "Băng thông kênh truyền.",
-      "Tỷ lệ lỗi ký hiệu."
+      "Tốc độ điều chế.",
+      "Không có đáp án đúng."
     ],
     ans: 0,
     hint: "Đơn vị là bit/giây (bps).",
@@ -259,17 +259,17 @@ window.IT4593.OLD_EXAMS = [
     topic: "Bản số (cardinality) chòm sao",
     source: "Đề GK 2024.2 · #aceb24",
     type: "mc",
-    q: "Bản số (cardinality) $m$ của một chùm tín hiệu $\\mathcal{M}$ cho biết thông tin gì?",
+    q: "Bản số (cardinality) $m$ của một bộ chòm sao tín hiệu $\\mathcal{M}$ cho biết thông tin gì?",
     svg: null,
     opts: [
-      "Số bit trên mỗi ký hiệu $k = \\log_2 m$ trong ánh xạ 1–1 với không gian Hamming.",
-      "Độ dài từ bit mỗi ký hiệu và kích thước không gian Hamming.",
+      "Số bit trên mỗi ký hiệu ($k = \\log_2 m$) trong ánh xạ một-một sử dụng không gian Hamming.",
+      "Độ dài của chuỗi bit nhị phân và không gian Hamming.",
       "Số lượng tín hiệu phân biệt có thể truyền trong một chu kỳ ký hiệu.",
-      "Tất cả các đáp án trên đều liên quan trực tiếp đến $m$."
+      "Tất cả đáp án đều đúng."
     ],
     ans: 3,
     hint: "Khi biết $m$, ta suy ra ngay $k = \\log_2 m$ và số phần tử của $\\mathbb{H}_k$.",
-    exp: "Bản số $m = |\\mathcal{M}|$ là số ký hiệu trong chùm, từ đó xác định trực tiếp số bit/ký hiệu $k = \\log_2 m$, không gian Hamming $\\mathbb{H}_k$ và bậc điều chế."
+    exp: "Bản số $m = |\\mathcal{M}|$ là số ký hiệu trong chùm, từ đó xác định trực tiếp số bit/ký hiệu $k = \\log_2 m$, không gian Hamming $\\mathbb{H}_k$ và bậc điều chế.<br><i>(Lưu ý: đề LMS GK 2024.2 gốc ghi phương án C là “Phương thức điều chế”; về mặt toán học $m$ không xác định riêng PAM/PSK/QAM nên đã làm rõ lại.)</i>"
   },
   {
     id: "old_017",
@@ -310,9 +310,9 @@ window.IT4593.OLD_EXAMS = [
     topic: "Nhận dạng 2-FSK",
     source: "Đề GK 2024.2 · #9334a2",
     type: "mc",
-    q: "Hai giá trị nhị phân được biểu thị bằng hai tần số sóng mang khác nhau trong kỹ thuật điều chế nào?",
+    q: "Hai giá trị nhị phân được biểu thị bằng hai tần số khác nhau trong phương thức điều chế nào?",
     svg: null,
-    opts: ["Khóa dịch tần (FSK).", "Khóa dịch pha (PSK).", "Khóa dịch biên độ (ASK).", "Điều chế biên độ xung (PAM)."],
+    opts: ["Khóa dịch tần (FSK).", "Khóa dịch pha (PSK).", "Khóa dịch biên độ (ASK).", "Không có đáp án đúng."],
     ans: 0,
     hint: "Frequency Shift Keying.",
     exp: "<b>FSK</b> (khóa dịch tần) biểu diễn các bit bằng các tần số sóng mang khác nhau."
@@ -363,10 +363,10 @@ window.IT4593.OLD_EXAMS = [
     q: "Tính chất <b>“white” (trắng)</b> của nhiễu AWGN có ý nghĩa gì?",
     svg: null,
     opts: [
-      "Mật độ phổ công suất của nhiễu là hằng số như nhau trên mọi tần số.",
-      "Mật độ phổ công suất tăng dần theo tần số.",
-      "Mật độ phổ công suất chỉ khác 0 ở tần số thấp.",
-      "Nhiễu không mang năng lượng."
+      "Mật độ phổ công suất của nhiễu trắng là một hằng số (như nhau trên mọi tần số).",
+      "Mật độ phổ của nhiễu trắng thay đổi theo tần số.",
+      "Mật độ phổ của nhiễu trắng thay đổi theo biên độ nhiễu.",
+      "Mật độ phổ của nhiễu trắng thay đổi theo băng thông."
     ],
     ans: 0,
     hint: "Tương tự ánh sáng trắng chứa đều mọi bước sóng.",
@@ -409,17 +409,17 @@ window.IT4593.OLD_EXAMS = [
     topic: "Tích hai biến ngẫu nhiên Gaussian độc lập",
     source: "Ôn tập trắc nghiệm · Câu 4",
     type: "mc",
-    q: "Cho hai mẫu rời rạc độc lập $X_1 \\sim \\mathcal{N}(0, \\sigma_1^2)$ và $X_2 \\sim \\mathcal{N}(0, \\sigma_2^2)$. Đặt $X = X_1 X_2$. Phát biểu nào sau đây <b>ĐÚNG</b>?",
+    q: "Với hai mẫu rời rạc $X_1, X_2$ tuân theo phân phối Gauss với trung bình $0$ và phương sai lần lượt là $\\sigma_1^2$ và $\\sigma_2^2$. Hơn nữa, $X_1, X_2$ độc lập với nhau. Ta định nghĩa $X = X_1 X_2$ thì phân phối của nó là:",
     svg: null,
     opts: [
-      "$X$ có phân phối Gaussian với phương sai $\\sigma_1^2 + \\sigma_2^2$.",
-      "$X$ KHÔNG phải phân phối Gaussian, có phương sai $\\sigma_1^2 + \\sigma_2^2$.",
-      "$X$ KHÔNG phải phân phối Gaussian, có phương sai $\\sigma_1^2 \\sigma_2^2$.",
-      "$X$ có phân phối Gaussian với phương sai $\\sigma_1^2 \\sigma_2^2$."
+      "Phân phối Gauss với phương sai $\\sigma^2 = \\sigma_1^2 + \\sigma_2^2$.",
+      "Không phải phân phối Gauss với phương sai $\\sigma^2 = \\sigma_1^2 + \\sigma_2^2$.",
+      "Không phải phân phối Gauss với phương sai $\\sigma^2 = \\sigma_1^2 \\sigma_2^2$.",
+      "Phân phối Gauss với phương sai $\\sigma^2 = \\sigma_1^2 \\sigma_2^2$."
     ],
     ans: 2,
     hint: "Tổ hợp tuyến tính của Gaussian mới là Gaussian; tích thì không! Tính $\\mathrm{Var}(X_1 X_2) = E[X_1^2]E[X_2^2] - (E[X_1]E[X_2])^2$.",
-    exp: "Tích hai biến Gaussian độc lập <b>không</b> có phân phối Gaussian. Vì $E[X_1]=E[X_2]=0$ và độc lập: $\\mathrm{Var}(X_1 X_2) = E[X_1^2]E[X_2^2] = \\sigma_1^2 \\sigma_2^2$."
+    exp: "Tích hai biến Gaussian độc lập <b>không</b> có phân phối Gaussian. Vì $E[X_1]=E[X_2]=0$ và độc lập:<br>$$\\mathrm{Var}(X_1 X_2) = E[X_1^2]E[X_2^2] = \\sigma_1^2 \\sigma_2^2$$"
   },
   // ---------- Chương 5 ----------
   {
@@ -428,17 +428,17 @@ window.IT4593.OLD_EXAMS = [
     topic: "Quy trình xác định bit ở bộ thu",
     source: "Đề GK 2024.2 · #69aab3",
     type: "mc",
-    q: "Quy trình đầy đủ để xác định chuỗi bit nhận được tại bộ thu không gian tín hiệu là:",
+    q: "Quy trình xác định bit nhận được tại bộ thu?",
     svg: null,
     opts: [
-      "Chỉ sử dụng tiêu chí ML trực tiếp trên sóng cao tần.",
-      "Chiếu tín hiệu nhận lên cơ sở trực chuẩn → xác định điểm chòm sao gần nhất (ML/Voronoi) → ánh xạ ngược về bit.",
-      "Chỉ cần lấy mẫu ngẫu nhiên không cần đồng bộ.",
-      "Biến đổi Fourier ngược hai lần."
+      "Sử dụng tiêu chí Maximum Likelihood.",
+      "Chiếu tín hiệu nhận được lên các tín hiệu trong cơ sở trực chuẩn, xác định biểu diễn vector của tín hiệu “gần nhất”, ánh xạ ngược xác định bit truyền.",
+      "Sử dụng Voronoi và Maximum Likelihood, kết hợp ánh xạ ngược.",
+      "Không có đáp án đúng."
     ],
     ans: 1,
     hint: "3 bước: Chiếu → Quyết định (gần nhất/ML) → Ánh xạ ngược (demapping).",
-    exp: "Quy trình chuẩn gồm: (1) chiếu $r(t)$ lên cơ sở trực chuẩn $\\to \\mathbf{r}$, (2) tìm ký hiệu gần $\\mathbf{r}$ nhất theo ML/Voronoi, và (3) ánh xạ ngược $\\mathcal{M} \\to \\mathbb{H}_k$ để thu lại bit."
+    exp: "Quy trình chuẩn đầy đủ gồm cả 3 bước: (1) chiếu $r(t)$ lên các tín hiệu trong cơ sở trực chuẩn $\\to \\mathbf{r}$, (2) tìm biểu diễn vector của tín hiệu “gần nhất” theo ML/Voronoi, và (3) ánh xạ ngược $\\mathcal{M} \\to \\mathbb{H}_k$ để xác định bit truyền. Các phương án A và C lược bỏ bước chiếu lên cơ sở trực chuẩn."
   },
   {
     id: "old_027",
@@ -446,9 +446,9 @@ window.IT4593.OLD_EXAMS = [
     topic: "Phân phối của hình chiếu tín hiệu Gaussian",
     source: "Ôn tập trắc nghiệm · Câu 16",
     type: "mc",
-    q: "Nếu tín hiệu nhận liên tục tuân theo phân phối chuẩn (Gaussian), thì phiên bản rời rạc thu được bằng cách chiếu trực giao lên một vector cơ sở sẽ tuân theo:",
+    q: "Nếu tín hiệu nhận được liên tục tuân theo phân phối chuẩn, thì phiên bản rời rạc của nó thu được bằng cách chiếu lên một vector cơ sở sẽ tuân theo:",
     svg: null,
-    opts: ["Phân phối đều.", "Phân phối mũ.", "Phân phối chuẩn (Gaussian).", "Phân phối Poisson."],
+    opts: ["Phân phối đều.", "Phân phối mũ.", "Phân phối chuẩn (Gaussian).", "Không có đáp án đúng."],
     ans: 2,
     hint: "Tích phân chiếu là một phép biến đổi tuyến tính.",
     exp: "Phép chiếu tuyến tính bảo toàn tính Gaussian, do đó hệ số tọa độ sau khi chiếu vẫn có <b>phân phối chuẩn (Gaussian)</b>."
@@ -523,13 +523,13 @@ window.IT4593.OLD_EXAMS = [
     topic: "Khi nào SER bằng BER",
     source: "Đề GK 2024.2 · #3afd53 & Chữa đề CK tr.9",
     type: "mc",
-    q: "Khi nào xác suất lỗi ký hiệu (SER) trùng hoàn toàn với xác suất lỗi bit (BER)?",
+    q: "Khi nào thì xác suất lỗi ký hiệu (SER) tương ứng với xác suất lỗi bit (BER)?",
     svg: null,
     opts: [
-      "Khi thời gian truyền ký hiệu gấp $m$ lần thời gian bit.",
-      "Khi tốc độ truyền ký hiệu và tốc độ truyền dòng bit là như nhau ($R_s = R_b$, tức $k = 1$).",
-      "Khi thời gian truyền dòng bit gấp $m$ lần thời gian ký hiệu.",
-      "Khi dùng điều chế 16-QAM."
+      "Thời gian truyền ký hiệu gấp $m$ lần thời gian truyền dòng bit.",
+      "Tốc độ truyền ký hiệu và tốc độ truyền dòng bit là như nhau ($R_s = R_b$, tức $k = 1$).",
+      "Thời gian truyền dòng bit gấp $m$ lần thời gian truyền ký hiệu.",
+      "Không có đáp án đúng."
     ],
     ans: 1,
     hint: "1 ký hiệu mang đúng 1 bit ($m = 2$).",
@@ -546,7 +546,7 @@ window.IT4593.OLD_EXAMS = [
     opts: ["$0\\,\\text{dB}$ (1 lần).", "$1\\,\\text{dB}$.", "$2\\,\\text{dB}$.", "$\\approx 3\\,\\text{dB}$ (2 lần công suất)."],
     ans: 3,
     hint: "$P_{b,\\text{PSK}} = Q(\\sqrt{2E_b/N_0})$ còn $P_{b,\\text{FSK}} = Q(\\sqrt{E_b/N_0})$.",
-    exp: "2-PSK hơn 2-FSK trực giao đúng <b>2 lần (≈ 3.01 dB)</b> về hiệu quả năng lượng $E_b/N_0$ ở cùng mức BER."
+    exp: "2-PSK hơn 2-FSK trực giao đúng <b>2 lần (≈ 3.01 dB)</b> về hiệu quả năng lượng $E_b/N_0$ ở cùng mức BER.<br><i>(Đề GK 2024.2 #f4c5bb / #25ae28 và Ôn tập Câu 19 ghi tắt: “Đối với một xác suất lỗi nhất định, 2-FSK nhỏ hơn 2-PSK” với đáp án 3 dB / 2 lần.)</i>"
   },
   {
     id: "old_034",
@@ -603,8 +603,8 @@ window.IT4593.OLD_EXAMS = [
     q: "Chọn tất cả các khẳng định <b>ĐÚNG</b> về điều chế tuyến tính (linear modulation) lên sóng mang $f_0$:",
     svg: null,
     opts: [
-      "Là kỹ thuật đưa phổ tín hiệu băng gốc lên tần số sóng mang tương ứng.",
-      "Phổ tín hiệu sau điều chế tập trung quanh $+f_0$ và giá trị đối xứng $-f_0$.",
+      "Là kỹ thuật đưa phổ tín hiệu lên tần số sóng mang tương ứng.",
+      "Băng thông tín hiệu băng cơ sở sẽ tập trung quanh tần số sóng mang ($f_0$) và giá trị đối xứng ($-f_0$).",
       "Là phép nhân phi tuyến làm sinh ra vô hạn hài bậc cao bắt buộc.",
       "Có thể phân tích mật độ phổ công suất qua công thức dịch phổ $\\frac{1}{4}[G_s(f-f_0) + G_s(f+f_0)]$."
     ],
@@ -647,7 +647,7 @@ window.IT4593.OLD_EXAMS = [
     ],
     ans: 0,
     hint: "Bước dịch tần số bằng đúng tốc độ ký hiệu $R_s = 1/T$.",
-    exp: "Tiêu chuẩn Nyquist miền tần số: $\\sum_{n=-\\infty}^{\\infty} X\\!\\left(f - \\dfrac{n}{T}\\right) = T$."
+    exp: "Tiêu chuẩn Nyquist miền tần số:<br>$$\\sum_{n=-\\infty}^{\\infty} X\\!\\left(f - \\dfrac{n}{T}\\right) = T$$"
   },
   {
     id: "old_040",
@@ -655,12 +655,12 @@ window.IT4593.OLD_EXAMS = [
     topic: "So sánh hiệu suất phổ RC vs lý tưởng",
     source: "Đề GK 2024.2 · #0ce645",
     type: "mc",
-    q: "Gọi $\\eta_{\\text{id}}$ là hiệu suất phổ khi dùng bộ lọc thông thấp lý tưởng và $\\eta$ là hiệu suất phổ khi dùng bộ lọc Raised Cosine (hoặc RRC) có hệ số roll-off $\\alpha$. Tỷ số $\\dfrac{\\eta_{\\text{id}}}{\\eta}$ bằng:",
+    q: "Cho một hệ thống sử dụng điều chế biên độ xung (PAM) và bộ lọc thông thấp lý tưởng với hiệu suất sử dụng phổ là $\\eta_{\\text{id}}$. Hiệu suất sử dụng phổ của hệ thống tương ứng sử dụng bộ lọc cos nâng (hệ số roll-off $\\alpha$) là $\\eta$. Nhận xét nào sau đây đúng về tỷ số $\\dfrac{\\eta_{\\text{id}}}{\\eta}$?",
     svg: null,
     opts: ["$\\dfrac{2}{1 + \\alpha}$", "$2 + \\alpha$", "$1 + \\alpha$", "$\\dfrac{1}{1 + \\alpha}$"],
     ans: 2,
     hint: "Vì băng thông tăng thêm hệ số $(1 + \\alpha)$ ở cùng tốc độ bit $R_b$.",
-    exp: "Vì $B = (1 + \\alpha)B_{\\text{id}}$ nên $\\eta = \\dfrac{\\eta_{\\text{id}}}{1 + \\alpha} \\implies \\dfrac{\\eta_{\\text{id}}}{\\eta} = 1 + \\alpha$."
+    exp: "Vì $B = (1 + \\alpha)B_{\\text{id}}$ nên:<br>$$\\eta = \\dfrac{\\eta_{\\text{id}}}{1 + \\alpha} \\implies \\dfrac{\\eta_{\\text{id}}}{\\eta} = 1 + \\alpha$$"
   },
   {
     id: "old_041",
@@ -702,17 +702,17 @@ window.IT4593.OLD_EXAMS = [
     topic: "Công dụng của biểu đồ mắt",
     source: "Đề GK 2024.2 · #8a8433 & Chữa đề CK tr.7",
     type: "mc",
-    q: "Công dụng chính của <b>biểu đồ mắt (eye diagram)</b> tại đầu ra bộ lọc phối hợp là gì?",
+    q: "Công dụng của biểu đồ mắt (eye diagram) là gì?",
     svg: {
       kind: "eye",
       isi: 0.16,
       caption: "Biểu đồ mắt quan sát trên 2 chu kỳ ký hiệu (0 → 2T)"
     },
     opts: [
-      "Xác định thời điểm lấy mẫu tối ưu tại đầu ra bộ lọc phối hợp (nơi mắt mở rộng nhất).",
-      "Xác định tần số sóng mang $f_0$.",
-      "Tính dung lượng kênh Shannon.",
-      "Mã hóa sửa lỗi bit."
+      "Xác định thời điểm lấy mẫu tối ưu tại đầu ra bộ lọc phối hợp.",
+      "Xác định tần suất lấy mẫu tại đầu ra bộ lọc phối hợp.",
+      "Xác định thời điểm truyền tín hiệu.",
+      "Không có đáp án đúng."
     ],
     ans: 0,
     hint: "Tại giữa mắt mở to nhất, biên độ dự phòng chống nhiễu đạt cực đại.",
@@ -1158,7 +1158,7 @@ window.IT4593.OLD_EXAMS = [
     ],
     ans: 0,
     hint: "4 điểm chia đều đường tròn nên mỗi điểm cách nhau $\\Delta\\theta = \\dfrac{2\\pi}{4} = \\dfrac{\\pi}{2}$.",
-    exp: "Cộng liên tiếp $\\pi/2 = 5\\pi/10$ vào $\\pi/5 = 2\\pi/10$:<br>- $\\theta_2 = \\frac{2\\pi}{10} + \\frac{5\\pi}{10} = \\frac{7\\pi}{10}$<br>- $\\theta_3 = \\frac{12\\pi}{10} = \\frac{6\\pi}{5}$<br>- $\\theta_4 = \\frac{17\\pi}{10}$."
+    exp: "Cộng liên tiếp $\\pi/2 = 5\\pi/10$ vào $\\pi/5 = 2\\pi/10$:<br>- $\\theta_2 = \\frac{2\\pi}{10} + \\frac{5\\pi}{10}$ ($= \\frac{7\\pi}{10}$)<br>- $\\theta_3 = \\frac{12\\pi}{10} = \\frac{6\\pi}{5}$<br>- $\\theta_4 = \\frac{17\\pi}{10}$."
   },
   {
     id: "old_070",
@@ -1178,13 +1178,13 @@ window.IT4593.OLD_EXAMS = [
   // ---------- Bổ sung các câu còn thiếu từ Đề GK 2024.2 ----------
   {
     id: "old_071", chapter: 10, topic: "Khái niệm Time jitter", source: "Đề GK 2024.2 · #460b95", type: "mc",
-    q: "Trong hệ thống truyền thông số, hiện tượng <b>time jitter</b> (thời gian rung chuyển) được hiểu là:",
+    q: "Thời gian rung chuyển (<b>time jitter</b>) là gì?",
     svg: null,
     opts: [
-      "Độ lệch vị trí theo thời gian của các xung / thời điểm lấy mẫu so với vị trí lý tưởng.",
-      "Sự thay đổi biên độ của sóng mang.",
-      "Sự tăng nhiệt độ của bộ thu.",
-      "Quá trình nén dữ liệu nguồn."
+      "Độ lệch vị trí của các xung (so với thời điểm lý tưởng).",
+      "Thay đổi tần số.",
+      "Thay đổi biên độ.",
+      "Tất cả đáp án trên."
     ],
     ans: 0,
     hint: "Liên quan trực tiếp tới đồng bộ đồng hồ (clock jitter).",
@@ -1192,7 +1192,7 @@ window.IT4593.OLD_EXAMS = [
   },
   {
     id: "old_072", chapter: 10, topic: "Thông tin từ biểu đồ mắt", source: "Đề GK 2024.2 · #101c72", type: "ms",
-    q: "Biểu đồ mắt (eye diagram) có thể cung cấp thông tin về những yếu tố nào sau đây?",
+    q: "Biểu đồ mắt (eye diagram) cho biết thông tin về những yếu tố nào sau đây?",
     svg: { kind: "eye", isi: 0.16, caption: "Biểu đồ mắt 2 mức với các thông số noise margin và clock jitter" },
     opts: [
       "Clock jitter (sai khác thời gian giữa các tín hiệu).",
@@ -1208,7 +1208,7 @@ window.IT4593.OLD_EXAMS = [
     id: "old_073", chapter: 10, topic: "So sánh chịu AWGN của ASK/FSK/PSK", source: "Đề GK 2024.2 · #e5d8d3 & #3ee60a", type: "mc",
     q: "Trong 3 phương thức điều chế cơ bản ASK, FSK, PSK (cùng điều kiện thực tế trên kênh vô tuyến), phương thức nào <b>nhạy cảm nhất với nhiễu biên độ / AWGN</b> và hiếm khi dùng trong modem băng rộng?",
     svg: null,
-    opts: ["ASK (Amplitude Shift Keying).", "FSK (Frequency Shift Keying).", "PSK (Phase Shift Keying).", "Cả 3 đều hoàn toàn như nhau."],
+    opts: ["ASK (Amplitude Shift Keying).", "FSK (Frequency Shift Keying).", "PSK (Phase Shift Keying).", "Tất cả đều bị ảnh hưởng bởi AWGN như nhau."],
     ans: 0,
     hint: "Nhiễu cộng tác động trực tiếp vào biên độ tín hiệu.",
     exp: "<b>ASK</b> chỉ mã hóa thông tin trên biên độ nên rất nhạy cảm với nhiễu biên độ và suy hao kênh truyền (fading), vì vậy ít dùng trong modem/vô tuyến hiện đại."
@@ -1241,10 +1241,10 @@ window.IT4593.OLD_EXAMS = [
     q: "Trong mô hình hệ thống truyền thông $\\mathbf{u}_T \\to s(t) \\to r(t) = s(t) + n(t)$, phát biểu nào sau đây <b>ĐÚNG</b>?",
     svg: null,
     opts: [
-      "Khôi phục $s(t)$ từ $r(t)$ là quá trình không mất mát (không bao giờ lỗi).",
-      "Khôi phục $\\mathbf{u}_T$ từ $s(t)$ là quá trình mất mát.",
-      "Khôi phục $s(t)$ từ $r(t)$ là quá trình có thể mất mát (có thể xảy ra lỗi do nhiễu $n(t)$).",
-      "Tín hiệu nhận $r(t)$ luôn trùng khít $s(t)$."
+      "Khôi phục $s(t)$ từ $r(t)$ là một quá trình không mất mát (không có lỗi).",
+      "Khôi phục $\\mathbf{u}_T$ từ $s(t)$ là một quá trình mất mát.",
+      "Khôi phục $s(t)$ từ $r(t)$ là một quá trình mất mát (có lỗi).",
+      "Không có đáp án đúng."
     ],
     ans: 2,
     hint: "Ánh xạ $\\mathbf{u}_T \\leftrightarrow s(t)$ là 1–1 (không mất mát), còn nhiễu $n(t)$ gây sai lệch khi ước lượng $s(t)$ từ $r(t)$.",
@@ -1252,9 +1252,9 @@ window.IT4593.OLD_EXAMS = [
   },
   {
     id: "old_077", chapter: 10, topic: "Định nghĩa ASK", source: "Đề GK 2024.2 · #2145ee", type: "mc",
-    q: "Kỹ thuật điều chế <b>ASK</b> là kết quả của sự kết hợp giữa dịch khóa nhị phân/số và:",
+    q: "Kỹ thuật điều chế <b>ASK</b> là kết quả của sự kết hợp dịch khóa và:",
     svg: null,
-    opts: ["Điều chế biên độ (AM).", "Điều chế tần số (FM).", "Điều chế pha (PM).", "Mã hóa nguồn."],
+    opts: ["Điều chế biên độ.", "Điều chế tương tự.", "Điều chế số.", "Không có đáp án đúng."],
     ans: 0,
     hint: "Amplitude Shift Keying.",
     exp: "<b>ASK</b> kết hợp nguyên lý dịch khóa số với <b>điều chế biên độ</b> của sóng mang."
@@ -1263,20 +1263,20 @@ window.IT4593.OLD_EXAMS = [
     id: "old_078", chapter: 1, topic: "Độ nhạy môi trường của truyền thông số", source: "Đề GK 2024.2 · #783acb & Chữa đề CK tr.9", type: "mc",
     q: "So với truyền thông tương tự, hệ thống truyền thông kỹ thuật số thì _____ với sự thay đổi của môi trường truyền.",
     svg: null,
-    opts: ["ít mẫn cảm hơn", "mẫn cảm hơn rất nhiều", "hoàn toàn không phụ thuộc (BER luôn = 0)", "không thể hoạt động được"],
+    opts: ["ít mẫn cảm", "mẫn cảm", "không phụ thuộc", "không có đáp án đúng"],
     ans: 0,
     hint: "Tín hiệu số có thể tái tạo lại tại các bộ lặp (regenerators).",
     exp: "Nhờ khả năng tách ngưỡng và tái tạo tín hiệu rời rạc, truyền thông số <b>ít mẫn cảm hơn</b> trước suy hao/biến động nhẹ của môi trường."
   },
   {
     id: "old_079", chapter: 10, topic: "ASK hiếm dùng trong modem", source: "Đề GK 2024.2 · #3ee60a", type: "mc",
-    q: "Điều chế ASK (đặc biệt OOK/2-ASK đơn cực) hiếm khi được sử dụng trong các modem tốc độ cao chủ yếu vì:",
+    q: "Điều chế <b>ASK</b> hiếm khi được sử dụng trong modem vì:",
     svg: null,
     opts: [
-      "Nó rất nhạy cảm với nhiễu biên độ.",
-      "Nó có tốc độ bit bằng $0$.",
-      "Nó không thể giải điều chế được.",
-      "Nó luôn yêu cầu 2 tần số sóng mang."
+      "Nó rất nhạy cảm với nhiễu.",
+      "Nó chỉ quan tâm đến biên độ.",
+      "Nó chỉ chuyển giữa trạng thái ON và OFF.",
+      "Không có đáp án đúng."
     ],
     ans: 0,
     hint: "Thông tin nằm hoàn toàn ở biên độ nên tạp âm/suy hao làm sai mức rất dễ.",
@@ -1336,7 +1336,7 @@ window.IT4593.OLD_EXAMS = [
     opts: ["$6A^2/N_0$", "$2A^2/N_0$", "$4A^2/N_0$", "$A^2/N_0$"],
     ans: 0,
     hint: "Dùng công thức $\\mathrm{SNR}_{\\max} = \\frac{2E_s}{N_0}$ với $E_s = \\int s^2(t)\\,dt$.",
-    exp: "Năng lượng xung: $E_s = \\int_0^1 A^2\\,dt + \\int_2^4 A^2\\,dt = (1 + 2)A^2 = 3A^2$. Do đó $\\mathrm{SNR}_{\\max} = \\frac{2E_s}{N_0} = \\frac{6A^2}{N_0}$."
+    exp: "Năng lượng xung:<br>$$E_s = \\int_0^1 A^2\\,dt + \\int_2^4 A^2\\,dt = (1 + 2)A^2 = 3A^2$$<br>Do đó:<br>$$\\mathrm{SNR}_{\\max} = \\frac{2E_s}{N_0} = \\frac{6A^2}{N_0}$$"
   },
   {
     id: "old_083",
@@ -1471,7 +1471,7 @@ window.IT4593.OLD_EXAMS = [
     opts: ["$0.2\\,\\text{ms}$", "$0.4\\,\\text{ms}$", "$0.3\\,\\text{ms}$", "$0.1\\,\\text{ms}$"],
     ans: 0,
     hint: "Tìm $f_{\\max}$ từ $\\omega_{\\max} = 2\\pi f_{\\max} = 5000\\pi$, sau đó $f_N = 2f_{\\max}$ và $T_N = 1/f_N$.",
-    exp: "Hai thành phần tần số là $1500\\,\\text{Hz}$ và $2500\\,\\text{Hz} \\Rightarrow f_{\\max} = 2500\\,\\text{Hz}$. Tốc độ Nyquist $f_N = 2f_{\\max} = 5000\\,\\text{Hz} \\Rightarrow T_N = \\frac{1}{5000}\\,\\text{s} = 0.2\\,\\text{ms}$."
+    exp: "Hai thành phần tần số là $1500\\,\\text{Hz}$ và $2500\\,\\text{Hz} \\Rightarrow f_{\\max} = 2500\\,\\text{Hz}$. Tốc độ Nyquist và chu kỳ Nyquist:<br>$$f_N = 2f_{\\max} = 5000\\,\\text{Hz} \\implies T_N = \\frac{1}{5000}\\,\\text{s} = 0.2\\,\\text{ms}$$"
   },
   {
     id: "old_091",
@@ -1568,8 +1568,8 @@ window.IT4593.OLD_EXAMS = [
     svg: null,
     opts: [
       "Thông tin trên một đơn vị thời gian.",
-      "Tỷ lệ thông tin (information rate).",
-      "Số bit thông tin trung bình truyền đi trong mỗi giây.",
+      "Tỷ lệ thông tin.",
+      "Số bit thông tin trung bình mỗi giây.",
       "Tất cả các đáp án trên."
     ],
     ans: 3,
@@ -1610,7 +1610,7 @@ window.IT4593.OLD_EXAMS = [
     ],
     ans: 0,
     hint: "Tổng năng lượng bảo toàn khi chuyển từ miền thời gian sang miền tần số.",
-    exp: "Theo định lý Parseval (Plancherel): $E_x = \\int_{-\\infty}^{\\infty} |x(t)|^2\\,dt = \\int_{-\\infty}^{\\infty} |X(f)|^2\\,df$."
+    exp: "Theo định lý Parseval (Plancherel):<br>$$E_x = \\int_{-\\infty}^{\\infty} |x(t)|^2\\,dt = \\int_{-\\infty}^{\\infty} |X(f)|^2\\,df$$"
   },
   // ===== Đề CK 2023.2 =====
   {
@@ -1630,7 +1630,7 @@ window.IT4593.OLD_EXAMS = [
     tol: 0.01,
     unit: "",
     disp: "4 (= A√T)",
-    hint: "Tính $y(T) = \\int_0^T s_1(\\tau) b(\\tau)\\,d\\tau = \\sqrt{E_s} = A\\sqrt{T}$.",
+    hint: "Tính $y(T) = \\int_0^T s_1(\\tau) b(\\tau)\\,d\\tau$, bằng $\\sqrt{E_s} = A\\sqrt{T}$.",
     exp: "<b>Lời giải đầy đủ (a–d):</b><br>a) Cơ sở trực chuẩn: $b(t) = \\frac{P_T(t)}{\\sqrt{T}}$ (năng lượng $1$).<br>b) Dạng sóng phát cho $(010101)$ là NRZ lưỡng cực mức $-A, +A, -A, +A, -A, +A$ (như hình vẽ).<br>c) Bộ lọc phối hợp nhân quả: $h(t) = b(T - t) = \\frac{P_T(t)}{\\sqrt{T}}$.<br>d) Tại $t = (n+1)T$: $y((n+1)T) = \\pm A\\sqrt{T} = \\pm 2\\sqrt{4} = \\pm 4$ (khôi phục chính xác dấu của bit truyền, không có ISI giữa các khe thời gian)."
   },
   {
@@ -1644,7 +1644,7 @@ window.IT4593.OLD_EXAMS = [
     opts: ["$26\\,\\text{dB}$", "$10\\,\\text{dB}$", "$14\\,\\text{dB}$", "$13\\,\\text{dB}$"],
     ans: 3,
     hint: "Dùng $\\mathrm{SNR} = \\frac{E_b R_b}{N_0 B}$ với $B = R_b / 2$ (băng gốc lý tưởng).",
-    exp: "Ta có $\\mathrm{SNR} = \\frac{E_b R_b}{N_0 B} = \\frac{2E_b}{N_0} = \\frac{2\\times 10^{-5}}{10^{-6}} = 20$. Đổi sang dB: $10\\log_{10}(20) \\approx 13.01\\,\\text{dB} \\approx 13\\,\\text{dB}$."
+    exp: "Ta có:<br>$$\\mathrm{SNR} = \\frac{E_b R_b}{N_0 B} = \\frac{2E_b}{N_0} = \\frac{2\\times 10^{-5}}{10^{-6}} = 20$$<br>Đổi sang dB: $10\\log_{10}(20) \\approx 13.01\\,\\text{dB} \\approx 13\\,\\text{dB}$."
   },
   {
     id: "old_101",
@@ -1662,7 +1662,7 @@ window.IT4593.OLD_EXAMS = [
     ],
     ans: 2,
     hint: "Nhớ $P_s(e) = 2p - p^2$ với $p = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{E_b/N_0})$.",
-    exp: "Vì hai nhánh I và Q của 4-PSK độc lập với $p = \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right)$, nên $P_s(e) = 1 - (1-p)^2 = 2p - p^2 = \\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right) - \\frac{1}{4}\\operatorname{erfc}^2\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right)$ (tiệm cận $\\approx \\operatorname{erfc}(\\sqrt{E_b/N_0})$ khi SNR lớn)."
+    exp: "Vì hai nhánh I và Q của 4-PSK độc lập với $p = \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right)$, nên:<br>$$P_s(e) = 1 - (1-p)^2 = 2p - p^2 = \\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right) - \\frac{1}{4}\\operatorname{erfc}^2\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right)$$<br>(tiệm cận $\\approx \\operatorname{erfc}(\\sqrt{E_b/N_0})$ khi SNR lớn)."
   },
   {
     id: "old_102",
@@ -1702,7 +1702,7 @@ window.IT4593.OLD_EXAMS = [
     unit: "J",
     disp: "4 J (= A²T/2)",
     hint: "Chọn cơ sở trực chuẩn $b_1(t) = \\sqrt{2/T}\\cos(2\\pi f_0 t)$, $b_2(t) = \\sqrt{2/T}\\sin(2\\pi f_0 t)$ và khai triển $s_3$ bằng $\\cos(\\alpha + \\beta)$.",
-    exp: "<b>Lời giải đầy đủ (a–e):</b><br>a) Cơ sở trực chuẩn: $b_1(t) = \\sqrt{\\frac{2}{T}}P_T(t)\\cos(2\\pi f_0 t)$, $b_2(t) = \\sqrt{\\frac{2}{T}}P_T(t)\\sin(2\\pi f_0 t)$.<br>b) Tọa độ: $\\mathbf{s}_1 = (0, r)$, $\\mathbf{s}_2 = (-r, 0)$, $\\mathbf{s}_3 = (\\frac{r}{2}, -\\frac{\\sqrt{3}}{2}r)$ với $r = A\\sqrt{T/2}$.<br>c–d) Cả 3 điểm đều nằm trên đường tròn bán kính $r$ trong $\\mathbb{R}^2$.<br>e) $E_{s_1}=E_{s_2}=E_{s_3}=E_s = r^2 = \\frac{A^2 T}{2} = \\frac{4\\times 2}{2} = 4\\,\\text{J}$, và $E_b = E_s / \\log_2 3 \\approx 2.52\\,\\text{J}$."
+    exp: "<b>Lời giải đầy đủ (a–e):</b><br>a) Cơ sở trực chuẩn: $b_1(t) = \\sqrt{\\frac{2}{T}}P_T(t)\\cos(2\\pi f_0 t)$, $b_2(t) = \\sqrt{\\frac{2}{T}}P_T(t)\\sin(2\\pi f_0 t)$.<br>b) Tọa độ với $r = A\\sqrt{T/2}$:<br>$$\\mathbf{s}_1 = (0, r), \\quad \\mathbf{s}_2 = (-r, 0), \\quad \\mathbf{s}_3 = \\left(\\frac{r}{2}, -\\frac{\\sqrt{3}}{2}r\\right)$$<br>c–d) Cả 3 điểm đều nằm trên đường tròn bán kính $r$ trong $\\mathbb{R}^2$.<br>e) Năng lượng trung bình:<br>$$E_{s_1} = E_{s_2} = E_{s_3} = E_s = r^2 = \\frac{A^2 T}{2} = \\frac{4\\times 2}{2} = 4\\,\\text{J}$$<br>và $E_b = E_s / \\log_2 3 \\approx 2.52\\,\\text{J}$."
   },
   {
     id: "old_104",
@@ -1890,7 +1890,7 @@ window.IT4593.OLD_EXAMS = [
     opts: ["$P_e = 1$", "$P_e = 1/2$", "$P_e = 1/4$", "$P_e = 1/8$"],
     ans: 1,
     hint: "Thay $E_b = 0$ vào $P_e = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{E_b/N_0})$.",
-    exp: "Khi $E_b \\to 0$, ta chỉ có thể đoán ngẫu nhiên giữa 2 mức đồng xác suất: $P_e = \\frac{1}{2}\\operatorname{erfc}(0) = \\frac{1}{2}\\cdot 1 = \\frac{1}{2}$."
+    exp: "Khi $E_b \\to 0$, ta chỉ có thể đoán ngẫu nhiên giữa 2 mức đồng xác suất:<br>$$P_e = \\frac{1}{2}\\operatorname{erfc}(0) = \\frac{1}{2}\\cdot 1 = \\frac{1}{2}$$"
   },
   {
     id: "old_115",

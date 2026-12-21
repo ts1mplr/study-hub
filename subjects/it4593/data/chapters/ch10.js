@@ -8,7 +8,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Băng thông 2-PAM (bộ lọc lý tưởng)",
     source: "LectureNotes Bài tập 10.1",
     type: "sa",
-    q: "Cho kênh băng tần cơ sở có băng thông $B = 4\\,\\text{kHz}$. Tốc độ truyền bit cực đại $R_b$ có thể đạt được với điều chế <b>2-PAM</b> và bộ lọc thông thấp lý tưởng là bao nhiêu?",
+    q: "Cho một kênh băng tần cơ sở với băng thông $B = 4000\\,\\text{Hz}$ ($4\\,\\text{kHz}$). Hãy tính tốc độ truyền bit lớn nhất $R_b$ (đơn vị kbps) chúng ta có thể truyền qua kênh này với không gian điều chế <b>2-PAM</b> trong trường hợp sử dụng bộ lọc thông thấp lý tưởng?",
     svg: null,
     ans: 8,
     tol: 0.01,
@@ -23,7 +23,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Băng thông 2-PAM (RRC)",
     source: "LectureNotes Bài tập 10.1",
     type: "sa",
-    q: "Cũng kênh băng gốc $B = 4\\,\\text{kHz}$, nếu dùng điều chế <b>2-PAM</b> và bộ lọc RRC có hệ số roll-off $\\alpha = 0.25$, tốc độ truyền bit cực đại $R_b$ là bao nhiêu?",
+    q: "Cho một kênh băng tần cơ sở với băng thông $B = 4000\\,\\text{Hz}$ ($4\\,\\text{kHz}$). Hãy tính tốc độ truyền bit lớn nhất $R_b$ (đơn vị kbps) chúng ta có thể truyền qua kênh này với không gian điều chế <b>2-PAM</b> trong trường hợp sử dụng bộ lọc RRC với hệ số cuốn $\\alpha = 0.25$?",
     svg: null,
     ans: 6.4,
     tol: 0.01,
@@ -38,7 +38,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Băng thông 256-PAM (lý tưởng & RRC)",
     source: "LectureNotes Bài tập 10.2",
     type: "sa",
-    q: "Với kênh băng gốc $B = 4\\,\\text{kHz}$, sử dụng điều chế <b>256-PAM</b> ($k = \\log_2 256 = 8$) và bộ lọc RRC có $\\alpha = 0.2$, tốc độ truyền bit cực đại $R_b$ là bao nhiêu?",
+    q: "Cho một kênh băng tần cơ sở với băng thông $B = 4000\\,\\text{Hz}$ ($4\\,\\text{kHz}$). Hãy tính tốc độ truyền bit lớn nhất $R_b$ (đơn vị kbps) chúng ta có thể truyền qua kênh này với không gian điều chế <b>256-PAM</b> ($k = \\log_2 256 = 8$) trong trường hợp sử dụng bộ lọc RRC với hệ số cuốn $\\alpha = 0.2$?",
     svg: null,
     ans: 53.33,
     tol: 0.01,
@@ -147,7 +147,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Năng lượng trung bình m-PAM",
     source: "LectureNotes Bài tập 10.5",
     type: "mc",
-    q: "Với chùm $m$-PAM đối xứng $\\{\\pm A, \\pm 3A, \\dots, \\pm(m-1)A\\}$ đồng xác suất ($d_{\\min} = 2A$), công thức năng lượng ký hiệu trung bình $E_s$ là:",
+    q: "Cho không gian tín hiệu PAM một chiều với cơ sở trực chuẩn $b_1(t) = \\frac{1}{\\sqrt{T}} P_T(t)$ và chùm $m$-PAM đối xứng $\\{\\pm A, \\pm 3A, \\dots, \\pm(m-1)A\\}$ đồng xác suất ($d_{\\min} = 2A$, hệ số điều chế $k = \\log_2 m$). Công thức năng lượng ký hiệu trung bình $E_s$ của hệ thống là:",
     svg: null,
     opts: [
       "$E_s = \\dfrac{m^2 - 1}{3}A^2$",
@@ -165,7 +165,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Khoảng cách d_min của 4-PAM khi Eb = 1",
     source: "LectureNotes Bài tập 10.3",
     type: "sa",
-    q: "Cho hệ thống <b>4-PAM</b> có năng lượng trung bình trên mỗi bit $E_b = 1$. Tính khoảng cách Euclid cực tiểu $d_{\\min} = 2A$ giữa hai mức liền kề?",
+    q: "Xét sơ đồ chòm sao tín hiệu của hệ thống điều chế <b>4-PAM</b>. Tính khoảng cách Euclid tối thiểu $d_{\\min} = 2A$ giữa hai điểm tín hiệu gần nhau nhất khi năng lượng trung bình của một bit $E_b = 1$?",
     svg: null,
     ans: 1.265,
     tol: 0.015,
@@ -180,7 +180,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Khoảng cách d_min của 8-PAM khi Eb = 1",
     source: "LectureNotes Bài tập 10.3",
     type: "sa",
-    q: "Cho hệ thống <b>8-PAM</b> có năng lượng trung bình trên mỗi bit $E_b = 1$. Tính khoảng cách cực tiểu $d_{\\min} = 2A$ giữa hai mức liền kề?",
+    q: "Xét sơ đồ chòm sao tín hiệu của hệ thống điều chế <b>8-PAM</b>. Tính khoảng cách Euclid tối thiểu $d_{\\min} = 2A$ giữa hai điểm tín hiệu gần nhau nhất khi năng lượng trung bình của một bit $E_b = 1$?",
     svg: null,
     ans: 0.756,
     tol: 0.015,
@@ -195,7 +195,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "BER của 2-PAM tại 8 dB",
     source: "LectureNotes Bài tập 10.4",
     type: "sa",
-    q: "Xét điều chế 2-PAM trên kênh AWGN với $E_b/N_0 = 8\\,\\text{dB}$ ($\\approx 6.310$ tuyến tính). Biết $$\\operatorname{erfc}(\\sqrt{6.310}) \\approx 3.818\\times 10^{-4}.$$ Tính xác suất lỗi bit (BER) của 2-PAM?",
+    q: "Xét hệ thống sử dụng điều chế 2-PAM trên kênh AWGN với $E_b/N_0 = 8\\,\\text{dB}$ ($\\approx 6.310$ tuyến tính). Biết $$\\operatorname{erfc}(\\sqrt{6.310}) \\approx 3.818\\times 10^{-4}.$$ Tính xác suất lỗi bit lý thuyết (BER) của hệ thống?",
     svg: null,
     ans: 1.909e-4,
     tol: 0.02,
@@ -210,7 +210,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Băng thông & hiệu suất phổ 8-PAM RRC",
     source: "LectureNotes Bài tập 10.7",
     type: "sa",
-    q: "Một hệ thống truyền dẫn băng gốc dùng <b>8-PAM</b> và bộ lọc RRC với $\\alpha = 0.3$ để đạt tốc độ bit $R_b = 48\\,\\text{kbps}$. Tính băng thông băng gốc $B$ chiếm dụng?",
+    q: "Một hệ thống truyền băng gốc sử dụng điều chế <b>8-PAM</b> và bộ lọc RRC với $\\alpha = 0.3$. Tính băng thông băng gốc chiếm dụng $B$ của hệ thống nếu tốc độ bit $R_b = 48\\,\\text{kbps}$?",
     svg: null,
     ans: 10.4,
     tol: 0.01,
@@ -225,7 +225,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "So sánh hiệu suất phổ 2-PAM vs 8-PAM",
     source: "LectureNotes Bài tập 10.9",
     type: "mc",
-    q: "So sánh hiệu suất phổ $\\eta$ của <b>Hệ thống A</b> (2-PAM, bộ lọc lý tưởng $\\alpha = 0$) và <b>Hệ thống B</b> (8-PAM, bộ lọc RRC $\\alpha = 0.5$):",
+    q: "So sánh hiệu quả sử dụng phổ $\\eta$ của hai hệ thống sử dụng cùng tốc độ bit $R_b$:<br>• <b>Hệ thống A</b>: 2-PAM sử dụng bộ lọc thông thấp lý tưởng ($\\alpha = 0$).<br>• <b>Hệ thống B</b>: 8-PAM sử dụng bộ lọc RRC với $\\alpha = 0.5$.",
     svg: null,
     opts: [
       "$\\eta_A = 2\\,\\text{bps/Hz} < \\eta_B = 4\\,\\text{bps/Hz}$ (B tiết kiệm băng thông gấp đôi).",
@@ -295,10 +295,10 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     q: "Hiện tượng <b>Time jitter</b> (rung pha/thời gian) là:",
     svg: null,
     opts: [
-      "Sự thay đổi biên độ của tín hiệu theo thời gian.",
-      "Sự dao động ngẫu nhiên của thời điểm lấy mẫu hoặc thời điểm chuyển mức của tín hiệu so với vị trí lý tưởng.",
-      "Hiện tượng méo pha tuyến tính của hệ thống.",
-      "Sự suy giảm công suất tín hiệu khi truyền qua kênh."
+      "Là sự thay đổi biên độ của tín hiệu theo thời gian.",
+      "Là sự dao động ngẫu nhiên của thời điểm lấy mẫu hoặc thời điểm chuyển mức của tín hiệu so với vị trí lý tưởng theo thời gian.",
+      "Là hiện tượng méo pha tuyến tính của hệ thống.",
+      "Là sự suy giảm công suất tín hiệu khi truyền qua kênh."
     ],
     ans: 1,
     hint: "Liên quan đến sai lệch vị trí theo trục thời gian (nhìn qua độ mở ngang biểu đồ mắt).",
@@ -313,10 +313,10 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     q: "<b>Điều chế tuyến tính (Linear modulation)</b> được định nghĩa là:",
     svg: null,
     opts: [
-      "Kỹ thuật điều chế mà tín hiệu phát là tổ hợp tuyến tính của các xung mang dữ liệu, có biên độ hoặc pha thay đổi tuyến tính theo chuỗi ký hiệu.",
-      "Kỹ thuật điều chế trong đó tần số sóng mang thay đổi theo dữ liệu.",
-      "Kỹ thuật điều chế mà biên độ tín hiệu luôn không đổi theo thời gian.",
-      "Kỹ thuật điều chế chỉ áp dụng cho tín hiệu tương tự."
+      "Là kỹ thuật điều chế trong đó tín hiệu phát là tổng tuyến tính của các xung mang dữ liệu, với biên độ hoặc pha thay đổi tỷ lệ tuyến tính theo chuỗi ký hiệu.",
+      "Là kỹ thuật điều chế trong đó tần số sóng mang thay đổi theo dữ liệu.",
+      "Là kỹ thuật điều chế trong đó biên độ tín hiệu phát luôn không đổi theo thời gian.",
+      "Là kỹ thuật điều chế chỉ áp dụng cho tín hiệu tương tự."
     ],
     ans: 0,
     hint: "Xét dạng $s(t) = \\sum_n a[n] p(t - nT)$ (hoặc biên độ phức nhân sóng mang).",
@@ -344,10 +344,10 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     q: "<b>Điều chế băng tần cơ sở (Baseband modulation)</b> là:",
     svg: null,
     opts: [
-      "Kỹ thuật dịch tần số sóng mang lên dải cao để truyền đi.",
-      "Kỹ thuật chỉ thay đổi pha của sóng mang.",
-      "Kỹ thuật truyền tín hiệu trực tiếp quanh tần số $0\\,\\text{Hz}$, không sử dụng sóng mang cao tần ($f_0 = 0$).",
-      "Kỹ thuật chỉ áp dụng cho tín hiệu tương tự."
+      "Là kỹ thuật điều chế trong đó tần số sóng mang được dịch lên dải tần cao để truyền đi.",
+      "Là kỹ thuật điều chế chỉ thay đổi pha của sóng mang.",
+      "Là kỹ thuật điều chế trong đó tín hiệu được truyền trực tiếp ở băng tần thấp quanh tần số $0\\,\\text{Hz}$, không sử dụng sóng mang cao tần ($f_0 = 0$).",
+      "Là kỹ thuật điều chế chỉ áp dụng cho tín hiệu tương tự."
     ],
     ans: 2,
     hint: "Đối chiếu baseband ($f_0 = 0$) với passband ($f_0 \\gg B$).",
@@ -431,7 +431,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Tốc độ bit và hiệu suất phổ 4-PAM RRC",
     source: "Quiz 2025.1 · Ch.10",
     type: "mc",
-    q: "Xét kênh truyền <b>băng tần cơ sở</b> có băng thông $B$, dùng điều chế <b>4-PAM</b> và cặp bộ lọc RRC có hệ số roll-off $\\alpha$. Tốc độ bit tối đa $R_b$ và hiệu suất phổ $\\eta$ lần lượt là:",
+    q: "Xét kênh truyền <b>băng tần cơ sở (baseband channel)</b> có băng thông $B$, khi sử dụng điều chế <b>4-PAM</b> và bộ lọc thu/phát là bộ lọc Root Raised Cosine (RRC) với hệ số roll-off $\\alpha$, tốc độ truyền bit tối đa $R_b$ và hiệu suất sử dụng phổ $\\eta$ đạt được lần lượt là bao nhiêu?",
     svg: null,
     opts: [
       "$R_b = \\frac{2B}{1+\\alpha},\\; \\eta = \\frac{2}{1+\\alpha}\\,\\text{bit/s/Hz}$",
@@ -449,13 +449,13 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Độ mở dọc biểu đồ mắt",
     source: "Quiz 2025.1 · Ch.10",
     type: "mc",
-    q: "Trong biểu đồ mắt tại phía thu, <b>độ mở theo phương đứng</b> (vertical opening) phản ánh đặc tính nào của hệ thống?",
+    q: "Trong biểu đồ mắt tại phía thu, <b>độ mở theo phương đứng</b> (vertical opening) của “mắt” phản ánh đặc tính nào của hệ thống?",
     svg: null,
     opts: [
-      "Mức độ nhạy cảm với sai số định thời (timing jitter).",
+      "Mức độ nhạy cảm của hệ thống đối với sai số định thời gian (timing jitter).",
       "Tốc độ chuyển mức và băng thông của hệ thống.",
-      "Khả năng chống nhiễu (liên quan trực tiếp tới biên dự trữ nhiễu / SNR); mắt mở càng rộng thì tín hiệu càng ít chịu ảnh hưởng của nhiễu.",
-      "Độ méo tại các điểm qua không (zero crossings)."
+      "Khả năng chống nhiễu (liên quan trực tiếp đến tỷ số SNR / biên dự trữ nhiễu); mắt càng mở rộng thì tín hiệu càng ít bị ảnh hưởng bởi nhiễu.",
+      "Độ méo dạng tín hiệu tại các điểm qua không (zero crossings)."
     ],
     ans: 2,
     hint: "Trục đứng là biên độ điện áp tín hiệu.",
@@ -467,7 +467,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Đánh đổi khi tăng mức m trong m-PAM",
     source: "Quiz 2025.1 · Ch.10",
     type: "mc",
-    q: "Khi tăng số mức điều chế $m$ trong hệ thống $m$-PAM (2-PAM $\\to$ 4-PAM $\\to$ 8-PAM) trên cùng một kênh băng gốc, điều gì xảy ra với hiệu suất phổ và độ tin cậy?",
+    q: "Khi tăng số mức điều chế $m$ trong hệ thống $m$-PAM (ví dụ từ 2-PAM lên 4-PAM, 8-PAM) trên cùng một kênh băng tần cơ sở, điều gì sẽ xảy ra đối với hiệu quả sử dụng phổ và độ tin cậy (xác suất lỗi) của hệ thống?",
     svg: null,
     opts: [
       "Hiệu suất phổ tăng và độ tin cậy cũng tăng (xác suất lỗi giảm).",
@@ -485,7 +485,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Công thức hiệu suất phổ m-PAM",
     source: "Quiz 2025.1 · Ch.10",
     type: "mc",
-    q: "Với hệ thống điều chế $m$-PAM băng gốc dùng bộ lọc RRC hệ số cuốn $\\alpha$, mỗi ký hiệu mang $k = \\log_2 m$ bit, hiệu suất sử dụng phổ $\\eta$ là:",
+    q: "Đối với hệ thống điều chế $m$-PAM băng gốc sử dụng bộ lọc Root Raised Cosine (RRC; đề gốc ghi Raised Cosine) với hệ số cuốn (roll-off factor) là $\\alpha$, mỗi ký hiệu mang $k$ bit ($m = 2^k$), hiệu suất sử dụng phổ (spectral efficiency) $\\eta$ được tính theo công thức nào sau đây?",
     svg: null,
     opts: [
       "$\\eta = 2k$",
@@ -503,13 +503,13 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "Trực giao và năng lượng xung PAM",
     source: "Quiz 2025.1 · Ch.10",
     type: "ms",
-    q: "Cho ba xung trên $[0, 4]$ (đều bằng $0$ ngoài $[0, 4]$): $$\\begin{aligned} s_1(t) &= \\begin{cases} +\\tfrac{1}{2}, & t \\in [0, 2), \\\\ -\\tfrac{1}{2}, & t \\in [2, 4), \\end{cases} & s_2(t) &= +\\tfrac{1}{2}, \\quad t \\in [0, 4), \\\\ s_3(t) &= \\begin{cases} +\\tfrac{1}{2}, & t \\in [0, 1] \\cup [2, 3], \\\\ -\\tfrac{1}{2}, & t \\in (1, 2) \\cup (3, 4). \\end{cases} \\end{aligned}$$ Chọn các phát biểu <b>ĐÚNG</b>:",
+    q: "Cho ba tín hiệu PAM sau đây (đều bằng $0$ ngoài $[0, 4]$): $$\\begin{aligned} s_1(t) &= \\begin{cases} +\\tfrac{1}{2}, & t \\in [0, 2), \\\\ -\\tfrac{1}{2}, & t \\in [2, 4), \\end{cases} & s_2(t) &= +\\tfrac{1}{2}, \\quad t \\in [0, 4), \\\\ s_3(t) &= \\begin{cases} +\\tfrac{1}{2}, & t \\in [0, 1] \\cup [2, 3], \\\\ -\\tfrac{1}{2}, & t \\in (1, 2) \\cup (3, 4). \\end{cases} \\end{aligned}$$ Hãy chọn các phát biểu <b>ĐÚNG</b>:",
     svg: null,
     opts: [
-      "Năng lượng $E_{s_1} = 1$.",
-      "Ba tín hiệu $s_1, s_2, s_3$ đôi một trực giao nhau.",
-      "Năng lượng $E_{s_3} = 1$.",
-      "Năng lượng $E_{s_2} = 1$."
+      "Tín hiệu $s_1$ có năng lượng $E_{s_1} = 1$.",
+      "Các tín hiệu $s_1, s_2, s_3$ đôi một trực giao nhau.",
+      "Tín hiệu $s_3$ có năng lượng $E_{s_3} = 1$.",
+      "Tín hiệu $s_2$ có năng lượng $E_{s_2} = 1$."
     ],
     ans: [0, 1, 2, 3],
     hint: "Tính $\\int_0^4 s_i^2(t)\\,dt$ và tích vô hướng $\\langle s_i, s_j \\rangle = \\int_0^4 s_i(t) s_j(t)\\,dt$ trên từng đoạn dài 1.",
@@ -536,8 +536,8 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     },
     opts: [
       "Nhãn Gray khả thi là $00 \\leftrightarrow -3\\alpha,\\; 01 \\leftrightarrow -\\alpha,\\; 11 \\leftrightarrow \\alpha,\\; 10 \\leftrightarrow 3\\alpha$.",
-      "Xác suất lỗi ký hiệu là $P_s(e) = \\frac{3}{4}\\operatorname{erfc}\\!\\left(\\frac{\\alpha}{\\sqrt{N_0}}\\right)$.",
-      "Xác suất lỗi bit với nhãn ở A (ở SNR cao) là $P_b(e) \\approx \\frac{3}{8}\\operatorname{erfc}\\!\\left(\\frac{\\alpha}{\\sqrt{N_0}}\\right)$.",
+      "Xác suất lỗi ký hiệu của hệ thống là $P_s(e) = \\frac{3}{4}\\operatorname{erfc}\\!\\left(\\frac{\\alpha}{\\sqrt{N_0}}\\right)$.",
+      "Xác suất lỗi bit của hệ thống với nhãn ở A (ở SNR cao) là $P_b(e) \\approx \\frac{3}{8}\\operatorname{erfc}\\!\\left(\\frac{\\alpha}{\\sqrt{N_0}}\\right)$.",
       "Nhãn Gray khả thi là $00 \\leftrightarrow -3\\alpha,\\; 10 \\leftrightarrow -\\alpha,\\; 11 \\leftrightarrow \\alpha,\\; 01 \\leftrightarrow 3\\alpha$."
     ],
     ans: [0, 1, 2, 3],

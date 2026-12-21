@@ -44,7 +44,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "PSD của xung chữ nhật NRZ",
     source: "LectureNotes Bài tập 8.3",
     type: "mc",
-    q: "Với tín hiệu đối cực $M = \\{\\pm A P_T(t)\\}$ đồng xác suất ($\\mu_a = 0$), mật độ phổ công suất $G_s(f)$ chuẩn hóa có dạng $\\mathrm{sinc}^2(fT)$ như hình vẽ. Búp chính (main lobe, tính cả miền tần số âm và dương) có tổng độ rộng bằng:",
+    q: "Một tín hiệu điều chế đối cực $\\mathcal{M} = \\{\\pm A P_T(t)\\}$ có dạng sóng cơ sở $p(t) = \\frac{1}{\\sqrt{T}} P_T(t)$ (với $P_T(t) = 1$ trên $[0, T]$) và các ký hiệu đồng xác suất ($\\mu_a = 0$). Mật độ phổ công suất $G_s(f)$ chuẩn hóa có dạng $\\mathrm{sinc}^2(fT)$ như hình vẽ. Búp chính (main lobe, tính cả miền tần số âm và dương) có tổng độ rộng bằng:",
     svg: {
       kind: "psd",
       mode: "sinc2",
@@ -79,7 +79,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "PSD của xung sinc(t/T)",
     source: "LectureNotes Mục 8.9 & Bài tập 8.6",
     type: "mc",
-    q: "Cho xung phát (với $\\mu_a = 0,\\; \\sigma_a^2 = A^2 T$): $$p(t) = \\dfrac{1}{\\sqrt{T}}\\dfrac{\\sin(\\pi t/T)}{\\pi t/T}.$$ Mật độ phổ công suất $G_s(f)$ của tín hiệu truyền là:",
+    q: "Một tín hiệu tắt dần trong miền thời gian có dạng xung cơ sở chuẩn hóa năng lượng (với $\\mu_a = 0$ và phương sai chuỗi ký hiệu $\\sigma_a^2 = A^2 T$): $$p(t) = \\dfrac{1}{\\sqrt{T}}\\dfrac{\\sin(\\pi t/T)}{\\pi t/T}.$$ Mật độ phổ công suất $G_s(f)$ của tín hiệu truyền là:",
     svg: {
       kind: "psd",
       mode: "ideal",
@@ -101,7 +101,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Tham số tiệm cận của 4-PSK",
     source: "LectureNotes Bài tập 8.2",
     type: "ms",
-    q: "Xét chòm sao 4-PSK (QPSK) có năng lượng mỗi bit $E_b$ sử dụng gán nhãn Gray. Chọn tất cả các tham số tiệm cận <b>ĐÚNG</b>:",
+    q: "Xét tín hiệu 4-PSK (QPSK) với năng lượng mỗi bit $E_b$, truyền qua kênh AWGN và sử dụng gán nhãn Gray. Chọn tất cả các tham số tiệm cận <b>ĐÚNG</b>:",
     svg: null,
     opts: [
       "Khoảng cách cực tiểu $d_{\\min} = 2\\sqrt{E_b}$ ($= \\sqrt{2E_s}$).",
@@ -137,7 +137,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Tham số tiệm cận của 8-PSK",
     source: "LectureNotes Bài tập 8.5",
     type: "mc",
-    q: "Với điều chế 8-PSK (mỗi điểm nằm trên đường tròn bán kính $\\sqrt{E_s}$, $E_s = 3E_b$) sử dụng mã Gray, biểu thức tiệm cận của xác suất lỗi ký hiệu (SER) là:",
+    q: "Cho một hệ thống $M$-PSK với $M = 8$ (8-PSK), năng lượng mỗi bit $E_b$ (mỗi điểm nằm trên đường tròn bán kính $\\sqrt{E_s}$, với $E_s = 3E_b$), truyền qua kênh AWGN và sử dụng gán nhãn Gray. Biểu thức tổng quát xác suất lỗi ký hiệu (SER) theo công thức miền tiệm cận là:",
     svg: null,
     opts: [
       "$P_e \\approx \\operatorname{erfc}\\!\\left(\\sqrt{3\\frac{E_b}{N_0}}\\sin\\frac{\\pi}{8}\\right)$",
@@ -191,7 +191,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Độ rộng búp chính thông dải",
     source: "LectureNotes Bài tập 8.4",
     type: "sa",
-    q: "Một tín hiệu điều chế thông dải dùng xung chữ nhật độ rộng $T = 0.5\\,\\mu\\text{s}$ nhân với sóng mang $f_0 = 20\\,\\text{MHz}$ ($\\mu_a = 0$). Độ rộng băng thông búp chính (từ null trái đến null phải quanh $+f_0$) bằng bao nhiêu?",
+    q: "Một tín hiệu điều chế thông dải có dạng xung $$p(t) = \\sqrt{\\frac{2}{T}}\\,P_T(t)\\cos(2\\pi f_0 t),$$ với độ rộng xung $T = 0.5\\,\\mu\\text{s}$, tần số sóng mang $f_0 = 20\\,\\text{MHz}$ và $\\mu_a = 0$ ($P_T(t) = 1$ trên $[0, T]$). Độ rộng băng thông búp chính của $G_s(f)$ (từ null trái đến null phải quanh $+f_0$) bằng bao nhiêu?",
     svg: null,
     ans: 4,
     tol: 0.01,
@@ -237,7 +237,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Phương sai chuỗi ký hiệu đối cực",
     source: "LectureNotes Bài tập 8.3",
     type: "mc",
-    q: "Với chuỗi ký hiệu đối cực $a[n] \\in \\{-\\alpha, +\\alpha\\}$ đồng xác suất ($\\alpha = A\\sqrt{T}$), kỳ vọng $\\mu_a$ và phương sai $\\sigma_a^2$ lần lượt là:",
+    q: "Một tín hiệu điều chế đối cực $\\mathcal{M} = \\{\\pm A P_T(t)\\}$ có dạng sóng cơ sở $p(t) = \\frac{1}{\\sqrt{T}} P_T(t)$, tương ứng chuỗi ký hiệu $a[n] \\in \\{-\\alpha, +\\alpha\\}$ đồng xác suất ($\\alpha = A\\sqrt{T}$). Kỳ vọng $\\mu_a$ và phương sai $\\sigma_a^2$ của chuỗi $a[n]$ lần lượt là:",
     svg: null,
     opts: [
       "$\\mu_a = 0,\\quad \\sigma_a^2 = A^2 T$",
@@ -255,7 +255,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Xấp xỉ BER tiệm cận 4-PSK",
     source: "LectureNotes Bài tập 8.2",
     type: "sa",
-    q: "Cho hệ thống 4-PSK mã Gray ở $E_b/N_0 = 12\\,\\text{dB}$ ($\\approx 15.849$ tuyến tính). Biết $$\\operatorname{erfc}(\\sqrt{15.849}) \\approx 1.801\\times 10^{-8}.$$ Tính BER tiệm cận của 4-PSK?",
+    q: "Xét tín hiệu 4-PSK với năng lượng mỗi bit $E_b$, sử dụng gán nhãn Gray, truyền qua kênh AWGN khi $E_b/N_0 = 12\\,\\text{dB}$ ($\\approx 15.849$ tuyến tính). Biết $$\\operatorname{erfc}(\\sqrt{15.849}) \\approx 1.801\\times 10^{-8}.$$ Tính xấp xỉ BER tiệm cận của 4-PSK?",
     svg: null,
     ans: 9.006e-9,
     tol: 0.03,
@@ -270,7 +270,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Xấp xỉ BER tiệm cận 8-PSK",
     source: "LectureNotes Bài tập 8.5",
     type: "sa",
-    q: "Cho hệ thống 8-PSK mã Gray ở $E_b/N_0 = 15\\,\\text{dB}$. Biết $P_e \\approx 1.355\\times 10^{-7}$. Tính BER xấp xỉ $P_b$ của hệ thống?",
+    q: "Cho một hệ thống $M$-PSK với $M = 8$, năng lượng mỗi bit $E_b$, sử dụng gán nhãn Gray, truyền qua kênh AWGN với $E_b/N_0 = 15\\,\\text{dB}$. Biết xấp xỉ tiệm cận $P_e \\approx 1.355\\times 10^{-7}$. Tính BER xấp xỉ $P_b$ của hệ thống?",
     svg: null,
     ans: 4.516e-8,
     tol: 0.03,
@@ -285,7 +285,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Phổ biên độ Fourier",
     source: "Quiz 2025.1 · Ch.8",
     type: "mc",
-    q: "Xét tín hiệu $s(t) = e^{-|t|}$. Biểu thức phổ biên độ $|S(f)|$ của tín hiệu này là:",
+    q: "Xét tín hiệu có dạng $s(t) = e^{-|t|}$. Biểu thức của phổ biên độ $|S(f)|$ của tín hiệu này là gì?",
     svg: null,
     opts: [
       "$|S(f)| = \\frac{1}{\\pi(1 + 4\\pi^2 f^2)}$",
@@ -303,7 +303,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Tính chất dịch tần Fourier",
     source: "Quiz 2025.1 · Ch.8",
     type: "mc",
-    q: "Xét tín hiệu $s(t) = A\\cos(2\\pi f_0 t)\\,e^{-j2\\pi f_1 t}$. Biến đổi Fourier $S(f)$ của tín hiệu này là:",
+    q: "Xét tín hiệu có dạng $s(t) = A\\cos(2\\pi f_0 t)\\,e^{-j2\\pi f_1 t}$. Biểu thức của biến đổi Fourier $S(f)$ của tín hiệu này là gì?",
     svg: null,
     opts: [
       "$S(f) = \\frac{A}{2}[\\delta(f + f_1 - f_0) + \\delta(f + f_1 + f_0)]$",
@@ -321,7 +321,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "PSD xung cosin hữu hạn",
     source: "Quiz 2025.1 · Ch.8",
     type: "mc",
-    q: "Xét tín hiệu xung sóng mang $s(t) = A\\cos(2\\pi f_0 t)$ với $0 \\le t \\le T$ (bằng $0$ ngoài $[0,T]$). Với $f_0 T \\gg 1$, biểu thức PSD $S_s(f) = |S(f)|^2 / T$ xấp xỉ là:",
+    q: "Xét tín hiệu có dạng $s(t) = A\\cos(2\\pi f_0 t)$ với $0 \\le t \\le T$ (bằng $0$ ngoài $[0, T]$). Biểu thức của hàm mật độ phổ công suất (Power Spectral Density – PSD) $S_s(f) = |S(f)|^2/T$ của tín hiệu này (với giả thiết $f_0 T \\gg 1$) xấp xỉ là gì?",
     svg: null,
     opts: [
       "$S_s(f) = \\frac{A^2 T}{4}\\left[\\operatorname{sinc}^2(T(f - f_0)) + \\operatorname{sinc}^2(T(f + f_0))\\right]$",
@@ -339,13 +339,13 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Tính chất PSD",
     source: "Quiz 2025.1 · Ch.8",
     type: "ms",
-    q: "Xét mật độ phổ công suất (PSD) của tín hiệu ngẫu nhiên dừng rộng. Những phát biểu nào sau đây là <b>ĐÚNG</b>?",
+    q: "Xét hàm mật độ phổ công suất (Power Spectral Density – PSD) của tín hiệu ngẫu nhiên dừng rộng. Trong các phát biểu sau đây, những phát biểu nào là <b>ĐÚNG</b>?",
     svg: null,
     opts: [
-      "PSD có thể xác định bằng biến đổi Fourier của hàm tự tương quan (định lý Wiener–Khinchin).",
-      "PSD của nhiễu trắng là hằng số tại mọi tần số.",
-      "PSD dùng để tính tổng năng lượng hữu hạn của mọi tín hiệu ngẫu nhiên dừng rộng.",
-      "PSD dùng để tính công suất trung bình của tín hiệu thông qua tích phân theo tần số."
+      "Hàm mật độ phổ công suất của một tín hiệu có thể được xác định bằng cách lấy biến đổi Fourier của hàm tự tương quan của tín hiệu đó (định lý Wiener–Khinchin).",
+      "Hàm mật độ phổ công suất của nhiễu trắng là như nhau ở mọi tần số.",
+      "Hàm mật độ phổ công suất của một tín hiệu ngẫu nhiên dừng rộng có thể được dùng để tính toán năng lượng hữu hạn của tín hiệu.",
+      "Hàm mật độ phổ công suất của một tín hiệu có thể được dùng để tính toán công suất trung bình của tín hiệu thông qua tích phân theo tần số."
     ],
     ans: [0, 1, 3],
     hint: "Quá trình ngẫu nhiên dừng rộng là tín hiệu công suất (năng lượng vô hạn).",
@@ -357,13 +357,13 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Gán nhãn Gray cho 16-PAM",
     source: "Quiz 2025.1 · Ch.8",
     type: "ms",
-    q: "Xét chòm sao 16-PAM: $$\\overline{\\mathcal{M}} = \\{s_k = (2k - 1 - 16)\\alpha,\\; k = 1,\\dots,16\\}.$$ Đâu là những cách gán nhãn Gray hợp lệ (mỗi cặp ký hiệu liền kề chỉ khác đúng 1 bit)?",
+    q: "Xét một hệ thống có chùm tín hiệu trong cơ sở trực chuẩn một chiều ($d = 1$) gồm 16 tín hiệu ($m = 16$), đối xứng qua gốc tọa độ: $$\\overline{\\mathcal{M}} = \\{s_k = (2k - 1 - m)\\alpha,\\; k = 1, 2, \\dots, m\\},$$ trong đó $\\alpha > 0$. Đâu có thể là một cách gán nhãn Gray hợp lệ cho các tín hiệu trong $\\overline{\\mathcal{M}}$?",
     svg: null,
     opts: [
-      "$s_1 \\to 0000,\\; s_2 \\to 0001,\\; s_3 \\to 0010,\\; \\dots,\\; s_{16} \\to 1111$ (mã nhị phân tự nhiên)",
-      "$0000, 1000, 1100, 0100, 0110, 1110, 1010, 0010, 0011, 1011, 1111, 0111, 0101, 1101, 1001, 0001$",
-      "$s_1 \\to 0000,\\; s_2 \\to 0011,\\; s_3 \\to 0110,\\; \\dots,\\; s_{16} \\to 0111$",
-      "$0000, 0001, 0011, 0010, 0110, 0111, 0101, 0100, 1100, 1101, 1111, 1110, 1010, 1011, 1001, 1000$"
+      "$s_1 \\to 0000$, $s_2 \\to 0001$, $s_3 \\to 0010$, $\\dots$, $s_{16} \\to 1111$ (mã nhị phân tự nhiên)",
+      "$s_1 \\to 0000$, $s_2 \\to 1000$, $s_3 \\to 1100$, $s_4 \\to 0100$, $s_5 \\to 0110$, $s_6 \\to 1110$, $s_7 \\to 1010$, $s_8 \\to 0010$, $s_9 \\to 0011$, $s_{10} \\to 1011$, $s_{11} \\to 1111$, $s_{12} \\to 0111$, $s_{13} \\to 0101$, $s_{14} \\to 1101$, $s_{15} \\to 1001$, $s_{16} \\to 0001$",
+      "$s_1 \\to 0000$, $s_2 \\to 0011$, $s_3 \\to 0110$, $\\dots$, $s_{16} \\to 0111$",
+      "$s_1 \\to 0000$, $s_2 \\to 0001$, $s_3 \\to 0011$, $s_4 \\to 0010$, $s_5 \\to 0110$, $s_6 \\to 0111$, $s_7 \\to 0101$, $s_8 \\to 0100$, $s_9 \\to 1100$, $s_{10} \\to 1101$, $s_{11} \\to 1111$, $s_{12} \\to 1110$, $s_{13} \\to 1010$, $s_{14} \\to 1011$, $s_{15} \\to 1001$, $s_{16} \\to 1000$"
     ],
     ans: [1, 3],
     hint: "Kiểm tra khoảng cách Hamming $d_H$ giữa hai chuỗi bit liên tiếp bất kỳ.",
@@ -375,7 +375,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Xác suất lỗi chòm sao 8 điểm",
     source: "Quiz 2025.1 · Ch.8",
     type: "mc",
-    q: "Xét chòm sao 2 chiều gồm 8 điểm nằm trên biên hình vuông ($\\alpha > 0$): $$\\begin{aligned} \\overline{\\mathcal{M}} = \\{ &(\\alpha,\\alpha),\\; (\\alpha,0),\\; (\\alpha,-\\alpha),\\; (0,-\\alpha), \\\\ &(-\\alpha,-\\alpha),\\; (-\\alpha,0),\\; (-\\alpha,\\alpha),\\; (0,\\alpha) \\} \\end{aligned}$$ qua kênh AWGN có $\\sigma^2 = N_0/2$ mỗi trục. Khi $E_b/N_0 \\to +\\infty$, xấp xỉ $P_s(e)$ theo $E_b/N_0$ là:",
+    q: "Xét một hệ thống có chùm tín hiệu trong cơ sở trực chuẩn hai chiều ($d = 2$) gồm 8 tín hiệu ($m = 8$), được biểu diễn như sau: $$\\begin{aligned} \\overline{\\mathcal{M}} = \\{ &s_1 = (\\alpha,\\alpha),\\; s_2 = (\\alpha,0),\\; s_3 = (\\alpha,-\\alpha),\\; s_4 = (0,-\\alpha), \\\\ &s_5 = (-\\alpha,-\\alpha),\\; s_6 = (-\\alpha,0),\\; s_7 = (-\\alpha,\\alpha),\\; s_8 = (0,\\alpha) \\}, \\end{aligned}$$ trong đó $\\alpha > 0$. Khi gửi tín hiệu $s_T \\in \\overline{\\mathcal{M}}$ qua kênh AWGN với mật độ phổ công suất nhiễu $N_0/2$, nhận được tín hiệu $r = s_T + n$, trong đó $n$ là nhiễu Gaussian với phương sai $\\sigma^2 = N_0/2$ trên mỗi trục. Sử dụng tiêu chuẩn ML, xác suất lỗi ký hiệu $P_s(e)$ dưới dạng hàm của tỉ số $E_b/N_0$ khi $E_b/N_0 \\to +\\infty$ là:",
     svg: {
       kind: "constellation",
       dim: 2,
@@ -405,13 +405,13 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "So sánh BER đối cực vs trực giao",
     source: "Quiz 2025.1 · Ch.8",
     type: "mc",
-    q: "Trên kênh AWGN, phát biểu nào sau đây là <b>ĐÚNG</b> khi so sánh BER giữa hệ thống nhị phân đối cực và nhị phân trực giao?",
+    q: "Trong môi trường nhiễu AWGN, phát biểu nào sau đây là <b>ĐÚNG</b> khi so sánh hiệu năng xác suất lỗi bit (BER) giữa hệ thống sử dụng chùm tín hiệu nhị phân đối cực và chùm tín hiệu trực giao?",
     svg: null,
     opts: [
-      "Tín hiệu trực giao có hiệu năng tốt hơn đối cực ở mọi mức $E_b/N_0$.",
-      "Tín hiệu đối cực tốt hơn, có lợi khoảng $3\\,\\text{dB}$ về $E_b/N_0$ so với tín hiệu trực giao để đạt cùng mức BER.",
-      "Hai loại tín hiệu có hiệu năng hoàn toàn tương đương.",
-      "Tín hiệu trực giao yêu cầu công suất thu thấp hơn một nửa so với đối cực để đạt cùng BER."
+      "Tín hiệu trực giao có hiệu năng tốt hơn tín hiệu đối cực ở mọi mức $E_b/N_0$.",
+      "Tín hiệu đối cực có hiệu năng tốt hơn, cụ thể là có lợi khoảng $3\\,\\text{dB}$ về tỉ số $E_b/N_0$ so với tín hiệu trực giao để đạt cùng một mức BER.",
+      "Hai loại tín hiệu này có hiệu năng tương đương nhau về mặt lý thuyết.",
+      "Tín hiệu trực giao yêu cầu công suất thu thấp hơn một nửa so với tín hiệu đối cực để đạt cùng một xác suất lỗi."
     ],
     ans: 1,
     hint: "$10\\log_{10}(2) \\approx 3.01\\,\\text{dB}$.",
@@ -423,7 +423,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "PSD tín hiệu PAM tổng quát",
     source: "Quiz 2025.1 · Ch.8",
     type: "mc",
-    q: "Cho tín hiệu $$s(t) = \\sum_{n=-\\infty}^{\\infty} a[n]\\,p(t - nT),$$ trong đó chuỗi $a[n]$ độc lập, kỳ vọng $0$ và phương sai $\\sigma_a^2$, $P(f) = \\mathcal{F}\\{p(t)\\}$. Mật độ phổ công suất $G_s(f)$ của $s(t)$ là:",
+    q: "Cho tín hiệu truyền đi có dạng $$s(t) = \\sum_{n=-\\infty}^{\\infty} a[n]\\,p(t - nT),$$ trong đó chuỗi ký hiệu $a[n]$ là các biến ngẫu nhiên độc lập thống kê, có kỳ vọng bằng $0$ và phương sai $\\sigma_a^2$; $P(f)$ là biến đổi Fourier của $p(t)$. Hàm mật độ phổ công suất $G_s(f)$ của tín hiệu này được tính theo công thức nào?",
     svg: null,
     opts: [
       "$G_s(f) = \\frac{\\sigma_a^2}{T}|P(f)|^2$",
@@ -441,13 +441,13 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Mục đích của gán nhãn Gray",
     source: "Quiz 2025.1 · Ch.8",
     type: "mc",
-    q: "Trong các sơ đồ điều chế số, phương pháp gán nhãn Gray được sử dụng với mục đích chính là gì?",
+    q: "Trong các sơ đồ điều chế tín hiệu, phương pháp gán nhãn Gray (Gray labeling) được sử dụng với mục đích chính là gì?",
     svg: null,
     opts: [
-      "Đảm bảo các ký hiệu lân cận gần nhất chỉ khác nhau 1 bit, giúp cực tiểu hóa BER khi xảy ra quyết định nhầm sang láng giềng.",
-      "Tăng khoảng cách Euclid $d_{\\min}$ giữa các điểm tín hiệu.",
-      "Làm phẳng phổ công suất tín hiệu trong miền tần số.",
-      "Đơn giản hóa cấu trúc bộ lọc phối hợp tại phía thu."
+      "Để đảm bảo rằng các ký hiệu lân cận nhau (có khoảng cách Euclid nhỏ nhất) chỉ khác nhau 1 bit, giúp giảm thiểu tỷ lệ lỗi bit (BER) khi xảy ra lỗi chọn nhầm sang ký hiệu hàng xóm.",
+      "Để tăng khoảng cách Euclid $d_{\\min}$ giữa các điểm tín hiệu trong chùm tín hiệu.",
+      "Để làm cho phổ công suất của tín hiệu phẳng hơn trong miền tần số.",
+      "Để đơn giản hóa cấu trúc của bộ lọc phối hợp tại phía thu."
     ],
     ans: 0,
     hint: "Nhãn Gray không làm thay đổi hình học chòm sao hay khoảng cách $d_{\\min}$.",
@@ -459,7 +459,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Tiệm cận BER 4-PSK mã Gray",
     source: "Quiz 2025.1 · Ch.8",
     type: "ms",
-    q: "Cho chòm sao 4-PSK với gán nhãn Gray (nhiễu $\\sigma^2 = N_0/2$ mỗi trục): $$\\begin{aligned} &s_1 = (A, A) \\leftrightarrow 00, &&s_2 = (-A, A) \\leftrightarrow 01, \\\\ &s_3 = (-A, -A) \\leftrightarrow 11, &&s_4 = (A, -A) \\leftrightarrow 10. \\end{aligned}$$ Khi $E_b/N_0 \\to \\infty$, những kết luận nào sau đây là <b>ĐÚNG</b>?",
+    q: "Xét một hệ thống có chùm tín hiệu trong cơ sở trực chuẩn hai chiều ($d = 2$) với 4 điểm tín hiệu ($m = 4$) qua kênh AWGN (phương sai nhiễu $\\sigma^2 = N_0/2$ mỗi trục) được định nghĩa như sau: $$\\begin{aligned} &s_1 = (A, A) \\leftrightarrow 00, &&s_2 = (-A, A) \\leftrightarrow 01, \\\\ &s_3 = (-A, -A) \\leftrightarrow 11, &&s_4 = (A, -A) \\leftrightarrow 10. \\end{aligned}$$ Kết luận nào sau đây là <b>ĐÚNG</b> khi $E_b/N_0 \\to \\infty$?",
     svg: {
       kind: "constellation",
       dim: 2,
@@ -490,7 +490,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Ảnh hưởng đổi nhãn đến BER",
     source: "Quiz 2025.1 · Ch.8",
     type: "mc",
-    q: "Vẫn với chòm sao 4-PSK ở trên, nhưng nếu <b>đổi nhãn</b> của $s_3$ và $s_4$: $$\\begin{aligned} &s_1 = (A, A) \\to 00, &&s_2 = (-A, A) \\to 01, \\\\ &s_3 = (-A, -A) \\to 10, &&s_4 = (A, -A) \\to 11, \\end{aligned}$$ xác suất lỗi bit tiệm cận $P_b(e)$ là:",
+    q: "Xét một hệ thống có chùm tín hiệu trong cơ sở trực chuẩn hai chiều ($d = 2$) với 4 điểm tín hiệu ($m = 4$) qua kênh AWGN (phương sai nhiễu $\\sigma^2 = N_0/2$ mỗi trục). Tính xác suất lỗi bit (BER) tiệm cận $P_b(e)$ của hệ thống khi $E_b/N_0 \\to \\infty$ nếu <b>đổi nhãn</b> của $s_3$ cho $s_4$: $$\\begin{aligned} &s_1 = (A, A) \\leftrightarrow 00, &&s_2 = (-A, A) \\leftrightarrow 01, \\\\ &s_3 = (-A, -A) \\leftrightarrow 10, &&s_4 = (A, -A) \\leftrightarrow 11. \\end{aligned}$$",
     svg: null,
     opts: [
       "$\\frac{3}{4}\\operatorname{erfc}\\!\\left(\\frac{A}{\\sqrt{N_0}}\\right)$",
