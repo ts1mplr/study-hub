@@ -1,64 +1,109 @@
-# Hướng dẫn thêm môn học mới vào Study Hub
+# Hướng dẫn thêm môn học mới vào Study Hub (Chuẩn Vàng)
 
-Nền tảng **Study Hub** được tách riêng trong thư mục `study-hub/`, dùng chung lõi 5 tab, chấm điểm, thi thử, flashcard, đọc lý thuyết và lưu tiến độ tách biệt theo mã môn (`localStorage`). Bản IT4593 cũ ở ngoài (`it4593-study-app/` và `On_thi_NMKTTT_IT4593.html`) hoàn toàn không bị đụng tới.
+Nền tảng **Study Hub** nằm trong thư mục `study-hub/`, dùng chung lõi 5 tab, chấm điểm đa dạng, thi thử, flashcard, đọc lý thuyết 3 nhánh, tìm kiếm highlight và lưu tiến độ tách biệt theo mã môn (`localStorage` + Supabase Cloud Sync + Export/Import JSON). Các thư mục nguồn bên ngoài (`NMKTTT/`, `Semester/`, `it4593-study-app/`) luôn giữ **chỉ đọc (read-only)**.
 
-## Quy trình 3 bước thêm môn mới
+---
 
-### Bước 1: Copy thư mục mẫu
-Sao chép `subjects/_template/` thành thư mục mới theo mã môn của bạn (ví dụ `subjects/it4172/`).
+## 1. Nguyên tắc nguyên văn 100% (Zero Condensation & Verbatim Policy)
 
-### Bước 2: Chỉnh cấu hình & dữ liệu môn học
-1. Mở `config.js`: đổi `id`, `code`, `name`, `subtitle`, `category`, `icon`, `accent`, danh sách `chapters`, và bật/tắt `features`:
-   - `katex`: `true` nếu môn có công thức toán `$ ... $` / `$$ ... $$`, `false` nếu là môn thuần lý thuyết/code.
-   - `drawer`, `formulas`, `calculators`, `chapterStats`: bật/tắt từng tiện ích.
-   - `tabs`: bật/tắt hoặc đổi nhãn cho từng tab (`chapters`, `practice_exam`, `flashcards`, `mock_exam`, `theory`).
-2. Điền câu hỏi, đề cũ, generator, flashcard, lý thuyết và công thức trong `data/`:
-   - Hỗ trợ đủ 4 dạng câu hỏi: `mc` (chọn 1), `ms` (chọn nhiều), `sa` (trả lời số có sai số tương đối **hoặc** trả lời chữ với `saMode: "text"`), `gen` (bài tập đổi số động).
-   - Hỗ trợ đa loại nội dung qua trường `visual`:
-     - `{ kind: "code", lang: "python", code: "...", caption: "..." }`
-     - `{ kind: "table", headers: [...], rows: [[...]], caption: "..." }`
-     - `{ kind: "image", src: "data:image/png;base64,...", caption: "..." }`
-     - `{ kind: "html", html: "...", caption: "..." }`
-     - Hoặc vẽ SVG tùy biến trong `renderer.js` của môn đó.
-   - `data/register.js`: nối đủ các mảng dữ liệu (`chapterQuestions`, `oldExams`, `generators`, `flashcards`, `theoryNotes`, `lectureNotes`, `theoryQuiz`, `formulas`).
-3. **Chuẩn kiến trúc Lý thuyết 3 nhánh (bắt buộc cho các môn có giáo trình/lecture notes):**
-   - `📖 Lý thuyết rút gọn` (`theoryNotes`): tóm tắt trọng tâm, bảng so sánh, sơ đồ nhanh & bẫy thi (đặt trong `data/theory-notes.js` hoặc tách `data/theory/th01.js..`).
-   - `📚 Giáo trình đầy đủ` (`lectureNotes`): toàn văn giáo trình theo từng chương kèm bài tập tự luận/code (khởi tạo `data/lecture-notes.js` và tách `data/lecture/ln01.js..`; nếu chưa có `lectureNotes` thì tab phụ này tự ẩn).
-   - `📝 Trắc nghiệm lý thuyết` (`theoryQuiz`): bộ câu hỏi kiểm tra lý thuyết bám sát từng chương.
-   - Hỗ trợ **liên kết chéo khi lệch số chương** giữa giáo trình và đề cương: gắn `shortChapter` và `quizChapter` trên mỗi chương trong `lectureNotes` (đặt `null` nếu chương đó không có bản rút gọn/trắc nghiệm tương ứng, VD chương thực hành).
-   - Giao diện chung tự có: **Mục lục nhanh dính dưới header & đóng/mở bằng mũi tên (`▾`)**, nút `↑ Đầu`, **tìm kiếm & highlight từ khóa trực tiếp trong chương**, và tiến độ đọc tách biệt (`theoryRead` vs `lectureRead`, tự đồng bộ Supabase & JSON Export/Import).
-   - Quy ước định dạng HTML trong `bodyHtml`:
-     - Callout chuẩn: `.th-def` (định nghĩa), `.th-thm` (định lý/tính chất), `.th-note` (ghi chú), `details.th-ex` (ví dụ/bài tập gập mở), `.code-block` (khối code).
-     - Khi `katex: false`: **KHÔNG** dùng `$...$`, **bắt buộc escape** `&lt;`, `&gt;`, `&amp;` cho mọi thẻ XML/HTML minh họa và kiểu generic (`List&lt;String&gt;`, `&lt;LinearLayout&gt;`); nếu dùng JS template literal `` `...` `` nhớ escape `\${` cho cú pháp nội suy Kotlin/JS.
-     - Khi `katex: true`: tách hệ phương trình, hàm phân nhánh (`\begin{cases}`) và biểu thức dài sang block `$$...$$` (hook kiểm toán sẽ tự chặn nếu nhét dồn inline).
-4. Nếu môn có máy tính riêng (giống dB/Shannon/erfc của IT4593), viết trong `calculators.js`. Nếu không cần, đặt `features.calculators: false`.
-5. Đổi tên biến toàn cục riêng (VD: `window.STUDY_HUB_IT4172_CONFIG`, `window.STUDY_HUB_IT4172_DATA`) và gọi `window.STUDY_HUB.registerSubject(...)` trong `data/register.js`.
+Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: true`) và `IT4785` (lập trình Android, `katex: false`), mọi môn học mới phải tuân thủ nghiêm ngặt:
 
-### Bước 3: Khai báo vào `subjects/manifest.json` và build
-Thêm 1 entry mới vào `subjects/manifest.json` với `"enabled": true`, sau đó chạy:
+- **Giáo trình đầy đủ (`lectureNotes` trong `data/lecture/ln01.js..`):**
+  - Trích **toàn văn 100%** từng câu chữ, định nghĩa, định lý, ví dụ, chú thích hình, bài tập tự luận và mã nguồn từ Lecture Notes PDF — **không tóm tắt, không lược bỏ câu chuyển ý**.
+  - Khi mở Tab 5 (`Học lý thuyết`), hệ thống **mặc định mở nhánh `📚 Giáo trình đầy đủ`** (`app.js`: `tab5Sub = "lecture"` khi `lectureNotes.length > 0`). Vẫn giữ nhánh `📖 Lý thuyết rút gọn` (`theoryNotes`) ở pill kế bên để ôn nhanh trước giờ thi.
+- **Ngân hàng câu hỏi (`data/chapters/chXX.js` & `data/old-exams.js`):**
+  - Khôi phục **1-1 nguyên văn** từng câu `Câu X.Y` và đủ 4 phương án `A/B/C/D` từ Lecture Notes / đề thi cũ có text chọn được.
+  - **KHÔNG gộp 2 câu thành 1**, **KHÔNG viết gọn câu dẫn hoặc điều kiện miền**, **KHÔNG tự đổi câu trắc nghiệm gốc thành Trả lời ngắn (`sa`)**.
+  - Các bài tập tự luận (`Bài tập X.Y`) hoặc biến thể `"đổi số"` được đặt bổ sung phía dưới với đề bài tự đủ ngữ cảnh.
+  - Với đề thi cũ dạng PDF ảnh scan (0 ký tự text chọn được), giữ nguyên dữ liệu đã xác minh và **không bịa chữ**.
+- **Chính sách đính chính lỗi sách gốc (Errata Policy):**
+  - Giữ nguyên văn câu chữ gốc của PDF.
+  - Nếu bản gốc có lỗi in ấn, toán học hoặc code rõ ràng, giữ chữ gốc và chèn khung `<div class="th-note"><b>Lưu ý đính chính:</b> ...</div>` ngay bên dưới (trong giáo trình) hoặc ghi chú giải thích trong `exp` (trong câu hỏi).
 
-```powershell
-# Đồng bộ index.html + build cả Study_Hub_All.html lẫn từng file môn riêng trong dist/
-python study-hub/build.py
+---
 
-# Chỉ build 1 môn riêng lẻ (offline 1 file)
-python study-hub/build.py --subject it4593
+## 2. Chuẩn hiển thị công thức, code & giao diện (UI/UX Contract)
 
-# Chỉ build file Hub gộp tất cả môn
-python study-hub/build.py --all-only
+### 2.1. Với môn có toán/kỹ thuật (`katex: true`)
+- Tách hệ phương trình (`\begin{cases}`), chùm tín hiệu (`\begin{aligned}`), hàm phân nhánh và công thức dài sang **display math `$$...$$`** (tự cuộn ngang `.katex-display`; biểu thức inline `.katex` dùng `white-space: nowrap` chống gãy dòng giữa phép toán).
+- **Quy tắc bắt buộc** (bị kiểm tra tự động bởi `checkQuestionMathReadability` trong `scripts/audit_and_proof.mjs`):
+  - Không để `(mod N)` nằm ngoài dấu `$`.
+  - Không nối 3+ phương trình inline `$x=...$` bằng dấu phẩy.
+  - Không đặt `\begin{cases}` hoặc `\begin{aligned}` bên trong single `$...$`.
+  - Không nhét `>= 2` dấu `=` vào biểu thức inline dài hơn 55 ký tự.
+  - Trong chuỗi JS `"..."` hoặc template literal `` `...` ``, ký tự xuống dòng LaTeX `\\` phải viết là `\\\\`.
 
-# Chạy thử Hub có kèm môn mẫu _template để xem giao diện đa môn
-python study-hub/build.py --include-template
+### 2.2. Với môn lập trình / thuần chữ (`katex: false`)
+- **KHÔNG** dùng cú pháp `$...$` / `$$...$$` LaTeX.
+- **Bắt buộc escape HTML** (`&lt;`, `&gt;`, `&amp;`) cho mọi thẻ XML/HTML minh họa và kiểu generic (`List&lt;String&gt;`, `&lt;LinearLayout&gt;`, `a &lt; b`) ở cả `bodyHtml`, `<pre><code>...</code></pre>`, và `examTraps`.
+- Khi viết Kotlin/JS string interpolation (`${expr}`) bên trong JS template literal `` `...` ``, **bắt buộc escape** `\${expr}` để tránh JS đánh giá nhầm gây `ReferenceError`.
 
-# Bắt buộc trước khi git push: chạy rà soát đáp án + xuất PROOF_AUDIT.md
-node scripts/audit_and_proof.mjs --write-proof
-```
+### 2.3. Chuẩn trả lời ngắn (`sa`) & Điều hướng Lý thuyết 3 nhánh
+- **Đáp án số nguyên chính xác**: khi `Number.isInteger(q.ans)` và `tol <= 0.001`, `core/js/views/quiz-view.js` tự ẩn dòng `±0.1%` và hiển thị `"Nhập đáp án số nguyên chính xác."`.
+- **Cấu trúc 3 nhánh Lý thuyết (Tab 5)**:
+  - `📚 Giáo trình đầy đủ` (`lectureNotes`, mặc định khi có dữ liệu; tự ẩn nếu mảng rỗng).
+  - `📖 Lý thuyết rút gọn` (`theoryNotes`, tóm tắt trọng tâm, bảng so sánh & bẫy thi).
+  - `📝 Trắc nghiệm lý thuyết` (`theoryQuiz`, câu hỏi kiểm tra bám sát từng chương).
+- **Liên kết chéo khi lệch số chương**: gắn `shortChapter` và `quizChapter` trên từng chương `lectureNotes` (đặt `null` nếu chương không có bản rút gọn/trắc nghiệm tương ứng, VD chương thực hành MATLAB) và tùy chỉnh `lectureSearchPlaceholder` trong `config.js`.
+- **Tiện ích tự động có sẵn từ lõi**: Mục lục nhanh `.theory-toc` dính dưới header, đóng/mở bằng mũi tên `▾` + nút `↑ Đầu` + tự thu gọn khi bấm nhảy mục; sidebar mobile thu gọn `< / >`; tìm kiếm & highlight từ khóa an toàn (bỏ qua `.katex`/`.theory-toc`); tiến độ đọc tách riêng `theoryRead` & `lectureRead`.
+- **Callout HTML chuẩn**: `.th-def` (định nghĩa), `.th-thm` (định lý/tính chất), `.th-note` (ghi chú/đính chính), `details.th-ex` (ví dụ/bài tập gập mở), `.code-block` (khối code).
 
-Hook `scripts/pre-push` (cài tại `.git/hooks/pre-push`) sẽ tự động chặn `git push` nếu kiểm tra tự động có lỗi hoặc `Content SHA-256` trong `PROOF_AUDIT.md` không khớp với dữ liệu hiện tại.
+### 2.4. Đa loại nội dung & Quy tắc kỹ thuật JS
+- Hỗ trợ 4 dạng câu hỏi: `mc` (chọn 1), `ms` (chọn nhiều), `sa` (số có sai số tương đối hoặc chữ với `saMode: "text"`), `gen` (bài tập đổi số động).
+- Hỗ trợ trường `visual`: `{ kind: "code" }`, `{ kind: "table" }`, `{ kind: "image" }`, `{ kind: "html" }`, hoặc SVG tùy biến trong `renderer.js` (câu hỏi ML bắt buộc đặt `showNearest: false` để không lộ đáp án).
+- **Tuyệt đối không dùng toán tử ` ?? `** trong các script lõi/môn (đảm bảo tương thích WebView cũ; `audit_and_proof.mjs` chặn tự động).
+- Không dùng Markdown thô (`` `...` ``, `**...**`) trong trường HTML; dùng `<code>...</code>` và `<b>...</b>`.
+- Với câu `mc`, nếu `exp` có `Đáp án ...: <b>...</b>` thì nội dung trong `<b>` phải khớp chính xác `opts[ans]`.
 
-## Cấu trúc lưu trữ & sao lưu
-- Tiến độ tách biệt theo mã môn:
+---
+
+## 3. Quy trình 6 bước chuẩn triển khai môn mới (End-to-End Playbook)
+
+1. **Bước 1 — Khảo sát & trích xuất nguồn PDF (read-only):**
+   - Dùng `pypdf` (`extraction_mode="layout"`) trích toàn văn giáo trình và đề thi cũ ra thư mục tạm (`scratch/`).
+   - Kiểm đếm đủ số chương, số câu `Câu X.Y`, bài tập `Bài tập X.Y`, và phân biệt rõ đề có text chọn được vs PDF ảnh scan.
+2. **Bước 2 — Dựng khung môn từ `subjects/_template/`:**
+   - Copy `subjects/_template/` thành `subjects/<id>/` (VD: `subjects/it4172/`).
+   - Chỉnh `config.js` (`id`, `code`, `name`, `subtitle`, `semester`, `category`, `icon`, `accent`, `lectureSearchPlaceholder`, `chapters`, `features.katex`, `features.drawer/formulas/calculators/chapterStats`, `features.tabs`).
+   - Đổi tên biến toàn cục riêng (VD: `window.STUDY_HUB_IT4172_CONFIG`, `window.STUDY_HUB_IT4172_DATA`).
+   - Tách dữ liệu theo mô-đun:
+     - `data/chapters/ch01.js..`
+     - `data/old-exams.js`
+     - `data/generators.js`
+     - `data/flashcards.js`
+     - `data/formulas.js` (nếu có)
+     - `data/theory-notes.js` (hoặc `data/theory/th01.js..`)
+     - `data/lecture-notes.js` + `data/lecture/ln01.js..`
+     - `data/theory-quiz.js`
+     - `data/register.js` (nối đủ cả `lectureNotes`)
+   - Khai báo môn mới trong `subjects/manifest.json` (`"enabled": true`).
+3. **Bước 3 — Kiểm chứng nguyên văn & tính toán bằng Python:**
+   - Đối chiếu từng câu chữ PDF vs `lnXX.js` (mục tiêu ≥ 99%–100% nguyên văn, không lược đoạn).
+   - Kiểm đếm `N/N` câu `Câu X.Y` tồn tại 1-1 với đủ 4 phương án A/B/C/D.
+   - Kiểm chứng toàn bộ đáp án tính toán bằng script Python.
+4. **Bước 4 — Rà soát kỹ thuật & đáp án bằng Gemini Neon (High):**
+   - Kiểm tra chéo câu hỏi, đáp án (`ans`), lời giải (`exp`), mã nguồn, giáo trình (`lnXX.js`) và hình SVG trước khi xuất proof.
+5. **Bước 5 — Build, xuất proof & kiểm tra cổng `pre-push`:**
+   ```powershell
+   python build.py                  # Đồng bộ index.html + sw.js, build dist/ (All + từng môn)
+   python build.py --subject it4593 # Chỉ build 1 môn riêng lẻ offline
+   python build.py --all-only       # Chỉ build Study_Hub_All.html
+   python build.py --semester 2026.1 # Build gói riêng theo học kỳ
+   python build.py --include-template # Chạy thử có kèm môn mẫu _template
+
+   # Bắt buộc trước khi git push (hook .git/hooks/pre-push tự chặn nếu hash lệch hoặc có lỗi):
+   node scripts/audit_and_proof.mjs --write-proof
+   node scripts/audit_and_proof.mjs --check-proof
+   ```
+6. **Bước 6 — Commit cục bộ, cập nhật Graphify & đẩy lên GitHub:**
+   - Commit cục bộ trên `main`, chạy `/graphify` (AST + Semantic) để cập nhật `graphify-out/`, rồi chạy `git push origin main`.
+
+---
+
+## 4. Cấu trúc lưu trữ & sao lưu
+
+- Tiến độ tách biệt theo mã môn trong `localStorage`:
   - Toàn cục: `study_hub_v1:global` (giao diện Sáng/Tối, môn mở gần nhất)
-  - Theo môn: `study_hub_v1:sub:<id>`
+  - Theo môn: `study_hub_v1:sub:<id>` (gồm `answers`, `flags`, `fcStatus`, `theoryRead`, `lectureRead`, `orders`)
 - Tự động sao chép (migrate) tiến độ cũ của IT4593 từ `it4593_study_v1` sang `study_hub_v1:sub:it4593` trong lần mở đầu tiên (không xóa key cũ).
 - Hỗ trợ **Export / Import JSON** cho từng môn riêng lẻ, toàn bộ các môn cùng lúc, và tương thích ngược với file JSON cũ của `IT4593-StudyApp`.
