@@ -5,7 +5,21 @@ window.STUDY_HUB.Views.Quiz = (function () {
   const LETTERS = "ABCDEFGH";
   let submitArmed = false;
 
-  const EXAM_SRC_RE = /Đề\s+(?:CK|GK|Ôn|mẫu)|Quiz\s+20\d{2}|Chữa\s+đề|Thi\s+thử|Ngân\s+hàng|Google\s+Android\s+Quiz/i;
+  const EXAM_SRC_RE = /Đề\s+(?:CK|GK|Ôn|mẫu|cũ)|Quiz\s+20\d{2,3}|Chữa\s+đề|Thi\s+thử|Ngân\s+hàng|Google\s+Android\s+Quiz|\b20\d{3}\b/i;
+  function extractExamTerms(q) {
+    if (!q) return [];
+    const src = String(q.source || "").replace(/\b(20\d{2})\.([123])\b/g, "$1$2");
+    const terms = [];
+    const seen = {};
+    const add = t => { if (t && !seen[t]) { seen[t] = 1; terms.push(t); } };
+    const re = /\b(20\d{3})\b/g;
+    let m;
+    while ((m = re.exec(src)) !== null) add(m[1]);
+    if (/Tài\s+liệu\s+Ôn\s+tập|Ôn\s+tập\s+Câu/i.test(src)) add("ontap");
+    if (/Ngân\s+hàng/i.test(src)) add("nganhang");
+    if (/biến\s+thể\s+đổi\s+số|\(đổi\s+số\)/i.test(src) || q.type === "gen") add("doiso");
+    return terms;
+  }
   function formatSourceHtml(src) {
     const Media = window.STUDY_HUB.Media;
     const esc = Media && Media.esc ? Media.esc : s => String(s || "");
@@ -68,6 +82,9 @@ window.STUDY_HUB.Views.Quiz = (function () {
       const q = getQById(state, id);
       if (!q) return false;
       if (state.filters.ch !== "all" && q.chapter !== +state.filters.ch) return false;
+      if (state.tab === "practice_exam" && state.filters.term && state.filters.term !== "all") {
+        if (!extractExamTerms(q).includes(state.filters.term)) return false;
+      }
       if (state.filters.type !== "all") {
         if (state.filters.type === "gen" && q.type !== "gen") return false;
         if (state.filters.type !== "gen" && Grader.effectiveType(q) !== state.filters.type) return false;
@@ -543,6 +560,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
 
   return {
     formatSourceHtml,
+    extractExamTerms,
     poolForTab,
     orderKey,
     orderedIds,

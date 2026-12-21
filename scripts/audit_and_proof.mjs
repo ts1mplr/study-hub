@@ -157,14 +157,18 @@ const Registry = sandbox.STUDY_HUB.Registry;
 const Grader = sandbox.STUDY_HUB.Grader;
 const Media = sandbox.STUDY_HUB.Media;
 
-// Smoke test Quiz view source formatting (prevents out-of-scope Media ReferenceError)
+// Smoke test Quiz view source formatting & exam-term extraction (prevents out-of-scope Media ReferenceError)
 try {
-  const srcOut = sandbox.STUDY_HUB.Views.Quiz.formatSourceHtml("LectureNotes Câu 1.1 · Quiz 2025.1 · <tag>");
+  const srcOut = sandbox.STUDY_HUB.Views.Quiz.formatSourceHtml("LectureNotes Câu 1.1 · Quiz 20251 · <tag>");
   if (!srcOut.includes("src-chip is-exam") || !srcOut.includes("&lt;tag&gt;")) {
     fail("Quiz.formatSourceHtml output invalid: " + srcOut);
   }
+  const terms = sandbox.STUDY_HUB.Views.Quiz.extractExamTerms({ source: "Đề CK 20241 · #3285" });
+  if (!Array.isArray(terms) || terms.length !== 1 || terms[0] !== "20241") {
+    fail("Quiz.extractExamTerms output invalid: " + JSON.stringify(terms));
+  }
 } catch (e) {
-  fail("Quiz.formatSourceHtml threw: " + e.message);
+  fail("Quiz view smoke test threw: " + e.message);
 }
 
 // Verify grader tiny-number fix

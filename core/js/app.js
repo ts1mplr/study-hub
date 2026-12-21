@@ -33,7 +33,7 @@ window.STUDY_HUB.App = (function () {
     theoryRead: {},
     lectureRead: {},
     orders: {},
-    filters: { ch: "all", type: "all", status: "all" },
+    filters: { ch: "all", term: "all", type: "all", status: "all" },
     cur: 0,
     hintOpen: false,
     fc: { ch: "all", mastery: "all", idx: 0, flipped: false, list: [] },
@@ -81,6 +81,8 @@ window.STUDY_HUB.App = (function () {
       filterBox: E("filterBox"),
       filterChTitle: E("filterChTitle"),
       fChapter: E("fChapter"),
+      examTermFilterWrap: E("examTermFilterWrap"),
+      fExamTerm: E("fExamTerm"),
       fType: E("fType"),
       fStatus: E("fStatus"),
       grid: E("grid"),
@@ -334,7 +336,7 @@ window.STUDY_HUB.App = (function () {
     appState.exam = null;
     appState.hintOpen = false;
     appState.cur = 0;
-    appState.filters = { ch: "all", type: "all", status: "all" };
+    appState.filters = { ch: "all", term: "all", type: "all", status: "all" };
     appState.theoryQuery = "";
     appState.theoryCh = subject.chapters.length ? subject.chapters[0].num : 1;
     appState.lectureQuery = "";
@@ -476,6 +478,23 @@ window.STUDY_HUB.App = (function () {
     el.fChapter.innerHTML = `<option value="all">Tất cả ${lbl.toLowerCase()}</option>` +
       chs.map(c => `<option value="${c.num}">${lbl} ${c.num} · ${c.short || c.title}${c.slide ? ` (${c.slide})` : ""}</option>`).join("");
     el.fChapter.value = appState.filters.ch;
+    if (el.fExamTerm && Views.Quiz && Views.Quiz.extractExamTerms) {
+      const oldList = (s.data && s.data.oldExams) || [];
+      const genList = (s.data && s.data.generators) || [];
+      const counts = {};
+      oldList.forEach(q => {
+        Views.Quiz.extractExamTerms(q).forEach(t => { counts[t] = (counts[t] || 0) + 1; });
+      });
+      if (genList.length) counts.doiso = (counts.doiso || 0) + genList.length;
+      const semKeys = Object.keys(counts).filter(k => /^20\d{3}$/.test(k)).sort((a, b) => b.localeCompare(a));
+      const opts = [`<option value="all">Tất cả kỳ thi (${oldList.length + genList.length})</option>`];
+      semKeys.forEach(k => opts.push(`<option value="${k}">Kỳ ${k} (${counts[k]} câu)</option>`));
+      if (counts.ontap) opts.push(`<option value="ontap">Tài liệu Ôn tập (${counts.ontap} câu)</option>`);
+      if (counts.nganhang) opts.push(`<option value="nganhang">Ngân hàng câu hỏi (${counts.nganhang} câu)</option>`);
+      if (counts.doiso) opts.push(`<option value="doiso">Biến thể đổi số / Động (${counts.doiso} bài)</option>`);
+      el.fExamTerm.innerHTML = opts.join("");
+      el.fExamTerm.value = appState.filters.term || "all";
+    }
     el.fType.value = appState.filters.type;
     el.fStatus.value = appState.filters.status;
     if (el.btnChStats) el.btnChStats.classList.toggle("hidden", s.features.chapterStats === false || !chs.length);
@@ -485,6 +504,8 @@ window.STUDY_HUB.App = (function () {
     appState.tab = tabId;
     appState.cur = 0;
     appState.hintOpen = false;
+    appState.filters.term = "all";
+    if (el.fExamTerm) el.fExamTerm.value = "all";
     closeSidePanel(true);
     updateDrawerLock();
     renderTabs();
@@ -513,6 +534,10 @@ window.STUDY_HUB.App = (function () {
 
     const inExam = appState.tab === "mock_exam";
     el.filterBox.classList.toggle("hidden", inExam);
+    if (el.examTermFilterWrap && el.fExamTerm) {
+      const showTerm = appState.tab === "practice_exam" && el.fExamTerm.options.length > 1;
+      el.examTermFilterWrap.classList.toggle("hidden", !showTerm);
+    }
     el.sidePractice.classList.toggle("hidden", inExam);
     el.sideExam.classList.toggle("hidden", !inExam);
     el.examTimerBox.classList.toggle("hidden", !inExam);
@@ -554,6 +579,9 @@ window.STUDY_HUB.App = (function () {
     el.hubImportFile.onchange = ev => { handleImportFile(ev.target.files[0], null); ev.target.value = ""; };
 
     el.fChapter.onchange = () => { appState.filters.ch = el.fChapter.value; appState.cur = 0; appState.hintOpen = false; Views.Quiz.drawQuiz(ctx); };
+    if (el.fExamTerm) {
+      el.fExamTerm.onchange = () => { appState.filters.term = el.fExamTerm.value; appState.cur = 0; appState.hintOpen = false; Views.Quiz.drawQuiz(ctx); };
+    }
     el.fType.onchange = () => { appState.filters.type = el.fType.value; appState.cur = 0; appState.hintOpen = false; Views.Quiz.drawQuiz(ctx); };
     el.fStatus.onchange = () => { appState.filters.status = el.fStatus.value; appState.cur = 0; appState.hintOpen = false; Views.Quiz.drawQuiz(ctx); };
 

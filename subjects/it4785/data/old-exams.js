@@ -246,13 +246,13 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   },
 
   // =========================================================================
-  // PHẦN B: Đề thi Giữa kỳ IT4785 2023.1 (HUST — chọn lọc & chuẩn hóa)
+  // PHẦN B: Đề thi Giữa kỳ IT4785 20231 (HUST — chọn lọc & chuẩn hóa)
   // =========================================================================
   {
     id: "it4785_old_013",
     chapter: 1,
-    topic: "Đề GK 2023.1 · Kotlin Default Return Type",
-    source: "Đề GK IT4785 · 2023.1 (#ba6075)",
+    topic: "Đề GK 20231 · Kotlin Default Return Type",
+    source: "Đề GK IT4785 · 20231 (#ba6075)",
     type: "mc",
     q: "Kiểu trả về mặc định của một hàm (function) trong Kotlin khi không khai báo kiểu trả về là gì?",
     opts: ["Unit", "Double", "void", "Int"],
@@ -263,8 +263,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_014",
     chapter: 1,
-    topic: "Đề GK 2023.1 · Kotlin when statement",
-    source: "Đề GK IT4785 · 2023.1 (#76c978)",
+    topic: "Đề GK 20231 · Kotlin when statement",
+    source: "Đề GK IT4785 · 20231 (#76c978)",
     type: "mc",
     q: "Câu lệnh <code>when</code> trong Kotlin tương đương với cấu trúc điều khiển nào trong Java / C / C++?",
     opts: ["continue", "break", "switch", "for"],
@@ -275,8 +275,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_015",
     chapter: 4,
-    topic: "Đề GK 2023.1 · Kế thừa lớp Button",
-    source: "Đề GK IT4785 · 2023.1 (#2599de)",
+    topic: "Đề GK 20231 · Kế thừa lớp Button",
+    source: "Đề GK IT4785 · 20231 (#2599de)",
     type: "mc",
     q: "Lớp cha trực tiếp (direct parent class) của lớp <code>Button</code> trong Android là lớp nào?",
     opts: [
@@ -292,8 +292,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_016",
     chapter: 4,
-    topic: "Đề GK 2023.1 · ImageView scaleType",
-    source: "Đề GK IT4785 · 2023.1 (#39fb6d)",
+    topic: "Đề GK 20231 · ImageView scaleType",
+    source: "Đề GK IT4785 · 20231 (#39fb6d)",
     type: "mc",
     q: "Giá trị nào của thuộc tính <code>scaleType</code> trên <code>ImageView</code> giúp co giãn ảnh vừa khung mà <b>giữ nguyên tỷ lệ khung hình</b> (không bị cắt xén ảnh)?",
     opts: ["centerInside", "fitXY", "centerCrop", "center"],
@@ -304,8 +304,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_017",
     chapter: 4,
-    topic: "Đề GK 2023.1 · EditText Password",
-    source: "Đề GK IT4785 · 2023.1 (#b9bc89)",
+    topic: "Đề GK 20231 · EditText Password",
+    source: "Đề GK IT4785 · 20231 (#b9bc89)",
     type: "sa",
     saMode: "text",
     q: "Để một <code>EditText</code> hiển thị dạng mật khẩu (ẩn ký tự thành dấu <code>•</code> hoặc <code>*</code>), cần gán thuộc tính <code>android:inputType</code> giá trị là gì?",
@@ -318,8 +318,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_018",
     chapter: 4,
-    topic: "Đề GK 2023.1 · Phân biệt nhiều Button",
-    source: "Đề GK IT4785 · 2023.1 (#6b8296)",
+    topic: "Đề GK 20231 · Phân biệt nhiều Button",
+    source: "Đề GK IT4785 · 20231 (#6b8296)",
     type: "mc",
     q: "Nếu nhiều <code>Button</code> trong cùng 1 Activity đều gọi <code>setOnClickListener(this)</code>, trong hàm callback <code>onClick(v: View)</code> ta phân biệt nút nào vừa được bấm bằng thuộc tính nào?",
     opts: ["v.id (hoặc v.getId())", "v.text", "v.name", "v.index"],
@@ -330,8 +330,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_019",
     chapter: 4,
-    topic: "Đề GK 2023.1 · Sự kiện nhấn giữ",
-    source: "Đề GK IT4785 · 2023.1 (#fd9ca3)",
+    topic: "Đề GK 20231 · Sự kiện nhấn giữ",
+    source: "Đề GK IT4785 · 20231 (#fd9ca3)",
     type: "mc",
     q: "Phương thức nào của <code>View</code> dùng để bắt sự kiện người dùng <b>nhấn và giữ</b> (press and hold) trên nút bấm?",
     opts: [
@@ -347,8 +347,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_020",
     chapter: 8,
-    topic: "Đề GK 2023.1 · Tên lớp Data Binding",
-    source: "Đề GK IT4785 · 2023.1 (#eeb70a)",
+    topic: "Đề GK 20231 · Tên lớp Data Binding",
+    source: "Đề GK IT4785 · 20231 (#eeb70a)",
     type: "sa",
     saMode: "text",
     q: "Nếu layout của Activity tên là <code>activity_sample.xml</code> (của <code>SampleActivity</code>), tên lớp Binding được Android tự động sinh ra khi bật Data Binding / View Binding là gì?",
@@ -361,8 +361,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_021",
     chapter: 7,
-    topic: "Đề GK 2023.1 · Dialog che một phần Activity",
-    source: "Đề GK IT4785 · 2023.1 (#11261)",
+    topic: "Đề GK 20231 · Dialog che một phần Activity",
+    source: "Đề GK IT4785 · 20231 (#11261)",
     type: "mc",
     q: "Khi một hộp thoại (<code>AlertDialog</code>) xuất hiện và che khuất <b>một phần</b> màn hình của Activity, phương thức vòng đời nào sẽ được gọi?",
     opts: [
@@ -378,8 +378,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_022",
     chapter: 7,
-    topic: "Đề GK 2023.1 · Fragment onCreateView",
-    source: "Đề GK IT4785 · 2023.1 (#57a5)",
+    topic: "Đề GK 20231 · Fragment onCreateView",
+    source: "Đề GK IT4785 · 20231 (#57a5)",
     type: "mc",
     q: "Đúng hay Sai: Phương thức <code>onCreateView()</code> chỉ được gọi <b>một lần duy nhất</b> trong toàn bộ vòng đời của một Fragment?",
     opts: ["Đúng (True)", "Sai (False)"],
@@ -390,8 +390,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_023",
     chapter: 7,
-    topic: "Đề GK 2023.1 · Fragment onViewCreated",
-    source: "Đề GK IT4785 · 2023.1 (#698a49)",
+    topic: "Đề GK 20231 · Fragment onViewCreated",
+    source: "Đề GK IT4785 · 20231 (#698a49)",
     type: "ms",
     q: "Trong vòng đời Fragment, những công việc nào NÊN được thực hiện trong <code>onViewCreated()</code>? (Chọn tất cả đáp án đúng)",
     opts: [
@@ -407,8 +407,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_024",
     chapter: 6,
-    topic: "Đề GK 2023.1 · Nút Up với Navigation",
-    source: "Đề GK IT4785 · 2023.1 (#7dc5ec)",
+    topic: "Đề GK 20231 · Nút Up với Navigation",
+    source: "Đề GK IT4785 · 20231 (#7dc5ec)",
     type: "sa",
     saMode: "text",
     q: "Phương thức nào cần được ghi đè (override) trong Host Activity để nút mũi tên quay lại (Up button) trên App Bar hoạt động đúng với Jetpack Navigation (Fragment)?",
@@ -421,8 +421,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_025",
     chapter: 6,
-    topic: "Đề GK 2023.1 · Implicit Intent sai",
-    source: "Đề GK IT4785 · 2023.1 (#1d1720 / #a)",
+    topic: "Đề GK 20231 · Implicit Intent sai",
+    source: "Đề GK IT4785 · 20231 (#1d1720 / #a)",
     type: "mc",
     q: "Phát biểu nào sau đây là <b>SAI</b> về Intent (đặc biệt là Implicit Intent)?",
     opts: [
@@ -438,8 +438,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_026",
     chapter: 6,
-    topic: "Đề GK 2023.1 · Implicit Intent Code",
-    source: "Đề GK IT4785 · 2023.1 (#fbb3e2)",
+    topic: "Đề GK 20231 · Implicit Intent Code",
+    source: "Đề GK IT4785 · 20231 (#fbb3e2)",
     type: "mc",
     q: "Cho đoạn mã Kotlin gửi tin nhắn SMS sau. Giá trị thích hợp nhất để điền vào chỗ trống <code>[ ]</code> là gì?",
     visual: {
@@ -461,8 +461,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_027",
     chapter: 6,
-    topic: "Đề GK 2023.1 · Intent mở web",
-    source: "Đề GK IT4785 · 2023.1 (#9450be)",
+    topic: "Đề GK 20231 · Intent mở web",
+    source: "Đề GK IT4785 · 20231 (#9450be)",
     type: "mc",
     q: "Để phân tích chuỗi địa chỉ website thành đối tượng <code>Uri</code> cho Implicit Intent trong Kotlin, đoạn mã chuẩn là:",
     visual: {
@@ -484,8 +484,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_028",
     chapter: 2,
-    topic: "Đề GK 2023.1 · Abstract Class Kotlin",
-    source: "Đề GK IT4785 · 2023.1 (#716dd3)",
+    topic: "Đề GK 20231 · Abstract Class Kotlin",
+    source: "Đề GK IT4785 · 20231 (#716dd3)",
     type: "ms",
     q: "Chọn TẤT CẢ các phát biểu <b>ĐÚNG</b> về lớp trừu tượng (<code>abstract class</code>) trong Kotlin:",
     opts: [
@@ -501,8 +501,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_029",
     chapter: 2,
-    topic: "Đề GK 2023.1 · Khởi tạo đối tượng",
-    source: "Đề GK IT4785 · 2023.1 (#23f10d)",
+    topic: "Đề GK 20231 · Khởi tạo đối tượng",
+    source: "Đề GK IT4785 · 20231 (#23f10d)",
     type: "sa",
     saMode: "text",
     q: "Điền từ khóa tiếng Anh còn thiếu: <i>\"The [___] is called when you create an instance of a class.\"</i>",
@@ -515,8 +515,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_030",
     chapter: 3,
-    topic: "Đề GK 2023.1 · Toast vs Logcat",
-    source: "Đề GK IT4785 · 2023.1 (#debug)",
+    topic: "Đề GK 20231 · Toast vs Logcat",
+    source: "Đề GK IT4785 · 20231 (#debug)",
     type: "mc",
     q: "Khi gỡ lỗi (debug) ứng dụng Android, phát biểu nào sau đây là ĐÚNG về sự khác biệt giữa <code>Toast</code> và <code>Logcat</code>?",
     opts: [
@@ -532,8 +532,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_031",
     chapter: 3,
-    topic: "Đề GK 2023.1 · ConstraintLayout XML",
-    source: "Đề GK IT4785 · 2023.1 (#0e8ea2)",
+    topic: "Đề GK 20231 · ConstraintLayout XML",
+    source: "Đề GK IT4785 · 20231 (#0e8ea2)",
     type: "mc",
     q: "Xét hai <code>TextView</code> trong <code>ConstraintLayout</code>: <code>tvA</code> có <code>app:layout_constraintStart_toStartOf=\"parent\"</code> và <code>tvB</code> có <code>app:layout_constraintTop_toTopOf=\"@id/tvA\"</code>. Phát biểu nào ĐÚNG?",
     visual: {
@@ -555,8 +555,8 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
     id: "it4785_old_032",
     chapter: 7,
-    topic: "Đề GK 2023.1 · onCreate() tasks",
-    source: "Đề GK IT4785 · 2023.1 (#2ade)",
+    topic: "Đề GK 20231 · onCreate() tasks",
+    source: "Đề GK IT4785 · 20231 (#2ade)",
     type: "ms",
     q: "Những công việc nào sau đây PHÙ HỢP để thực hiện trong phương thức <code>onCreate()</code> của Activity? (Chọn tất cả đáp án đúng)",
     opts: [

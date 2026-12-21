@@ -1,9 +1,9 @@
 # Study Hub — Proof of Audit & Answer Verification
 
-> **Content SHA-256:** `8ad9a3458b1fdd6c`
-> **Generated At:** `2026-12-21T12:59:33.640Z`
+> **Content SHA-256:** `7fcf0b2d5b8d6a4b`
+> **Generated At:** `2026-12-21T15:19:00.805Z`
 > **Automated Audit Status:** **PASS (0 errors)**
-> **Static Questions Verified:** **839** · **Dynamic Generators:** **20** (600 test runs) · **Theory Sections:** **120** · **Full Lecture Sections:** **172** · **KaTeX Expressions:** **13144** · **Visuals/SVGs:** **358**
+> **Static Questions Verified:** **896** · **Dynamic Generators:** **20** (600 test runs) · **Theory Sections:** **120** · **Full Lecture Sections:** **172** · **KaTeX Expressions:** **13501** · **Visuals/SVGs:** **362**
 
 Tệp này là **bằng chứng bắt buộc (proof)** trước mỗi lần `git push`. Git hook `.git/hooks/pre-push` tự động chạy:
 
@@ -72,10 +72,10 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 - [x] `node --check` syntax check across all 93 core, shared & enabled subject scripts
 - [x] Zero `??` nullish coalescing operators (safe for older mobile WebViews)
 - [x] Unique question / generator / flashcard IDs across every subject
-- [x] `Grader.grade()` tested on all **839** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
+- [x] `Grader.grade()` tested on all **896** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
 - [x] All **20** dynamic generators executed **30×** each (**600/600** valid)
-- [x] All **13144** KaTeX expressions parsed strictly with zero errors
-- [x] All **358** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
+- [x] All **13501** KaTeX expressions parsed strictly with zero errors
+- [x] All **362** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
 - [x] Zero duplicate `mc` options, zero `exp` vs `opts[ans]` mismatches
 - [x] Zero leaked PDF headers/URLs, zero combining-dot OCR artifacts (`U+0323`), zero raw Markdown backticks/bold in HTML fields
 
@@ -83,9 +83,9 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 
 | Bundle | Size | External Links | External Scripts | KaTeX Included |
 |---|---:|---:|---:|---|
-| `dist/Study_Hub_All.html` | 2738.5 KB | 0 | 0 | true |
-| `dist/Study_Hub_IT4593.html` | 2081.4 KB | 0 | 0 | true |
-| `dist/Study_Hub_IT4785.html` | 878.2 KB | 0 | 0 | false |
+| `dist/Study_Hub_All.html` | 2788.4 KB | 0 | 0 | true |
+| `dist/Study_Hub_IT4593.html` | 2131.4 KB | 0 | 0 | true |
+| `dist/Study_Hub_IT4785.html` | 881.1 KB | 0 | 0 | false |
 
 ---
 

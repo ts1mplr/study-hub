@@ -380,16 +380,20 @@ window.STUDY_HUB.Shared.SignalSVG = (function () {
     });
 
     // Optimal sampling instant vertical dashed line at t = T
-    out += `<line x1="${tx(1)}" y1="${mt - 4}" x2="${tx(1)}" y2="${mt + ph + 2}" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="5 3"/>`;
-    out += `<text x="${tx(1) + 6}" y="${mt + 10}" fill="var(--ok)" font-size="11" font-weight="700">Lấy mẫu tối ưu (t = T)</text>`;
+    if (!spec.hideLabels) {
+      out += `<line x1="${tx(1)}" y1="${mt - 4}" x2="${tx(1)}" y2="${mt + ph + 2}" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="5 3"/>`;
+      out += `<text x="${tx(1) + 6}" y="${mt + 10}" fill="var(--ok)" font-size="11" font-weight="700">Lấy mẫu tối ưu (t = T)</text>`;
+    }
 
     // Vertical noise margin double-arrow indicator at t = T
-    const ymTop = sy(1 - isi);
-    const ymBot = sy(-1 + isi);
-    out += `<line x1="${tx(1) - 12}" y1="${ymTop}" x2="${tx(1) - 12}" y2="${ymBot}" stroke="var(--bad)" stroke-width="2"/>`;
-    out += `<line x1="${tx(1) - 17}" y1="${ymTop}" x2="${tx(1) - 7}" y2="${ymTop}" stroke="var(--bad)" stroke-width="2"/>`;
-    out += `<line x1="${tx(1) - 17}" y1="${ymBot}" x2="${tx(1) - 7}" y2="${ymBot}" stroke="var(--bad)" stroke-width="2"/>`;
-    out += `<text x="${tx(1) - 20}" y="${(ymTop + ymBot) / 2 + 4}" text-anchor="end" fill="var(--bad)" font-size="10.5" font-weight="700">Độ mở mắt</text>`;
+    if (!spec.hideLabels) {
+      const ymTop = sy(1 - isi);
+      const ymBot = sy(-1 + isi);
+      out += `<line x1="${tx(1) - 12}" y1="${ymTop}" x2="${tx(1) - 12}" y2="${ymBot}" stroke="var(--bad)" stroke-width="2"/>`;
+      out += `<line x1="${tx(1) - 17}" y1="${ymTop}" x2="${tx(1) - 7}" y2="${ymTop}" stroke="var(--bad)" stroke-width="2"/>`;
+      out += `<line x1="${tx(1) - 17}" y1="${ymBot}" x2="${tx(1) - 7}" y2="${ymBot}" stroke="var(--bad)" stroke-width="2"/>`;
+      out += `<text x="${tx(1) - 20}" y="${(ymTop + ymBot) / 2 + 4}" text-anchor="end" fill="var(--bad)" font-size="10.5" font-weight="700">Độ mở mắt</text>`;
+    }
 
     return wrap(out, W, H, spec.caption);
   }
