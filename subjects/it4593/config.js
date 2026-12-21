@@ -10,6 +10,7 @@ window.STUDY_HUB_IT4593_CONFIG = {
   accentDark: "#5b93ff",
   chapterLabel: "Chương",
   sourceNote: "Lecture Notes",
+  lectureSearchPlaceholder: "Tìm trong giáo trình (VD: Nyquist, Voronoi…)",
   features: {
     katex: true,
     drawer: true,

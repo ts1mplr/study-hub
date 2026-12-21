@@ -194,18 +194,36 @@ window.STUDY_HUB.Views.Theory = (function () {
       ? `<span class="tag t-ms">Giáo trình gốc${active.pages ? ` · ${active.pages}` : ""}</span>`
       : `<span class="tag">${state.subject.code}</span>`;
 
+    const hasTargetShort = (() => {
+      if (!isLecture || !hasShortNotes) return false;
+      const targetShortCh = active.shortChapter !== undefined ? active.shortChapter : active.chapter;
+      return targetShortCh !== null && state.subject.data.theoryNotes.some(x => x.chapter === targetShortCh);
+    })();
+    const targetShortCh = isLecture
+      ? (active.shortChapter !== undefined ? active.shortChapter : active.chapter)
+      : active.chapter;
+
+    const matchingLecture = (!isLecture && hasLectureNotes)
+      ? state.subject.data.lectureNotes.find(x =>
+          x.shortChapter === active.chapter || (x.shortChapter === undefined && x.chapter === active.chapter)
+        )
+      : null;
+
+    const targetQuizCh = active.quizChapter !== undefined ? active.quizChapter : active.chapter;
+    const hasTargetQuiz = hasThQuiz && targetQuizCh !== null && state.subject.data.theoryQuiz.some(x => x.chapter === targetQuizCh);
+
     const actionJump = isLecture
-      ? (hasShortNotes ? `<button type="button" class="btn sm" id="btnTheoryJumpShort">Xem bản rút gọn Ch.${active.chapter}</button>` : "")
-      : "";
-    const quizJump = hasThQuiz
-      ? `<button type="button" class="btn sm pri" id="btnTheoryJumpQuiz">Làm trắc nghiệm lý thuyết Ch.${active.chapter} →</button>`
+      ? (hasTargetShort ? `<button type="button" class="btn sm" id="btnTheoryJumpShort">Xem bản rút gọn Ch.${targetShortCh}</button>` : "")
+      : (matchingLecture ? `<button type="button" class="btn sm" id="btnTheoryJumpLecture">Đọc giáo trình đầy đủ (Ch.${matchingLecture.chapter})</button>` : "");
+    const quizJump = hasTargetQuiz
+      ? `<button type="button" class="btn sm pri" id="btnTheoryJumpQuiz">Làm trắc nghiệm lý thuyết Ch.${targetQuizCh} →</button>`
       : "";
 
     el.theoryWrap.innerHTML = `
       <aside>
         <h3>${sidebarTitle} <span>${readCount}/${notes.length}</span></h3>
         <div class="bar" style="margin-top:4px;margin-bottom:12px"><i style="width:${notes.length ? (100 * readCount) / notes.length : 0}%;background:var(--ok)"></i></div>
-        <input type="text" class="theory-search" id="theorySearch" placeholder="${isLecture ? "Tìm trong giáo trình (VD: Nyquist, Voronoi…)" : "Tìm nhanh khái niệm, công thức…"}" value="${rawQuery.replace(/"/g, "&quot;")}">
+        <input type="text" class="theory-search" id="theorySearch" placeholder="${isLecture ? (state.subject.lectureSearchPlaceholder || "Tìm từ khóa trong giáo trình…") : "Tìm nhanh khái niệm, nội dung…"}" value="${rawQuery.replace(/"/g, "&quot;")}">
         <div class="theory-nav">${navHtml}</div>
       </aside>
       <main>
@@ -344,7 +362,16 @@ window.STUDY_HUB.Views.Theory = (function () {
     if (E("btnTheoryJumpShort")) {
       E("btnTheoryJumpShort").onclick = () => {
         state.tab5Sub = "read";
-        state.theoryCh = active.chapter;
+        state.theoryCh = targetShortCh;
+        ctx.renderTabs();
+        ctx.renderMain();
+        window.scrollTo({ top: 0 });
+      };
+    }
+    if (E("btnTheoryJumpLecture") && matchingLecture) {
+      E("btnTheoryJumpLecture").onclick = () => {
+        state.tab5Sub = "lecture";
+        state.lectureCh = matchingLecture.chapter;
         ctx.renderTabs();
         ctx.renderMain();
         window.scrollTo({ top: 0 });
@@ -353,7 +380,7 @@ window.STUDY_HUB.Views.Theory = (function () {
     if (E("btnTheoryJumpQuiz")) {
       E("btnTheoryJumpQuiz").onclick = () => {
         state.tab5Sub = "quiz";
-        state.filters.ch = String(active.chapter);
+        state.filters.ch = String(targetQuizCh);
         state.filters.type = "all";
         state.filters.status = "all";
         state.cur = 0;

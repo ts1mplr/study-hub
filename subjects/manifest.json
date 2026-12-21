@@ -84,6 +84,18 @@
         "subjects/it4785/data/generators.js",
         "subjects/it4785/data/flashcards.js",
         "subjects/it4785/data/theory-notes.js",
+        "subjects/it4785/data/lecture-notes.js",
+        "subjects/it4785/data/lecture/ln01.js",
+        "subjects/it4785/data/lecture/ln02.js",
+        "subjects/it4785/data/lecture/ln03.js",
+        "subjects/it4785/data/lecture/ln04.js",
+        "subjects/it4785/data/lecture/ln05.js",
+        "subjects/it4785/data/lecture/ln06.js",
+        "subjects/it4785/data/lecture/ln07.js",
+        "subjects/it4785/data/lecture/ln08.js",
+        "subjects/it4785/data/lecture/ln09.js",
+        "subjects/it4785/data/lecture/ln10.js",
+        "subjects/it4785/data/lecture/ln11.js",
         "subjects/it4785/data/theory-quiz.js",
         "subjects/it4785/data/register.js"
       ]
@@ -106,6 +118,7 @@
         "subjects/_template/data/generators.js",
         "subjects/_template/data/flashcards.js",
         "subjects/_template/data/theory-notes.js",
+        "subjects/_template/data/lecture-notes.js",
         "subjects/_template/data/theory-quiz.js",
         "subjects/_template/data/register.js"
       ]

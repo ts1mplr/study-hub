@@ -9,7 +9,7 @@ window.STUDY_HUB_TEMPLATE_DATA.theoryNotes = [
     sections: [
       {
         heading: "1. Biểu diễn nhị phân & khối code mẫu",
-        bodyHtml: "<p>Mỗi bit biểu diễn 2 trạng thái ($0$ hoặc $1$), do đó $n$ bit biểu diễn $2^n$ trạng thái.</p>",
+        bodyHtml: "<div class=\"th-def\"><b>Định nghĩa:</b> Mỗi bit biểu diễn 2 trạng thái ($0$ hoặc $1$), do đó $n$ bit biểu diễn $2^n$ trạng thái.</div><div class=\"th-note\"><b>Mẹo:</b> Bản rút gọn giữ cô đọng để ôn nhanh; nội dung chi tiết toàn văn đặt trong <code>data/lecture-notes.js</code> (hoặc <code>data/lecture/ln01.js..</code>).</div>",
         visual: {
           kind: "code",
           lang: "javascript",

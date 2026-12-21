@@ -6,6 +6,8 @@ window.IT4593.LECTURE_NOTES.push({
   title: "Các bài tập thực hành",
   slide: "Thực hành MATLAB",
   pages: "tr. 238–256",
+  shortChapter: null,
+  quizChapter: null,
   summary: "Mô phỏng đóng vai trò quan trọng trong kỹ thuật truyền thông, giúp các nhà nghiên cứu và kỹ sư kiểm chứng ý tưởng trước khi triển khai thực tế. Thông qua mô phỏng, các hệ thống truyền dẫn, điều chế và mã hóa có thể được phân tích chi tiết trong nhiều điều kiện khác nhau. Điều này giúp tiết kiệm chi phí và thời gian so với việc xây dựng mô hình vật lý ngay từ đầu. Bên cạnh đó, mô phỏng cho phép phát hiện và tối ưu hóa hiệu suất hệ thống, từ đó nâng cao độ tin cậy và chất lượng dịch vụ. Nhờ vậy, lập trình mô phỏng trở thành công cụ thiết yếu trong nghiên cứu, giảng dạy và phát triển công nghệ truyền thông hiện đại. Trong chương này, chúng ta sẽ làm quen với sử dụng MATLAB để tiến hành thiết kế, mô phỏng hệ thống truyền thông đã được học.",
   sections: [
     {

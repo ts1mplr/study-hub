@@ -25,7 +25,7 @@ python build.py --subject it4593  # Build 1 môn riêng lẻ
 python build.py --all-only        # Chỉ build Study_Hub_All.html
 ```
 
-Xem hướng dẫn thêm môn học mới tại [`HOW_TO_ADD_SUBJECT.md`](./HOW_TO_ADD_SUBJECT.md).
+Xem hướng dẫn thêm môn học mới (gồm chuẩn **Lý thuyết 3 nhánh**: rút gọn · giáo trình đầy đủ · trắc nghiệm lý thuyết, callout chuẩn và rule kiểm toán) tại [`HOW_TO_ADD_SUBJECT.md`](./HOW_TO_ADD_SUBJECT.md).
 
 ## Về dữ liệu tiến độ (Database)
 - Hiện tại **chưa cần backend/DB**: toàn bộ tiến độ lưu tự động trong `localStorage` của trình duyệt (tách riêng theo từng môn) và có nút **Export / Import JSON** để sao lưu hoặc chuyển máy.

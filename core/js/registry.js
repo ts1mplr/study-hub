@@ -71,6 +71,7 @@ window.STUDY_HUB.Registry = (function () {
       accentDark: spec.accentDark || "",
       chapterLabel: spec.chapterLabel || "Chương",
       sourceNote: spec.sourceNote || "",
+      lectureSearchPlaceholder: spec.lectureSearchPlaceholder || "",
       chapters,
       features: {
         katex: feat.katex !== false,

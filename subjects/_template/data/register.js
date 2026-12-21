@@ -8,6 +8,7 @@
       generators: data.generators || [],
       flashcards: data.flashcards || [],
       theoryNotes: data.theoryNotes || [],
+      lectureNotes: data.lectureNotes || [],
       theoryQuiz: data.theoryQuiz || [],
       formulas: data.formulas || {}
     },

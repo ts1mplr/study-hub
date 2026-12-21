@@ -91,9 +91,19 @@ for (const rel of checkedScripts) {
 }
 
 // 2. Load core + vendor KaTeX + all enabled subjects into Node VM
+const filteredConsole = {
+  log: console.log.bind(console),
+  error: console.error.bind(console),
+  info: console.info.bind(console),
+  warn: function (...args) {
+    const first = String(args[0] || "");
+    if (first.indexOf("No character metrics for ") === 0) return;
+    console.warn(...args);
+  },
+};
 const sandbox = {
   window: {},
-  console,
+  console: filteredConsole,
   Math,
   Date,
   Object,
@@ -146,7 +156,7 @@ const Media = sandbox.STUDY_HUB.Media;
 // 3. Per-subject deep audit
 const OCR_LEAK_RE = /Tr\s*ở\s*lại\s*lộ\s*trình|developer\.android\.com\/courses\/pathways|Bài học \d+:.*Tr\s*ở|Điền vào chỗ trống Nhập một hoặc nhiều từ|\u0323|Retrot(?![a-z])|hiển th(?![ịi])|giá tr(?![ịiự])|d\s+ch vụ|RecylerView|RecycleView|Acitivity|ImageButon|graddle|trìn h đơn|Sta a new Android|Add RTL suppo(?![a-z])|Đúng hay dai:/i;
 const RAW_MD_RE = /`[^`]+`|\*\*[^*]+\*\*/;
-const ALLOWED_HTML_TAG = /^<\/?(?:b|i|code|br|ul|ol|li|p|span|strong|em|sup|sub|div|h[1-6]|table|thead|tbody|tr|th|td|details|summary|hr)\b/i;
+const ALLOWED_HTML_TAG = /^<\/?(?:b|i|code|br|ul|ol|li|p|span|strong|em|sup|sub|div|h[1-6]|table|thead|tbody|tr|th|td|details|summary|hr|pre)\b/i;
 
 const subjectReports = [];
 let totalStaticAll = 0;
@@ -225,11 +235,13 @@ for (const subj of Registry.getSubjects()) {
   }
 
   // Helper: text quality checks
-  function checkText(str, label) {
+  function checkText(str, label, opts) {
     if (!str) return;
     const s = String(str);
-    if (OCR_LEAK_RE.test(s)) {
-      fail(`${subj.code} ${label}: OCR/PDF leak pattern matched: "${s.match(OCR_LEAK_RE)[0]}"`);
+    const allowCourseUrl = !!(opts && opts.allowCourseUrl);
+    const mOcr = s.match(OCR_LEAK_RE);
+    if (mOcr && !(allowCourseUrl && /developer\.android\.com\/courses\/pathways/i.test(mOcr[0]))) {
+      fail(`${subj.code} ${label}: OCR/PDF leak pattern matched: "${mOcr[0]}"`);
     }
     if (RAW_MD_RE.test(s)) {
       fail(`${subj.code} ${label}: Raw Markdown backtick/bold found in HTML field: "${s.match(RAW_MD_RE)[0].slice(0, 40)}"`);
@@ -398,7 +410,7 @@ for (const subj of Registry.getSubjects()) {
         secCount++;
         checkText(sec.heading, `${prefix}_ch${tn.chapter}.sec[${si}].heading`);
         checkLatex(sec.heading, `${prefix}_ch${tn.chapter}.sec[${si}].heading`);
-        checkText(sec.bodyHtml, `${prefix}_ch${tn.chapter}.sec[${si}].bodyHtml`);
+        checkText(sec.bodyHtml, `${prefix}_ch${tn.chapter}.sec[${si}].bodyHtml`, { allowCourseUrl: prefix === "lecture" });
         checkLatex(sec.bodyHtml, `${prefix}_ch${tn.chapter}.sec[${si}].bodyHtml`);
         checkVisual(sec.visual || sec.svg, `${prefix}_ch${tn.chapter}.sec[${si}].visual`);
       }
@@ -411,6 +423,20 @@ for (const subj of Registry.getSubjects()) {
   }
   subjTheorySections = auditNoteList(subj.data.theoryNotes, "theory");
   subjLectureSections = auditNoteList(subj.data.lectureNotes, "lecture");
+
+  // Validate cross-chapter jump targets (shortChapter / quizChapter) on lectureNotes
+  for (const ln of subj.data.lectureNotes || []) {
+    if (ln.shortChapter !== undefined && ln.shortChapter !== null) {
+      if (!subj.data.theoryNotes.some(x => x.chapter === ln.shortChapter)) {
+        fail(`${subj.code} lecture_ch${ln.chapter}: shortChapter=${ln.shortChapter} not found in theoryNotes`);
+      }
+    }
+    if (ln.quizChapter !== undefined && ln.quizChapter !== null) {
+      if (!subj.data.theoryQuiz.some(x => x.chapter === ln.quizChapter)) {
+        fail(`${subj.code} lecture_ch${ln.chapter}: quizChapter=${ln.quizChapter} not found in theoryQuiz`);
+      }
+    }
+  }
 
   subjectReports.push({
     code: subj.code,

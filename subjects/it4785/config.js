@@ -10,6 +10,7 @@ window.STUDY_HUB_IT4785_CONFIG = {
   accentDark: "#4ade80",
   chapterLabel: "Chương",
   sourceNote: "Lecture Notes & Compose Slides",
+  lectureSearchPlaceholder: "Tìm trong giáo trình (VD: Intent, LiveData, Room…)",
   chapters: [
     { num: 1, title: "Tổng quan Android & Cơ bản Kotlin", slide: "Lec01 · Ch.1", short: "Android OS & Kotlin cơ bản" },
     { num: 2, title: "Hàm, Lambda & Lập trình hướng đối tượng Kotlin", slide: "Lec02–03 · Ch.2–3", short: "Hàm, Lambda & OOP" },
