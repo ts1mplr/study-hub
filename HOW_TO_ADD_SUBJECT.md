@@ -52,7 +52,7 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
 - **Bắt buộc** có trường `source` rõ ràng trên MỌI câu hỏi (`chapters/`, `old-exams.js`, `theory-quiz.js`, `generators.js`) — bị kiểm tra tự động bởi `scripts/audit_and_proof.mjs`.
 - **Cú pháp chuẩn (phân tách bằng ` · `)**: `<Nguồn gốc chính> [· Đề GK/CK/Quiz <MãKỳ5ChữSố>]` — dùng **mã học kỳ 5 chữ số HUST** (`20211`, `20221`, `20231`, `20232`, `20241`, `20242`, `20251`, **không** dùng dấu chấm `2024.1`).
   - Ví dụ: `LectureNotes Câu 1.1 · Quiz 20251`, `Đề CK 20241 · #3285`, `Đề GK 20231 · #ba6075`.
-  - Giao diện (`quiz-view.js` + `.src-chip.is-exam`) tự động tách từng phần, **tô nổi màu hổ phách** cho các chip có nguồn đề thi/mã kỳ (`Đề GK`, `Đề CK`, `Quiz 20XX`, `20XXX`, `Chữa đề`, `Thi thử`, `Ngân hàng`), và **tự động sinh dropdown lọc `Kỳ thi / Nguồn đề` (`#fExamTerm`)** trong Tab 2 dựa trên `extractExamTerms(q)`.
+  - Giao diện (`quiz-view.js` + `.src-chip.is-exam`) tự động tách từng phần, **tô nổi màu hổ phách** cho các chip có nguồn đề thi/mã kỳ (`Đề GK`, `Đề CK`, `Quiz 20XX`, `20XXX`, `Chữa đề`, `Thi thử`, `Ngân hàng`), và **tự động sinh cụm tab `Tất cả · Giữa kỳ · Cuối kỳ` (`#examPhaseTabs`) cùng dropdown lọc `Kỳ thi / Nguồn đề` (`#fExamTerm`)** trong Tab 2 dựa trên cặp `(phase, term)` từ `extractExamMeta(q)` / `matchesExamFilter(q, phase, term)`.
 - Với tài liệu tổng hợp không ghi năm từng câu trong PDF gốc, ghi rõ tên tài liệu (VD: `Tài liệu Ôn tập · Câu 3`); với câu đổi số ghi `(biến thể đổi số)`. **Tuyệt đối không bịa năm thi.**
 - Với `theory-quiz.js`, ghi rõ chương Lecture Notes / Slide nguồn (VD: `IT4785 Lecture Notes Ch.1 & Slide Lec01`), **không** ghi vòng lặp kiểu `"Theory Quiz · Ch.X"`.
 

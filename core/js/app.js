@@ -33,7 +33,7 @@ window.STUDY_HUB.App = (function () {
     theoryRead: {},
     lectureRead: {},
     orders: {},
-    filters: { ch: "all", term: "all", type: "all", status: "all" },
+    filters: { ch: "all", phase: "all", term: "all", type: "all", status: "all" },
     cur: 0,
     hintOpen: false,
     fc: { ch: "all", mastery: "all", idx: 0, flipped: false, list: [] },
@@ -82,6 +82,7 @@ window.STUDY_HUB.App = (function () {
       filterChTitle: E("filterChTitle"),
       fChapter: E("fChapter"),
       examTermFilterWrap: E("examTermFilterWrap"),
+      examPhaseTabs: E("examPhaseTabs"),
       fExamTerm: E("fExamTerm"),
       fType: E("fType"),
       fStatus: E("fStatus"),
@@ -336,7 +337,7 @@ window.STUDY_HUB.App = (function () {
     appState.exam = null;
     appState.hintOpen = false;
     appState.cur = 0;
-    appState.filters = { ch: "all", term: "all", type: "all", status: "all" };
+    appState.filters = { ch: "all", phase: "all", term: "all", type: "all", status: "all" };
     appState.theoryQuery = "";
     appState.theoryCh = subject.chapters.length ? subject.chapters[0].num : 1;
     appState.lectureQuery = "";
@@ -469,6 +470,87 @@ window.STUDY_HUB.App = (function () {
     el.wsSub.textContent = `${s.code}${s.subtitle ? " · " + s.subtitle : ""} · ${chPart} · ${totalStatic} câu tĩnh${genPart}`;
   }
 
+  function renderExamTermFilter() {
+    const s = appState.subject;
+    if (!s || !el.fExamTerm || !Views.Quiz || !Views.Quiz.extractExamMeta) return;
+    const oldList = (s.data && s.data.oldExams) || [];
+    const genList = (s.data && s.data.generators) || [];
+    let gkTotal = 0;
+    let ckTotal = 0;
+    const allCounts = {};
+    const gkPairs = {};
+    const ckPairs = {};
+
+    oldList.forEach(q => {
+      const meta = Views.Quiz.extractExamMeta(q);
+      if (meta.phases.includes("gk")) gkTotal++;
+      if (meta.phases.includes("ck")) ckTotal++;
+      meta.terms.forEach(t => { allCounts[t] = (allCounts[t] || 0) + 1; });
+      meta.pairs.forEach(pair => {
+        const parts = pair.split(":");
+        if (parts[0] === "gk") gkPairs[parts[1]] = (gkPairs[parts[1]] || 0) + 1;
+        else if (parts[0] === "ck") ckPairs[parts[1]] = (ckPairs[parts[1]] || 0) + 1;
+      });
+    });
+    if (genList.length) allCounts.doiso = (allCounts.doiso || 0) + genList.length;
+
+    const phase = appState.filters.phase || "all";
+    if (el.examPhaseTabs) {
+      const hasPhases = gkTotal > 0 || ckTotal > 0;
+      el.examPhaseTabs.classList.toggle("hidden", !hasPhases);
+      if (hasPhases) {
+        const defs = [
+          { id: "all", label: "Tất cả", count: oldList.length + genList.length },
+          { id: "gk", label: "Giữa kỳ", count: gkTotal },
+          { id: "ck", label: "Cuối kỳ", count: ckTotal }
+        ];
+        el.examPhaseTabs.innerHTML = defs.map(d =>
+          `<button type="button" role="tab" aria-selected="${phase === d.id ? "true" : "false"}" class="exam-phase-tab${phase === d.id ? " on" : ""}" data-phase="${d.id}">${d.label}<span>(${d.count})</span></button>`
+        ).join("");
+        el.examPhaseTabs.querySelectorAll(".exam-phase-tab").forEach(btn => {
+          btn.onclick = () => {
+            appState.filters.phase = btn.dataset.phase || "all";
+            appState.cur = 0;
+            appState.hintOpen = false;
+            renderExamTermFilter();
+            Views.Quiz.drawQuiz(ctx);
+          };
+        });
+      }
+    }
+
+    const opts = [];
+    const validVals = ["all"];
+    if (phase === "gk") {
+      opts.push(`<option value="all">Tất cả Giữa kỳ (${gkTotal})</option>`);
+      Object.keys(gkPairs).sort((a, b) => b.localeCompare(a)).forEach(k => {
+        validVals.push(k);
+        opts.push(`<option value="${k}">GK ${k} (${gkPairs[k]} câu)</option>`);
+      });
+    } else if (phase === "ck") {
+      opts.push(`<option value="all">Tất cả Cuối kỳ (${ckTotal})</option>`);
+      Object.keys(ckPairs).sort((a, b) => b.localeCompare(a)).forEach(k => {
+        validVals.push(k);
+        opts.push(`<option value="${k}">CK ${k} (${ckPairs[k]} câu)</option>`);
+      });
+    } else {
+      opts.push(`<option value="all">Tất cả kỳ thi (${oldList.length + genList.length})</option>`);
+      Object.keys(allCounts).filter(k => /^20\d{3}$/.test(k)).sort((a, b) => b.localeCompare(a)).forEach(k => {
+        validVals.push(k);
+        opts.push(`<option value="${k}">Kỳ ${k} (${allCounts[k]} câu)</option>`);
+      });
+      if (allCounts.ontap) { validVals.push("ontap"); opts.push(`<option value="ontap">Tài liệu Ôn tập (${allCounts.ontap} câu)</option>`); }
+      if (allCounts.nganhang) { validVals.push("nganhang"); opts.push(`<option value="nganhang">Ngân hàng câu hỏi (${allCounts.nganhang} câu)</option>`); }
+      if (allCounts.doiso) { validVals.push("doiso"); opts.push(`<option value="doiso">Biến thể đổi số / Động (${allCounts.doiso} bài)</option>`); }
+    }
+
+    el.fExamTerm.innerHTML = opts.join("");
+    if (!validVals.includes(appState.filters.term || "all")) {
+      appState.filters.term = "all";
+    }
+    el.fExamTerm.value = appState.filters.term || "all";
+  }
+
   function populateFilters() {
     const s = appState.subject;
     if (!s) return;
@@ -478,23 +560,7 @@ window.STUDY_HUB.App = (function () {
     el.fChapter.innerHTML = `<option value="all">Tất cả ${lbl.toLowerCase()}</option>` +
       chs.map(c => `<option value="${c.num}">${lbl} ${c.num} · ${c.short || c.title}${c.slide ? ` (${c.slide})` : ""}</option>`).join("");
     el.fChapter.value = appState.filters.ch;
-    if (el.fExamTerm && Views.Quiz && Views.Quiz.extractExamTerms) {
-      const oldList = (s.data && s.data.oldExams) || [];
-      const genList = (s.data && s.data.generators) || [];
-      const counts = {};
-      oldList.forEach(q => {
-        Views.Quiz.extractExamTerms(q).forEach(t => { counts[t] = (counts[t] || 0) + 1; });
-      });
-      if (genList.length) counts.doiso = (counts.doiso || 0) + genList.length;
-      const semKeys = Object.keys(counts).filter(k => /^20\d{3}$/.test(k)).sort((a, b) => b.localeCompare(a));
-      const opts = [`<option value="all">Tất cả kỳ thi (${oldList.length + genList.length})</option>`];
-      semKeys.forEach(k => opts.push(`<option value="${k}">Kỳ ${k} (${counts[k]} câu)</option>`));
-      if (counts.ontap) opts.push(`<option value="ontap">Tài liệu Ôn tập (${counts.ontap} câu)</option>`);
-      if (counts.nganhang) opts.push(`<option value="nganhang">Ngân hàng câu hỏi (${counts.nganhang} câu)</option>`);
-      if (counts.doiso) opts.push(`<option value="doiso">Biến thể đổi số / Động (${counts.doiso} bài)</option>`);
-      el.fExamTerm.innerHTML = opts.join("");
-      el.fExamTerm.value = appState.filters.term || "all";
-    }
+    renderExamTermFilter();
     el.fType.value = appState.filters.type;
     el.fStatus.value = appState.filters.status;
     if (el.btnChStats) el.btnChStats.classList.toggle("hidden", s.features.chapterStats === false || !chs.length);
@@ -504,8 +570,9 @@ window.STUDY_HUB.App = (function () {
     appState.tab = tabId;
     appState.cur = 0;
     appState.hintOpen = false;
+    appState.filters.phase = "all";
     appState.filters.term = "all";
-    if (el.fExamTerm) el.fExamTerm.value = "all";
+    renderExamTermFilter();
     closeSidePanel(true);
     updateDrawerLock();
     renderTabs();

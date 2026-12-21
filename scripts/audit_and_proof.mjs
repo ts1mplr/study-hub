@@ -167,6 +167,16 @@ try {
   if (!Array.isArray(terms) || terms.length !== 1 || terms[0] !== "20241") {
     fail("Quiz.extractExamTerms output invalid: " + JSON.stringify(terms));
   }
+  const mf = sandbox.STUDY_HUB.Views.Quiz.matchesExamFilter;
+  if (mf({ source: "Đề CK 20231 · #902042 & CK 20232 · #42e9ea" }, "ck", "20232") !== true) {
+    fail("Quiz.matchesExamFilter failed ck:20232 positive case");
+  }
+  if (mf({ source: "Đề CK 20231 · #902042 & CK 20232 · #42e9ea" }, "gk", "20231") !== false) {
+    fail("Quiz.matchesExamFilter leaked CK 20231 into gk:20231");
+  }
+  if (mf({ source: "Đề GK2 20231 · Đề 01 Q20" }, "gk", "20231") !== true) {
+    fail("Quiz.matchesExamFilter failed gk2:20231 positive case");
+  }
 } catch (e) {
   fail("Quiz view smoke test threw: " + e.message);
 }

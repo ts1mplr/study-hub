@@ -6,19 +6,47 @@ window.STUDY_HUB.Views.Quiz = (function () {
   let submitArmed = false;
 
   const EXAM_SRC_RE = /Đề\s+(?:CK|GK|Ôn|mẫu|cũ)|Quiz\s+20\d{2,3}|Chữa\s+đề|Thi\s+thử|Ngân\s+hàng|Google\s+Android\s+Quiz|\b20\d{3}\b/i;
-  function extractExamTerms(q) {
-    if (!q) return [];
-    const src = String(q.source || "").replace(/\b(20\d{2})\.([123])\b/g, "$1$2");
+  const EXAM_PAIR_RE = /\b(GK\d*|CK\d*)(?:\s+[A-Z0-9]+)?(?:\s*·\s*|\s+)(20\d{3})\b/gi;
+  function extractExamMeta(q) {
     const terms = [];
-    const seen = {};
-    const add = t => { if (t && !seen[t]) { seen[t] = 1; terms.push(t); } };
-    const re = /\b(20\d{3})\b/g;
+    const phases = [];
+    const pairs = [];
+    if (!q) return { terms, phases, pairs };
+    const src = String(q.source || "").replace(/\b(20\d{2})\.([123])\b/g, "$1$2");
+    const add = (arr, v) => { if (v && !arr.includes(v)) arr.push(v); };
+
+    EXAM_PAIR_RE.lastIndex = 0;
     let m;
-    while ((m = re.exec(src)) !== null) add(m[1]);
-    if (/Tài\s+liệu\s+Ôn\s+tập|Ôn\s+tập\s+Câu/i.test(src)) add("ontap");
-    if (/Ngân\s+hàng/i.test(src)) add("nganhang");
-    if (/biến\s+thể\s+đổi\s+số|\(đổi\s+số\)/i.test(src) || q.type === "gen") add("doiso");
-    return terms;
+    while ((m = EXAM_PAIR_RE.exec(src)) !== null) {
+      const ph = m[1].toLowerCase().indexOf("gk") === 0 ? "gk" : "ck";
+      const term = m[2];
+      add(phases, ph);
+      add(terms, term);
+      add(pairs, ph + ":" + term);
+    }
+    if (/\bĐề\s+GK\d*\b/i.test(src)) add(phases, "gk");
+    if (/\bĐề\s+CK\d*\b/i.test(src)) add(phases, "ck");
+
+    const termRe = /\b(20\d{3})\b/g;
+    while ((m = termRe.exec(src)) !== null) add(terms, m[1]);
+    if (/Tài\s+liệu\s+Ôn\s+tập|Ôn\s+tập\s+Câu/i.test(src)) add(terms, "ontap");
+    if (/Ngân\s+hàng/i.test(src)) add(terms, "nganhang");
+    if (/biến\s+thể\s+đổi\s+số|\(đổi\s+số\)/i.test(src) || q.type === "gen") add(terms, "doiso");
+    return { terms, phases, pairs };
+  }
+  function extractExamTerms(q) {
+    return extractExamMeta(q).terms;
+  }
+  function matchesExamFilter(q, phase, term) {
+    const ph = phase || "all";
+    const tm = term || "all";
+    if (ph === "all" && tm === "all") return true;
+    const meta = extractExamMeta(q);
+    if (ph === "all") return meta.terms.includes(tm);
+    if (!meta.phases.includes(ph)) return false;
+    if (tm === "all") return true;
+    if (/^20\d{3}$/.test(tm)) return meta.pairs.includes(ph + ":" + tm);
+    return meta.terms.includes(tm);
   }
   function formatSourceHtml(src) {
     const Media = window.STUDY_HUB.Media;
@@ -82,8 +110,8 @@ window.STUDY_HUB.Views.Quiz = (function () {
       const q = getQById(state, id);
       if (!q) return false;
       if (state.filters.ch !== "all" && q.chapter !== +state.filters.ch) return false;
-      if (state.tab === "practice_exam" && state.filters.term && state.filters.term !== "all") {
-        if (!extractExamTerms(q).includes(state.filters.term)) return false;
+      if (state.tab === "practice_exam" && !matchesExamFilter(q, state.filters.phase || "all", state.filters.term || "all")) {
+        return false;
       }
       if (state.filters.type !== "all") {
         if (state.filters.type === "gen" && q.type !== "gen") return false;
@@ -560,7 +588,9 @@ window.STUDY_HUB.Views.Quiz = (function () {
 
   return {
     formatSourceHtml,
+    extractExamMeta,
     extractExamTerms,
+    matchesExamFilter,
     poolForTab,
     orderKey,
     orderedIds,
