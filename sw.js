@@ -1,7 +1,7 @@
 // Study Hub Service Worker (network-first for app files, cache-first for vendor/icons)
 // Only registered on https:// or localhost — never affects file:// single-file HTML bundles.
 // PRECACHE:START
-const CACHE_NAME = "study-hub-87fd8fcc";
+const CACHE_NAME = "study-hub-5c45c5bc";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -111,7 +111,13 @@ const PRECACHE_URLS = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(PRECACHE_URLS))
+      .then(cache => Promise.all(
+        PRECACHE_URLS.map(url =>
+          fetch(url, { cache: "no-cache" }).then(res => {
+            if (res && res.ok) return cache.put(url, res);
+          })
+        )
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -147,7 +153,7 @@ self.addEventListener("fetch", event => {
   }
 
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" })
       .then(res => {
         if (res && res.ok) {
           const copy = res.clone();
