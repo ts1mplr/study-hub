@@ -8,8 +8,13 @@ window.STUDY_HUB.Views.Theory = (function () {
   function syncHeaderOffset(wrap) {
     if (!wrap) return;
     const hdr = document.querySelector("#workspaceView > header");
-    const h = hdr ? Math.ceil(hdr.getBoundingClientRect().height) : 64;
-    wrap.style.setProperty("--hdr-h", `${h > 0 ? h : 64}px`);
+    if (!hdr) {
+      wrap.style.setProperty("--hdr-h", "0px");
+      return;
+    }
+    const pos = window.getComputedStyle ? window.getComputedStyle(hdr).position : "sticky";
+    const h = (pos === "sticky" || pos === "fixed") ? Math.ceil(hdr.getBoundingClientRect().height) : 0;
+    wrap.style.setProperty("--hdr-h", `${h > 0 ? h : 0}px`);
   }
 
   function bindHeaderResize(wrap) {
@@ -221,6 +226,10 @@ window.STUDY_HUB.Views.Theory = (function () {
 
     el.theoryWrap.innerHTML = `
       <aside>
+        <div class="aside-mobile-head">
+          <span>${isLecture ? "Mục lục giáo trình" : "Mục lục tóm tắt"}</span>
+          <button type="button" class="btn sm" id="btnCloseTheorySide">✕ Đóng</button>
+        </div>
         <h3>${sidebarTitle} <span>${readCount}/${notes.length}</span></h3>
         <div class="bar" style="margin-top:4px;margin-bottom:12px"><i style="width:${notes.length ? (100 * readCount) / notes.length : 0}%;background:var(--ok)"></i></div>
         <input type="text" class="theory-search" id="theorySearch" placeholder="${isLecture ? (state.subject.lectureSearchPlaceholder || "Tìm từ khóa trong giáo trình…") : "Tìm nhanh khái niệm, nội dung…"}" value="${rawQuery.replace(/"/g, "&quot;")}">
@@ -299,6 +308,12 @@ window.STUDY_HUB.Views.Theory = (function () {
     }
 
     bindHeaderResize(el.theoryWrap);
+
+    if (E("btnCloseTheorySide")) {
+      E("btnCloseTheorySide").onclick = () => {
+        if (ctx.closeSidePanel) ctx.closeSidePanel(true);
+      };
+    }
 
     const tocEl = E("theoryToc");
     const tocToggleBtn = E("btnTocToggle");

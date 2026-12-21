@@ -70,7 +70,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; overflow-x: clip; }
 body {
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   background: var(--bg);
@@ -650,16 +650,25 @@ kbd {
   position: fixed;
   top: 0; right: 0; bottom: 0;
   width: min(460px, 95vw);
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: 0;
+  border-radius: 0;
   background: var(--card);
+  border: none;
   border-left: 1px solid var(--line);
   box-shadow: var(--shadow);
   z-index: 50;
-  transform: translateX(100%);
+  transform: translate3d(100%, 0, 0);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
-.drawer.open { transform: translateX(0); }
+.drawer.open { transform: translate3d(0, 0, 0); }
 .drawer-head {
   padding: 14px 18px;
   border-bottom: 1px solid var(--line);
@@ -682,7 +691,13 @@ kbd {
   font-family: inherit;
 }
 .dtab.on { color: var(--acc); border-bottom-color: var(--acc); }
-.drawer-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+.drawer-body {
+  padding: 16px 18px calc(28px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  flex: 1;
+}
 .formula-item {
   border: 1px solid var(--line);
   background: var(--surface);
@@ -1064,6 +1079,7 @@ mark.th-hl.cur {
 [data-theme="dark"] .katex { color: var(--ink); }
 
 /* ---------- Collapsible Side Panel Edge Tab (< / >) ---------- */
+.aside-mobile-head { display: none; }
 .side-backdrop {
   position: fixed;
   inset: 0;
@@ -1071,6 +1087,7 @@ mark.th-hl.cur {
   z-index: 44;
   opacity: 0;
   pointer-events: none;
+  touch-action: none;
   transition: opacity 0.22s ease;
 }
 
@@ -1110,6 +1127,7 @@ body.side-collapsed .wrap > aside {
 }
 
 @media (max-width: 900px) {
+  body.side-open { overflow: hidden; overscroll-behavior: none; }
   .wrap { grid-template-columns: 1fr; }
   .wrap > aside {
     position: fixed;
@@ -1117,19 +1135,42 @@ body.side-collapsed .wrap > aside {
     right: 0;
     bottom: 0;
     width: min(330px, 86vw);
-    max-height: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    align-self: auto;
     z-index: 45;
     border-radius: 14px 0 0 14px;
     border-right: none;
-    transform: translateX(100%);
+    transform: translate3d(100%, 0, 0);
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow: var(--shadow);
-    padding: 16px 16px 28px;
+    padding: 0 14px calc(44px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
+    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+  .aside-mobile-head {
+    position: sticky;
+    top: 0;
+    margin: 0 -14px 12px;
+    padding: 12px 14px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    z-index: 3;
   }
   body.side-open .wrap > aside {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   body.side-open .side-backdrop {
     opacity: 1;
@@ -1141,41 +1182,89 @@ body.side-collapsed .wrap > aside {
   .side-rail-btn {
     left: auto;
     right: 0;
-    width: 28px;
-    height: 64px;
+    width: 24px;
+    height: 54px;
     border: none;
-    border-radius: 12px 0 0 12px;
+    border-radius: 10px 0 0 10px;
     background: var(--acc);
     color: #fff;
     box-shadow: -2px 4px 14px rgba(15, 23, 42, 0.25);
     z-index: 46;
-    font-size: 18px;
+    font-size: 16px;
   }
   .side-rail-btn:hover { background: var(--acc-h); }
   body.side-open .side-rail-btn {
     right: min(330px, 86vw);
   }
   .wrap > aside .grid {
-    grid-template-columns: repeat(6, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
   }
   .wrap > aside .grid button {
+    aspect-ratio: auto;
+    min-height: 38px;
     padding: 8px 0;
-    font-size: 13px;
+    font-size: 13.5px;
+  }
+  .keys { display: none; }
+  .tabs {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .modal { max-height: 90dvh; }
+  .modal-body {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
   .card { padding: 18px; }
   .exam-cfg-grid { grid-template-columns: 1fr; }
   .fc-face { padding: 20px; }
   .ch-stat-row { grid-template-columns: 1fr 80px 58px; }
 }
-@media (max-width: 560px) {
-  header { padding: 8px 12px; gap: 8px; }
+@media (max-width: 640px) {
+  #workspaceView > header {
+    position: relative;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .brand-row { width: 100%; gap: 8px; }
   .brand h1 { font-size: 15px; line-height: 1.25; }
   .brand .sub { font-size: 11.5px; }
-  .tabs { margin-top: 10px; }
+  #workspaceView .brand .sub { display: none; }
+  .header-actions { width: 100%; justify-content: flex-end; gap: 6px; }
+  .header-actions .btn { padding: 6px 9px; font-size: 12.5px; }
+  select, input[type="text"], input[type="number"] { font-size: 16px; }
+  .tabs { margin-top: 8px; }
   .tab { padding: 8px 11px; font-size: 13px; }
+  .subtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .subtabs::-webkit-scrollbar { display: none; }
+  .subtabs .pill { white-space: nowrap; flex-shrink: 0; }
+  .subtabs-note { display: none; }
   .wrap, .tabs, .tabline, .subtabs, .fc-wrap, .exam-cfg-wrap { padding-left: 12px; padding-right: 12px; }
   .wrap { margin-top: 12px; }
+  .card { padding: 14px 13px; }
+  .qtext { font-size: 15.5px; line-height: 1.65; }
+  .opt { padding: 10px 11px; gap: 10px; }
+  .actions { justify-content: space-between; gap: 7px; }
+  .actions .sp { display: none; }
+  .actions .btn { flex: 1 1 auto; padding: 9px 10px; font-size: 13px; }
+  .sa-row { max-width: 100%; }
+  .fc-toolbar { padding: 10px 12px; gap: 8px; }
+  .fc-toolbar select { width: 100%; min-width: 0; }
+  .fc-progress { margin-left: 0; width: 100%; }
+  .fc-stage, .fc-card { min-height: 300px; }
+  .fc-face { padding: 16px; }
+  .fc-title { font-size: 18px; }
+  .modal-backdrop { padding: 10px; }
+  .theory-head h2 { font-size: 18px; }
+  .theory-toc { padding: 7px 10px; }
   .calc-grid { grid-template-columns: 1fr; }
 }
 

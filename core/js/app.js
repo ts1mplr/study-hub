@@ -108,7 +108,8 @@ window.STUDY_HUB.App = (function () {
       syncModalClose: E("syncModalClose"),
       sideBackdrop: E("sideBackdrop"),
       sideRailBtn: E("sideRailBtn"),
-      sideRailChev: E("sideRailChev")
+      sideRailChev: E("sideRailChev"),
+      btnCloseQuizSide: E("btnCloseQuizSide")
     };
   }
 
@@ -621,6 +622,7 @@ window.STUDY_HUB.App = (function () {
     if (el.btnWsSync) el.btnWsSync.onclick = () => Views.Modals.openSyncModal(ctx);
     if (el.sideRailBtn) el.sideRailBtn.onclick = toggleSidePanel;
     if (el.sideBackdrop) el.sideBackdrop.onclick = () => closeSidePanel(true);
+    if (el.btnCloseQuizSide) el.btnCloseQuizSide.onclick = () => closeSidePanel(true);
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       window.addEventListener("resize", syncSideRail);
     }
