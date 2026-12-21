@@ -32,6 +32,15 @@ const CORE_SCRIPTS = [
   "core/js/media-renderer.js",
   "core/js/drawer.js",
   "core/js/exam-engine.js",
+  "core/js/store.js",
+  "core/js/supabase-config.js",
+  "core/js/cloud-sync.js",
+  "core/js/views/hub-view.js",
+  "core/js/views/quiz-view.js",
+  "core/js/views/flashcard-view.js",
+  "core/js/views/theory-view.js",
+  "core/js/views/modals-view.js",
+  "core/js/app.js",
   "shared/signal-kit/svg-renderer.js",
 ];
 
@@ -41,6 +50,7 @@ function computeContentHash() {
     "subjects/manifest.json",
     "core/js/grader.js",
     "core/js/registry.js",
+    "core/js/views/quiz-view.js",
     "shared/signal-kit/svg-renderer.js",
   ];
   for (const s of enabledSubjects) {
@@ -133,6 +143,7 @@ for (const rel of [
   "core/js/math-utils.js",
   "core/js/media-renderer.js",
   "shared/signal-kit/svg-renderer.js",
+  "core/js/views/quiz-view.js",
 ]) {
   vm.runInContext(fs.readFileSync(path.join(HUB, rel), "utf8"), ctx, { filename: rel });
 }
@@ -145,6 +156,16 @@ for (const s of enabledSubjects) {
 const Registry = sandbox.STUDY_HUB.Registry;
 const Grader = sandbox.STUDY_HUB.Grader;
 const Media = sandbox.STUDY_HUB.Media;
+
+// Smoke test Quiz view source formatting (prevents out-of-scope Media ReferenceError)
+try {
+  const srcOut = sandbox.STUDY_HUB.Views.Quiz.formatSourceHtml("LectureNotes Câu 1.1 · Quiz 2025.1 · <tag>");
+  if (!srcOut.includes("src-chip is-exam") || !srcOut.includes("&lt;tag&gt;")) {
+    fail("Quiz.formatSourceHtml output invalid: " + srcOut);
+  }
+} catch (e) {
+  fail("Quiz.formatSourceHtml threw: " + e.message);
+}
 
 // Verify grader tiny-number fix
 {

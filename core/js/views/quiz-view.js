@@ -7,11 +7,13 @@ window.STUDY_HUB.Views.Quiz = (function () {
 
   const EXAM_SRC_RE = /Đề\s+(?:CK|GK|Ôn|mẫu)|Quiz\s+20\d{2}|Chữa\s+đề|Thi\s+thử|Ngân\s+hàng|Google\s+Android\s+Quiz/i;
   function formatSourceHtml(src) {
+    const Media = window.STUDY_HUB.Media;
+    const esc = Media && Media.esc ? Media.esc : s => String(s || "");
     const parts = String(src || "").split(/\s*·\s*/).filter(Boolean);
     if (!parts.length) return "";
     return parts.map(part => {
       const cls = EXAM_SRC_RE.test(part) ? "src-chip is-exam" : "src-chip";
-      return `<span class="${cls}">${Media.esc(part)}</span>`;
+      return `<span class="${cls}">${esc(part)}</span>`;
     }).join("");
   }
 
@@ -540,6 +542,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
   }
 
   return {
+    formatSourceHtml,
     poolForTab,
     orderKey,
     orderedIds,
