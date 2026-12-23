@@ -307,7 +307,7 @@ window.IT4593.CHAPTER_QUESTIONS[6] = [
     topic: "Tốc độ ký hiệu & lấy mẫu MF",
     source: "LectureNotes Bài tập 6.5",
     type: "sa",
-    q: "Trong một hệ thống điều chế $8$ mức ($k = 3$ bit/ký hiệu) có tốc độ bit $R_b = 1.2\\,\\text{Mbps}$. Tính chu kỳ ký hiệu $T$ (tức khoảng thời gian giữa hai lần lấy mẫu đầu ra MF liên tiếp, đơn vị $\\mu\\text{s}$)?",
+    q: "Trong một hệ thống điều chế $8$ mức có tốc độ bit $R_b = 1.2\\,\\text{Mbps}$. Tính chu kỳ ký hiệu $T$ (đơn vị $\\mu\\text{s}$)?",
     svg: null,
     ans: 2.5,
     tol: 0.01,

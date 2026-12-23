@@ -4,21 +4,25 @@ Nền tảng **Study Hub** nằm trong thư mục `study-hub/`, dùng chung lõi
 
 ---
 
-## 1. Nguyên tắc nguyên văn 100% (Zero Condensation & Verbatim Policy)
+## 1. Nguyên tắc nguyên văn 100% & Chống bịa đề (Zero Fabrication & Verbatim Policy)
 
 Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: true`) và `IT4785` (lập trình Android, `katex: false`), mọi môn học mới phải tuân thủ nghiêm ngặt:
 
+- **Không bịa câu hỏi (Zero Fabrication):**
+  - Toàn bộ câu hỏi trong Tab 1 (`data/chapters/chXX.js`) và Tab 2 (`data/old-exams.js`) phải lấy trực tiếp từ tài liệu gốc (Lecture Notes, Slide, Quiz, PDF đề thi cũ) nằm trong thư mục nguồn **chỉ đọc (read-only)**.
+  - **KHÔNG** tự chế câu mới nhét vào `old-exams.js`, **KHÔNG** chế bản `"đổi số"` trộn chung với đề thi thật. Nếu môn có bài tập tính toán cần luyện đổi số, **chỉ** đặt riêng trong `data/generators.js` (tách biệt hẳn khỏi đề gốc).
 - **Giáo trình đầy đủ (`lectureNotes` trong `data/lecture/ln01.js..`):**
   - Trích **toàn văn 100%** từng câu chữ, định nghĩa, định lý, ví dụ, chú thích hình, bài tập tự luận và mã nguồn từ Lecture Notes PDF — **không tóm tắt, không lược bỏ câu chuyển ý**.
   - Khi mở Tab 5 (`Học lý thuyết`), hệ thống **mặc định mở nhánh `📚 Giáo trình đầy đủ`** (`app.js`: `tab5Sub = "lecture"` khi `lectureNotes.length > 0`). Vẫn giữ nhánh `📖 Lý thuyết rút gọn` (`theoryNotes`) ở pill kế bên để ôn nhanh trước giờ thi.
-- **Ngân hàng câu hỏi (`data/chapters/chXX.js` & `data/old-exams.js`):**
-  - Khôi phục **1-1 nguyên văn** từng câu `Câu X.Y` và đủ 4 phương án `A/B/C/D` từ Lecture Notes / đề thi cũ có text chọn được.
+- **ĐẶC BIỆT QUAN TRỌNG — Nguyên văn 100% với Đề thi cũ (`data/old-exams.js`) & Câu hỏi gốc (`data/chapters/chXX.js`):**
+  - Khôi phục **1-1 nguyên văn** từng câu `Câu X.Y`, câu đề thi cũ và đủ 4 phương án `A/B/C/D` từ PDF gốc.
   - **KHÔNG gộp 2 câu thành 1**, **KHÔNG viết gọn câu dẫn hoặc điều kiện miền**, **KHÔNG tự đổi câu trắc nghiệm gốc thành Trả lời ngắn (`sa`)**.
-  - Các bài tập tự luận (`Bài tập X.Y`) hoặc biến thể `"đổi số"` được đặt bổ sung phía dưới với đề bài tự đủ ngữ cảnh.
-  - Với đề thi cũ dạng PDF ảnh scan (0 ký tự text chọn được), giữ nguyên dữ liệu đã xác minh và **không bịa chữ**.
+  - **CẤM mớm gợi ý / lộ công thức trong đề (`q`):** không chèn công thức giải, không đổi sẵn `dB → tuyến tính`, không cho sẵn giá trị `erfc(...)` hay kết quả trung gian, không viết spoiler phương án trong `q` (trừ khi chính PDF gốc ghi sẵn công thức đó). Mọi công thức, bước đổi đơn vị và gợi ý **chỉ** đặt trong `hint` và `exp`.
+  - **Với đề thi cũ (`old-exams.js`):** chỉ chứa **100% đề thi thật** đã kiểm chứng (tuyệt đối không trộn câu `"đổi số"`). Với bài tự luận gốc muốn chấm tự động dạng `sa`: giữ nguyên ngữ cảnh đề gốc, chỉ ghi rõ phần số liệu gán thêm (nếu bắt buộc) và luôn trình bày lời giải tổng quát đầy đủ trong `exp`.
+  - **Với đề thi cũ dạng PDF ảnh scan bị cắt chữ / quá mờ không đọc chắc chắn được:** **bỏ qua**, tuyệt đối không đoán chữ, không bịa đề và không bịa năm thi.
 - **Chính sách đính chính lỗi sách gốc (Errata Policy):**
   - Giữ nguyên văn câu chữ gốc của PDF.
-  - Nếu bản gốc có lỗi in ấn, toán học hoặc code rõ ràng, giữ chữ gốc và chèn khung `<div class="th-note"><b>Lưu ý đính chính:</b> ...</div>` ngay bên dưới (trong giáo trình) hoặc ghi chú giải thích trong `exp` (trong câu hỏi).
+  - Nếu bản gốc có lỗi in ấn, toán học hoặc code rõ ràng, giữ chữ gốc và chèn khung `<div class="th-note"><b>Lưu ý đính chính:</b> ...</div>` ngay bên dưới (trong giáo trình) hoặc ghi chú giải thích trung thực trong `exp` (trong câu hỏi, không lộ đáp án trong `q`).
 
 ---
 
@@ -67,17 +71,17 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
 
 ## 3. Quy trình 6 bước chuẩn triển khai môn mới (End-to-End Playbook)
 
-1. **Bước 1 — Khảo sát & trích xuất nguồn PDF (read-only):**
-   - Dùng `pypdf` (`extraction_mode="layout"`) trích toàn văn giáo trình và đề thi cũ ra thư mục tạm (`scratch/`).
-   - Kiểm đếm đủ số chương, số câu `Câu X.Y`, bài tập `Bài tập X.Y`, và phân biệt rõ đề có text chọn được vs PDF ảnh scan.
+1. **Bước 1 — Khảo sát & trích xuất tài liệu nguồn (read-only):**
+   - Dùng `pypdf` (`extraction_mode="layout"`) trích toàn văn giáo trình và đề thi cũ có text chọn được ra thư mục tạm (`scratch/`), đồng thời đọc trực tiếp các trang PDF ảnh scan bằng vision.
+   - Lập bảng kiểm kê đầy đủ: số chương, số câu `Câu X.Y`, bài tập `Bài tập X.Y`, danh sách từng file đề thi cũ kèm mã học kỳ 5 chữ số và số câu **đọc được** vs **bỏ qua do mờ/cắt chữ**.
 2. **Bước 2 — Dựng khung môn từ `subjects/_template/`:**
    - Copy `subjects/_template/` thành `subjects/<id>/` (VD: `subjects/it4172/`).
    - Chỉnh `config.js` (`id`, `code`, `name`, `subtitle`, `semester`, `category`, `icon`, `accent`, `lectureSearchPlaceholder`, `chapters`, `features.katex`, `features.drawer/formulas/calculators/chapterStats`, `features.tabs`).
    - Đổi tên biến toàn cục riêng (VD: `window.STUDY_HUB_IT4172_CONFIG`, `window.STUDY_HUB_IT4172_DATA`).
    - Tách dữ liệu theo mô-đun:
      - `data/chapters/ch01.js..`
-     - `data/old-exams.js`
-     - `data/generators.js`
+     - `data/old-exams.js` (chỉ chứa đề thi thật 100%, không trộn câu `"đổi số"`)
+     - `data/generators.js` (chỉ dùng nếu cần luyện bài tập đổi số riêng)
      - `data/flashcards.js`
      - `data/formulas.js` (nếu có)
      - `data/theory-notes.js` (hoặc `data/theory/th01.js..`)
@@ -85,13 +89,14 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
      - `data/theory-quiz.js`
      - `data/register.js` (nối đủ cả `lectureNotes`)
    - Khai báo môn mới trong `subjects/manifest.json` (`"enabled": true`).
-3. **Bước 3 — Kiểm chứng nguyên văn, đối chiếu chéo năm đề thi & tính toán bằng Python:**
+3. **Bước 3 — Đối chiếu nguyên văn, gắn mã kỳ thi & quét chống lộ gợi ý:**
    - Đối chiếu từng câu chữ PDF vs `lnXX.js` (mục tiêu ≥ 99%–100% nguyên văn, không lược đoạn).
-   - Kiểm đếm `N/N` câu `Câu X.Y` tồn tại 1-1 với đủ 4 phương án A/B/C/D.
-   - **Đối chiếu chéo ở mức block câu hỏi** giữa `chapters/` và toàn bộ đề thi có text chọn được để gắn đầy đủ nhãn năm/kỳ thi (`· Quiz 2025.1`, `· Đề GK 2024.2`, `· Đề CK ...`) vào trường `source`.
-   - Kiểm chứng toàn bộ đáp án tính toán bằng script Python.
-4. **Bước 4 — Rà soát kỹ thuật & đáp án bằng Gemini Neon (High):**
-   - Kiểm tra chéo câu hỏi, đáp án (`ans`), lời giải (`exp`), mã nguồn, giáo trình (`lnXX.js`) và hình SVG trước khi xuất proof.
+   - Kiểm đếm `N/N` câu `Câu X.Y` và từng đề thi cũ tồn tại 1-1 với đủ 4 phương án A/B/C/D.
+   - **Đối chiếu chéo ở mức block câu hỏi** giữa `chapters/` và toàn bộ đề thi để gắn đầy đủ nhãn năm/kỳ thi chuẩn 5 chữ số (`· Quiz 20251`, `· Đề GK 20242`, `· Đề CK ...`) vào trường `source`.
+   - Quét tự động đảm bảo **không** có đề nào (`q`) bị lộ công thức, `erfc(...)`, đổi sẵn `dB → tuyến tính`, spoiler đáp án, toán tử `??`, Markdown thô, lỗi LaTeX (`katex: true`) hoặc thiếu escape HTML (`katex: false`).
+4. **Bước 4 — BẮT BUỘC kiểm tra lại đáp án 2 lớp độc lập (đặc biệt với Đề cũ):**
+   - **Lớp 1 (Python):** Viết script Python tính và đối chiếu 100% câu tính toán (`ans`, `tol`, `disp`, đơn vị) và kiểm tra khớp `exp` với `opts[ans]`.
+   - **Lớp 2 (Gemini Neon High Review):** Rà soát chéo toàn bộ câu hỏi trong `old-exams.js` (và `chXX.js`, `lnXX.js`) trực tiếp với PDF gốc: xác nhận lại đề nguyên văn, đáp án đúng (`ans`), phương án nhiễu, lời giải (`exp`), hình vẽ/SVG — sửa triệt để mọi sai lệch trước khi sang bước 5.
 5. **Bước 5 — Build, xuất proof & kiểm tra cổng `pre-push`:**
    ```powershell
    python build.py                  # Đồng bộ index.html + sw.js, build dist/ (All + từng môn)

@@ -629,7 +629,7 @@ window.IT4593.THEORY_QUIZ = [
   },
   {
     id: "th08_003", chapter: 8, topic: "Thành phần rời rạc trong PSD", source: "LectureNotes Mục 8.5–8.6", type: "mc",
-    q: "Khi truyền chuỗi ký hiệu đơn cực NRZ ($a[n] \\in \\{0, +A\\}$ đồng xác suất, tức $\\mu_a = A/2 \\ne 0$), mật độ phổ công suất $G_s(f)$ có đặc điểm gì khác so với lưỡng cực NRZ ($\\mu_a = 0$)?",
+    q: "Khi truyền chuỗi ký hiệu đơn cực NRZ ($a[n] \\in \\{0, +A\\}$ đồng xác suất), mật độ phổ công suất $G_s(f)$ có đặc điểm gì khác so với lưỡng cực NRZ?",
     svg: null,
     opts: [
       "Xuất hiện thêm các vạch phổ rời rạc (đặc biệt là thành phần DC tại $f = 0$).",

@@ -70,21 +70,6 @@ window.IT4593.OLD_EXAMS = [
     exp: "Điều chế, tạo dạng xung, lọc phối hợp và khôi phục bit đều thuộc <b>Tầng Vật lý (Physical Layer)</b>."
   },
   {
-    id: "old_005",
-    chapter: 1,
-    topic: "Tỷ số SNR & Băng thông Shannon (đổi số)",
-    source: "Đề cũ (biến thể đổi số) · Shannon",
-    type: "sa",
-    q: "Một kênh truyền thông có băng thông $B = 12\\,\\text{MHz}$ và cần truyền dữ liệu với tốc độ $R = 60\\,\\text{Mbps}$. Theo định lý Shannon, tỷ số $\\mathrm{SNR}$ tối thiểu (theo đơn vị dB) cần thiết là bao nhiêu?",
-    svg: null,
-    ans: 14.91,
-    tol: 0.015,
-    unit: "dB",
-    disp: "14.91 dB",
-    hint: "Giải $12\\log_2(1 + \\mathrm{SNR}) = 60$, suy ra $\\mathrm{SNR} = 2^5 - 1 = 31$, rồi đổi $10\\log_{10}(31)$.",
-    exp: "Từ $C = B\\log_2(1 + \\mathrm{SNR})$:<br>$$\\log_2(1 + \\mathrm{SNR}) = \\frac{60}{12} = 5 \\implies \\mathrm{SNR} = 2^5 - 1 = 31$$<br>Đổi sang dB: $\\mathrm{SNR}_{\\mathrm{dB}} = 10\\log_{10}(31) \\approx 14.91\\,\\text{dB}$."
-  },
-  {
     id: "old_006",
     chapter: 1,
     topic: "Ý nghĩa của SNR",
@@ -563,37 +548,7 @@ window.IT4593.OLD_EXAMS = [
     hint: "Tính $E_b/N_0 = 10^{-6}/10^{-7} = 10$, rồi $P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{10})$.",
     exp: "$$\\frac{E_b}{N_0} = \\frac{10^{-6}}{10^{-7}} = 10 \\implies P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{10}) \\approx 3.87\\times 10^{-6}$$"
   },
-  {
-    id: "old_035",
-    chapter: 7,
-    topic: "SER của 16-PAM (đổi số GK2 Q19)",
-    source: "Đề GK2 20231 · Đề 02 Q19 (đổi số)",
-    type: "sa",
-    q: "Hệ thống <b>16-PAM</b> trên kênh AWGN có tỷ số $E_b/N_0 = 20\\,\\text{dB}$. Tính xác suất lỗi ký hiệu (SER) của hệ thống? <i>(Tham khảo bảng tra cứu / máy tính hàm $\\operatorname{erfc}$.)</i>",
-    svg: null,
-    ans: 2.021e-3,
-    tol: 0.02,
-    unit: "",
-    disp: "2.02e-3",
-    hint: "Đổi $E_b/N_0 = 20\\,\\text{dB} = 100$, áp dụng công thức SER cho $m$-PAM với $m = 16, k = 4$: $P_e = \\frac{m-1}{m}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{3k}{m^2-1}\\frac{E_b}{N_0}}\\right)$.",
-    exp: "Kiểm tra đối số: $\\sqrt{\\frac{1200}{255}} = \\sqrt{4.7059} \\approx 2.1693$.<br>$$P_e = \\frac{15}{16}\\operatorname{erfc}(2.1693) \\approx 0.9375 \\times 2.156\\times 10^{-3} \\approx 2.02\\times 10^{-3}$$"
-  },
   // ---------- Chương 8 ----------
-  {
-    id: "old_036",
-    chapter: 8,
-    topic: "Khoảng cách cực tiểu 8-PSK (đổi số)",
-    source: "Đề cũ (biến thể đổi số) · Ch.8",
-    type: "sa",
-    q: "Một chòm sao <b>8-PSK</b> có năng lượng mỗi ký hiệu $E_s = 4\\,\\text{J}$. Tính khoảng cách Euclid cực tiểu $d_{\\min}$ giữa hai điểm liền kề?",
-    svg: null,
-    ans: 1.531,
-    tol: 0.015,
-    unit: "",
-    disp: "1.531 (= 4·sin(π/8))",
-    hint: "$d_{\\min} = 2\\sqrt{E_s}\\sin(\\pi/8)$ với $\\sin(\\pi/8) \\approx 0.3827$.",
-    exp: "$$d_{\\min} = 2\\sqrt{4}\\sin\\!\\left(\\frac{\\pi}{8}\\right) = 4 \\times 0.38268 \\approx 1.531$$"
-  },
   {
     id: "old_037",
     chapter: 8,
@@ -1028,7 +983,7 @@ window.IT4593.OLD_EXAMS = [
     topic: "Đáp ứng xung MF cho xung dốc lên",
     source: "Đề GK 20221 · #0cf6f8 · Đề CK 20221 · #0cf6f8",
     type: "mc",
-    q: "Cho xung dốc lên $s(t) = t/T$ trên $[0, T]$ (đỉnh bằng $1$ tại $t = T$). Đáp ứng xung $h(t) = s(T - t)$ của bộ lọc phối hợp nhân quả là:",
+    q: "Cho xung dốc lên $s(t) = t/T$ trên $[0, T]$. Đáp ứng xung $h(t)$ của bộ lọc phối hợp nhân quả là:",
     svg: {
       kind: "transform",
       title: "s(t)",
@@ -1160,21 +1115,6 @@ window.IT4593.OLD_EXAMS = [
     ans: 0,
     hint: "4 điểm chia đều đường tròn nên mỗi điểm cách nhau $\\Delta\\theta = \\dfrac{2\\pi}{4} = \\dfrac{\\pi}{2}$.",
     exp: "Cộng liên tiếp $\\pi/2 = 5\\pi/10$ vào $\\pi/5 = 2\\pi/10$:<br>- $\\theta_2 = \\frac{2\\pi}{10} + \\frac{5\\pi}{10}$ ($= \\frac{7\\pi}{10}$)<br>- $\\theta_3 = \\frac{12\\pi}{10} = \\frac{6\\pi}{5}$<br>- $\\theta_4 = \\frac{17\\pi}{10}$."
-  },
-  {
-    id: "old_070",
-    chapter: 11,
-    topic: "Băng thông 2-PSK RRC (đổi số)",
-    source: "Đề GK2 20231 · Đề 01 Q25 (đổi số)",
-    type: "sa",
-    q: "Một kênh thông dải có băng thông $B = 6\\,\\text{MHz}$ quanh sóng mang $f_0 = 2.4\\,\\text{GHz}$. Nếu dùng điều chế <b>2-PSK</b> với bộ lọc RRC hệ số uốn $\\alpha = 0.5$, tốc độ bit tối đa $R_b$ truyền được là bao nhiêu?",
-    svg: null,
-    ans: 4,
-    tol: 0.01,
-    unit: "Mbps",
-    disp: "4 Mbps",
-    hint: "Với 2-PSK thông dải RRC: $B = (1 + \\alpha)R_b$.",
-    exp: "$$R_b = \\frac{B}{1 + \\alpha} = \\frac{6}{1 + 0.5} = 4\\,\\text{Mbps}$$"
   },
   // ---------- Bổ sung các câu còn thiếu từ Đề GK 20242 ----------
   {

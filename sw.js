@@ -1,7 +1,7 @@
 // Study Hub Service Worker (network-first for app files, cache-first for vendor/icons)
 // Only registered on https:// or localhost — never affects file:// single-file HTML bundles.
 // PRECACHE:START
-const CACHE_NAME = "study-hub-89e5e890";
+const CACHE_NAME = "study-hub-32a0e20a";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

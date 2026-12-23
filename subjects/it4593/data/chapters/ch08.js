@@ -321,7 +321,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "PSD xung cosin hữu hạn",
     source: "Quiz 20251 · Ch.8",
     type: "mc",
-    q: "Xét tín hiệu có dạng $s(t) = A\\cos(2\\pi f_0 t)$ với $0 \\le t \\le T$ (bằng $0$ ngoài $[0, T]$). Biểu thức của hàm mật độ phổ công suất (Power Spectral Density – PSD) $S_s(f) = |S(f)|^2/T$ của tín hiệu này (với giả thiết $f_0 T \\gg 1$) xấp xỉ là gì?",
+    q: "Xét tín hiệu có dạng $s(t) = A\\cos(2\\pi f_0 t)$ với $0 \\le t \\le T$ (bằng $0$ ngoài $[0, T]$). Biểu thức của hàm mật độ phổ công suất (Power Spectral Density – PSD) $S_s(f)$ của tín hiệu này (với giả thiết $f_0 T \\gg 1$) xấp xỉ là gì?",
     svg: null,
     opts: [
       "$S_s(f) = \\frac{A^2 T}{4}\\left[\\operatorname{sinc}^2(T(f - f_0)) + \\operatorname{sinc}^2(T(f + f_0))\\right]$",
