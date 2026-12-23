@@ -166,25 +166,7 @@ window.IT4593.CHAPTER_QUESTIONS[5] = [
     source: "LectureNotes Câu 5.10",
     type: "mc",
     q: "Giả sử tín hiệu gửi đi nằm trong tập tín hiệu: $$\\begin{aligned} \\mathcal{M} = \\{ &s_1 = (1, 0),\\; s_2 = \\!\\left(\\tfrac{\\sqrt{2}}{2}, \\tfrac{\\sqrt{2}}{2}\\right),\\; s_3 = (0, 1),\\; s_4 = \\!\\left(-\\tfrac{\\sqrt{2}}{2}, \\tfrac{\\sqrt{2}}{2}\\right), \\\\ &s_5 = (-1, 0),\\; s_6 = \\!\\left(-\\tfrac{\\sqrt{2}}{2}, -\\tfrac{\\sqrt{2}}{2}\\right),\\; s_7 = (0, -1),\\; s_8 = \\!\\left(\\tfrac{\\sqrt{2}}{2}, -\\tfrac{\\sqrt{2}}{2}\\right) \\}. \\end{aligned}$$ Tín hiệu được gửi đi qua kênh AWGN, phương sai nhiễu $N_0 = 0.5$ và tín hiệu nhận được là $\\mathbf{r} = (0.2, 0.7)$. Tín hiệu quyết định theo tiêu chuẩn ML là:",
-    svg: {
-      kind: "constellation",
-      dim: 2,
-      xRange: [-1.4, 1.4],
-      yRange: [-1.4, 1.4],
-      points: [
-        { x: 1, y: 0, label: "s1" },
-        { x: 0.707, y: 0.707, label: "s2" },
-        { x: 0, y: 1, label: "s3" },
-        { x: -0.707, y: 0.707, label: "s4" },
-        { x: -1, y: 0, label: "s5" },
-        { x: -0.707, y: -0.707, label: "s6" },
-        { x: 0, y: -1, label: "s7" },
-        { x: 0.707, y: -0.707, label: "s8" }
-      ],
-      rx: { x: 0.2, y: 0.7, label: "r" },
-      showNearest: false,
-      caption: "Chòm sao 8-PSK bán kính đơn vị và vector thu r = (0.2, 0.7)"
-    },
+    svg: null,
     opts: [
       "$s_3 = (0, 1)$",
       "$s_2 = \\left(\\dfrac{\\sqrt{2}}{2},\\; \\dfrac{\\sqrt{2}}{2}\\right)$",
@@ -238,22 +220,7 @@ window.IT4593.CHAPTER_QUESTIONS[5] = [
     source: "LectureNotes Bài tập 5.5",
     type: "mc",
     q: "Cho tập tín hiệu $$\\mathcal{M} = \\{(-1,0),\\; (1,0),\\; (0,1),\\; (0,-1)\\}$$ và vector nhận $\\mathbf{r} = (0.2,\\; 0.7)$ trong kênh AWGN. Bộ thu ML quyết định tín hiệu nào?",
-    svg: {
-      kind: "constellation",
-      dim: 2,
-      xRange: [-1.6, 1.6],
-      yRange: [-1.6, 1.6],
-      points: [
-        { x: -1, y: 0, label: "(-1,0)" },
-        { x: 1, y: 0, label: "(1,0)" },
-        { x: 0, y: 1, label: "(0,1)" },
-        { x: 0, y: -1, label: "(0,-1)" }
-      ],
-      rx: { x: 0.2, y: 0.7, label: "r" },
-      showNearest: false,
-      boundaries: [[-1.5, -1.5, 1.5, 1.5], [-1.5, 1.5, 1.5, -1.5]],
-      caption: "Chòm sao hình thoi, đường biên Voronoi y = ±x và vector thu r = (0.2, 0.7)"
-    },
+    svg: null,
     opts: ["$(-1, 0)$", "$(1, 0)$", "$(0, 1)$", "$(0, -1)$"],
     ans: 2,
     hint: "So sánh khoảng cách bình phương $d^2$ từ $(0.2, 0.7)$ đến từng điểm.",

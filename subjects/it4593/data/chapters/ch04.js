@@ -286,18 +286,8 @@ window.IT4593.CHAPTER_QUESTIONS[4] = [
     topic: "Năng lượng chùm tín hiệu 2D",
     source: "LectureNotes Bài tập 4.7",
     type: "sa",
-    q: "Một chùm tín hiệu 8-QAM gồm 8 điểm đồng xác suất như hình vẽ: $$\\mathcal{M} = \\{(\\pm 1, \\pm 1),\\; (\\pm 3, \\pm 1)\\}.$$ Tính năng lượng trung bình trên mỗi bit $E_b$?",
-    svg: {
-      kind: "constellation",
-      dim: 2,
-      xRange: [-4, 4],
-      yRange: [-2.5, 2.5],
-      points: [
-        { x: -3, y: 1, label: "" }, { x: -1, y: 1, label: "" }, { x: 1, y: 1, label: "" }, { x: 3, y: 1, label: "" },
-        { x: -3, y: -1, label: "" }, { x: -1, y: -1, label: "" }, { x: 1, y: -1, label: "" }, { x: 3, y: -1, label: "" }
-      ],
-      caption: "Chùm tín hiệu 8 điểm {(±1, ±1), (±3, ±1)}"
-    },
+    q: "Một chùm tín hiệu 8-QAM gồm 8 điểm đồng xác suất: $$\\mathcal{M} = \\{(\\pm 1, \\pm 1),\\; (\\pm 3, \\pm 1)\\}.$$ Tính năng lượng trung bình trên mỗi bit $E_b$?",
+    svg: null,
     ans: 2,
     tol: 0.01,
     unit: "J/bit",

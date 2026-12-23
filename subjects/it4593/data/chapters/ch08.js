@@ -44,12 +44,8 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "PSD của xung chữ nhật NRZ",
     source: "LectureNotes Bài tập 8.3",
     type: "mc",
-    q: "Một tín hiệu điều chế đối cực $\\mathcal{M} = \\{\\pm A P_T(t)\\}$ có dạng sóng cơ sở $p(t) = \\frac{1}{\\sqrt{T}} P_T(t)$ (với $P_T(t) = 1$ trên $[0, T]$) và các ký hiệu đồng xác suất ($\\mu_a = 0$). Mật độ phổ công suất $G_s(f)$ chuẩn hóa có dạng $\\mathrm{sinc}^2(fT)$ như hình vẽ. Búp chính (main lobe, tính cả miền tần số âm và dương) có tổng độ rộng bằng:",
-    svg: {
-      kind: "psd",
-      mode: "sinc2",
-      caption: "PSD chuẩn hóa sinc²(fT) của xung chữ nhật NRZ"
-    },
+    q: "Một tín hiệu điều chế đối cực $\\mathcal{M} = \\{\\pm A P_T(t)\\}$ có dạng sóng cơ sở $p(t) = \\frac{1}{\\sqrt{T}} P_T(t)$ (với $P_T(t) = 1$ trên $[0, T]$) và các ký hiệu đồng xác suất ($\\mu_a = 0$). Búp chính (main lobe, tính cả miền tần số âm và dương) của mật độ phổ công suất $G_s(f)$ có tổng độ rộng bằng:",
+    svg: null,
     opts: ["$\\dfrac{1}{2T}$", "$\\dfrac{1}{T}$", "$\\dfrac{2}{T}$", "$\\dfrac{4}{T}$"],
     ans: 2,
     hint: "Búp chính trải dài từ $-1/T$ đến $+1/T$.",
@@ -80,11 +76,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     source: "LectureNotes Mục 8.9 & Bài tập 8.6",
     type: "mc",
     q: "Một tín hiệu tắt dần trong miền thời gian có dạng xung cơ sở chuẩn hóa năng lượng (với $\\mu_a = 0$ và phương sai chuỗi ký hiệu $\\sigma_a^2 = A^2 T$): $$p(t) = \\dfrac{1}{\\sqrt{T}}\\dfrac{\\sin(\\pi t/T)}{\\pi t/T}.$$ Mật độ phổ công suất $G_s(f)$ của tín hiệu truyền là:",
-    svg: {
-      kind: "psd",
-      mode: "ideal",
-      caption: "PSD hình chữ nhật lý tưởng trên [-1/2T, 1/2T] của xung sinc(t/T)"
-    },
+    svg: null,
     opts: [
       "$G_s(f) = A^2 T\\,\\mathrm{rect}_{1/T}(f)$ (khác $0$ trên $[-1/2T,\\; 1/2T]$).",
       "$G_s(f) = A^2 T\\,\\mathrm{sinc}^2(fT)$.",
@@ -376,19 +368,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     source: "Quiz 20251 · Ch.8",
     type: "mc",
     q: "Xét một hệ thống có chùm tín hiệu trong cơ sở trực chuẩn hai chiều ($d = 2$) gồm 8 tín hiệu ($m = 8$), được biểu diễn như sau: $$\\begin{aligned} \\overline{\\mathcal{M}} = \\{ &s_1 = (\\alpha,\\alpha),\\; s_2 = (\\alpha,0),\\; s_3 = (\\alpha,-\\alpha),\\; s_4 = (0,-\\alpha), \\\\ &s_5 = (-\\alpha,-\\alpha),\\; s_6 = (-\\alpha,0),\\; s_7 = (-\\alpha,\\alpha),\\; s_8 = (0,\\alpha) \\}, \\end{aligned}$$ trong đó $\\alpha > 0$. Khi gửi tín hiệu $s_T \\in \\overline{\\mathcal{M}}$ qua kênh AWGN với mật độ phổ công suất nhiễu $N_0/2$, nhận được tín hiệu $r = s_T + n$, trong đó $n$ là nhiễu Gaussian với phương sai $\\sigma^2 = N_0/2$ trên mỗi trục. Sử dụng tiêu chuẩn ML, xác suất lỗi ký hiệu $P_s(e)$ dưới dạng hàm của tỉ số $E_b/N_0$ khi $E_b/N_0 \\to +\\infty$ là:",
-    svg: {
-      kind: "constellation",
-      dim: 2,
-      xRange: [-1.8, 1.8],
-      yRange: [-1.8, 1.8],
-      points: [
-        { x: 1, y: 1, label: "s₁" }, { x: 1, y: 0, label: "s₂" },
-        { x: 1, y: -1, label: "s₃" }, { x: 0, y: -1, label: "s₄" },
-        { x: -1, y: -1, label: "s₅" }, { x: -1, y: 0, label: "s₆" },
-        { x: -1, y: 1, label: "s₇" }, { x: 0, y: 1, label: "s₈" }
-      ],
-      caption: "Chòm sao 8 điểm trên biên hình vuông (d_min = α, A_min = 2)"
-    },
+    svg: null,
     opts: [
       "$P_s(e) \\approx \\frac{1}{2}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{2N_0}}\\right)$",
       "$P_s(e) \\approx 2\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{2N_0}}\\right)$",
@@ -460,20 +440,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     source: "Quiz 20251 · Ch.8",
     type: "ms",
     q: "Xét một hệ thống có chùm tín hiệu trong cơ sở trực chuẩn hai chiều ($d = 2$) với 4 điểm tín hiệu ($m = 4$) qua kênh AWGN (phương sai nhiễu $\\sigma^2 = N_0/2$ mỗi trục) được định nghĩa như sau: $$\\begin{aligned} &s_1 = (A, A) \\leftrightarrow 00, &&s_2 = (-A, A) \\leftrightarrow 01, \\\\ &s_3 = (-A, -A) \\leftrightarrow 11, &&s_4 = (A, -A) \\leftrightarrow 10. \\end{aligned}$$ Kết luận nào sau đây là <b>ĐÚNG</b> khi $E_b/N_0 \\to \\infty$?",
-    svg: {
-      kind: "constellation",
-      dim: 2,
-      xRange: [-2, 2],
-      yRange: [-2, 2],
-      points: [
-        { x: 1, y: 1, label: "00 (A,A)" },
-        { x: -1, y: 1, label: "01 (-A,A)" },
-        { x: -1, y: -1, label: "11 (-A,-A)" },
-        { x: 1, y: -1, label: "10 (A,-A)" }
-      ],
-      voronoi: "quadrants",
-      caption: "Chòm sao 4-PSK với gán nhãn Gray"
-    },
+    svg: null,
     opts: [
       "$d_{\\min} = 2A$",
       "$A_{\\min} = 2$",

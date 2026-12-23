@@ -18,6 +18,7 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
   - Khôi phục **1-1 nguyên văn** từng câu `Câu X.Y`, câu đề thi cũ và đủ 4 phương án `A/B/C/D` từ PDF gốc.
   - **KHÔNG gộp 2 câu thành 1**, **KHÔNG viết gọn câu dẫn hoặc điều kiện miền**, **KHÔNG tự đổi câu trắc nghiệm gốc thành Trả lời ngắn (`sa`)**.
   - **CẤM mớm gợi ý / lộ công thức trong đề (`q`):** không chèn công thức giải, không đổi sẵn `dB → tuyến tính`, không cho sẵn giá trị `erfc(...)` hay kết quả trung gian, không viết spoiler phương án trong `q` (trừ khi chính PDF gốc ghi sẵn công thức đó). Mọi công thức, bước đổi đơn vị và gợi ý **chỉ** đặt trong `hint` và `exp`.
+  - **CẤM tự vẽ/thêm ảnh hoặc SVG minh họa khi đề gốc không có hình:** tuyệt đối không tự sinh biểu đồ, dạng sóng, chòm sao, phổ hay biểu đồ mắt từ dữ liệu chữ của đề bài. Chỉ gắn `svg`/`visual` vào câu hỏi khi **chính PDF gốc có hình kèm theo** (hoặc câu hỏi bắt buộc phải nhìn hình gốc để trả lời), và hình/caption tuyệt đối không được chứa nhãn hay chú thích làm lộ đáp án.
   - **Với đề thi cũ (`old-exams.js`):** chỉ chứa **100% đề thi thật** đã kiểm chứng (tuyệt đối không trộn câu `"đổi số"`). Với bài tự luận gốc muốn chấm tự động dạng `sa`: giữ nguyên ngữ cảnh đề gốc, chỉ ghi rõ phần số liệu gán thêm (nếu bắt buộc) và luôn trình bày lời giải tổng quát đầy đủ trong `exp`.
   - **Với đề thi cũ dạng PDF ảnh scan bị cắt chữ / quá mờ không đọc chắc chắn được:** **bỏ qua**, tuyệt đối không đoán chữ, không bịa đề và không bịa năm thi.
 - **Chính sách đính chính lỗi sách gốc (Errata Policy):**
@@ -62,7 +63,7 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
 
 ### 2.5. Đa loại nội dung & Quy tắc kỹ thuật JS
 - Hỗ trợ 4 dạng câu hỏi: `mc` (chọn 1), `ms` (chọn nhiều), `sa` (số có sai số tương đối hoặc chữ với `saMode: "text"`), `gen` (bài tập đổi số động).
-- Hỗ trợ trường `visual`: `{ kind: "code" }`, `{ kind: "table" }`, `{ kind: "image" }`, `{ kind: "html" }`, hoặc SVG tùy biến trong `renderer.js` (câu hỏi ML bắt buộc đặt `showNearest: false` để không lộ đáp án).
+- Hỗ trợ trường `visual` / `svg`: `{ kind: "code" }`, `{ kind: "table" }`, `{ kind: "image" }`, `{ kind: "html" }`, hoặc SVG tùy biến trong `renderer.js` — **chỉ sử dụng khi câu hỏi gốc thực sự có hình kèm theo** (không tự vẽ/thêm hình từ đề thuần chữ; câu hỏi ML bắt buộc đặt `showNearest: false` để không lộ đáp án).
 - **Tuyệt đối không dùng toán tử ` ?? `** trong các script lõi/môn (đảm bảo tương thích WebView cũ; `audit_and_proof.mjs` chặn tự động).
 - Không dùng Markdown thô (`` `...` ``, `**...**`) trong trường HTML; dùng `<code>...</code>` và `<b>...</b>`.
 - Với câu `mc`, nếu `exp` có `Đáp án ...: <b>...</b>` thì nội dung trong `<b>` phải khớp chính xác `opts[ans]`.
@@ -93,7 +94,7 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
    - Đối chiếu từng câu chữ PDF vs `lnXX.js` (mục tiêu ≥ 99%–100% nguyên văn, không lược đoạn).
    - Kiểm đếm `N/N` câu `Câu X.Y` và từng đề thi cũ tồn tại 1-1 với đủ 4 phương án A/B/C/D.
    - **Đối chiếu chéo ở mức block câu hỏi** giữa `chapters/` và toàn bộ đề thi để gắn đầy đủ nhãn năm/kỳ thi chuẩn 5 chữ số (`· Quiz 20251`, `· Đề GK 20242`, `· Đề CK ...`) vào trường `source`.
-   - Quét tự động đảm bảo **không** có đề nào (`q`) bị lộ công thức, `erfc(...)`, đổi sẵn `dB → tuyến tính`, spoiler đáp án, toán tử `??`, Markdown thô, lỗi LaTeX (`katex: true`) hoặc thiếu escape HTML (`katex: false`).
+   - Quét tự động đảm bảo **không** có đề nào (`q`) bị lộ công thức, `erfc(...)`, đổi sẵn `dB → tuyến tính`, spoiler đáp án, toán tử `??`, Markdown thô, lỗi LaTeX (`katex: true`) hoặc thiếu escape HTML (`katex: false`); đồng thời xác nhận **không** có câu thuần chữ nào bị tự gắn thêm `svg`/`visual` khi đề gốc không có hình.
 4. **Bước 4 — BẮT BUỘC kiểm tra lại đáp án 2 lớp độc lập (đặc biệt với Đề cũ):**
    - **Lớp 1 (Python):** Viết script Python tính và đối chiếu 100% câu tính toán (`ans`, `tol`, `disp`, đơn vị) và kiểm tra khớp `exp` với `opts[ans]`.
    - **Lớp 2 (Gemini Neon High Review):** Rà soát chéo toàn bộ câu hỏi trong `old-exams.js` (và `chXX.js`, `lnXX.js`) trực tiếp với PDF gốc: xác nhận lại đề nguyên văn, đáp án đúng (`ans`), phương án nhiễu, lời giải (`exp`), hình vẽ/SVG — sửa triệt để mọi sai lệch trước khi sang bước 5.

@@ -122,21 +122,8 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     topic: "Vùng Voronoi của 4-PSK",
     source: "LectureNotes Bài tập 11.3",
     type: "mc",
-    q: "Cho tín hiệu 4-PSK với chùm tín hiệu rời rạc trong không gian tín hiệu ($A > 0$) như hình vẽ: $$\\mathcal{M} = \\{s_0 = (A, 0),\\; s_1 = (0, A),\\; s_2 = (-A, 0),\\; s_3 = (0, -A)\\}.$$ Vùng Voronoi $\\mathcal{V}(s_0)$ ứng với tín hiệu $s_0$ trong mặt phẳng tín hiệu là:",
-    svg: {
-      kind: "constellation",
-      dim: 2,
-      xRange: [-1.6, 1.6],
-      yRange: [-1.6, 1.6],
-      points: [
-        { x: 1, y: 0, label: "s0 (A,0)" },
-        { x: 0, y: 1, label: "s1 (0,A)" },
-        { x: -1, y: 0, label: "s2 (-A,0)" },
-        { x: 0, y: -1, label: "s3 (0,-A)" }
-      ],
-      boundaries: [[-1.5, -1.5, 1.5, 1.5], [-1.5, 1.5, 1.5, -1.5]],
-      caption: "Chòm sao 4-PSK trên trục tọa độ và ranh giới Voronoi y = ±x"
-    },
+    q: "Cho tín hiệu 4-PSK với chùm tín hiệu rời rạc trong không gian tín hiệu ($A > 0$): $$\\mathcal{M} = \\{s_0 = (A, 0),\\; s_1 = (0, A),\\; s_2 = (-A, 0),\\; s_3 = (0, -A)\\}.$$ Vùng Voronoi $\\mathcal{V}(s_0)$ ứng với tín hiệu $s_0$ trong mặt phẳng tín hiệu là:",
+    svg: null,
     opts: [
       "$\\{(x, y) \\in \\mathbb{R}^2 : x \\ge |y|\\}$",
       "$\\{(x, y) \\in \\mathbb{R}^2 : x \\ge 0,\\; y \\ge 0\\}$",
@@ -236,23 +223,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     source: "LectureNotes Bài tập 11.5",
     type: "mc",
     q: "Khi gán nhãn Gray vòng tròn 8-PSK theo chiều ngược kim đồng hồ bắt đầu từ pha $0$: <code>000 → 001 → 011 → 010 → 110 → ? → ? → 100</code>. Hai nhãn tiếp theo còn thiếu lần lượt là:",
-    svg: {
-      kind: "constellation",
-      dim: 2,
-      xRange: [-1.5, 1.5],
-      yRange: [-1.5, 1.5],
-      points: [
-        { x: 1, y: 0, label: "000" },
-        { x: 0.707, y: 0.707, label: "001" },
-        { x: 0, y: 1, label: "011" },
-        { x: -0.707, y: 0.707, label: "010" },
-        { x: -1, y: 0, label: "110" },
-        { x: -0.707, y: -0.707, label: "?" },
-        { x: 0, y: -1, label: "?" },
-        { x: 0.707, y: -0.707, label: "100" }
-      ],
-      caption: "Vòng tròn gán nhãn Gray 8-PSK (hai điểm góc dưới trái và dưới cần điền)"
-    },
+    svg: null,
     opts: ["<code>111</code> và <code>101</code>", "<code>101</code> và <code>111</code>", "<code>111</code> và <code>011</code>", "<code>001</code> và <code>101</code>"],
     ans: 0,
     hint: "Mỗi bước nhảy chỉ được phép đảo đúng 1 bit, và phần tử cuối phải nối vòng được về <code>100</code> rồi <code>000</code>.",
@@ -502,20 +473,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     source: "Quiz 20251 · Ch.11",
     type: "ms",
     q: "Cho chòm sao điều chế 4-PSK với cơ sở trực chuẩn $\\{b_1(t), b_2(t)\\}$: $$\\begin{aligned} s_1(t) &= \\alpha_1 b_1(t) + \\beta_1 b_2(t), & s_2(t) &= -\\alpha_1 b_1(t) + \\beta_1 b_2(t), \\\\ s_3(t) &= -\\alpha_1 b_1(t) - \\beta_1 b_2(t), & s_4(t) &= \\alpha_1 b_1(t) - \\beta_1 b_2(t), \\end{aligned}$$ với nhiễu độc lập trên hai chiều là $n_{b1}(t) \\sim \\mathcal{N}(0, N_0/2)$ và $n_{b2}(t) \\sim \\mathcal{N}(0, N_0/2)$. Những kết luận nào sau đây là <b>ĐÚNG</b>?",
-    svg: {
-      kind: "constellation",
-      dim: 2,
-      xRange: [-2, 2],
-      yRange: [-2, 2],
-      points: [
-        { x: 1.1, y: 0.9, label: "s₁ (α₁,β₁)" },
-        { x: -1.1, y: 0.9, label: "s₂ (-α₁,β₁)" },
-        { x: -1.1, y: -0.9, label: "s₃ (-α₁,-β₁)" },
-        { x: 1.1, y: -0.9, label: "s₄ (α₁,-β₁)" }
-      ],
-      voronoi: "quadrants",
-      caption: "Chòm sao chữ nhật / 4-PSK với hai biên độ α₁, β₁ và miền Voronoi 4 góc phần tư"
-    },
+    svg: null,
     opts: [
       "Năng lượng mỗi ký hiệu là $E_s = \\alpha_1^2 + \\beta_1^2$.",
       "Năng lượng mỗi ký hiệu là $E_s = \\frac{\\alpha_1^2 + \\beta_1^2}{2}$.",

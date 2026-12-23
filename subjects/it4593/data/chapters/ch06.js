@@ -99,15 +99,7 @@ window.IT4593.CHAPTER_QUESTIONS[6] = [
     source: "LectureNotes Câu 6.6 · Quiz 20251",
     type: "mc",
     q: "Xét tín hiệu đầu vào: $$s(t) = \\begin{cases} t, & 0 \\le t < 1, \\\\ 0, & \\text{ngược lại.} \\end{cases}$$ Đáp ứng xung của bộ lọc phối hợp tương ứng là:",
-    svg: {
-      kind: "transform",
-      title: "s(t)",
-      xMin: -0.3, xMax: 1.4, yMin: -0.2, yMax: 1.3,
-      series: [
-        { label: "s(t) = t", color: "primary", points: [[-0.2, 0], [0, 0], [1, 1], [1, 0], [1.3, 0]] }
-      ],
-      caption: "Xung tam giác đầu vào s(t) = t trên [0, 1)"
-    },
+    svg: null,
     opts: [
       "$h(t) = t$, $0 \\le t < 1$; $h(t) = 0$ ngược lại.",
       "$h(t) = 1 - t$, $0 \\le t < 1$; $h(t) = 0$ ngược lại.",
@@ -269,15 +261,7 @@ window.IT4593.CHAPTER_QUESTIONS[6] = [
     source: "LectureNotes Câu 6.15 · Quiz 20251",
     type: "mc",
     q: "Cho tín hiệu $$\\rho(t) = \\begin{cases} A, & 0 \\le t \\le T, \\\\ 0, & \\text{khác.} \\end{cases}$$ Xác định đầu ra bộ lọc phối hợp $y(t) = \\rho(t) \\otimes h(t)$.",
-    svg: {
-      kind: "transform",
-      title: "y(t)",
-      xMin: -0.3, xMax: 2.3, yMin: -0.2, yMax: 1.3,
-      series: [
-        { label: "y(t) tam giác", color: "primary", points: [[-0.2, 0], [0, 0], [1, 1], [2, 0], [2.2, 0]] }
-      ],
-      caption: "Dạng xung tam giác chuẩn hóa (đỉnh A²T tại t = T) ở đầu ra MF"
-    },
+    svg: null,
     opts: [
       "$y(t) = \\{A^2 t,\\; 0 \\le t \\le T;\\; A^2 T,\\; T < t \\le 2T;\\; 0,\\; \\text{khác}\\}$",
       "$y(t) = \\{A^2 t,\\; 0 \\le t \\le T;\\; A^2(T - t),\\; T < t \\le 2T;\\; 0,\\; \\text{khác}\\}$",

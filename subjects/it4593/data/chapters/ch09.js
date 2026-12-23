@@ -99,11 +99,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     source: "LectureNotes Bài tập 9.5",
     type: "ms",
     q: "Giả sử tín hiệu (đáp ứng xung tổng thể) $x(t)$ có dạng: $$x(t) = \\dfrac{\\sin(\\pi t/T)}{\\pi t/T}.$$ Xét giá trị $x(iT)$ với $i \\in \\mathbb{Z}$, điều kiện Nyquist loại bỏ ISI và băng thông chiếm dụng của tín hiệu $x(t)$. Chọn tất cả các khẳng định <b>ĐÚNG</b>:",
-    svg: {
-      kind: "psd",
-      mode: "ideal",
-      caption: "Phổ chữ nhật lý tưởng của xung sinc(t/T) có băng thông 1/(2T)"
-    },
+    svg: null,
     opts: [
       "$x(0) = 1$ và $x(iT) = 0$ với mọi số nguyên $i \\ne 0$.",
       "Thỏa mãn tiêu chuẩn Nyquist (không gây ISI).",
@@ -134,12 +130,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     source: "LectureNotes Mục 9.5 & Bài tập 9.6",
     type: "mc",
     q: "Giả sử hệ thống truyền sử dụng bộ lọc tổng thể có đáp ứng xung $x(t)$ là bộ lọc cos nâng (Raised Cosine — RC) với hệ số cuốn $\\alpha = 0.5$ và tốc độ ký hiệu $R = 1/T = 1\\,\\text{MHz}$. Băng thông băng gốc chiếm dụng $B$ của hệ thống là:",
-    svg: {
-      kind: "psd",
-      mode: "rc",
-      alphas: [0, 0.5, 1],
-      caption: "So sánh đáp ứng Raised Cosine ứng với α = 0, 0.5 và 1"
-    },
+    svg: null,
     opts: ["$0.5\\,\\text{MHz}$", "$0.75\\,\\text{MHz}$", "$1.0\\,\\text{MHz}$", "$1.5\\,\\text{MHz}$"],
     ans: 1,
     hint: "Dùng công thức băng thông băng gốc $B = \\dfrac{1 + \\alpha}{2T} = \\dfrac{1 + \\alpha}{2} R_s$.",

@@ -368,16 +368,8 @@ window.IT4593.CHAPTER_QUESTIONS[2] = [
     topic: "Phép biến đổi tín hiệu",
     source: "LectureNotes Bài tập 2.3 (mở rộng)",
     type: "mc",
-    q: "Cho xung chữ nhật $x(t) = \\mathrm{rect}(t/2)$ bằng $1$ trên đoạn $[-1, 1]$ và bằng $0$ ở ngoài khoảng đó như hình vẽ. Tín hiệu $y(t) = x(2t)$ khác $0$ trên khoảng nào?",
-    svg: {
-      kind: "transform",
-      title: "x(t)",
-      xMin: -2.5, xMax: 2.5, yMin: -0.5, yMax: 1.8,
-      series: [
-        { label: "x(t)", color: "primary", points: [[-2.5, 0], [-1, 0], [-1, 1], [1, 1], [1, 0], [2.5, 0]] }
-      ],
-      caption: "Tín hiệu gốc x(t) trên [-1, 1]"
-    },
+    q: "Cho xung chữ nhật $x(t) = \\mathrm{rect}(t/2)$ bằng $1$ trên đoạn $[-1, 1]$ và bằng $0$ ở ngoài khoảng đó. Tín hiệu $y(t) = x(2t)$ khác $0$ trên khoảng nào?",
+    svg: null,
     opts: [
       "$[-2,\\; 2]$",
       "$[-0.5,\\; 0.5]$",
@@ -394,16 +386,8 @@ window.IT4593.CHAPTER_QUESTIONS[2] = [
     topic: "Phép biến đổi tín hiệu",
     source: "LectureNotes Bài tập 2.3 (c)",
     type: "mc",
-    q: "Cho xung chữ nhật $x(t)$ bằng $1$ trên đoạn $[-1, 1]$ và bằng $0$ ở ngoài khoảng đó như hình vẽ. Tín hiệu $z(t) = x(-t + 1)$ khác $0$ trên khoảng nào?",
-    svg: {
-      kind: "transform",
-      title: "x(t)",
-      xMin: -2.5, xMax: 3.5, yMin: -0.5, yMax: 1.8,
-      series: [
-        { label: "x(t)", color: "primary", points: [[-2.5, 0], [-1, 0], [-1, 1], [1, 1], [1, 0], [3.5, 0]] }
-      ],
-      caption: "Tín hiệu gốc x(t) trên [-1, 1]"
-    },
+    q: "Cho xung chữ nhật $x(t)$ bằng $1$ trên đoạn $[-1, 1]$ và bằng $0$ ở ngoài khoảng đó. Tín hiệu $z(t) = x(-t + 1)$ khác $0$ trên khoảng nào?",
+    svg: null,
     opts: [
       "$[-2,\\; 0]$",
       "$[0,\\; 2]$",

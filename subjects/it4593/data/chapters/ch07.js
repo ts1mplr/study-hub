@@ -174,18 +174,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     source: "LectureNotes Bài tập 7.2 & 7.7",
     type: "mc",
     q: "Một không gian tín hiệu điều chế 4-PAM gồm bốn tín hiệu đồng xác suất ($A > 0$): $$\\mathcal{M} = \\{s_1 = -3A,\\; s_2 = -A,\\; s_3 = +A,\\; s_4 = +3A\\}.$$ Hệ thống truyền thông có dạng $r = s + n$, với $s \\in \\mathcal{M}$ và nhiễu AWGN $n \\sim \\mathcal{N}(0, N_0/2)$. Dựa trên các vùng quyết định Voronoi (tiêu chuẩn ML), công thức tính xác suất lỗi ký hiệu (SER) chính xác của hệ thống là:",
-    svg: {
-      kind: "constellation",
-      dim: 1,
-      xRange: [-4, 4],
-      points: [
-        { x: -3, y: 0, label: "-3A" },
-        { x: -1, y: 0, label: "-A" },
-        { x: 1, y: 0, label: "+A" },
-        { x: 3, y: 0, label: "+3A" }
-      ],
-      caption: "Chòm sao 4-PAM 1 chiều và các ranh giới quyết định -2A, 0, +2A"
-    },
+    svg: null,
     opts: [
       "$P_e = \\dfrac{3}{4}\\operatorname{erfc}\\!\\left(\\dfrac{A}{\\sqrt{N_0}}\\right)$",
       "$P_e = \\operatorname{erfc}\\!\\left(\\dfrac{A}{\\sqrt{N_0}}\\right)$",
@@ -447,20 +436,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     source: "Quiz 20251 · Ch.7",
     type: "mc",
     q: "Xét một hệ thống có chùm tín hiệu trong cơ sở trực chuẩn hai chiều ($d = 2$) gồm bốn tín hiệu ($m = 4$), được biểu diễn như sau: $$\\overline{\\mathcal{M}} = \\{s_1 = (\\alpha, 0),\\; s_2 = (0, \\alpha),\\; s_3 = (-\\alpha, 0),\\; s_4 = (0, -\\alpha)\\},$$ trong đó $\\alpha > 0$. Khi gửi tín hiệu $s_T \\in \\overline{\\mathcal{M}}$ qua kênh AWGN với mật độ phổ công suất nhiễu $N_0/2$, nhận được $r = s_T + n$, với $n$ là nhiễu Gaussian có phương sai $\\sigma^2 = N_0/2$ trên mỗi trục. Sử dụng tiêu chuẩn ML, xác suất lỗi ký hiệu $P_s(e)$ biểu diễn dưới dạng hàm của tỉ số $E_b/N_0$ là bao nhiêu khi $E_b/N_0 \\to +\\infty$?",
-    svg: {
-      kind: "constellation",
-      dim: 2,
-      xRange: [-1.8, 1.8],
-      yRange: [-1.8, 1.8],
-      points: [
-        { x: 1, y: 0, label: "s₁ (α,0)" },
-        { x: 0, y: 1, label: "s₂ (0,α)" },
-        { x: -1, y: 0, label: "s₃ (-α,0)" },
-        { x: 0, y: -1, label: "s₄ (0,-α)" }
-      ],
-      boundaries: [[-1.6, -1.6, 1.6, 1.6], [-1.6, 1.6, 1.6, -1.6]],
-      caption: "Chòm sao 4-PSK trên hai trục tọa độ và ranh giới Voronoi"
-    },
+    svg: null,
     opts: [
       "$P_s(e) \\approx \\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right)$",
       "$P_s(e) \\approx \\frac{3}{4}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right)$",

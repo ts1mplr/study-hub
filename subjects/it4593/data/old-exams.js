@@ -658,12 +658,7 @@ window.IT4593.OLD_EXAMS = [
     source: "Đề CK 20211 · Q29 · Đề GK2 20231 · Đề 02 Q10 · Đề GK 20242 · #8a8433",
     type: "mc",
     q: "Công dụng của biểu đồ mắt (eye diagram) là gì?",
-    svg: {
-      kind: "eye",
-      isi: 0.16,
-      hideLabels: true,
-      caption: "Biểu đồ mắt quan sát trên 2 chu kỳ ký hiệu (0 → 2T)"
-    },
+    svg: null,
     opts: [
       "Xác định thời điểm lấy mẫu tối ưu tại đầu ra bộ lọc phối hợp.",
       "Xác định tần suất lấy mẫu tại đầu ra bộ lọc phối hợp.",
@@ -1070,11 +1065,7 @@ window.IT4593.OLD_EXAMS = [
     source: "Đề GK2 20231 · Đề 01 Q11",
     type: "mc",
     q: "Trong hệ thống 2-PAM, khi độ mở dọc của <b>biểu đồ mắt (eye diagram)</b> càng lớn thì hiệu năng chống nhiễu của hệ thống sẽ:",
-    svg: {
-      kind: "eye",
-      isi: 0.1,
-      caption: "Biểu đồ mắt minh họa độ mở dọc lớn (biên độ dự phòng chống nhiễu cao)"
-    },
+    svg: null,
     opts: ["Tăng (tốt hơn, BER giảm).", "Giảm (kém hơn).", "Không thay đổi.", "Không thể đánh giá."],
     ans: 0,
     hint: "Độ mở dọc mắt chính là biên độ dự phòng chống nhiễu (noise margin).",
@@ -1134,7 +1125,7 @@ window.IT4593.OLD_EXAMS = [
   {
     id: "old_072", chapter: 10, topic: "Thông tin từ biểu đồ mắt", source: "Đề CK 20231 · #416390 · Đề CK 20232 · #30f123 · Đề CK 20241 · #817d5e · Đề GK 20242 · #101c72", type: "ms",
     q: "Biểu đồ mắt (eye diagram) cho biết thông tin về những yếu tố nào sau đây?",
-    svg: { kind: "eye", isi: 0.16, caption: "Biểu đồ mắt 2 mức với các thông số noise margin và clock jitter" },
+    svg: null,
     opts: [
       "Clock jitter (sai khác thời gian giữa các tín hiệu).",
       "Tỷ số tín hiệu trên nhiễu / biên độ dự phòng chống nhiễu (noise margin).",
@@ -1561,12 +1552,7 @@ window.IT4593.OLD_EXAMS = [
     source: "Đề CK 20232 · #a165e3 (Tự luận)",
     type: "sa",
     q: "<b>[Bài tự luận đề CK 20232]</b> Xét chòm sao 2-PAM: $$\\mathcal{M} = \\{s_1(t) = A P_T(t),\\; s_2(t) = -A P_T(t)\\}$$ truyền chuỗi $\\mathbf{u}_T = (010101)$ với ánh xạ $0 \\mapsto s_2,\\; 1 \\mapsto s_1$.<br>Với $A = 2,\\; T = 4\\,\\text{s}$, hãy tính giá trị biên độ tại thời điểm lấy mẫu $t = T$ ở đầu ra bộ lọc phối hợp (chuẩn hóa theo cơ sở trực chuẩn của chòm sao) khi phát $s_1(t)$.",
-    svg: {
-      kind: "waveform",
-      mode: "bipolar_nrz",
-      bits: "010101",
-      caption: "Dạng sóng phát 2-PAM cho chuỗi bit u_T = (010101)"
-    },
+    svg: null,
     ans: 4,
     tol: 0.01,
     unit: "",
@@ -1626,18 +1612,7 @@ window.IT4593.OLD_EXAMS = [
     source: "Đề CK 20241 · #..3285 (Tự luận)",
     type: "sa",
     q: "<b>[Bài tự luận đề CK 20241]</b> Cho chòm sao ($f_0 T \\gg 1$): $$\\begin{aligned} s_1(t) &= A P_T(t)\\sin(2\\pi f_0 t), \\\\ s_2(t) &= -A P_T(t)\\cos(2\\pi f_0 t), \\\\ s_3(t) &= A P_T(t)\\cos(2\\pi f_0 t + \\pi/3). \\end{aligned}$$ Với $A = 2,\\; T = 2\\,\\text{s}$, hãy tính năng lượng trung bình mỗi ký hiệu $E_s$.",
-    svg: {
-      kind: "constellation",
-      dim: 2,
-      xRange: [-2.5, 2.5],
-      yRange: [-2.5, 2.5],
-      points: [
-        { x: 0, y: 2, label: "s₁" },
-        { x: -2, y: 0, label: "s₂" },
-        { x: 1, y: -1.732, label: "s₃" }
-      ],
-      caption: "Biểu diễn vector của chòm sao M với A = 2, T = 2 s (bán kính r = √(A²T/2) = 2)"
-    },
+    svg: null,
     ans: 4,
     tol: 0.01,
     unit: "J",

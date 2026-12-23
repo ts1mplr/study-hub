@@ -54,11 +54,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     source: "LectureNotes Mục 10.2 & Lec09.1",
     type: "ms",
     q: "Chọn tất cả các thông tin hữu ích có thể quan sát trực tiếp từ <b>biểu đồ mắt</b> (eye diagram) tại đầu ra bộ lọc phối hợp:",
-    svg: {
-      kind: "eye",
-      isi: 0.14,
-      caption: "Biểu đồ mắt minh họa thời điểm lấy mẫu tối ưu (t = T) và độ mở mắt"
-    },
+    svg: null,
     opts: [
       "Thời điểm lấy mẫu tối ưu (nơi “mắt” mở rộng nhất theo chiều dọc).",
       "Biên độ dự phòng chống nhiễu (noise margin) tại thời điểm lấy mẫu.",
@@ -522,18 +518,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     source: "Quiz 20251 · Ch.10",
     type: "ms",
     q: "Cho tín hiệu 4-PAM qua kênh AWGN có $\\sigma^2 = N_0/2$: $$\\overline{\\mathcal{M}} = \\{-3\\alpha,\\; -\\alpha,\\; \\alpha,\\; 3\\alpha\\}.$$ Những kết luận nào sau đây là <b>ĐÚNG</b>?",
-    svg: {
-      kind: "constellation",
-      dim: 1,
-      xRange: [-4, 4],
-      points: [
-        { x: -3, label: "-3α" },
-        { x: -1, label: "-α" },
-        { x: 1, label: "α" },
-        { x: 3, label: "3α" }
-      ],
-      caption: "Chòm sao 4-PAM đối xứng"
-    },
+    svg: null,
     opts: [
       "Nhãn Gray khả thi là $00 \\leftrightarrow -3\\alpha,\\; 01 \\leftrightarrow -\\alpha,\\; 11 \\leftrightarrow \\alpha,\\; 10 \\leftrightarrow 3\\alpha$.",
       "Xác suất lỗi ký hiệu của hệ thống là $P_s(e) = \\frac{3}{4}\\operatorname{erfc}\\!\\left(\\frac{\\alpha}{\\sqrt{N_0}}\\right)$.",

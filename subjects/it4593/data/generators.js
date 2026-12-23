@@ -271,11 +271,8 @@ window.IT4593 = window.IT4593 || {};
         return {
           id: "gen_08_constellation_energy", chapter: 4, topic: "Năng lượng chùm E_s, E_b (Đổi số)",
           source: "Bài tập động #8 · Lec04.1", type: "gen", inputType: "sa",
-          q: `Cho chùm tín hiệu $${m}$-PAM đồng xác suất có biên độ cách đều với $A = ${A}$ như hình vẽ. Tính năng lượng trung bình ${askEb ? "mỗi bit $E_b$" : "mỗi ký hiệu $E_s$"}?`,
-          svg: {
-            kind: "constellation", dim: 1, xRange: [-lim, lim], points: pts,
-            caption: `Chùm tín hiệu ${m}-PAM đồng xác suất với A = ${A}`
-          },
+          q: `Cho chùm tín hiệu $${m}$-PAM đồng xác suất có biên độ cách đều với $A = ${A}$. Tính năng lượng trung bình ${askEb ? "mỗi bit $E_b$" : "mỗi ký hiệu $E_s$"}?`,
+          svg: null,
           ans: askEb ? Eb : Es,
           tol: 0.01,
           unit: askEb ? "J/bit" : "J",
@@ -316,11 +313,7 @@ window.IT4593 = window.IT4593 || {};
           id: "gen_09_ml_euclid", chapter: 5, topic: "Quyết định ML 2D (Đổi số)",
           source: "Bài tập động #9 · Lec04.2", type: "gen", inputType: "sa",
           q: `Cho 4 điểm chòm sao và vector thu $\\boldsymbol{\\rho} = (${rx},\\; ${ry})$: $$s_0(${a}, ${a}),\\quad s_1(-${a}, ${a}),\\quad s_2(-${a}, -${a}),\\quad s_3(${a}, -${a}).$$ Tính bình phương khoảng cách Euclid nhỏ nhất $\\min_i \\|\\boldsymbol{\\rho} - \\mathbf{s}_i\\|^2$?`,
-          svg: {
-            kind: "constellation", dim: 2, xRange: [-lim, lim], yRange: [-lim, lim],
-            points: pts, rx: { x: rx, y: ry, label: "ρ" }, voronoi: "quadrants",
-            caption: `Chòm sao 4 điểm và vector thu ρ = (${rx}, ${ry})`
-          },
+          svg: null,
           ans: bestD2, tol: 0.01, unit: "", disp: `${bestD2} (chọn s${best})`,
           hint: `Vector thu nằm ở góc phần tư của $s_${best}(${pts[best].x}, ${pts[best].y})$.`,
           exp: `${lines.join("<br>")}<br>Quy tắc ML chọn <b>$s_${best}$</b> với khoảng cách bình phương nhỏ nhất là <b>${bestD2}</b>.`
@@ -349,16 +342,8 @@ window.IT4593 = window.IT4593 || {};
           return {
             id: "gen_10_mf_correlator", chapter: 6, topic: "Lọc phối hợp & Tương quan (Đổi số)",
             source: "Bài tập động #10 · Lec04.3", type: "gen", inputType: "sa",
-            q: `Cho xung phát như hình vẽ: $$s(t) = \\begin{cases} ${A}, & t \\in [0, ${w1}] \\cup [${t2}, ${t3}], \\\\ 0, & \\text{ngược lại.} \\end{cases}$$ Nhiễu AWGN có mật độ phổ hai phía $N_0/2$ với $N_0 = ${N0}$. Tính $\\mathrm{SNR}_{\\max}$ tại đầu ra bộ lọc phối hợp?`,
-            svg: {
-              kind: "transform", title: "s(t)",
-              xMin: -0.5, xMax: t3 + 0.5, yMin: -0.5, yMax: A + 1,
-              series: [{
-                label: "s(t)", color: "primary",
-                points: [[-0.5, 0], [0, 0], [0, A], [w1, A], [w1, 0], [t2, 0], [t2, A], [t3, A], [t3, 0], [t3 + 0.5, 0]]
-              }],
-              caption: `Xung phát hai đoạn cao A = ${A} với tổng độ rộng ${w1 + w2}`
-            },
+            q: `Cho xung phát: $$s(t) = \\begin{cases} ${A}, & t \\in [0, ${w1}] \\cup [${t2}, ${t3}], \\\\ 0, & \\text{ngược lại.} \\end{cases}$$ Nhiễu AWGN có mật độ phổ hai phía $N_0/2$ với $N_0 = ${N0}$. Tính $\\mathrm{SNR}_{\\max}$ tại đầu ra bộ lọc phối hợp?`,
+            svg: null,
             ans: snr, tol: 0.01, unit: "", disp: String(snr),
             hint: `Tính năng lượng $E_s = A^2(${w1} + ${w2})$, rồi áp dụng $\\mathrm{SNR}_{\\max} = \\dfrac{2E_s}{N_0}$.`,
             exp: `$E_s = ${A}^2\\cdot(${w1} + ${w2}) = ${Es}$.<br>$$\\mathrm{SNR}_{\\max} = \\frac{2E_s}{N_0} = \\frac{2\\times ${Es}}{${N0}} = ${snr}$$`
@@ -402,10 +387,7 @@ window.IT4593 = window.IT4593 || {};
           id: "gen_11_rrc_bw_eta", chapter: 9, topic: "Băng thông & Hiệu suất phổ RRC (Đổi số)",
           source: "Bài tập động #11 · Lec07–11", type: "gen", inputType: "sa",
           q: `Hệ thống <b>${name}</b> truyền tốc độ bit $R_b = ${Rb}\\,\\text{Mbps}$, dùng bộ lọc RRC có hệ số uốn $\\alpha = ${alpha}$. Tính ${askEta ? "hiệu suất sử dụng phổ $\\eta$" : `băng thông ${isPam ? "băng gốc" : "thông dải"} $B$`}?`,
-          svg: {
-            kind: "psd", mode: "rc", alphas: [0, alpha, 1],
-            caption: `Đáp ứng tần số RC tương ứng α = 0, α = ${alpha} và α = 1`
-          },
+          svg: null,
           ans: askEta ? eta : B,
           tol: 0.015,
           unit: askEta ? "bps/Hz" : "MHz",

@@ -788,7 +788,7 @@ window.IT4593.THEORY_QUIZ = [
   {
     id: "th10_002", chapter: 10, topic: "Biểu đồ mắt (Eye Diagram)", source: "Slide Lec09.1 & LectureNotes Mục 10.2", type: "mc",
     q: "Trên <b>biểu đồ mắt</b> của tín hiệu 2-PAM sau bộ lọc phối hợp, hiện tượng “mắt bị hẹp dần / khép lại theo chiều dọc” là dấu hiệu của:",
-    svg: { kind: "eye", isi: 0.42, caption: "Biểu đồ mắt bị thu hẹp theo chiều dọc khi ISI/nhiễu tăng cao" },
+    svg: null,
     opts: [
       "Nhiễu liên ký hiệu (ISI) hoặc tạp âm tăng cao, làm giảm biên độ dự phòng chống nhiễu và tăng BER.",
       "Tốc độ lấy mẫu quá cao.",
