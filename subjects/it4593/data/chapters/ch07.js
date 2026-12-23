@@ -143,14 +143,14 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Tính BER của 2-PSK tại 10 dB",
     source: "LectureNotes Hình 7.8",
     type: "sa",
-    q: "Biết $$\\operatorname{erfc}(\\sqrt{10}) = \\operatorname{erfc}(3.1623) \\approx 7.744\\times 10^{-6}.$$ Tính BER của 2-PSK khi $E_b/N_0 = 10\\,\\text{dB}$?",
+    q: "Tính xác suất lỗi bit (BER) của hệ thống 2-PSK trên kênh AWGN khi $E_b/N_0 = 10\\,\\text{dB}$? <i>(Tham khảo bảng tra cứu / máy tính hàm $\\operatorname{erfc}$.)</i>",
     svg: null,
     ans: 3.872e-6,
     tol: 0.02,
     unit: "",
     disp: "3.87e-6",
-    hint: "$E_b/N_0 = 10\\,\\text{dB} \\iff E_b/N_0 = 10$ (tuyến tính). Có thể nhập dạng khoa học như <code>1.23e-6</code>.",
-    exp: "$$P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{10}) \\approx \\frac{7.744\\times 10^{-6}}{2} \\approx 3.87\\times 10^{-6}$$"
+    hint: "Đổi $E_b/N_0 = 10\\,\\text{dB} \\iff E_b/N_0 = 10$ (tuyến tính), áp dụng $P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{E_b/N_0})$. Có thể nhập dạng khoa học như <code>1.23e-6</code>.",
+    exp: "Đổi $E_b/N_0 = 10\\,\\text{dB} = 10$.<br>$$P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{10}) \\approx \\frac{7.744\\times 10^{-6}}{2} \\approx 3.87\\times 10^{-6}$$"
   },
   {
     id: "ch07_010",
@@ -158,13 +158,13 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Tính BER của 2-PSK tại 0 dB",
     source: "LectureNotes Hình 7.8",
     type: "sa",
-    q: "Biết $\\operatorname{erfc}(1) \\approx 0.1573$. Tính BER của hệ thống 2-PSK khi $E_b/N_0 = 0\\,\\text{dB}$?",
+    q: "Tính xác suất lỗi bit (BER) của hệ thống 2-PSK trên kênh AWGN khi $E_b/N_0 = 0\\,\\text{dB}$? <i>(Tham khảo bảng tra cứu / máy tính hàm $\\operatorname{erfc}$.)</i>",
     svg: null,
     ans: 0.07865,
     tol: 0.02,
     unit: "",
     disp: "0.07865 (≈ 7.86%)",
-    hint: "$0\\,\\text{dB} = 10^0 = 1$ (tuyến tính).",
+    hint: "Đổi $0\\,\\text{dB} = 10^0 = 1$ (tuyến tính), áp dụng $P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{E_b/N_0})$.",
     exp: "$$P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{1}) = \\frac{0.1573}{2} \\approx 0.07865$$"
   },
   {
@@ -274,14 +274,14 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     topic: "Đường cong BER 4-PAM tại 10 dB",
     source: "LectureNotes Bài tập 7.7",
     type: "sa",
-    q: "Giả sử một hệ thống truyền thông số sử dụng điều chế 4-PAM với các mức tín hiệu đồng xác suất $\\{-3A, -A, +A, +3A\\}$ ($A > 0$) và ánh xạ Gray qua kênh AWGN ($n \\sim \\mathcal{N}(0, N_0/2)$). Khi $E_b/N_0 = 10\\,\\text{dB}$ (tuyến tính $= 10$), biết $$\\operatorname{erfc}(\\sqrt{0.4\\times 10}) = \\operatorname{erfc}(2) \\approx 4.6777\\times 10^{-3}.$$ Tính xác suất lỗi ký hiệu (SER) của hệ thống 4-PAM?",
+    q: "Giả sử một hệ thống truyền thông số sử dụng điều chế 4-PAM với các mức tín hiệu $\\{-3A, -A, +A, +3A\\}$ qua kênh AWGN. Khi $E_b/N_0 = 10\\,\\text{dB}$, tính xác suất lỗi ký hiệu (SER) của hệ thống? <i>(Tham khảo bảng tra cứu / máy tính hàm $\\operatorname{erfc}$.)</i>",
     svg: null,
     ans: 0.003508,
     tol: 0.02,
     unit: "",
     disp: "3.51e-3 (≈ 0.00351)",
     hint: "Dùng công thức $P_e = \\frac{3}{4}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{2}{5}\\frac{E_b}{N_0}}\\right)$. Có thể nhập dạng khoa học như <code>1.23e-3</code>.",
-    exp: "$$P_e = \\frac{3}{4}\\operatorname{erfc}(2) \\approx 0.75 \\times 4.6777\\times 10^{-3} \\approx 3.51\\times 10^{-3}$$"
+    exp: "Đổi $E_b/N_0 = 10\\,\\text{dB} = 10$.<br>$$P_e = \\frac{3}{4}\\operatorname{erfc}\\!\\left(\\sqrt{\\frac{2}{5}\\cdot 10}\\right) = \\frac{3}{4}\\operatorname{erfc}(2) \\approx 0.75 \\times 4.6777\\times 10^{-3} \\approx 3.51\\times 10^{-3}$$"
   },
   {
     id: "ch07_017",

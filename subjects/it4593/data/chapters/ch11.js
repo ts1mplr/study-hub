@@ -220,14 +220,14 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     topic: "BER xấp xỉ của 8-PSK & 16-PSK",
     source: "LectureNotes Bài tập 11.6 & PT (11.87)",
     type: "sa",
-    q: "Một hệ thống truyền dữ liệu sử dụng điều chế <b>16-PSK</b> (mã Gray) trên kênh AWGN với tỷ lệ $E_b/N_0 = 12\\,\\text{dB}$ ($\\approx 15.849$ tuyến tính). Theo công thức gần đúng (11.87) trong Lecture Notes: $$P_b \\approx \\frac{1}{4}\\operatorname{erfc}\\!\\left(\\sqrt{0.152\\cdot \\frac{E_b}{N_0}}\\right).$$ Biết $\\operatorname{erfc}(\\sqrt{0.152\\times 15.849}) \\approx 0.02816$. Hãy tính xấp xỉ xác suất lỗi bit (BER) của hệ thống?",
+    q: "Một hệ thống truyền dữ liệu sử dụng điều chế <b>16-PSK</b> (mã Gray) trên kênh AWGN với tỷ lệ $E_b/N_0 = 12\\,[\\text{dB}]$. Hãy tính xấp xỉ xác suất lỗi bit (BER) sử dụng biểu thức gần đúng trong chương? <i>(Tham khảo bảng tra cứu / máy tính hàm $\\operatorname{erfc}$.)</i>",
     svg: null,
     ans: 0.00704,
     tol: 0.02,
     unit: "",
     disp: "7.04e-3 (≈ 0.00704)",
-    hint: "Chia $0.02816$ cho $4$.",
-    exp: "$$P_b \\approx \\frac{1}{4}\\operatorname{erfc}(\\sqrt{0.152\\times 15.849}) \\approx \\frac{0.02816}{4} \\approx 7.04\\times 10^{-3}$$<br>So với 4-PSK ở cùng $12\\,\\text{dB}$ ($\\approx 9\\times 10^{-9}$), 16-PSK có BER cao hơn rất nhiều!"
+    hint: "Đổi $E_b/N_0 = 12\\,\\text{dB} \\approx 15.849$, dùng biểu thức gần đúng (11.87) cho 16-PSK: $P_b \\approx \\frac{1}{4}\\operatorname{erfc}\\!\\left(\\sqrt{0.152\\cdot \\frac{E_b}{N_0}}\\right)$.",
+    exp: "Đổi $E_b/N_0 = 12\\,\\text{dB} = 10^{1.2} \\approx 15.849$. Theo công thức gần đúng (11.87):<br>$$P_b \\approx \\frac{1}{4}\\operatorname{erfc}\\!\\left(\\sqrt{0.152\\cdot \\frac{E_b}{N_0}}\\right) = \\frac{1}{4}\\operatorname{erfc}(\\sqrt{0.152\\times 15.849}) \\approx \\frac{0.02816}{4} \\approx 7.04\\times 10^{-3}$$<br>So với 4-PSK ở cùng $12\\,\\text{dB}$ ($\\approx 9\\times 10^{-9}$), 16-PSK có BER cao hơn rất nhiều!"
   },
   {
     id: "ch11_014",

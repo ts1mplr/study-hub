@@ -137,7 +137,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Tham số tiệm cận của 8-PSK",
     source: "LectureNotes Bài tập 8.5",
     type: "mc",
-    q: "Cho một hệ thống $M$-PSK với $M = 8$ (8-PSK), năng lượng mỗi bit $E_b$ (mỗi điểm nằm trên đường tròn bán kính $\\sqrt{E_s}$, với $E_s = 3E_b$), truyền qua kênh AWGN và sử dụng gán nhãn Gray. Biểu thức tổng quát xác suất lỗi ký hiệu (SER) theo công thức miền tiệm cận là:",
+    q: "Cho một hệ thống $M$-PSK với $M = 8$, năng lượng mỗi bit $E_b$, truyền qua kênh AWGN. Biểu thức tổng quát xác suất lỗi ký hiệu (SER) theo công thức miền tiệm cận là:",
     svg: null,
     opts: [
       "$P_e \\approx \\operatorname{erfc}\\!\\left(\\sqrt{3\\frac{E_b}{N_0}}\\sin\\frac{\\pi}{8}\\right)$",
@@ -255,14 +255,14 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Xấp xỉ BER tiệm cận 4-PSK",
     source: "LectureNotes Bài tập 8.2",
     type: "sa",
-    q: "Xét tín hiệu 4-PSK với năng lượng mỗi bit $E_b$, sử dụng gán nhãn Gray, truyền qua kênh AWGN khi $E_b/N_0 = 12\\,\\text{dB}$ ($\\approx 15.849$ tuyến tính). Biết $$\\operatorname{erfc}(\\sqrt{15.849}) \\approx 1.801\\times 10^{-8}.$$ Tính xấp xỉ BER tiệm cận của 4-PSK?",
+    q: "Xét tín hiệu 4-PSK với năng lượng mỗi bit $E_b$, sử dụng gán nhãn Gray, truyền qua kênh AWGN. Sử dụng công thức tiệm cận, tính xấp xỉ BER khi $E_b/N_0 = 12\\,\\text{dB}$? <i>(Tham khảo bảng tra cứu / máy tính hàm $\\operatorname{erfc}$.)</i>",
     svg: null,
     ans: 9.006e-9,
     tol: 0.03,
     unit: "",
     disp: "9.01e-9",
     hint: "Dùng $P_b \\approx \\frac{1}{2}P_e = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{E_b/N_0})$. Có thể nhập dạng khoa học như <code>1.23e-9</code>.",
-    exp: "$$P_e \\approx 2\\cdot\\frac{1}{2}\\operatorname{erfc}(\\sqrt{15.849}) = 1.801\\times 10^{-8}$$<br>$$P_b \\approx \\frac{P_e}{2} \\approx 9.01\\times 10^{-9}$$"
+    exp: "Đổi $E_b/N_0 = 12\\,\\text{dB} = 10^{1.2} \\approx 15.849$.<br>$$P_e \\approx 2\\cdot\\frac{1}{2}\\operatorname{erfc}(\\sqrt{15.849}) \\approx 1.801\\times 10^{-8}$$<br>$$P_b \\approx \\frac{P_e}{2} \\approx 9.01\\times 10^{-9}$$"
   },
   {
     id: "ch08_016",
@@ -270,14 +270,14 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     topic: "Xấp xỉ BER tiệm cận 8-PSK",
     source: "LectureNotes Bài tập 8.5",
     type: "sa",
-    q: "Cho một hệ thống $M$-PSK với $M = 8$, năng lượng mỗi bit $E_b$, sử dụng gán nhãn Gray, truyền qua kênh AWGN với $E_b/N_0 = 15\\,\\text{dB}$. Biết xấp xỉ tiệm cận $P_e \\approx 1.355\\times 10^{-7}$. Tính BER xấp xỉ $P_b$ của hệ thống?",
+    q: "Cho một hệ thống $M$-PSK với $M = 8$, năng lượng mỗi bit $E_b$, truyền qua kênh AWGN. Sử dụng $E_b/N_0 = 15\\,\\text{dB}$, tính xấp xỉ BER theo công thức tiệm cận cho gán nhãn Gray? <i>(Tham khảo bảng tra cứu / máy tính hàm $\\operatorname{erfc}$.)</i>",
     svg: null,
     ans: 4.516e-8,
     tol: 0.03,
     unit: "",
     disp: "4.52e-8",
-    hint: "Với 8-PSK mã Gray, mỗi ký hiệu mang $k = \\log_2(8) = 3$ bit, nên $P_b \\approx P_e / 3$.",
-    exp: "$$P_b \\approx \\frac{P_e}{\\log_2 8} = \\frac{1.355\\times 10^{-7}}{3} \\approx 4.52\\times 10^{-8}$$"
+    hint: "Đổi $E_b/N_0 = 15\\,\\text{dB} = 10^{1.5} \\approx 31.623$. Với 8-PSK mã Gray ($k = 3$), dùng $P_e \\approx \\operatorname{erfc}\\!\\left(\\sqrt{3\\frac{E_b}{N_0}}\\sin\\frac{\\pi}{8}\\right)$ rồi $P_b \\approx P_e / 3$.",
+    exp: "Đổi $E_b/N_0 = 15\\,\\text{dB} = 10^{1.5} \\approx 31.623$.<br>$$P_e \\approx \\operatorname{erfc}\\!\\left(\\sqrt{3\\cdot 31.623}\\sin\\frac{\\pi}{8}\\right) \\approx \\operatorname{erfc}(3.7274) \\approx 1.355\\times 10^{-7}$$<br>$$P_b \\approx \\frac{P_e}{\\log_2 8} = \\frac{1.355\\times 10^{-7}}{3} \\approx 4.52\\times 10^{-8}$$"
   },
   {
     id: "ch08_017",

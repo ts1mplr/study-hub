@@ -195,14 +195,14 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     topic: "BER của 2-PAM tại 8 dB",
     source: "LectureNotes Bài tập 10.4",
     type: "sa",
-    q: "Xét hệ thống sử dụng điều chế 2-PAM trên kênh AWGN với $E_b/N_0 = 8\\,\\text{dB}$ ($\\approx 6.310$ tuyến tính). Biết $$\\operatorname{erfc}(\\sqrt{6.310}) \\approx 3.818\\times 10^{-4}.$$ Tính xác suất lỗi bit lý thuyết (BER) của hệ thống?",
+    q: "Xét hệ thống sử dụng điều chế 2-PAM trên kênh AWGN với $E_b/N_0 = 8\\,[\\text{dB}]$. Tính xác suất lỗi bit lý thuyết (BER) của hệ thống? <i>(Tham khảo bảng tra cứu / máy tính hàm $\\operatorname{erfc}$.)</i>",
     svg: null,
     ans: 1.909e-4,
     tol: 0.02,
     unit: "",
     disp: "1.91e-4",
     hint: "Dùng $P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{E_b/N_0})$. Có thể nhập dạng khoa học như <code>1.23e-4</code>.",
-    exp: "$$P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{6.310}) \\approx \\frac{3.818\\times 10^{-4}}{2} \\approx 1.91\\times 10^{-4}$$"
+    exp: "Đổi $E_b/N_0 = 8\\,\\text{dB} = 10^{0.8} \\approx 6.310$.<br>$$P_b = \\frac{1}{2}\\operatorname{erfc}(\\sqrt{6.310}) \\approx \\frac{3.818\\times 10^{-4}}{2} \\approx 1.91\\times 10^{-4}$$"
   },
   {
     id: "ch10_013",
