@@ -484,10 +484,10 @@ window.IT4593 = window.IT4593 || {};
         return {
           id: "gen_12_asymp_ber", chapter: 8, topic: "BER tiệm cận & d_min (Đổi số)",
           source: "Bài tập động #12 · Lec05–11", type: "gen", inputType: "sa",
-          q: `Hệ thống <b>${mod}</b> (mã Gray) hoạt động ở $E_b/N_0 = ${db}\\,\\text{dB}$. Biết $\\operatorname{erfc}(${r3(arg)}) \\approx ${fmtSci(erfcVal)}$. Tính xác suất lỗi bit (BER) của hệ thống?`,
+          q: `Hệ thống <b>${mod}</b> (mã Gray) hoạt động ở $E_b/N_0 = ${db}\\,\\text{dB}$. Tính xác suất lỗi bit (BER) của hệ thống? <i>(Tham khảo bảng tra cứu / máy tính hàm $\\operatorname{erfc}$ trong ngăn kéo Công thức &amp; Máy tính.)</i>`,
           svg: null, ans: ber, tol: 0.03, unit: "", disp: fmtSci(ber),
           hint: `Dùng công thức $${formula}$. Có thể nhập dạng khoa học như <code>1.23e-4</code>.`,
-          exp: `$$${formula} = ${r4(mult)}\\times ${fmtSci(erfcVal)} \\approx ${fmtSci(ber)}$$`
+          exp: `Đổi $E_b/N_0 = ${db}\\,\\text{dB} \\approx ${r3(g)}$. Đối số hàm $\\operatorname{erfc}$ là $${r3(arg)}$, cho $\\operatorname{erfc}(${r3(arg)}) \\approx ${fmtSci(erfcVal)}$.<br>$$${formula} = ${r4(mult)}\\times ${fmtSci(erfcVal)} \\approx ${fmtSci(ber)}$$`
         };
       }
     }
