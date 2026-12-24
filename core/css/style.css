@@ -24,6 +24,9 @@
   --gen: #0c7489;
   --gen-l: #e3f4f8;
   --gen-b: #a7dae5;
+  --essay: #be185d;
+  --essay-l: #fdf2f8;
+  --essay-b: #fbcfe8;
   --flag: #d97706;
   --svg-bg: #fcfdff;
   --svg-grid: #e6ebf4;
@@ -60,6 +63,9 @@
   --gen: #46c2d6;
   --gen-l: rgba(70, 194, 214, 0.15);
   --gen-b: rgba(70, 194, 214, 0.45);
+  --essay: #f472b6;
+  --essay-l: rgba(244, 114, 182, 0.14);
+  --essay-b: rgba(244, 114, 182, 0.42);
   --flag: #f59e0b;
   --svg-bg: #131926;
   --svg-grid: #253047;
@@ -343,6 +349,7 @@ main { min-width: 0; }
 .tag.t-ms { background: var(--ms-l); color: var(--ms); border-color: var(--ms-b); }
 .tag.t-sa { background: var(--warn-l); color: var(--warn); border-color: var(--warn-b); }
 .tag.t-gen { background: var(--gen-l); color: var(--gen); border-color: var(--gen-b); }
+.tag.t-essay { background: var(--essay-l); color: var(--essay); border-color: var(--essay-b); }
 .meta-right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .qno { color: var(--mute); font-size: 13.5px; font-weight: 600; margin-right: 4px; }
 
@@ -515,6 +522,8 @@ main { min-width: 0; }
 .fb h4 { margin: 0 0 8px; font-size: 15.5px; }
 .fb.ok h4 { color: var(--ok); }
 .fb.bad h4 { color: var(--bad); }
+.fb.essay-fb { background: var(--essay-l); border: 1px solid var(--essay-b); }
+.fb.essay-fb h4 { color: var(--essay); }
 .fb-exp { font-size: 14.5px; }
 .fb-exp p { margin: 6px 0; }
 

@@ -44,6 +44,7 @@ window.STUDY_HUB.Grader = (function () {
 
   function hasAnswer(q, pick) {
     const t = effectiveType(q);
+    if (t === "essay") return pick === true || pick === "ok" || pick === "review";
     if (t === "mc") return typeof pick === "number";
     if (t === "ms") return Array.isArray(pick) && pick.length > 0;
     return pick !== undefined && pick !== null && String(pick).trim() !== "";
@@ -51,6 +52,9 @@ window.STUDY_HUB.Grader = (function () {
 
   function grade(q, pick) {
     const t = effectiveType(q);
+    if (t === "essay") {
+      return pick === true || pick === "ok";
+    }
     if (t === "mc") {
       return typeof pick === "number" && pick === q.ans;
     }
@@ -89,6 +93,7 @@ window.STUDY_HUB.Grader = (function () {
   function formatAnswer(q) {
     const LETTERS = "ABCDEFGH";
     const t = effectiveType(q);
+    if (t === "essay") return "Bài tự luận (xem lời giải tham khảo bên dưới)";
     if (t === "mc") return LETTERS[q.ans] || String(q.ans);
     if (t === "ms") return (q.ans || []).slice().sort((a, b) => a - b).map(i => LETTERS[i] || i).join(", ");
     return q.disp !== undefined ? q.disp : `${q.ans}${q.unit ? " " + q.unit : ""}`;

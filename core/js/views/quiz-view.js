@@ -66,8 +66,11 @@ window.STUDY_HUB.Views.Quiz = (function () {
     if (state.tab === "theory" && state.tab5Sub === "quiz") return s.data.theoryQuiz || [];
     if (state.tab === "practice_exam") {
       const old = s.data.oldExams || [];
+      const oldMcq = old.filter(q => q.type !== "essay");
+      const oldEssay = old.filter(q => q.type === "essay");
       const gen = (s.data.generators || []).map(g => state.genCache[g.id]);
-      if (state.tab2Sub === "old") return old;
+      if (state.tab2Sub === "old") return oldMcq;
+      if (state.tab2Sub === "essay") return oldEssay;
       if (state.tab2Sub === "gen") return gen;
       return old.concat(gen);
     }
@@ -135,6 +138,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
 
   function typeBadge(q) {
     const Grader = window.STUDY_HUB.Grader;
+    if (q.type === "essay") return `<span class="tag t-essay">Tự luận</span>`;
     if (q.type === "gen") return `<span class="tag t-gen">Đổi số động</span>`;
     if (q.type === "ms") return `<span class="tag t-ms">Chọn nhiều</span>`;
     if (q.type === "sa") return `<span class="tag t-sa">${Grader.isTextSA(q) ? "Trả lời chữ" : "Trả lời ngắn"}</span>`;
@@ -196,6 +200,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
         }
         state.cur = i;
         state.hintOpen = false;
+        state.essayOpen = false;
         if (ctx.closeSidePanel) ctx.closeSidePanel(true);
         drawQuiz(ctx);
       };
@@ -278,7 +283,9 @@ window.STUDY_HUB.Views.Quiz = (function () {
     const visualSpec = q.visual || q.svg;
     if (visualSpec) h += Media.render(visualSpec, state.subject);
 
-    if (effType === "mc") {
+    if (effType === "essay") {
+      // Pure essay problem: no options or input box — show only the stem (+ visual if original had one)
+    } else if (effType === "mc") {
       h += `<div class="opts${locked ? " locked" : ""}">`;
       q.opts.forEach((opt, i) => {
         let cls = "opt";
@@ -331,20 +338,47 @@ window.STUDY_HUB.Views.Quiz = (function () {
 
     h += `<div class="actions">`;
     h += `<button type="button" class="btn" id="btnPrev" ${state.cur === 0 ? "disabled" : ""}>← Câu trước</button>`;
-    if (!examLive) {
-      if (!locked) h += `<button type="button" class="btn pri" id="btnCheck">Kiểm tra (Enter)</button>`;
-      else if (!inExam) h += `<button type="button" class="btn" id="btnRetry">Làm lại câu này</button>`;
-    }
-    h += `<span class="sp"></span>`;
-    h += `<button type="button" class="btn${locked || examLive ? " pri" : ""}" id="btnNext" ${state.cur === list.length - 1 ? "disabled" : ""}>Câu tiếp →</button>`;
-    h += `</div>`;
+    if (effType === "essay") {
+      if (!state.essayOpen && !a.checked) {
+        h += `<button type="button" class="btn pri" id="btnRevealEssay">👁 Xem lời giải (Enter)</button>`;
+      } else if (!a.checked) {
+        h += `<button type="button" class="btn pri" id="btnEssayOk">✓ Đã làm được</button>`;
+        h += `<button type="button" class="btn" id="btnEssayReview">↻ Cần ôn lại</button>`;
+      } else {
+        h += `<button type="button" class="btn" id="btnRetry">Làm lại câu này</button>`;
+      }
+      h += `<span class="sp"></span>`;
+      h += `<button type="button" class="btn${a.checked || state.essayOpen ? " pri" : ""}" id="btnNext" ${state.cur === list.length - 1 ? "disabled" : ""}>Câu tiếp →</button>`;
+      h += `</div>`;
+      if (state.essayOpen || a.checked) {
+        if (a.checked) {
+          h += `<div class="fb show ${a.ok ? "ok" : "bad"}">
+            <h4>${a.ok ? "✓ Đã đánh dấu: Làm được — Lời giải tham khảo" : "↻ Đã đánh dấu: Cần ôn lại — Lời giải tham khảo"}</h4>
+            <div class="fb-exp">${q.exp || ""}</div>
+          </div>`;
+        } else {
+          h += `<div class="fb show essay-fb">
+            <h4>📘 Lời giải tham khảo</h4>
+            <div class="fb-exp">${q.exp || ""}</div>
+          </div>`;
+        }
+      }
+    } else {
+      if (!examLive) {
+        if (!locked) h += `<button type="button" class="btn pri" id="btnCheck">Kiểm tra (Enter)</button>`;
+        else if (!inExam) h += `<button type="button" class="btn" id="btnRetry">Làm lại câu này</button>`;
+      }
+      h += `<span class="sp"></span>`;
+      h += `<button type="button" class="btn${locked || examLive ? " pri" : ""}" id="btnNext" ${state.cur === list.length - 1 ? "disabled" : ""}>Câu tiếp →</button>`;
+      h += `</div>`;
 
-    if (locked) {
-      const ansTxt = Grader.formatAnswer(q);
-      h += `<div class="fb show ${a.ok ? "ok" : "bad"}">
-        <h4>${a.ok ? "✓ Chính xác!" : `✕ Chưa đúng — Đáp án chuẩn: ${ansTxt}`}</h4>
-        <div class="fb-exp">${q.exp || ""}</div>
-      </div>`;
+      if (locked) {
+        const ansTxt = Grader.formatAnswer(q);
+        h += `<div class="fb show ${a.ok ? "ok" : "bad"}">
+          <h4>${a.ok ? "✓ Chính xác!" : `✕ Chưa đúng — Đáp án chuẩn: ${ansTxt}`}</h4>
+          <div class="fb-exp">${q.exp || ""}</div>
+        </div>`;
+      }
     }
 
     el.card.innerHTML = h;
@@ -356,9 +390,23 @@ window.STUDY_HUB.Views.Quiz = (function () {
     if (E("btnPrev")) E("btnPrev").onclick = () => moveCur(ctx, -1);
     if (E("btnNext")) E("btnNext").onclick = () => moveCur(ctx, 1);
     if (E("btnCheck")) E("btnCheck").onclick = () => checkAnswer(ctx, id);
+    if (E("btnRevealEssay")) E("btnRevealEssay").onclick = () => { state.essayOpen = true; drawQuiz(ctx); };
+    if (E("btnEssayOk")) E("btnEssayOk").onclick = () => {
+      state.answers[id] = { pick: "ok", ok: true, checked: true };
+      state.essayOpen = true;
+      ctx.saveSubjectState();
+      drawQuiz(ctx);
+    };
+    if (E("btnEssayReview")) E("btnEssayReview").onclick = () => {
+      state.answers[id] = { pick: "review", ok: false, checked: true };
+      state.essayOpen = true;
+      ctx.saveSubjectState();
+      drawQuiz(ctx);
+    };
     if (E("btnRetry")) E("btnRetry").onclick = () => {
       delete state.answers[id];
       state.hintOpen = false;
+      state.essayOpen = false;
       ctx.saveSubjectState();
       drawQuiz(ctx);
     };
@@ -399,7 +447,9 @@ window.STUDY_HUB.Views.Quiz = (function () {
     const Grader = window.STUDY_HUB.Grader;
     const q = getQById(state, id);
     const effType = Grader.effectiveType(q);
-    if (effType === "mc") {
+    if (effType === "essay") {
+      // Pure essay problem: no options or input box — show only the stem (+ visual if original had one)
+    } else if (effType === "mc") {
       savePick(ctx, id, idx);
     } else if (effType === "ms") {
       const b = activeBucket(state);
@@ -474,6 +524,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
     if (!list.length) return;
     state.cur = Math.min(list.length - 1, Math.max(0, state.cur + delta));
     state.hintOpen = false;
+    state.essayOpen = false;
     drawQuiz(ctx);
     window.scrollTo({ top: 0 });
   }
@@ -485,7 +536,9 @@ window.STUDY_HUB.Views.Quiz = (function () {
     const Exam = window.STUDY_HUB.Exam;
     const s = state.subject;
     const d = s.data;
-    const maxAvail = d.chapterQuestionsFlat.length + d.oldExams.length + d.generators.length;
+    const maxAvail = d.chapterQuestionsFlat.filter(q => q.type !== "essay").length
+      + d.oldExams.filter(q => q.type !== "essay").length
+      + d.generators.length;
     el.examCfgWrap.innerHTML = Exam.renderConfigHtml(s, maxAvail);
 
     el.examCfgWrap.querySelectorAll(".ex-preset-n").forEach(b => {

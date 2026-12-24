@@ -19,7 +19,7 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
   - **KHÔNG gộp 2 câu thành 1**, **KHÔNG viết gọn câu dẫn hoặc điều kiện miền**, **KHÔNG tự đổi câu trắc nghiệm gốc thành Trả lời ngắn (`sa`)**.
   - **CẤM mớm gợi ý / lộ công thức trong đề (`q`):** không chèn công thức giải, không đổi sẵn `dB → tuyến tính`, không cho sẵn giá trị `erfc(...)` hay kết quả trung gian, không viết spoiler phương án trong `q` (trừ khi chính PDF gốc ghi sẵn công thức đó). Mọi công thức, bước đổi đơn vị và gợi ý **chỉ** đặt trong `hint` và `exp`.
   - **CẤM tự vẽ/thêm ảnh hoặc SVG minh họa khi đề gốc không có hình:** tuyệt đối không tự sinh biểu đồ, dạng sóng, chòm sao, phổ hay biểu đồ mắt từ dữ liệu chữ của đề bài. Chỉ gắn `svg`/`visual` vào câu hỏi khi **chính PDF gốc có hình kèm theo** (hoặc câu hỏi bắt buộc phải nhìn hình gốc để trả lời), và hình/caption tuyệt đối không được chứa nhãn hay chú thích làm lộ đáp án.
-  - **Với đề thi cũ (`old-exams.js`):** chỉ chứa **100% đề thi thật** đã kiểm chứng (tuyệt đối không trộn câu `"đổi số"`). Với bài tự luận gốc muốn chấm tự động dạng `sa`: giữ nguyên ngữ cảnh đề gốc, chỉ ghi rõ phần số liệu gán thêm (nếu bắt buộc) và luôn trình bày lời giải tổng quát đầy đủ trong `exp`.
+  - **Với đề thi cũ (`old-exams.js`):** chỉ chứa **100% đề thi thật** đã kiểm chứng (tuyệt đối không trộn câu `"đổi số"`). Với bài tự luận gốc: **bắt buộc dùng `type: "essay"`** để giữ nguyên văn 100% các ý a/b/c/d — **KHÔNG** tự gán số cụ thể, **KHÔNG** chế phương án trắc nghiệm giả; giao diện tự tách riêng nhánh `Tự luận đề cũ` khỏi `Trắc nghiệm đề cũ` trong Tab 2 và tự loại trừ khỏi đề Thi thử tự động.
   - **Với đề thi cũ dạng PDF ảnh scan bị cắt chữ / quá mờ không đọc chắc chắn được:** **bỏ qua**, tuyệt đối không đoán chữ, không bịa đề và không bịa năm thi.
 - **Chính sách đính chính lỗi sách gốc (Errata Policy):**
   - Giữ nguyên văn câu chữ gốc của PDF.
@@ -62,7 +62,7 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
 - Với `theory-quiz.js`, ghi rõ chương Lecture Notes / Slide nguồn (VD: `IT4785 Lecture Notes Ch.1 & Slide Lec01`), **không** ghi vòng lặp kiểu `"Theory Quiz · Ch.X"`.
 
 ### 2.5. Đa loại nội dung & Quy tắc kỹ thuật JS
-- Hỗ trợ 4 dạng câu hỏi: `mc` (chọn 1), `ms` (chọn nhiều), `sa` (số có sai số tương đối hoặc chữ với `saMode: "text"`), `gen` (bài tập đổi số động).
+- Hỗ trợ 5 dạng câu hỏi: `mc` (chọn 1), `ms` (chọn nhiều), `sa` (số có sai số tương đối hoặc chữ với `saMode: "text"`), `essay` (tự luận nguyên văn — chỉ hiển thị đề + nút xem lời giải tham khảo & tự đánh dấu Đã làm được / Cần ôn lại, không có đáp án giả hay ô nhập số, tự tách khỏi trắc nghiệm ở Tab 2 và loại khỏi đề thi thử), `gen` (bài tập đổi số động).
 - Hỗ trợ trường `visual` / `svg`: `{ kind: "code" }`, `{ kind: "table" }`, `{ kind: "image" }`, `{ kind: "html" }`, hoặc SVG tùy biến trong `renderer.js` — **chỉ sử dụng khi câu hỏi gốc thực sự có hình kèm theo** (không tự vẽ/thêm hình từ đề thuần chữ; câu hỏi ML bắt buộc đặt `showNearest: false` để không lộ đáp án).
 - **Tuyệt đối không dùng toán tử ` ?? `** trong các script lõi/môn (đảm bảo tương thích WebView cũ; `audit_and_proof.mjs` chặn tự động).
 - Không dùng Markdown thô (`` `...` ``, `**...**`) trong trường HTML; dùng `<code>...</code>` và `<b>...</b>`.

@@ -36,6 +36,7 @@ window.STUDY_HUB.App = (function () {
     filters: { ch: "all", phase: "all", term: "all", type: "all", status: "all" },
     cur: 0,
     hintOpen: false,
+    essayOpen: false,
     fc: { ch: "all", mastery: "all", idx: 0, flipped: false, list: [] },
     exam: null,
     examTimer: null,
@@ -337,6 +338,7 @@ window.STUDY_HUB.App = (function () {
     appState.view = "workspace";
     appState.exam = null;
     appState.hintOpen = false;
+    appState.essayOpen = false;
     appState.cur = 0;
     appState.filters = { ch: "all", phase: "all", term: "all", type: "all", status: "all" };
     appState.theoryQuery = "";
@@ -345,7 +347,8 @@ window.STUDY_HUB.App = (function () {
     appState.lectureCh = (subject.data.lectureNotes && subject.data.lectureNotes.length)
       ? subject.data.lectureNotes[0].chapter
       : (subject.chapters.length ? subject.chapters[0].num : 1);
-    appState.tab2Sub = "all";
+    const hasOldEssay = (subject.data.oldExams || []).some(q => q.type === "essay");
+    appState.tab2Sub = hasOldEssay ? "old" : "all";
     appState.tab5Sub = (subject.data.lectureNotes && subject.data.lectureNotes.length) ? "lecture" : "read";
 
     const stored = Store.loadSubject(subject.id);
@@ -426,16 +429,37 @@ window.STUDY_HUB.App = (function () {
       btn.onclick = () => switchTab(btn.dataset.tab);
     });
 
-    if (appState.tab === "practice_exam" && d.oldExams.length > 0 && d.generators.length > 0) {
+    const oldMcqList = d.oldExams.filter(q => q.type !== "essay");
+    const oldEssayList = d.oldExams.filter(q => q.type === "essay");
+    if (appState.tab === "practice_exam" && (oldEssayList.length > 0 || (d.oldExams.length > 0 && d.generators.length > 0))) {
       el.subtabs.classList.remove("hidden");
-      el.subtabs.innerHTML = `
-        <button type="button" class="pill${appState.tab2Sub === "all" ? " on" : ""}" data-sub="all">Tất cả (${d.oldExams.length + d.generators.length})</button>
-        <button type="button" class="pill${appState.tab2Sub === "old" ? " on" : ""}" data-sub="old">Đề thi cũ (${d.oldExams.length})</button>
-        <button type="button" class="pill${appState.tab2Sub === "gen" ? " on" : ""}" data-sub="gen">Tính toán đổi số (${d.generators.length})</button>
-        <span class="subtabs-note">Mẹo: Bài tập động có nút <b>"Đổi số bài này"</b> để sinh đề mới vô hạn.</span>
-      `;
+      const pills = [];
+      if (oldMcqList.length > 0) {
+        pills.push(`<button type="button" class="pill${appState.tab2Sub === "old" ? " on" : ""}" data-sub="old">Trắc nghiệm đề cũ (${oldMcqList.length})</button>`);
+      }
+      if (oldEssayList.length > 0) {
+        pills.push(`<button type="button" class="pill${appState.tab2Sub === "essay" ? " on" : ""}" data-sub="essay">Tự luận đề cũ (${oldEssayList.length})</button>`);
+      }
+      if (d.generators.length > 0) {
+        pills.push(`<button type="button" class="pill${appState.tab2Sub === "gen" ? " on" : ""}" data-sub="gen">Tính toán đổi số (${d.generators.length})</button>`);
+      }
+      pills.push(`<button type="button" class="pill${appState.tab2Sub === "all" ? " on" : ""}" data-sub="all">Tất cả (${d.oldExams.length + d.generators.length})</button>`);
+      const noteText = oldEssayList.length > 0
+        ? "Tách riêng <b>Trắc nghiệm</b> và <b>Tự luận</b> nguyên văn đề cũ; bài tập động có nút <b>\"Đổi số bài này\"</b>."
+        : "Mẹo: Bài tập động có nút <b>\"Đổi số bài này\"</b> để sinh đề mới vô hạn.";
+      el.subtabs.innerHTML = `${pills.join("")}<span class="subtabs-note">${noteText}</span>`;
       el.subtabs.querySelectorAll(".pill").forEach(p => {
-        p.onclick = () => { appState.tab2Sub = p.dataset.sub; appState.cur = 0; appState.hintOpen = false; renderTabs(); renderMain(); };
+        p.onclick = () => {
+          appState.tab2Sub = p.dataset.sub;
+          appState.cur = 0;
+          appState.hintOpen = false;
+          appState.essayOpen = false;
+          appState.filters.phase = "all";
+          appState.filters.term = "all";
+          renderExamTermFilter();
+          renderTabs();
+          renderMain();
+        };
       });
     } else if (appState.tab === "theory") {
       const hasNotes = (d.theoryNotes || []).length > 0;
@@ -474,8 +498,20 @@ window.STUDY_HUB.App = (function () {
   function renderExamTermFilter() {
     const s = appState.subject;
     if (!s || !el.fExamTerm || !Views.Quiz || !Views.Quiz.extractExamMeta) return;
-    const oldList = (s.data && s.data.oldExams) || [];
-    const genList = (s.data && s.data.generators) || [];
+    const rawOld = (s.data && s.data.oldExams) || [];
+    const rawGen = (s.data && s.data.generators) || [];
+    let oldList = rawOld;
+    let genList = rawGen;
+    if (appState.tab2Sub === "old") {
+      oldList = rawOld.filter(q => q.type !== "essay");
+      genList = [];
+    } else if (appState.tab2Sub === "essay") {
+      oldList = rawOld.filter(q => q.type === "essay");
+      genList = [];
+    } else if (appState.tab2Sub === "gen") {
+      oldList = [];
+      genList = rawGen;
+    }
     let gkTotal = 0;
     let ckTotal = 0;
     const allCounts = {};
@@ -513,6 +549,7 @@ window.STUDY_HUB.App = (function () {
             appState.filters.phase = btn.dataset.phase || "all";
             appState.cur = 0;
             appState.hintOpen = false;
+            appState.essayOpen = false;
             renderExamTermFilter();
             Views.Quiz.drawQuiz(ctx);
           };
@@ -571,6 +608,7 @@ window.STUDY_HUB.App = (function () {
     appState.tab = tabId;
     appState.cur = 0;
     appState.hintOpen = false;
+    appState.essayOpen = false;
     appState.filters.phase = "all";
     appState.filters.term = "all";
     renderExamTermFilter();
@@ -603,7 +641,7 @@ window.STUDY_HUB.App = (function () {
     const inExam = appState.tab === "mock_exam";
     el.filterBox.classList.toggle("hidden", inExam);
     if (el.examTermFilterWrap && el.fExamTerm) {
-      const showTerm = appState.tab === "practice_exam" && el.fExamTerm.options.length > 1;
+      const showTerm = appState.tab === "practice_exam" && appState.tab2Sub !== "gen" && el.fExamTerm.options.length > 1;
       el.examTermFilterWrap.classList.toggle("hidden", !showTerm);
     }
     el.sidePractice.classList.toggle("hidden", inExam);
@@ -647,12 +685,12 @@ window.STUDY_HUB.App = (function () {
     el.btnHubImport.onclick = () => el.hubImportFile.click();
     el.hubImportFile.onchange = ev => { handleImportFile(ev.target.files[0], null); ev.target.value = ""; };
 
-    el.fChapter.onchange = () => { appState.filters.ch = el.fChapter.value; appState.cur = 0; appState.hintOpen = false; Views.Quiz.drawQuiz(ctx); };
+    el.fChapter.onchange = () => { appState.filters.ch = el.fChapter.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; Views.Quiz.drawQuiz(ctx); };
     if (el.fExamTerm) {
-      el.fExamTerm.onchange = () => { appState.filters.term = el.fExamTerm.value; appState.cur = 0; appState.hintOpen = false; Views.Quiz.drawQuiz(ctx); };
+      el.fExamTerm.onchange = () => { appState.filters.term = el.fExamTerm.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; Views.Quiz.drawQuiz(ctx); };
     }
-    el.fType.onchange = () => { appState.filters.type = el.fType.value; appState.cur = 0; appState.hintOpen = false; Views.Quiz.drawQuiz(ctx); };
-    el.fStatus.onchange = () => { appState.filters.status = el.fStatus.value; appState.cur = 0; appState.hintOpen = false; Views.Quiz.drawQuiz(ctx); };
+    el.fType.onchange = () => { appState.filters.type = el.fType.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; Views.Quiz.drawQuiz(ctx); };
+    el.fStatus.onchange = () => { appState.filters.status = el.fStatus.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; Views.Quiz.drawQuiz(ctx); };
 
     el.btnShuffle.onclick = () => {
       const k = Views.Quiz.orderKey(appState);
@@ -766,7 +804,7 @@ window.STUDY_HUB.App = (function () {
           Views.Quiz.selectOption(ctx, id, idx);
         }
       } else if (ev.key === "Enter") {
-        const c = E("btnCheck"); if (c) c.click();
+        const c = E("btnCheck") || E("btnRevealEssay"); if (c) c.click();
       }
     });
   }

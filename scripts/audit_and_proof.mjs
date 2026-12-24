@@ -50,6 +50,7 @@ function computeContentHash() {
     "subjects/manifest.json",
     "core/js/grader.js",
     "core/js/registry.js",
+    "core/js/exam-engine.js",
     "core/js/views/quiz-view.js",
     "shared/signal-kit/svg-renderer.js",
   ];
@@ -140,6 +141,7 @@ const katex = sandbox.katex || sandbox.window.katex;
 for (const rel of [
   "core/js/registry.js",
   "core/js/grader.js",
+  "core/js/exam-engine.js",
   "core/js/math-utils.js",
   "core/js/media-renderer.js",
   "shared/signal-kit/svg-renderer.js",
@@ -176,6 +178,15 @@ try {
   }
   if (mf({ source: "Đề GK2 20231 · Đề 01 Q20" }, "gk", "20231") !== true) {
     fail("Quiz.matchesExamFilter failed gk2:20231 positive case");
+  }
+  const exTest = sandbox.STUDY_HUB.Exam.createExam(
+    { count: 10, minutes: 30, chapters: [1], includeGen: false },
+    [{ id: "t_mc", chapter: 1, type: "mc", q: "Q", opts: ["A", "B"], ans: 0 }, { id: "t_es", chapter: 1, type: "essay", q: "E", exp: "S" }],
+    [{ id: "o_es", chapter: 1, type: "essay", q: "OE", exp: "OS" }],
+    []
+  );
+  if (exTest.items.some(it => it.type === "essay") || exTest.items.length !== 1) {
+    fail("Exam.createExam failed to exclude type: 'essay' questions");
   }
 } catch (e) {
   fail("Quiz view smoke test threw: " + e.message);
@@ -325,7 +336,14 @@ for (const subj of Registry.getSubjects()) {
     seenIds.add(q.id);
 
     const et = Grader.effectiveType(q);
-    if (et === "mc") {
+    if (et === "essay") {
+      if (!String(q.q || "").trim()) fail(`${subj.code} ${q.id}: essay missing q`);
+      if (!String(q.exp || "").trim()) fail(`${subj.code} ${q.id}: essay missing exp`);
+      if (Array.isArray(q.opts) && q.opts.length > 0) fail(`${subj.code} ${q.id}: essay must not define opts`);
+      if (Grader.grade(q, "ok") !== true) fail(`${subj.code} ${q.id}: essay grade('ok') must be true`);
+      if (Grader.grade(q, "review") !== false) fail(`${subj.code} ${q.id}: essay grade('review') must be false`);
+      if (Grader.hasAnswer(q, "") !== false) fail(`${subj.code} ${q.id}: essay hasAnswer('') must be false`);
+    } else if (et === "mc") {
       if (!Array.isArray(q.opts) || q.opts.length < 2) { fail(`${subj.code} ${q.id}: invalid opts`); continue; }
       if (typeof q.ans !== "number" || q.ans < 0 || q.ans >= q.opts.length) {
         fail(`${subj.code} ${q.id}: out-of-range mc ans=${q.ans}`); continue;

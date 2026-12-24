@@ -1550,15 +1550,11 @@ window.IT4593.OLD_EXAMS = [
     chapter: 6,
     topic: "Tổng hợp 2-PAM & bộ lọc phối hợp",
     source: "Đề CK 20232 · #a165e3 (Tự luận)",
-    type: "sa",
-    q: "<b>[Bài tự luận đề CK 20232]</b> Xét chòm sao 2-PAM: $$\\mathcal{M} = \\{s_1(t) = A P_T(t),\\; s_2(t) = -A P_T(t)\\}$$ truyền chuỗi $\\mathbf{u}_T = (010101)$ với ánh xạ $0 \\mapsto s_2,\\; 1 \\mapsto s_1$.<br>Với $A = 2,\\; T = 4\\,\\text{s}$, hãy tính giá trị biên độ tại thời điểm lấy mẫu $t = T$ ở đầu ra bộ lọc phối hợp (chuẩn hóa theo cơ sở trực chuẩn của chòm sao) khi phát $s_1(t)$.",
+    type: "essay",
+    q: "Xem xét chòm sao điều chế $$\\mathcal{M} = \\{s_1(t) = A P_T(t),\\; s_2(t) = -A P_T(t)\\}$$<br>a) Xây dựng cơ sở trực chuẩn cho chòm sao điều chế $\\mathcal{M}$<br>b) Vẽ dạng sóng truyền đi cho tín hiệu đầu vào $\\mathbf{u}_T = (010101\\ldots)$<br>c) Xác định bộ lọc phối hợp (matched filter) cho các tín hiệu trong chòm sao điều chế $\\mathcal{M}$<br>d) Chứng minh rằng tại các thời điểm lấy mẫu $t = (n + 1)T$, hệ thống có thể khôi phục chính xác tín hiệu đã truyền",
     svg: null,
-    ans: 4,
-    tol: 0.01,
-    unit: "",
-    disp: "4 (= A√T)",
-    hint: "Tính $y(T) = \\int_0^T s_1(\\tau) b(\\tau)\\,d\\tau$, bằng $\\sqrt{E_s} = A\\sqrt{T}$.",
-    exp: "<b>Lời giải đầy đủ (a–d):</b><br>a) Cơ sở trực chuẩn: $b(t) = \\frac{P_T(t)}{\\sqrt{T}}$ (năng lượng $1$).<br>b) Dạng sóng phát cho $(010101)$ là NRZ lưỡng cực mức $-A, +A, -A, +A, -A, +A$ (như hình vẽ).<br>c) Bộ lọc phối hợp nhân quả: $h(t) = b(T - t) = \\frac{P_T(t)}{\\sqrt{T}}$.<br>d) Tại $t = (n+1)T$: $y((n+1)T) = \\pm A\\sqrt{T} = \\pm 2\\sqrt{4} = \\pm 4$ (khôi phục chính xác dấu của bit truyền, không có ISI giữa các khe thời gian)."
+    hint: "Cơ sở trực chuẩn $b(t) = \\frac{P_T(t)}{\\sqrt{T}}$, bộ lọc phối hợp nhân quả $h(t) = b(T - t)$.",
+    exp: "a) Năng lượng của xung vuông đơn vị $P_T(t)$ là $T$, nên cơ sở trực chuẩn 1 chiều là: $$b(t) = \\frac{P_T(t)}{\\sqrt{T}}$$<br>Khi đó $s_1(t) = A\\sqrt{T}\\,b(t)$ và $s_2(t) = -A\\sqrt{T}\\,b(t)$.<br>b) Với ánh xạ $0 \\mapsto s_2,\\; 1 \\mapsto s_1$ (hoặc ngược lại theo quy ước), dạng sóng truyền đi cho chuỗi $\\mathbf{u}_T = (010101\\ldots)$ là tín hiệu NRZ lưỡng cực luân phiên mức $-A, +A, -A, +A, -A, +A$ trên từng khe thời gian độ dài $T$.<br>c) Bộ lọc phối hợp nhân quả tương ứng với cơ sở trực chuẩn: $$h(t) = b(T - t) = \\frac{P_T(t)}{\\sqrt{T}}$$<br>d) Khi không có tạp âm, đầu ra bộ lọc phối hợp tại thời điểm lấy mẫu $t = (n+1)T$ cho ký hiệu thứ $n$ là: $$y((n+1)T) = \\int_{nT}^{(n+1)T} s_T(\\tau)\\,b(\\tau - nT)\\,d\\tau = \\pm A\\sqrt{T}$$ Không có nhiễu liên ký hiệu (ISI) giữa các khe thời gian kề nhau, nên dựa vào dấu của $y((n+1)T)$ bộ thu khôi phục chính xác tín hiệu đã truyền."
   },
   {
     id: "old_100",
@@ -1610,15 +1606,11 @@ window.IT4593.OLD_EXAMS = [
     chapter: 4,
     topic: "Chòm sao 3 tín hiệu PSK (tự luận)",
     source: "Đề CK 20241 · #..3285 (Tự luận)",
-    type: "sa",
-    q: "<b>[Bài tự luận đề CK 20241]</b> Cho chòm sao ($f_0 T \\gg 1$): $$\\begin{aligned} s_1(t) &= A P_T(t)\\sin(2\\pi f_0 t), \\\\ s_2(t) &= -A P_T(t)\\cos(2\\pi f_0 t), \\\\ s_3(t) &= A P_T(t)\\cos(2\\pi f_0 t + \\pi/3). \\end{aligned}$$ Với $A = 2,\\; T = 2\\,\\text{s}$, hãy tính năng lượng trung bình mỗi ký hiệu $E_s$.",
+    type: "essay",
+    q: "Cho chòm sao điều chế $$\\mathcal{M} = \\left\\{s_1(t) = A P_T(t)\\sin(2\\pi f_0 t),\\; s_2(t) = -A P_T(t)\\cos(2\\pi f_0 t),\\; s_3(t) = A P_T(t)\\cos\\!\\left(2\\pi f_0 t + \\frac{\\pi}{3}\\right)\\right\\}$$<br>a) Xây dựng cơ sở trực chuẩn cho chòm sao điều chế $\\mathcal{M}$<br>b) Biểu diễn chòm sao điều chế dưới dạng véc tơ<br>c) Vẽ chòm sao điều chế dạng véc tơ lên không gian Euclid<br>d) Định nghĩa không gian tín hiệu $\\mathcal{S}$<br>e) Tính năng lượng của mỗi ký tự $E_s$ và năng lượng của mỗi bit $E_b$",
     svg: null,
-    ans: 4,
-    tol: 0.01,
-    unit: "J",
-    disp: "4 J (= A²T/2)",
-    hint: "Chọn cơ sở trực chuẩn $b_1(t) = \\sqrt{2/T}\\cos(2\\pi f_0 t)$, $b_2(t) = \\sqrt{2/T}\\sin(2\\pi f_0 t)$ và khai triển $s_3$ bằng $\\cos(\\alpha + \\beta)$.",
-    exp: "<b>Lời giải đầy đủ (a–e):</b><br>a) Cơ sở trực chuẩn: $b_1(t) = \\sqrt{\\frac{2}{T}}P_T(t)\\cos(2\\pi f_0 t)$, $b_2(t) = \\sqrt{\\frac{2}{T}}P_T(t)\\sin(2\\pi f_0 t)$.<br>b) Tọa độ với $r = A\\sqrt{T/2}$:<br>$$\\mathbf{s}_1 = (0, r), \\quad \\mathbf{s}_2 = (-r, 0), \\quad \\mathbf{s}_3 = \\left(\\frac{r}{2}, -\\frac{\\sqrt{3}}{2}r\\right)$$<br>c–d) Cả 3 điểm đều nằm trên đường tròn bán kính $r$ trong $\\mathbb{R}^2$.<br>e) Năng lượng trung bình:<br>$$E_{s_1} = E_{s_2} = E_{s_3} = E_s = r^2 = \\frac{A^2 T}{2} = \\frac{4\\times 2}{2} = 4\\,\\text{J}$$<br>và $E_b = E_s / \\log_2 3 \\approx 2.52\\,\\text{J}$."
+    hint: "Dùng hai hàm cơ sở trực chuẩn $b_1(t) = \\sqrt{\\frac{2}{T}}P_T(t)\\cos(2\\pi f_0 t)$, $b_2(t) = \\sqrt{\\frac{2}{T}}P_T(t)\\sin(2\\pi f_0 t)$ (với $f_0 T \\gg 1$ hoặc nguyên) và khai triển $\\cos\\!\\left(2\\pi f_0 t + \\frac{\\pi}{3}\\right)$.",
+    exp: "a) Với $f_0 T \\gg 1$ (hoặc $2f_0 T \\in \\mathbb{Z}$), cơ sở trực chuẩn 2 chiều là: $$b_1(t) = \\sqrt{\\frac{2}{T}}P_T(t)\\cos(2\\pi f_0 t), \\qquad b_2(t) = \\sqrt{\\frac{2}{T}}P_T(t)\\sin(2\\pi f_0 t)$$<br>b) Khai triển $s_3(t) = A P_T(t)\\left[\\frac{1}{2}\\cos(2\\pi f_0 t) - \\frac{\\sqrt{3}}{2}\\sin(2\\pi f_0 t)\\right]$. Đặt $r = A\\sqrt{\\frac{T}{2}}$, biểu diễn véc tơ là: $$\\mathbf{s}_1 = (0, r), \\quad \\mathbf{s}_2 = (-r, 0), \\quad \\mathbf{s}_3 = \\left(\\frac{r}{2}, -\\frac{\\sqrt{3}}{2}r\\right)$$<br>c) Ba điểm $\\mathbf{s}_1, \\mathbf{s}_2, \\mathbf{s}_3$ nằm trên đường tròn tâm $O(0,0)$ bán kính $r = A\\sqrt{T/2}$ trong mặt phẳng Euclid $\\mathbb{R}^2$ (lần lượt ở các góc $90^\\circ, 180^\\circ, -60^\\circ$).<br>d) Không gian tín hiệu: $\\mathcal{S} = \\operatorname{span}\\{b_1(t), b_2(t)\\} = \\{\\alpha b_1(t) + \\beta b_2(t) \\mid \\alpha, \\beta \\in \\mathbb{R}\\}$ (không gian Euclid 2 chiều).<br>e) Cả 3 tín hiệu có cùng năng lượng: $$E_{s_1} = E_{s_2} = E_{s_3} = E_s = r^2 = \\frac{A^2 T}{2}$$ Vì chòm sao có $m = 3$ tín hiệu, năng lượng trung bình mỗi bit là: $$E_b = \\frac{E_s}{\\log_2 3} = \\frac{A^2 T}{2\\log_2 3}$$"
   },
   {
     id: "old_104",
@@ -2201,30 +2193,22 @@ window.IT4593.OLD_EXAMS = [
     chapter: 8,
     topic: "Phương sai & PSD chùm 4-PAM (tự luận)",
     source: "Đề GK1 20231 · Đề 1 (Tự luận)",
-    type: "sa",
-    q: "<b>[Bài tự luận đề GK1 20231 · Đề 1]</b> Cho chùm 4-PAM đồng xác suất $\\mathcal{M} = \\{\\pm 3P_T(t),\\; \\pm P_T(t)\\}$ với dạng sóng phát $s(t) = \\sum_n a[n]P_T(t - nT)$, trong đó $a[n] \\in \\{-3, -1, +1, +3\\}$. Hãy tính phương sai $\\sigma_a^2$ của các hệ số $a[n]$?",
+    type: "essay",
+    q: "Cho chùm tín hiệu: $$\\mathcal{M} = \\{s_1(t) = +3P_T(t),\\; s_2(t) = +P_T(t),\\; s_3(t) = -P_T(t),\\; s_4(t) = -3P_T(t)\\}$$<br>a) Xác định dạng không gian tín hiệu dưới dạng vector<br>b) Tính trung bình và phương sai của các hệ số $a[n]$ của các tín hiệu truyền<br>c) Tính mật độ phổ công suất $G(f)$ của không gian tín hiệu<br>d) Vẽ mật độ phổ công suất $G(f)$",
     svg: null,
-    ans: 5,
-    tol: 0.001,
-    unit: "",
-    disp: "5",
-    hint: "Tính trung bình $\\mu_a = E[a[n]] = 0$, sau đó $\\sigma_a^2 = E[a^2[n]] - \\mu_a^2$.",
-    exp: "<b>Lời giải đầy đủ (a–d):</b><br>a) Cơ sở trực chuẩn $b(t) = \\frac{1}{\\sqrt{T}}P_T(t)$; các vector: $\\mathbf{s}_1 = +3\\sqrt{T}$, $\\mathbf{s}_2 = +\\sqrt{T}$, $\\mathbf{s}_3 = -\\sqrt{T}$, $\\mathbf{s}_4 = -3\\sqrt{T}$.<br>b) $\\mu_a = \\frac{3+1-1-3}{4} = 0$, phương sai: $$\\sigma_a^2 = \\frac{3^2 + 1^2 + (-1)^2 + (-3)^2}{4} = \\frac{20}{4} = 5.$$<br>c–d) Mật độ phổ công suất (với $\\mu_a = 0$ và xung vuông $P_T(t)$ có $|P(f)|^2 = T^2\\operatorname{sinc}^2(fT)$): $$G(f) = \\frac{\\sigma_a^2}{T}|P(f)|^2 = 5T\\operatorname{sinc}^2(fT).$$"
+    hint: "Cơ sở trực chuẩn $b(t) = \\frac{1}{\\sqrt{T}}P_T(t)$, $a[n] \\in \\{-3, -1, +1, +3\\}$ đồng xác suất, $G(f) = \\frac{\\sigma_a^2}{T}|P(f)|^2$ khi $\\mu_a = 0$.",
+    exp: "a) Cơ sở trực chuẩn 1 chiều: $b(t) = \\frac{1}{\\sqrt{T}}P_T(t)$. Không gian tín hiệu dạng vector 1 chiều gồm 4 điểm: $$\\mathbf{s}_1 = +3\\sqrt{T}, \\quad \\mathbf{s}_2 = +\\sqrt{T}, \\quad \\mathbf{s}_3 = -\\sqrt{T}, \\quad \\mathbf{s}_4 = -3\\sqrt{T}$$<br>b) Với $s(t) = \\sum_n a[n] P_T(t - nT)$ và $a[n] \\in \\{-3, -1, +1, +3\\}$ đồng xác suất (hoặc với cơ sở trực chuẩn thì $a'[n] = a[n]\\sqrt{T}$):<br>• Trung bình: $\\mu_a = \\frac{3 + 1 - 1 - 3}{4} = 0$.<br>• Phương sai: $\\sigma_a^2 = E[a^2[n]] - \\mu_a^2 = \\frac{9 + 1 + 1 + 9}{4} = 5$ (nếu dùng $p(t) = b(t) = P_T(t)/\\sqrt{T}$ thì $\\sigma_{a'}^2 = 5T$).<br>c) Vì $\\mu_a = 0$ và biến đổi Fourier của xung $P_T(t)$ thỏa $|P(f)|^2 = T^2\\operatorname{sinc}^2(fT)$: $$G(f) = \\frac{\\sigma_a^2}{T}|P(f)|^2 = 5T\\operatorname{sinc}^2(fT)$$<br>d) Đồ thị $G(f)$ là hàm chẵn dạng $\\operatorname{sinc}^2(fT)$: đạt cực đại $G(0) = 5T$ tại $f = 0$, triệt tiêu tại các tần số $f = \\pm \\frac{k}{T}$ ($k = 1, 2, \\ldots$), búp chính nằm trong $[-1/T, 1/T]$ và các búp phụ giảm nhanh theo $1/f^2$."
   },
   {
     id: "old_136",
     chapter: 6,
     topic: "Bộ lọc phối hợp 2-PAM bất đối xứng (tự luận)",
     source: "Đề GK1 20231 · Đề 2 (Tự luận)",
-    type: "sa",
-    q: "<b>[Bài tự luận đề GK1 20231 · Đề 2]</b> Cho chùm tín hiệu $\\mathcal{M} = \\{s_1(t) = +2P_T(t),\\; s_2(t) = -P_T(t)\\}$ sử dụng bộ lọc phối hợp nhân quả chuẩn hóa theo cơ sở trực chuẩn của chòm sao. Với $T = 4\\,\\text{s}$, tính giá trị đầu ra lấy mẫu tại $t = T$ khi phát $s_1(t)$?",
+    type: "essay",
+    q: "Cho chùm tín hiệu: $$\\mathcal{M} = \\{s_1(t) = +2P_T(t),\\; s_2(t) = -P_T(t)\\}$$<br>a) Vẽ dạng sóng truyền cho chuỗi $\\mathbf{u}_T = 10101001\\ldots$<br>b) Xác định bộ lọc phối hợp (MF)<br>c) Xác định và vẽ đầu ra của bộ lọc phối hợp (trong trường hợp không tạp âm)<br>d) Kiểm chứng giá trị mẫu đầu ra của bộ lọc phối hợp (tại $t = (n+1)T$) với các ký tự đã truyền",
     svg: null,
-    ans: 4,
-    tol: 0.01,
-    unit: "",
-    disp: "4 (= 2√T)",
-    hint: "$y(T) = \\int_0^T s_1(\\tau) b(\\tau)\\,d\\tau = 2\\sqrt{T}$.",
-    exp: "<b>Lời giải đầy đủ (a–d):</b><br>a) (Ý a đề gốc yêu cầu vẽ dạng sóng cho chuỗi <code>10101001</code> với ánh xạ $1 \\mapsto s_1,\\; 0 \\mapsto s_2$), cho dạng sóng mức $+2, -1, +2, -1, +2, -1, -1, +2$ trên từng khe $T$.<br>b) Bộ lọc phối hợp: $h(t) = b(T - t) = \\frac{1}{\\sqrt{T}}P_T(t)$.<br>c–d) Tại thời điểm lấy mẫu $t = (n+1)T$: nếu phát $s_1$ thì $y = +2\\sqrt{T} = +2\\sqrt{4} = 4$; nếu phát $s_2$ thì $y = -\\sqrt{T} = -2$."
+    hint: "Cơ sở trực chuẩn $b(t) = \\frac{1}{\\sqrt{T}}P_T(t)$, bộ lọc phối hợp nhân quả $h(t) = b(T - t) = \\frac{1}{\\sqrt{T}}P_T(t)$.",
+    exp: "a) Với ánh xạ $1 \\mapsto s_1(t) = +2P_T(t),\\; 0 \\mapsto s_2(t) = -P_T(t)$, dạng sóng truyền cho chuỗi <code>10101001...</code> là các xung chữ nhật liên tiếp trên từng khe $[nT, (n+1)T]$ có biên độ lần lượt $+2, -1, +2, -1, +2, -1, -1, +2, \\ldots$<br>b) Cơ sở trực chuẩn $b(t) = \\frac{1}{\\sqrt{T}}P_T(t)$. Bộ lọc phối hợp nhân quả là: $$h(t) = b(T - t) = \\frac{1}{\\sqrt{T}}P_T(t)$$<br>c) Tích chập xung chữ nhật $P_T(t)$ với $h(t) = \\frac{1}{\\sqrt{T}}P_T(t)$ tạo ra xung tam giác có độ rộng $2T$, đạt đỉnh tại $t = T$ với biên độ $\\sqrt{T}$. Do đó đầu ra $y(t) = s(t) * h(t)$ là tổng chồng chập các xung tam giác dịch chuyển theo từng khe $T$ với biên độ $+2\\sqrt{T}$ (cho bit <code>1</code>) hoặc $-\\sqrt{T}$ (cho bit <code>0</code>).<br>d) Tại thời điểm lấy mẫu $t = (n+1)T$, xung tam giác của khe thứ $n$ đạt đỉnh còn các xung của khe khác bằng $0$ (không có ISI): nếu phát $s_1$ thì $y((n+1)T) = +2\\sqrt{T}$; nếu phát $s_2$ thì $y((n+1)T) = -\\sqrt{T}$ (hoặc $+2T$ và $-T$ nếu dùng $h(t) = P_T(T-t)$ không chuẩn hóa) — tương ứng chính xác với các ký tự đã truyền."
   },
   // ===== Bổ sung các câu thiếu từ Đề GK2 20231 (Đề 01 & Đề 02) =====
   {
@@ -2660,18 +2644,11 @@ window.IT4593.OLD_EXAMS = [
     chapter: 9,
     topic: "Giải thích điều kiện f_max ≥ 1/(2T) chống ISI (tự luận)",
     source: "Đề GK2 20231 · Đề 01 & Đề 02 (Tự luận)",
-    type: "mc",
-    q: "<b>[Bài tự luận GK2 20231]</b> Tại sao thành phần tần số lớn nhất $f_{\\max}$ của phổ $X(f) = \\mathcal{F}\\{p(t)*q(t)\\}$ cần tối thiểu bằng $1/(2T)$ để có thể loại bỏ nhiễu ISI?",
+    type: "essay",
+    q: "Giải thích tại sao thành phần tần số lớn nhất $f_{\\max}$ của phổ tín hiệu $X(f)$ cần phải tối thiểu bằng $1/(2T)$ để có thể loại bỏ hiện tượng nhiễu ISI.<br><i>Chú thích:</i> $X(f)$ là biến đổi Fourier của $x(t) = p(t)*q(t)$, với $p(t)$ là vector trực chuẩn trong miền thời gian $[0, T]$ và $q(t) = p(T - t)$ là đáp ứng xung của bộ lọc phối hợp.",
     svg: null,
-    opts: [
-      "Vì theo tiêu chuẩn Nyquist $\\sum_n X(f - n/T) = T$, nếu $f_{\\max} < 1/(2T)$ thì các bản dịch phổ cách nhau $1/T$ sẽ bị tách rời, tạo ra khoảng tần số có tổng bằng $0 \\ne T$.",
-      "Vì bộ lọc thông thấp không thể hoạt động ở tần số dưới $1/(2T)$.",
-      "Vì năng lượng xung chỉ tồn tại khi $f_{\\max} = 1/T$.",
-      "Vì nhiễu AWGN bị triệt tiêu hoàn toàn tại $f = 1/(2T)$."
-    ],
-    ans: 0,
-    hint: "Vẽ hai bản dịch phổ $X(f)$ và $X(f - 1/T)$ khi độ rộng một phía của $X(f)$ nhỏ hơn $1/(2T)$.",
-    exp: "Theo tiêu chuẩn Nyquist miền tần số, $\\sum_{n=-\\infty}^{\\infty} X(f - n/T) = T$. Hai bản dịch liên tiếp tâm tại $0$ và $1/T$ chỉ chạm/phủ kín nhau khi $f_{\\max} \\ge \\frac{1}{2T}$; nếu $f_{\\max} < \\frac{1}{2T}$ sẽ xuất hiện khoảng hở mà tổng bằng $0 \\ne T$ nên chắc chắn có ISI."
+    hint: "Áp dụng tiêu chuẩn Nyquist miền tần số $\\sum_{n=-\\infty}^{\\infty} X\\!\\left(f - \\frac{n}{T}\\right) = T$ và xét các bản dịch phổ tâm tại $f = 0$ và $f = 1/T$.",
+    exp: "Theo tiêu chuẩn Nyquist trong miền tần số để loại bỏ hoàn toàn nhiễu liên ký hiệu (ISI), tổng các bản dịch tuần hoàn theo chu kỳ $1/T$ của phổ $X(f)$ phải là hằng số: $$\\sum_{n=-\\infty}^{\\infty} X\\!\\left(f - \\frac{n}{T}\\right) = T, \\quad \\forall f$$ Phổ $X(f)$ có dải thông hai phía nằm trong $[-f_{\\max}, f_{\\max}]$, còn bản dịch kề nó $X(f - 1/T)$ nằm trong $[1/T - f_{\\max},\\; 1/T + f_{\\max}]$.<br>• Nếu $f_{\\max} < \\frac{1}{2T}$ thì $f_{\\max} < \\frac{1}{T} - f_{\\max}$, nên giữa các bản dịch phổ xuất hiện khoảng trống mà tổng $\\sum_n X(f - n/T) = 0 \\ne T$ — không thể thỏa mãn tiêu chuẩn Nyquist nên chắc chắn xảy ra ISI.<br>• Do đó cần tối thiểu $f_{\\max} \\ge \\frac{1}{2T}$ (trường hợp biên $f_{\\max} = \\frac{1}{2T}$ ứng với bộ lọc thông thấp lý tưởng dạng $\\mathrm{rect}$)."
   },
   // ===== Bổ sung các câu thiếu từ Đề CK 20231 & GK 20242 =====
   {

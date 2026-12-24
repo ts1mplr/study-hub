@@ -16,9 +16,11 @@ window.STUDY_HUB.Exam = (function () {
     const pool = [];
 
     (chapterQs || []).forEach(q => {
+      if (q.type === "essay") return;
       if (!chSet || chSet.has(q.chapter)) pool.push({ kind: "static", q });
     });
     (oldExams || []).forEach(q => {
+      if (q.type === "essay") return;
       if (!chSet || chSet.has(q.chapter)) pool.push({ kind: "static", q });
     });
     if (cfg.includeGen && Array.isArray(generators)) {
