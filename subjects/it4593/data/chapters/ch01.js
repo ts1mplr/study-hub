@@ -227,7 +227,7 @@ window.IT4593.CHAPTER_QUESTIONS[1] = [
     q: "Khối “Giải mã kênh” (channel decoding) ở phía thu có vai trò gì?",
     svg: null,
     opts: [
-      "Khôi phục lại dữ liệu gốc từ dạng nén dữ liệu đầu ra ban đầu (Giải mã nguồn).",
+      "Khôi phục lại dữ liệu gốc từ dạng nén dữ liệu đầu ra ban đầu.",
       "Phát hiện và sửa lỗi trong tín hiệu thu được từ kênh bằng cách sử dụng các bit dư thừa.",
       "Tối đa hóa tỉ số tín hiệu so với nhiễu để cải thiện hiệu năng.",
       "Chuyển đổi các giá trị biên độ liên tục của tín hiệu máy thành các giá trị rời rạc."
@@ -383,8 +383,8 @@ window.IT4593.CHAPTER_QUESTIONS[1] = [
     q: "So sánh dung lượng kênh Shannon của hai hệ thống truyền thông sau:<br>• <b>Hệ thống A</b>: băng thông $B = 20\\,\\text{MHz}$, $\\mathrm{SNR} = 10\\,\\text{dB}$.<br>• <b>Hệ thống B</b>: băng thông $B = 10\\,\\text{MHz}$, $\\mathrm{SNR} = 20\\,\\text{dB}$.<br>Kết luận nào đúng?",
     svg: null,
     opts: [
-      "$C_A \\approx 69.19\\,\\text{Mbps} > C_B \\approx 66.58\\,\\text{Mbps}$ (A lớn hơn).",
-      "$C_B \\approx 69.19\\,\\text{Mbps} > C_A \\approx 66.58\\,\\text{Mbps}$ (B lớn hơn).",
+      "$C_A \\approx 69.19\\,\\text{Mbps} > C_B \\approx 66.58\\,\\text{Mbps}$.",
+      "$C_B \\approx 69.19\\,\\text{Mbps} > C_A \\approx 66.58\\,\\text{Mbps}$.",
       "Hai hệ thống có dung lượng bằng nhau vì tích $B\\cdot\\mathrm{SNR}_{\\mathrm{dB}}$ bằng nhau.",
       "Hệ thống B gấp đôi dung lượng hệ thống A."
     ],

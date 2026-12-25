@@ -8,7 +8,7 @@ window.IT4593.THEORY_QUIZ = [
     svg: null,
     opts: [
       "Quá trình xử lý dữ liệu nội bộ trong một máy tính đơn lẻ.",
-      "Quá trình truyền tải và trao đổi thông tin giữa các điểm cách xa nhau qua phương tiện kỹ thuật (sóng vô tuyến, cáp quang, Internet...).",
+      "Quá trình truyền tải và trao đổi thông tin giữa các điểm cách xa nhau qua phương tiện kỹ thuật.",
       "Quá trình nén ảnh và video để lưu trữ trên ổ cứng.",
       "Quá trình chuyển tín hiệu số sang tín hiệu tương tự tại loa."
     ],
@@ -49,8 +49,8 @@ window.IT4593.THEORY_QUIZ = [
     q: "Theo định lý dung lượng kênh Shannon $C = B\\log_2(1 + \\mathrm{SNR})$, nhận định lý thuyết nào sau đây <b>ĐÚNG</b>?",
     svg: null,
     opts: [
-      "Nếu tăng băng thông $B \\to \\infty$ (với công suất $P$ hữu hạn), dung lượng $C$ tăng lên vô hạn.",
-      "Nếu tăng băng thông $B \\to \\infty$ (với công suất $P$ hữu hạn), dung lượng $C$ tiến về giới hạn hữu hạn $\\approx 1.44\\,\\frac{P}{N_0}$.",
+      "Nếu tăng băng thông $B \\to \\infty$, dung lượng $C$ tăng lên vô hạn.",
+      "Nếu tăng băng thông $B \\to \\infty$, dung lượng $C$ tiến về giới hạn hữu hạn $\\approx 1.44\\,\\frac{P}{N_0}$.",
       "Dung lượng $C$ giảm khi tăng tỷ số $\\mathrm{SNR}$.",
       "Tăng SNR thêm 2 lần luôn giúp tăng gấp đôi dung lượng $C$."
     ],
@@ -94,7 +94,7 @@ window.IT4593.THEORY_QUIZ = [
     svg: null,
     opts: [
       "Lượng tử hóa là quá trình hoàn toàn thuận nghịch, không mất mát thông tin.",
-      "Lượng tử hóa là quá trình gây mất mát thông tin (mỗi mẫu được đưa về mức gần nhất).",
+      "Lượng tử hóa là quá trình gây mất mát thông tin.",
       "Lượng tử hóa chỉ rời rạc hóa trục thời gian.",
       "Số mức lượng tử càng nhỏ thì độ chính xác càng cao."
     ],
@@ -135,7 +135,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Cho tín hiệu $x(t)$. Chọn tất cả các nhận định <b>ĐÚNG</b> về các phép biến đổi thời gian:",
     svg: null,
     opts: [
-      "$y(t) = x(t - T)$ với $T > 0$ là phiên bản trễ (dịch sang phải).",
+      "$y(t) = x(t - T)$ với $T > 0$ là phiên bản trễ.",
       "$y(t) = x(kt)$ với $k > 1$ là phiên bản nén theo trục thời gian.",
       "$y(t) = x(-t)$ là phép đảo ngược (lật) qua trục tung.",
       "$y(t) = x(2t)$ làm năng lượng tín hiệu tăng gấp đôi so với $x(t)$."
@@ -150,7 +150,7 @@ window.IT4593.THEORY_QUIZ = [
     svg: null,
     opts: [
       "Vẫn là tín hiệu tất định vì có $\\cos(2\\pi t)$.",
-      "Tín hiệu ngẫu nhiên (chỉ mô tả được bằng các đặc trưng thống kê).",
+      "Tín hiệu ngẫu nhiên.",
       "Tín hiệu năng lượng.",
       "Tín hiệu tuần hoàn hoàn toàn."
     ],
@@ -163,7 +163,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Phát biểu nào <b>ĐÚNG</b> về hàm tự tương quan của tín hiệu thực $f(t)$ tại độ lệch thời gian $\\tau$?",
     svg: null,
     opts: [
-      "$R_f(\\tau) = \\int_{-\\infty}^{\\infty} f(t)f(t + \\tau)\\,dt$, và đạt cực đại tại $\\tau = 0$ (bằng năng lượng $E_f$).",
+      "$R_f(\\tau) = \\int_{-\\infty}^{\\infty} f(t)f(t + \\tau)\\,dt$, và đạt cực đại tại $\\tau = 0$.",
       "Hàm tự tương quan luôn bằng $0$ với mọi $\\tau$.",
       "Hàm tự tương quan luôn đạt cực tiểu tại $\\tau = 0$.",
       "Hàm tự tương quan chỉ tính được cho tín hiệu nhị phân."
@@ -179,7 +179,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Đặc trưng cơ bản nhất của một hệ thống truyền thông kỹ thuật số là:",
     svg: null,
     opts: [
-      "Truyền các chuỗi ký hiệu thuộc một bảng chữ cái rời rạc (thường là $\\{0, 1\\}$).",
+      "Truyền các chuỗi ký hiệu thuộc một bảng chữ cái rời rạc.",
       "Luôn truyền điện áp liên tục tỷ lệ trực tiếp với áp suất âm thanh.",
       "Không bao giờ dùng dạng sóng điện từ liên tục trên kênh vật lý.",
       "Không cần bộ chuyển đổi nguồn ở phía phát."
@@ -246,7 +246,7 @@ window.IT4593.THEORY_QUIZ = [
     opts: [
       "NRZ lưỡng cực: bit <code>1</code> là $+V$, bit <code>0</code> là $-V$ suốt cả chu kỳ $T_b$.",
       "RZ lưỡng cực: xung chỉ kéo dài nửa chu kỳ $T_b/2$, nửa sau về mức $0$.",
-      "4-PAM: 4 mức biên độ xung băng gốc (không nhân sóng mang).",
+      "4-PAM: 4 mức biên độ xung băng gốc.",
       "2-FSK: mã hóa bit <code>0</code>/<code>1</code> bằng hai góc pha khác nhau của cùng một tần số."
     ],
     ans: [0, 1, 2],
@@ -260,7 +260,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Vì sao khi nhận $r(t) = s(t) + n(t)$ ta chia bài toán khôi phục $\\mathbf{u}_T$ thành 2 bước ($r(t) \\to s(t)$ rồi $s(t) \\to \\mathbf{u}_T$)?",
     svg: null,
     opts: [
-      "Vì bước khôi phục $s(t)$ là bài toán khó (có nhiễu), còn từ $s(t)$ sang $\\mathbf{u}_T$ chỉ là ánh xạ ngược 1–1 đơn giản.",
+      "Vì bước khôi phục $s(t)$ là bài toán khó, còn từ $s(t)$ sang $\\mathbf{u}_T$ chỉ là ánh xạ ngược 1–1 đơn giản.",
       "Vì bước $s(t) \\to \\mathbf{u}_T$ khó hơn rất nhiều so với $r(t) \\to s(t)$.",
       "Vì không tồn tại ánh xạ 1–1 giữa $\\mathcal{M}$ và $\\mathbb{H}_k$.",
       "Vì bộ thu không thể xử lý số."
@@ -388,8 +388,8 @@ window.IT4593.THEORY_QUIZ = [
     q: "Trong hệ thống 1D hai ký hiệu $s_1 = -A$ và $s_2 = +A$ trên kênh AWGN, nếu $P(s_1) < P(s_2)$ thì ngưỡng quyết định tối ưu $\\gamma_{\\mathrm{MAP}}$ nằm ở đâu?",
     svg: null,
     opts: [
-      "$\\gamma_{\\mathrm{MAP}} < 0$ (dịch sang trái, mở rộng vùng cho $s_2$).",
-      "$\\gamma_{\\mathrm{MAP}} > 0$ (dịch sang phải, mở rộng vùng cho $s_1$).",
+      "$\\gamma_{\\mathrm{MAP}} < 0$.",
+      "$\\gamma_{\\mathrm{MAP}} > 0$.",
       "$\\gamma_{\\mathrm{MAP}} = 0$.",
       "$\\gamma_{\\mathrm{MAP}} = +A$."
     ],
@@ -446,7 +446,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Tỷ số SNR cực đại $\\mathrm{SNR}_{\\max} = \\dfrac{2E_s}{N_0}$ tại đầu ra bộ lọc phối hợp trong kênh AWGN phụ thuộc vào yếu tố nào của tín hiệu phát?",
     svg: null,
     opts: [
-      "Chỉ phụ thuộc vào năng lượng tín hiệu $E_s$ (không phụ thuộc dạng xung cụ thể).",
+      "Chỉ phụ thuộc vào năng lượng tín hiệu $E_s$.",
       "Phụ thuộc hoàn toàn vào giá trị đỉnh cực đại của xung $s(t)$.",
       "Chỉ phụ thuộc vào chu kỳ $T$, không phụ thuộc biên độ.",
       "Chỉ phụ thuộc vào pha ban đầu."
@@ -518,7 +518,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Phát biểu nào <b>ĐÚNG</b> về mối quan hệ tổng quát giữa tỷ lệ lỗi bit ($P_b$) và tỷ lệ lỗi ký hiệu ($P_e$) của điều chế $m$-ary ($k = \\log_2 m$ bit/ký hiệu)?",
     svg: null,
     opts: [
-      "$\\dfrac{P_e}{k} \\le P_b \\le P_e$ (với $m=2$ thì $P_b = P_e$).",
+      "$\\dfrac{P_e}{k} \\le P_b \\le P_e$.",
       "$P_b \\ge k\\cdot P_e$ luôn đúng.",
       "$P_b$ và $P_e$ không có mối liên hệ nào.",
       "$P_b$ luôn lớn hơn $P_e$ khi $m \\ge 4$."
@@ -533,7 +533,7 @@ window.IT4593.THEORY_QUIZ = [
     svg: null,
     opts: [
       "$\\operatorname{erfc}(0) = 1$.",
-      "$\\operatorname{erfc}(x)$ giảm rất nhanh (theo hàm mũ) khi $x$ tăng.",
+      "$\\operatorname{erfc}(x)$ giảm rất nhanh khi $x$ tăng.",
       "Với $x \\ge 0$, luôn có $0 < \\operatorname{erfc}(x) \\le 1$.",
       "$\\operatorname{erfc}(x) = Q(x)$ với mọi $x$."
     ],
@@ -546,7 +546,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Lý do hình học khiến điều chế nhị phân <b>đối cực</b> (2-PSK/2-PAM) đạt BER tốt hơn <b>trực giao</b> (2-FSK) $3.01\\,\\text{dB}$ là:",
     svg: null,
     opts: [
-      "Cùng năng lượng $E_b$, hai điểm đối cực cách nhau $2\\sqrt{E_b}$ (gấp $\\sqrt{2}$ lần khoảng cách $\\sqrt{2E_b}$ của hai điểm trực giao).",
+      "Cùng năng lượng $E_b$, hai điểm đối cực cách nhau $2\\sqrt{E_b}$.",
       "Tín hiệu đối cực dùng băng thông lớn hơn gấp đôi.",
       "Tín hiệu đối cực không chịu nhiễu AWGN.",
       "Tín hiệu trực giao luôn có 4 điểm trong chòm sao."
@@ -560,7 +560,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Quan sát đường cong BER theo $E_b/N_0$ (trục tung logarit) của BPSK trong kênh AWGN, xu hướng đúng là:",
     svg: null,
     opts: [
-      "Đường cong dốc xuống rất nhanh (hình thác nước); tăng nhẹ vài dB có thể giảm BER đi hàng trăm lần.",
+      "Đường cong dốc xuống rất nhanh; tăng nhẹ vài dB có thể giảm BER đi hàng trăm lần.",
       "BER giảm tuyến tính chậm theo $E_b/N_0$.",
       "BER không đổi khi $E_b/N_0 > 5\\,\\text{dB}$.",
       "BER tăng khi tăng $E_b/N_0$."
@@ -574,8 +574,8 @@ window.IT4593.THEORY_QUIZ = [
     q: "Trong chòm sao 4-PAM $\\{-3A, -A, +A, +3A\\}$ trên kênh AWGN, ký hiệu nào có xác suất bị thu sai <b>lớn nhất</b>?",
     svg: null,
     opts: [
-      "Hai ký hiệu bên trong ($-A$ và $+A$) vì có 2 phía lân cận có thể gây lỗi.",
-      "Hai ký hiệu biên ($-3A$ và $+3A$) vì có năng lượng lớn nhất.",
+      "Hai ký hiệu bên trong vì có 2 phía lân cận có thể gây lỗi.",
+      "Hai ký hiệu biên vì có năng lượng lớn nhất.",
       "Cả 4 ký hiệu đều có xác suất lỗi bằng nhau tuyệt đối.",
       "Chỉ duy nhất ký hiệu $+3A$ có thể bị sai."
     ],
@@ -618,7 +618,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Ở vùng SNR rất cao, yếu tố nào của chòm sao tín hiệu chi phối mạnh nhất tới xác suất lỗi ký hiệu ($P_e$)?",
     svg: null,
     opts: [
-      "Khoảng cách Euclid nhỏ nhất $d_{\\min}$ (và số lân cận trung bình $A_{\\min}$ ở khoảng cách đó).",
+      "Khoảng cách Euclid nhỏ nhất $d_{\\min}$.",
       "Khoảng cách Euclid lớn nhất $d_{\\max}$.",
       "Số lượng ký hiệu $m$ bất kể $d_{\\min}$.",
       "Pha ban đầu tuyệt đối của chòm sao."
@@ -632,7 +632,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Khi truyền chuỗi ký hiệu đơn cực NRZ ($a[n] \\in \\{0, +A\\}$ đồng xác suất), mật độ phổ công suất $G_s(f)$ có đặc điểm gì khác so với lưỡng cực NRZ?",
     svg: null,
     opts: [
-      "Xuất hiện thêm các vạch phổ rời rạc (đặc biệt là thành phần DC tại $f = 0$).",
+      "Xuất hiện thêm các vạch phổ rời rạc.",
       "Hoàn toàn không có năng lượng ở tần số thấp.",
       "Độ rộng búp chính giảm đi một nửa.",
       "PSD trở thành hằng số phẳng trên mọi tần số."
@@ -676,7 +676,7 @@ window.IT4593.THEORY_QUIZ = [
     opts: [
       "Phổ tín hiệu dịch chuyển lên tập trung quanh hai tần số $+f_0$ và $-f_0$.",
       "Băng thông thông dải chiếm dụng gấp đôi băng thông băng gốc.",
-      "Biên độ mật độ phổ công suất nhân với hệ số $1/4$ (chia đều hai phía $\\pm f_0$).",
+      "Biên độ mật độ phổ công suất nhân với hệ số $1/4$.",
       "Dạng phổ xung bị biến mất hoàn toàn ở tần số $f_0$."
     ],
     ans: [0, 1, 2],
@@ -704,7 +704,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Chọn tất cả các khẳng định <b>ĐÚNG</b> về tiêu chuẩn Nyquist cho hệ thống không có ISI:",
     svg: null,
     opts: [
-      "Miền thời gian: $x(iT) = 0$ với mọi số nguyên $i \\ne 0$ và $x(0) = 1$ (hoặc hằng khác 0).",
+      "Miền thời gian: $x(iT) = 0$ với mọi số nguyên $i \\ne 0$ và $x(0) = 1$.",
       "Miền tần số: tổng các bản phổ dịch $\\sum_{k=-\\infty}^{\\infty} X(f - k/T) = T$ (hằng số).",
       "Để thỏa mãn điều kiện không ISI, đáp ứng $X(f)$ phải có tần số cao nhất tối thiểu $1/(2T)$.",
       "Tất cả mọi bộ lọc có $f_{\\max} < 1/(2T)$ đều loại bỏ hoàn toàn ISI."
@@ -718,7 +718,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Lý do chính khiến bộ lọc thông thấp lý tưởng (đáp ứng xung $\\mathrm{sinc}(t/T)$) <b>không thể triển khai lý tưởng</b> trong thực tế là:",
     svg: null,
     opts: [
-      "Đáp ứng xung kéo dài vô hạn (không nhân quả) và suy giảm chậm theo $1/|t|$, rất nhạy với sai lệch đồng bộ.",
+      "Đáp ứng xung kéo dài vô hạn và suy giảm chậm theo $1/|t|$, rất nhạy với sai lệch đồng bộ.",
       "Nó chiếm băng thông lớn gấp đôi bộ lọc RC.",
       "Nó gây ra ISI cực lớn tại đúng $t = iT$.",
       "Nó không tương thích với điều chế số."
@@ -732,7 +732,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Vai trò của <b>hệ số uốn (roll-off) $\\alpha \\in [0, 1]$</b> trong bộ lọc Raised Cosine là:",
     svg: null,
     opts: [
-      "Tạo dải chuyển tiếp mượt (dải cos nâng) giúp đuôi xung tắt nhanh hơn, đánh đổi bằng phần trăm băng thông thừa $\\alpha$.",
+      "Tạo dải chuyển tiếp mượt giúp đuôi xung tắt nhanh hơn, đánh đổi bằng phần trăm băng thông thừa $\\alpha$.",
       "Loại bỏ hoàn toàn nhu cầu đồng bộ ký hiệu.",
       "Giảm băng thông xuống nhỏ hơn $1/(2T)$.",
       "Thay đổi số bit trên mỗi ký hiệu $k$."
@@ -746,7 +746,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Vì sao các hệ thống truyền thông thực tế thường đặt bộ lọc <b>RRC</b> ở cả phía phát lẫn phía thu thay vì đặt trọn bộ <b>RC</b> ở phía phát?",
     svg: null,
     opts: [
-      "Để bộ lọc thu vừa đóng vai trò lọc phối hợp (tối ưu SNR trong AWGN) vừa kết hợp với bộ lọc phát tạo thành tổng RC (không ISI).",
+      "Để bộ lọc thu vừa đóng vai trò lọc phối hợp vừa kết hợp với bộ lọc phát tạo thành tổng RC.",
       "Để giảm một nửa tốc độ bit.",
       "Vì bộ lọc RRC đứng riêng lẻ đã không gây ISI.",
       "Để biến kênh AWGN thành kênh lý tưởng không nhiễu."
@@ -776,7 +776,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Phát biểu nào sau đây <b>ĐÚNG</b> về điều chế <b>$m$-PAM</b>?",
     svg: null,
     opts: [
-      "Là điều chế băng tần cơ sở (tập trung quanh $f = 0$), không gian tín hiệu 1 chiều, các mức đối xứng quanh $0$.",
+      "Là điều chế băng tần cơ sở, không gian tín hiệu 1 chiều, các mức đối xứng quanh $0$.",
       "Là điều chế thông dải 2 chiều.",
       "Mọi ký hiệu trong $m$-PAM ($m \\ge 4$) đều có cùng năng lượng.",
       "Chỉ sử dụng tần số sóng mang khác $0$."
@@ -814,7 +814,7 @@ window.IT4593.THEORY_QUIZ = [
     svg: null,
     opts: [
       "Tốc độ ký hiệu giảm 3 lần ($R_s = R_b / 3$).",
-      "Băng thông cần thiết giảm 3 lần (hiệu suất phổ tăng 3 lần).",
+      "Băng thông cần thiết giảm 3 lần.",
       "Khoảng cách cực tiểu $d_{\\min}$ giữa các mức liền kề giảm, dẫn đến BER tăng mạnh.",
       "Độ nhạy với nhiễu biên độ giảm đi."
     ],
@@ -852,7 +852,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Ưu điểm phần cứng lớn của <b>$m$-PSK</b> so với $m$-PAM/$m$-QAM trong truyền thông vệ tinh là gì?",
     svg: null,
     opts: [
-      "Mọi ký hiệu đều có cùng năng lượng $E_s$ (đường bao biên độ không đổi), ít bị méo bởi bộ khuếch đại công suất phi tuyến.",
+      "Mọi ký hiệu đều có cùng năng lượng $E_s$, ít bị méo bởi bộ khuếch đại công suất phi tuyến.",
       "Chiếm ít băng thông hơn mọi sơ đồ khác kể cả 64-QAM.",
       "Không cần đồng bộ pha tại phía thu.",
       "Chỉ cần không gian tín hiệu 1 chiều với mọi $m$."
@@ -880,7 +880,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Chọn tất cả các phát biểu <b>ĐÚNG</b> khi so sánh <b>4-PSK (QPSK mã Gray)</b> với <b>2-PSK (BPSK)</b> ở cùng tốc độ bit $R_b$:",
     svg: null,
     opts: [
-      "4-PSK dùng một nửa băng thông (hiệu suất phổ gấp đôi) so với 2-PSK.",
+      "4-PSK dùng một nửa băng thông so với 2-PSK.",
       "Ở cùng tỷ số $E_b/N_0$, xác suất lỗi bit (BER) của 4-PSK mã Gray bằng đúng BER của 2-PSK.",
       "Xác suất lỗi ký hiệu (SER) của 4-PSK cao hơn xấp xỉ gấp 2 lần BER ở SNR cao.",
       "4-PSK có số chiều không gian tín hiệu bằng $4$."
@@ -894,7 +894,7 @@ window.IT4593.THEORY_QUIZ = [
     q: "Khi tăng bậc điều chế $m$ của $m$-PSK (ví dụ 4 → 8 → 16 → 32) trong khi giữ cố định $E_b/N_0$, điều gì xảy ra?",
     svg: null,
     opts: [
-      "Hiệu suất phổ tăng (băng thông giảm) nhưng các góc pha sát nhau hơn, vùng Voronoi hẹp lại khiến BER tăng mạnh.",
+      "Hiệu suất phổ tăng nhưng các góc pha sát nhau hơn, vùng Voronoi hẹp lại khiến BER tăng mạnh.",
       "Cả hiệu suất phổ lẫn độ tin cậy đều tăng.",
       "BER không đổi vì mọi điểm vẫn nằm trên cùng một đường tròn.",
       "Băng thông tăng theo $\\log_2 m$."
@@ -922,8 +922,8 @@ window.IT4593.THEORY_QUIZ = [
     q: "Phổ mật độ công suất của tín hiệu điều chế <b>4-PSK</b> (với sóng mang $f_0 \\ne 0$) tập trung chủ yếu ở đâu?",
     svg: null,
     opts: [
-      "Xung quanh tần số sóng mang $+f_0$ và $-f_0$ (tín hiệu thông dải).",
-      "Xung quanh tần số $f = 0$ (băng tần cơ sở).",
+      "Xung quanh tần số sóng mang $+f_0$ và $-f_0$.",
+      "Xung quanh tần số $f = 0$.",
       "Chỉ tại tần số $2f_0$.",
       "Chỉ tồn tại ở tần số âm."
     ],

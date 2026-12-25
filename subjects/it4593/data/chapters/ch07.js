@@ -12,7 +12,7 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     svg: null,
     opts: [
       "Vì hàm $\\operatorname{erfc}(x)$ không xác định khi $x < 0$.",
-      "Vì đối số $x$ chứa khoảng cách $d \\ge 0$ và $\\sqrt{N_0} > 0$, nên luôn $x \\ge 0$ (vùng lỗi $P_e \\le 0.5$).",
+      "Vì đối số $x$ chứa khoảng cách $d \\ge 0$ và $\\sqrt{N_0} > 0$, nên luôn $x \\ge 0$.",
       "Vì $\\operatorname{erfc}(x) = 0$ với mọi $x < 0$.",
       "Vì nhiễu Gaussian chỉ nhận giá trị dương."
     ],
@@ -212,8 +212,8 @@ window.IT4593.CHAPTER_QUESTIONS[7] = [
     q: "Chọn tất cả các phát biểu <b>ĐÚNG</b> về SER ($P_e$) và BER ($P_b$):",
     svg: null,
     opts: [
-      "Với điều chế nhị phân ($m = 2$, $k = 1$ bit/ký hiệu), luôn có $\\mathrm{BER} = \\mathrm{SER}$.",
-      "Với điều chế $m$-ary ($k = \\log_2 m$ bit/ký hiệu), luôn có $P_b \\le P_e$ (trong điều kiện mã Gray/SNR cao: $P_b \\approx P_e / k$).",
+      "Với điều chế nhị phân, luôn có $\\mathrm{BER} = \\mathrm{SER}$.",
+      "Với điều chế $m$-ary, luôn có $P_b \\le P_e$.",
       "Trong mọi trường hợp, BER luôn lớn hơn SER.",
       "Tăng $E_b/N_0$ làm cả SER và BER giảm nhanh theo hàm mũ."
     ],

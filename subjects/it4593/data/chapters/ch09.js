@@ -12,7 +12,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     svg: null,
     opts: [
       "Khi kênh truyền hoàn toàn lý tưởng và băng thông vô hạn.",
-      "Khi xung của các ký hiệu trước/sau bị kéo dài theo thời gian (do kênh giới hạn băng thông) và chồng lấn lên thời điểm lấy mẫu của ký hiệu hiện tại.",
+      "Khi xung của các ký hiệu trước/sau bị kéo dài theo thời gian và chồng lấn lên thời điểm lấy mẫu của ký hiệu hiện tại.",
       "Chỉ xảy ra khi dùng điều chế 2-PSK.",
       "Chỉ xảy ra khi không có bộ mã hóa nguồn."
     ],
@@ -30,7 +30,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     svg: null,
     opts: [
       "$x(iT) = 1$ với mọi $i \\in \\mathbb{Z}$.",
-      "$x(0) = 1$ (hoặc hằng số khác $0$) và $x(iT) = 0$ với mọi $i \\ne 0$.",
+      "$x(0) = 1$ và $x(iT) = 0$ với mọi $i \\ne 0$.",
       "$x(t) = 0$ với mọi $t > T$.",
       "$x(t) = 0$ với mọi $t < 0$."
     ],
@@ -47,7 +47,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     q: "Biểu thức tiêu chuẩn Nyquist không gây ISI trong <b>miền tần số</b> là:",
     svg: null,
     opts: [
-      "$\\sum_{k=-\\infty}^{\\infty} X\\!\\left(f - \\dfrac{k}{T}\\right) = T$ (hằng số với mọi $f$).",
+      "$\\sum_{k=-\\infty}^{\\infty} X\\!\\left(f - \\dfrac{k}{T}\\right) = T$.",
       "$X(f) = 0$ với mọi $|f| > 1/T$.",
       "$|X(f)| = 1$ với mọi $f$.",
       "$\\sum_{k=-\\infty}^{\\infty} |X(f - kT)|^2 = 0$."
@@ -102,7 +102,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     svg: null,
     opts: [
       "$x(0) = 1$ và $x(iT) = 0$ với mọi số nguyên $i \\ne 0$.",
-      "Thỏa mãn tiêu chuẩn Nyquist (không gây ISI).",
+      "Thỏa mãn tiêu chuẩn Nyquist.",
       "Băng thông băng gốc chiếm dụng tối thiểu là $B = \\dfrac{1}{2T}$.",
       "Rất dễ triển khai vật lý vì đuôi xung tắt cực nhanh theo $1/t^3$."
     ],
@@ -176,7 +176,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     svg: null,
     opts: [
       "Đáp ứng tần số của RRC là căn bậc hai của bộ lọc Raised Cosine: $P(f) = \\sqrt{X_{\\mathrm{RC}}(f)}$.",
-      "Khi dùng RRC ở cả phía phát và phía thu (lọc phối hợp), đáp ứng tổng hợp $P(f)Q(f) = X_{\\mathrm{RC}}(f)$ thỏa tiêu chuẩn Nyquist.",
+      "Khi dùng RRC ở cả phía phát và phía thu, đáp ứng tổng hợp $P(f)Q(f) = X_{\\mathrm{RC}}(f)$ thỏa tiêu chuẩn Nyquist.",
       "Băng thông băng gốc chiếm dụng của mỗi bộ lọc RRC vẫn là $\\dfrac{1+\\alpha}{2T}$.",
       "Bản thân một bộ lọc RRC đứng riêng lẻ luôn đảm bảo không có ISI tại $t = nT$."
     ],
@@ -287,7 +287,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     opts: [
       "Do lọc tín hiệu phù hợp kênh truyền.",
       "Do tần số sóng mang quá cao.",
-      "Do tốc độ truyền dữ liệu quá nhanh (so với băng thông kênh).",
+      "Do tốc độ truyền dữ liệu quá nhanh.",
       "Do biên độ tín hiệu truyền đi quá lớn."
     ],
     ans: 2,
@@ -357,10 +357,10 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     q: "Tại sao bộ lọc thông thấp lý tưởng không thể được thực hiện trên thực tế?",
     svg: null,
     opts: [
-      "Bộ lọc thông thấp lý tưởng có đáp ứng xung kéo dài vô hạn theo thời gian (cả phía âm $t < 0$, không nhân quả) nên không thể thực hiện được về mặt vật lý.",
+      "Bộ lọc thông thấp lý tưởng có đáp ứng xung kéo dài vô hạn theo thời gian nên không thể thực hiện được về mặt vật lý.",
       "Bộ lọc thông thấp lý tưởng là hệ thống nhân quả nên có thể thực hiện được trong thực tế.",
       "Bộ lọc thông thấp lý tưởng có băng thông quá hẹp so với tín hiệu thực tế.",
-      "Bộ lọc thông thấp lý tưởng yêu cầu khả năng cắt tần số tuyệt đối (độ dốc vô hạn), điều này không thể đạt được với linh kiện thực."
+      "Bộ lọc thông thấp lý tưởng yêu cầu khả năng cắt tần số tuyệt đối, điều này không thể đạt được với linh kiện thực."
     ],
     ans: [0, 3],
     hint: "Hàm $\\operatorname{sinc}$ không tắt khi $t \\to \\pm\\infty$ và cửa sổ chữ nhật nhảy bậc tại $\\pm f_0$.",
@@ -394,7 +394,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     svg: null,
     opts: [
       "Loại bỏ mọi thành phần tần số cao tuyệt đối.",
-      "Giảm nhiễu liên ký hiệu (ISI) khi ghép cặp ở phía phát và phía thu (đồng thời tối đa hóa SNR).",
+      "Giảm nhiễu liên ký hiệu (ISI) khi ghép cặp ở phía phát và phía thu.",
       "Tăng thành phần tần số thấp của tín hiệu mong muốn.",
       "Triệt tiêu hoàn toàn mọi nhiễu tần số trong tín hiệu thu."
     ],
@@ -429,7 +429,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     q: "Để hệ thống truyền dẫn không xảy ra hiện tượng nhiễu liên ký hiệu (Zero ISI), đáp ứng tần số tổng hợp $X(f)$ của hệ thống phải thỏa mãn điều kiện nào sau đây theo tiêu chuẩn Nyquist (trong miền tần số)?",
     svg: null,
     opts: [
-      "Tổng các phiên bản dịch chuyển của phổ $X(f)$ theo các khoảng $\\frac{1}{T}$, tức $\\sum_{k=-\\infty}^{\\infty} X\\!\\left(f - \\frac{k}{T}\\right)$, phải là một hằng số (cụ thể là $T$).",
+      "Tổng các phiên bản dịch chuyển của phổ $X(f)$ theo các khoảng $\\frac{1}{T}$, tức $\\sum_{k=-\\infty}^{\\infty} X\\!\\left(f - \\frac{k}{T}\\right)$, phải là một hằng số.",
       "Phổ $X(f)$ phải có dạng hình chữ nhật lý tưởng với độ rộng là $\\frac{1}{T}$.",
       "Phổ $X(f)$ phải bằng $0$ tại tất cả các tần số $f > \\frac{1}{2T}$.",
       "Tổng các mẫu của tín hiệu trong miền thời gian phải bằng $1$."
@@ -462,7 +462,7 @@ window.IT4593.CHAPTER_QUESTIONS[9] = [
     opts: [
       "Để giảm độ phức tạp tính toán tại phía thu.",
       "Để đảm bảo phía thu có thể khôi phục được sóng mang (carrier recovery) dễ dàng hơn.",
-      "Để hệ thống vừa thỏa mãn điều kiện Nyquist (không có ISI) cho đáp ứng tổng thể, vừa đóng vai trò là bộ lọc phối hợp (Matched Filter) giúp tối đa hóa tỷ số tín hiệu trên nhiễu (SNR) tại bộ thu.",
+      "Để hệ thống vừa thỏa mãn điều kiện Nyquist cho đáp ứng tổng thể, vừa đóng vai trò là bộ lọc phối hợp (Matched Filter) giúp tối đa hóa tỷ số tín hiệu trên nhiễu (SNR) tại bộ thu.",
       "Để loại bỏ hoàn toàn nhiễu màu (colored noise) sinh ra từ kênh truyền."
     ],
     ans: 2,

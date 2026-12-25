@@ -12,7 +12,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     svg: null,
     opts: [
       "Biên độ của sóng mang.",
-      "Góc pha của sóng mang (với $m$ giá trị pha đều trên $[0, 2\\pi)$).",
+      "Góc pha của sóng mang.",
       "Tần số của sóng mang.",
       "Cả biên độ và tần số đều thay đổi ngẫu nhiên."
     ],
@@ -256,9 +256,9 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     q: "Chọn tất cả các ưu điểm / đặc điểm <b>ĐÚNG</b> của điều chế $m$-PSK:",
     svg: null,
     opts: [
-      "Tất cả $m$ ký hiệu đều có cùng năng lượng $E_s$ (đường bao công suất không đổi).",
-      "Phù hợp với các bộ khuếch đại công suất phi tuyến (ví dụ truyền thông vệ tinh).",
-      "Khi $m$ tăng (từ 4 → 8 → 16 → 64), các điểm xếp sát nhau trên vòng tròn nên BER tăng mạnh ở cùng $E_b/N_0$.",
+      "Tất cả $m$ ký hiệu đều có cùng năng lượng $E_s$.",
+      "Phù hợp với các bộ khuếch đại công suất phi tuyến.",
+      "Khi $m$ tăng, các điểm xếp sát nhau trên vòng tròn nên BER tăng mạnh ở cùng $E_b/N_0$.",
       "Với $m$ rất lớn ($m \\ge 16$), $m$-PSK luôn tiết kiệm công suất hơn $m$-QAM."
     ],
     ans: [0, 1, 2],
@@ -305,7 +305,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     q: "Chọn tất cả các mục đích quan trọng của việc điều chế tín hiệu lên sóng mang cao tần:",
     svg: null,
     opts: [
-      "Truyền tải các tín hiệu khác nhau một cách riêng biệt (ghép kênh tần số).",
+      "Truyền tải các tín hiệu khác nhau một cách riêng biệt.",
       "Đảm bảo thông tin có thể truyền đi khoảng cách dài hiệu quả.",
       "Cho phép sử dụng ăng-ten có kích thước khả thi.",
       "Giảm băng thông xuống bằng 0."
@@ -410,7 +410,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     opts: [
       "Các điểm nằm trên một đường thẳng đối xứng qua gốc tọa độ.",
       "Các điểm nằm trên các hình vuông đồng tâm với biên độ khác nhau.",
-      "Các điểm nằm cách đều nhau trên một đường tròn tâm tại gốc tọa độ (cùng biên độ, khác pha).",
+      "Các điểm nằm cách đều nhau trên một đường tròn tâm tại gốc tọa độ.",
       "Các điểm có cùng pha nhưng khác biên độ."
     ],
     ans: 2,
@@ -427,7 +427,7 @@ window.IT4593.CHAPTER_QUESTIONS[11] = [
     svg: null,
     opts: [
       "Hiệu suất phổ giảm, xác suất lỗi giảm.",
-      "Hiệu suất phổ tăng, nhưng xác suất lỗi bit (BER) tăng (hiệu năng kém đi).",
+      "Hiệu suất phổ tăng, nhưng xác suất lỗi bit (BER) tăng.",
       "Hiệu suất phổ tăng và xác suất lỗi bit giảm.",
       "Cả hiệu suất phổ lẫn xác suất lỗi đều không đổi."
     ],

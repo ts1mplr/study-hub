@@ -13,7 +13,7 @@ window.IT4593.CHAPTER_QUESTIONS[5] = [
     opts: [
       "Tín hiệu nhận được $r(t)$ thường không thuộc không gian tín hiệu $\\mathcal{S}$ ($r(t) \\notin \\mathcal{S}$).",
       "Bộ thu có thể chiếu nhiễu $n(t)$ lên cơ sở trực chuẩn $\\mathcal{B}$ để thu được thành phần nhiễu $n_{\\mathcal{S}}(t) \\in \\mathcal{S}$, độc lập thống kê với thành phần nhiễu $e(t)$ không thuộc $\\mathcal{S}$.",
-      "Véc-tơ nhận được $\\mathbf{r}$ (sau khi chiếu $r(t)$ lên $\\mathcal{B}$) chứa thông tin đầy đủ để khôi phục tín hiệu truyền đi $\\mathbf{s}_T$.",
+      "Véc-tơ nhận được $\\mathbf{r}$ chứa thông tin đầy đủ để khôi phục tín hiệu truyền đi $\\mathbf{s}_T$.",
       "Các thành phần nhiễu rời rạc $n_j$ của $\\mathbf{n}$ độc lập thống kê với nhau và có phương sai $\\sigma^2 = N_0/2$."
     ],
     ans: [0, 1, 2, 3],

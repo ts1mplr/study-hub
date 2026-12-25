@@ -254,7 +254,7 @@ window.IT4593.CHAPTER_QUESTIONS[4] = [
     svg: null,
     opts: [
       "Tính tuyến tính và bất biến theo thời gian.",
-      "Đáp ứng tần số lý tưởng $H(f) = 1$ (không gây suy hao).",
+      "Đáp ứng tần số lý tưởng $H(f) = 1$.",
       "Nhiễu Gaussian $n(t)$ có tính cộng, tức $r(t) = s(t) + n(t)$.",
       "Nhiễu $n(t)$ có mật độ phổ công suất $G_n(f)$ không đều theo tần số."
     ],
@@ -271,7 +271,7 @@ window.IT4593.CHAPTER_QUESTIONS[4] = [
     q: "Các tính chất nào sau đây là yêu cầu đối với các tín hiệu trong Cơ sở Trực chuẩn $\\mathcal{B} = \\{b_1(t), b_2(t), \\dots, b_d(t)\\}$?",
     svg: null,
     opts: [
-      "Các tín hiệu phải đôi một vuông góc nhau (trực giao), tức $\\int_0^T b_j(t)b_i(t)\\,dt = 0$.",
+      "Các tín hiệu phải đôi một trực giao, tức $\\int_0^T b_j(t)b_i(t)\\,dt = 0$.",
       "Mỗi tín hiệu phải có năng lượng đơn vị, tức $\\int_0^T b_j^2(t)\\,dt = 1$.",
       "Số phần tử $d$ phải luôn bằng số tín hiệu trong chùm $\\mathcal{M}$.",
       "Các tín hiệu cơ sở không nhất thiết phải là duy nhất khi sử dụng Thuật toán Gram-Schmidt."

@@ -56,9 +56,9 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     q: "Chọn tất cả các thông tin hữu ích có thể quan sát trực tiếp từ <b>biểu đồ mắt</b> (eye diagram) tại đầu ra bộ lọc phối hợp:",
     svg: null,
     opts: [
-      "Thời điểm lấy mẫu tối ưu (nơi “mắt” mở rộng nhất theo chiều dọc).",
+      "Thời điểm lấy mẫu tối ưu.",
       "Biên độ dự phòng chống nhiễu (noise margin) tại thời điểm lấy mẫu.",
-      "Độ nhạy với sai lệch đồng bộ thời gian (độ dốc cạnh mắt / jitter).",
+      "Độ nhạy với sai lệch đồng bộ thời gian.",
       "Số bit kiểm tra chẵn lẻ của mã Hamming."
     ],
     ans: [0, 1, 2],
@@ -224,7 +224,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     q: "So sánh hiệu quả sử dụng phổ $\\eta$ của hai hệ thống sử dụng cùng tốc độ bit $R_b$:<br>• <b>Hệ thống A</b>: 2-PAM sử dụng bộ lọc thông thấp lý tưởng ($\\alpha = 0$).<br>• <b>Hệ thống B</b>: 8-PAM sử dụng bộ lọc RRC với $\\alpha = 0.5$.",
     svg: null,
     opts: [
-      "$\\eta_A = 2\\,\\text{bps/Hz} < \\eta_B = 4\\,\\text{bps/Hz}$ (B tiết kiệm băng thông gấp đôi).",
+      "$\\eta_A = 2\\,\\text{bps/Hz} < \\eta_B = 4\\,\\text{bps/Hz}$.",
       "$\\eta_A = 4\\,\\text{bps/Hz} > \\eta_B = 2\\,\\text{bps/Hz}$.",
       "$\\eta_A = \\eta_B = 2\\,\\text{bps/Hz}$.",
       "$\\eta_A = 1\\,\\text{bps/Hz} < \\eta_B = 3\\,\\text{bps/Hz}$."
@@ -242,7 +242,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     q: "Khi tăng số mức điều chế $m$ của $m$-PAM (giữ nguyên năng lượng trung bình mỗi bit $E_b$ và tốc độ bit $R_b$), xu hướng nào xảy ra?",
     svg: null,
     opts: [
-      "Hiệu suất phổ tăng (băng thông giảm) VÀ xác suất lỗi (BER) tăng.",
+      "Hiệu suất phổ tăng VÀ xác suất lỗi (BER) tăng.",
       "Hiệu suất phổ tăng VÀ xác suất lỗi giảm.",
       "Hiệu suất phổ giảm VÀ xác suất lỗi giảm.",
       "Cả hiệu suất phổ và xác suất lỗi đều không đổi."
@@ -260,7 +260,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     q: "Chọn tất cả các phát biểu <b>ĐÚNG</b> khi so sánh $m$-PAM và $m$-ASK (điều chế tuyến tính):",
     svg: null,
     opts: [
-      "$m$-PAM là điều chế băng gốc (phổ quanh $f = 0$), còn $m$-ASK là điều chế thông dải (phổ quanh $\\pm f_c$).",
+      "$m$-PAM là điều chế băng gốc, còn $m$-ASK là điều chế thông dải.",
       "Với cùng bộ lọc RRC, băng thông thông dải $m$-ASK gấp đôi băng thông băng gốc $m$-PAM ($\\eta_{\\text{ASK}} = \\frac{\\log_2 m}{1+\\alpha}$).",
       "2-PAM đối cực và 2-ASK đối cực ($\\pm A\\cos(2\\pi f_c t)$) có cùng hiệu năng BER khi giải điều chế đồng bộ tối ưu.",
       "$m$-ASK luôn chống chịu fading biên độ tốt hơn $m$-PSK."
@@ -450,7 +450,7 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     opts: [
       "Mức độ nhạy cảm của hệ thống đối với sai số định thời gian (timing jitter).",
       "Tốc độ chuyển mức và băng thông của hệ thống.",
-      "Khả năng chống nhiễu (liên quan trực tiếp đến tỷ số SNR / biên dự trữ nhiễu); mắt càng mở rộng thì tín hiệu càng ít bị ảnh hưởng bởi nhiễu.",
+      "Khả năng chống nhiễu; mắt càng mở rộng thì tín hiệu càng ít bị ảnh hưởng bởi nhiễu.",
       "Độ méo dạng tín hiệu tại các điểm qua không (zero crossings)."
     ],
     ans: 2,
@@ -466,9 +466,9 @@ window.IT4593.CHAPTER_QUESTIONS[10] = [
     q: "Khi tăng số mức điều chế $m$ trong hệ thống $m$-PAM (ví dụ từ 2-PAM lên 4-PAM, 8-PAM) trên cùng một kênh băng tần cơ sở, điều gì sẽ xảy ra đối với hiệu quả sử dụng phổ và độ tin cậy (xác suất lỗi) của hệ thống?",
     svg: null,
     opts: [
-      "Hiệu suất phổ tăng và độ tin cậy cũng tăng (xác suất lỗi giảm).",
+      "Hiệu suất phổ tăng và độ tin cậy cũng tăng.",
       "Hiệu suất phổ giảm nhưng độ tin cậy tăng.",
-      "Hiệu suất phổ tăng nhưng độ tin cậy giảm (xác suất lỗi tăng ở cùng $E_b/N_0$).",
+      "Hiệu suất phổ tăng nhưng độ tin cậy giảm.",
       "Hiệu suất phổ giảm và độ tin cậy không đổi."
     ],
     ans: 2,

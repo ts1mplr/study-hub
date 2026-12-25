@@ -78,7 +78,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     q: "Một tín hiệu tắt dần trong miền thời gian có dạng xung cơ sở chuẩn hóa năng lượng (với $\\mu_a = 0$ và phương sai chuỗi ký hiệu $\\sigma_a^2 = A^2 T$): $$p(t) = \\dfrac{1}{\\sqrt{T}}\\dfrac{\\sin(\\pi t/T)}{\\pi t/T}.$$ Mật độ phổ công suất $G_s(f)$ của tín hiệu truyền là:",
     svg: null,
     opts: [
-      "$G_s(f) = A^2 T\\,\\mathrm{rect}_{1/T}(f)$ (khác $0$ trên $[-1/2T,\\; 1/2T]$).",
+      "$G_s(f) = A^2 T\\,\\mathrm{rect}_{1/T}(f)$.",
       "$G_s(f) = A^2 T\\,\\mathrm{sinc}^2(fT)$.",
       "$G_s(f) = \\dfrac{A^2}{T}\\,\\mathrm{rect}_{2/T}(f)$.",
       "$G_s(f)$ trải rộng vô hạn không tắt."
@@ -151,7 +151,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     svg: null,
     opts: [
       "Khoảng cách Euclid lớn nhất trong chòm sao.",
-      "Số cặp/số lân cận trung bình ở khoảng cách $d_{\\min}$ (tính trọng số bit khi dùng mã không phải Gray).",
+      "Số cặp/số lân cận trung bình ở khoảng cách $d_{\\min}$.",
       "Biên độ đỉnh của sóng mang.",
       "Hệ số uốn (roll-off) của bộ lọc."
     ],
@@ -201,7 +201,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     q: "Nếu mật độ phổ công suất tín hiệu vào $G_s(f)$ trải rộng không giới hạn băng tần, điều kiện để một hệ thống LTI có đáp ứng tần số $H(f)$ không làm méo phổ tín hiệu là:",
     svg: null,
     opts: [
-      "$|H(f)| = 1$ (hoặc hằng số khác $0$) trên toàn bộ trục tần số.",
+      "$|H(f)| = C \\ne 0$ trên toàn bộ trục tần số.",
       "$H(f) = 0$ tại mọi tần số.",
       "$H(f)$ là hàm giảm tuyến tính theo tần số.",
       "Chỉ cần $H(0) = 1$."
@@ -334,7 +334,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     q: "Xét hàm mật độ phổ công suất (Power Spectral Density – PSD) của tín hiệu ngẫu nhiên dừng rộng. Trong các phát biểu sau đây, những phát biểu nào là <b>ĐÚNG</b>?",
     svg: null,
     opts: [
-      "Hàm mật độ phổ công suất của một tín hiệu có thể được xác định bằng cách lấy biến đổi Fourier của hàm tự tương quan của tín hiệu đó (định lý Wiener–Khinchin).",
+      "Hàm mật độ phổ công suất của một tín hiệu có thể được xác định bằng cách lấy biến đổi Fourier của hàm tự tương quan của tín hiệu đó.",
       "Hàm mật độ phổ công suất của nhiễu trắng là như nhau ở mọi tần số.",
       "Hàm mật độ phổ công suất của một tín hiệu ngẫu nhiên dừng rộng có thể được dùng để tính toán năng lượng hữu hạn của tín hiệu.",
       "Hàm mật độ phổ công suất của một tín hiệu có thể được dùng để tính toán công suất trung bình của tín hiệu thông qua tích phân theo tần số."
@@ -352,7 +352,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     q: "Xét một hệ thống có chùm tín hiệu trong cơ sở trực chuẩn một chiều ($d = 1$) gồm 16 tín hiệu ($m = 16$), đối xứng qua gốc tọa độ: $$\\overline{\\mathcal{M}} = \\{s_k = (2k - 1 - m)\\alpha,\\; k = 1, 2, \\dots, m\\},$$ trong đó $\\alpha > 0$. Đâu có thể là một cách gán nhãn Gray hợp lệ cho các tín hiệu trong $\\overline{\\mathcal{M}}$?",
     svg: null,
     opts: [
-      "$s_1 \\to 0000$, $s_2 \\to 0001$, $s_3 \\to 0010$, $\\dots$, $s_{16} \\to 1111$ (mã nhị phân tự nhiên)",
+      "$s_1 \\to 0000$, $s_2 \\to 0001$, $s_3 \\to 0010$, $\\dots$, $s_{16} \\to 1111$",
       "$s_1 \\to 0000$, $s_2 \\to 1000$, $s_3 \\to 1100$, $s_4 \\to 0100$, $s_5 \\to 0110$, $s_6 \\to 1110$, $s_7 \\to 1010$, $s_8 \\to 0010$, $s_9 \\to 0011$, $s_{10} \\to 1011$, $s_{11} \\to 1111$, $s_{12} \\to 0111$, $s_{13} \\to 0101$, $s_{14} \\to 1101$, $s_{15} \\to 1001$, $s_{16} \\to 0001$",
       "$s_1 \\to 0000$, $s_2 \\to 0011$, $s_3 \\to 0110$, $\\dots$, $s_{16} \\to 0111$",
       "$s_1 \\to 0000$, $s_2 \\to 0001$, $s_3 \\to 0011$, $s_4 \\to 0010$, $s_5 \\to 0110$, $s_6 \\to 0111$, $s_7 \\to 0101$, $s_8 \\to 0100$, $s_9 \\to 1100$, $s_{10} \\to 1101$, $s_{11} \\to 1111$, $s_{12} \\to 1110$, $s_{13} \\to 1010$, $s_{14} \\to 1011$, $s_{15} \\to 1001$, $s_{16} \\to 1000$"
@@ -424,7 +424,7 @@ window.IT4593.CHAPTER_QUESTIONS[8] = [
     q: "Trong các sơ đồ điều chế tín hiệu, phương pháp gán nhãn Gray (Gray labeling) được sử dụng với mục đích chính là gì?",
     svg: null,
     opts: [
-      "Để đảm bảo rằng các ký hiệu lân cận nhau (có khoảng cách Euclid nhỏ nhất) chỉ khác nhau 1 bit, giúp giảm thiểu tỷ lệ lỗi bit (BER) khi xảy ra lỗi chọn nhầm sang ký hiệu hàng xóm.",
+      "Để đảm bảo rằng các ký hiệu lân cận nhau chỉ khác nhau 1 bit, giúp giảm thiểu tỷ lệ lỗi bit (BER) khi xảy ra lỗi chọn nhầm sang ký hiệu hàng xóm.",
       "Để tăng khoảng cách Euclid $d_{\\min}$ giữa các điểm tín hiệu trong chùm tín hiệu.",
       "Để làm cho phổ công suất của tín hiệu phẳng hơn trong miền tần số.",
       "Để đơn giản hóa cấu trúc của bộ lọc phối hợp tại phía thu."

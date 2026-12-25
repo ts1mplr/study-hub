@@ -30,8 +30,8 @@ window.IT4593.OLD_EXAMS = [
     svg: null,
     opts: [
       "Tốc độ truyền dữ liệu cao.",
-      "Độ tin cậy cao (BER thấp).",
-      "Công suất truyền thấp (tiết kiệm năng lượng).",
+      "Độ tin cậy cao.",
+      "Công suất truyền thấp.",
       "Băng thông sử dụng lớn vô hạn."
     ],
     ans: [0, 1, 2],
@@ -79,7 +79,7 @@ window.IT4593.OLD_EXAMS = [
     svg: null,
     opts: [
       "Serial to Notch Ratio.",
-      "Signal to Noise Ratio (Tỷ số tín hiệu trên nhiễu).",
+      "Signal to Noise Ratio.",
       "Serial to Noise Ratio.",
       "Symbol to Notch Ratio."
     ],
@@ -192,7 +192,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Phát biểu nào sau đây về đáp ứng tần số của <b>bộ lọc thông thấp lý tưởng</b> (low-pass filter) là đúng?",
     svg: null,
     opts: [
-      "Cho qua tất cả thành phần tần số dưới tần số cắt $f_c$ (và chặn trên $f_c$).",
+      "Cho qua tất cả thành phần tần số dưới tần số cắt $f_c$.",
       "Cho qua tất cả thành phần tần số trên tần số cắt $f_c$.",
       "Cho qua tất cả mọi tần số giống nhau.",
       "Chỉ cho qua đúng một tần số duy nhất $f_c$."
@@ -312,7 +312,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Thuật toán <b>Gram–Schmidt</b> được dùng để làm gì?",
     svg: null,
     opts: [
-      "Xây dựng cơ sở trực giao (không cần năng lượng đơn vị).",
+      "Xây dựng cơ sở trực giao.",
       "Xây dựng cơ sở trực chuẩn của không gian tín hiệu sinh bởi chùm $\\mathcal{M}$.",
       "Tính khoảng cách Hamming giữa các từ mã.",
       "Tính xác suất lỗi bit BER."
@@ -348,7 +348,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Tính chất <b>“white” (trắng)</b> của nhiễu AWGN có ý nghĩa gì?",
     svg: null,
     opts: [
-      "Mật độ phổ công suất của nhiễu trắng là một hằng số (như nhau trên mọi tần số).",
+      "Mật độ phổ công suất của nhiễu trắng là một hằng số.",
       "Mật độ phổ của nhiễu trắng thay đổi theo tần số.",
       "Mật độ phổ của nhiễu trắng thay đổi theo biên độ nhiễu.",
       "Mật độ phổ của nhiễu trắng thay đổi theo băng thông."
@@ -446,7 +446,7 @@ window.IT4593.OLD_EXAMS = [
     type: "mc",
     q: "Nhiệt độ hoạt động của bộ thu trong hệ thống truyền thông phải:",
     svg: null,
-    opts: ["Càng cao càng tốt.", "Thấp (càng thấp càng tốt).", "Không ảnh hưởng đến khả năng thu nhận.", "Bằng chính xác $100^\\circ\\text{C}$."],
+    opts: ["Càng cao càng tốt.", "Thấp.", "Không ảnh hưởng đến khả năng thu nhận.", "Bằng chính xác $100^\\circ\\text{C}$."],
     ans: 1,
     hint: "Công suất nhiễu nhiệt $k_B T B$ tăng khi $T$ tăng.",
     exp: "Về nguyên lý vật lý, nhiễu nhiệt tỷ lệ với nhiệt độ tuyệt đối $T$ nên nhiệt độ hoạt động của bộ thu càng <b>thấp</b> thì nhiễu nhiệt càng nhỏ và độ nhạy thu càng cao."
@@ -462,7 +462,7 @@ window.IT4593.OLD_EXAMS = [
     svg: null,
     opts: [
       "Tính vùng Voronoi.",
-      "Tính phép chiếu tín hiệu nhận lên các hàm cơ sở trực chuẩn (và tối ưu SNR tại $t = T$).",
+      "Tính phép chiếu tín hiệu nhận lên các hàm cơ sở trực chuẩn.",
       "Chống lại hiện tượng ISI một mình mà không cần bộ lọc phát.",
       "Thực hiện mã hóa kênh Hamming."
     ],
@@ -512,7 +512,7 @@ window.IT4593.OLD_EXAMS = [
     svg: null,
     opts: [
       "Thời gian truyền ký hiệu gấp $m$ lần thời gian truyền dòng bit.",
-      "Tốc độ truyền ký hiệu và tốc độ truyền dòng bit là như nhau ($R_s = R_b$, tức $k = 1$).",
+      "Tốc độ truyền ký hiệu và tốc độ truyền dòng bit là như nhau.",
       "Thời gian truyền dòng bit gấp $m$ lần thời gian truyền ký hiệu.",
       "Không có đáp án đúng."
     ],
@@ -528,7 +528,7 @@ window.IT4593.OLD_EXAMS = [
     type: "mc",
     q: "Để đạt cùng một xác suất lỗi nhất định trên kênh AWGN, tỷ số $E_b/N_0$ của <b>2-PSK</b> so với <b>2-FSK trực giao</b> lợi hơn bao nhiêu?",
     svg: null,
-    opts: ["$0\\,\\text{dB}$ (1 lần).", "$1\\,\\text{dB}$.", "$2\\,\\text{dB}$.", "$\\approx 3\\,\\text{dB}$ (2 lần công suất)."],
+    opts: ["$0\\,\\text{dB}$ (1 lần).", "$1\\,\\text{dB}$.", "$2\\,\\text{dB}$.", "$\\approx 3\\,\\text{dB}$"],
     ans: 3,
     hint: "$P_{b,\\text{PSK}} = Q(\\sqrt{2E_b/N_0})$ còn $P_{b,\\text{FSK}} = Q(\\sqrt{E_b/N_0})$.",
     exp: "2-PSK hơn 2-FSK trực giao đúng <b>2 lần (≈ 3.01 dB)</b> về hiệu quả năng lượng $E_b/N_0$ ở cùng mức BER.<br><i>(Đề GK 20242 #f4c5bb / #25ae28 và Ôn tập Câu 19 ghi tắt: “Đối với một xác suất lỗi nhất định, 2-FSK nhỏ hơn 2-PSK” với đáp án 3 dB / 2 lần.)</i>"
@@ -577,7 +577,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Chọn tất cả các khẳng định <b>ĐÚNG</b> về khái niệm và nguyên nhân của <b>ISI</b>:",
     svg: null,
     opts: [
-      "ISI là viết tắt của <b>Inter-Symbol Interference</b> (nhiễu liên ký hiệu).",
+      "ISI là viết tắt của <b>Inter-Symbol Interference</b>.",
       "ISI xuất hiện do kênh truyền hoặc bộ lọc giới hạn băng thông làm kéo dài xung theo thời gian.",
       "ISI là viết tắt của Inter-Signaling Interference.",
       "Để loại bỏ ISI cần thiết kế bộ lọc tổng thể thỏa tiêu chuẩn Nyquist."
@@ -709,8 +709,8 @@ window.IT4593.OLD_EXAMS = [
     q: "Chọn tất cả các khẳng định <b>ĐÚNG</b> khi so sánh xác suất lỗi bit (BER ở cùng $E_b/N_0$) và băng thông trên kênh AWGN:",
     svg: null,
     opts: [
-      "BER của 2-PAM (đối cực) bằng BER của 2-ASK (đối cực, giải điều chế đồng bộ).",
-      "BER của 2-PSK (BPSK) bằng BER của 4-PSK (QPSK mã Gray).",
+      "BER của 2-PAM bằng BER của 2-ASK.",
+      "BER của 2-PSK bằng BER của 4-PSK.",
       "Ở cùng tốc độ bit $R_b$, 4-PSK chỉ cần một nửa băng thông của 2-PSK.",
       "4-PSK luôn có BER lớn hơn 2-PSK gấp 4 lần ở cùng $E_b/N_0$."
     ],
@@ -729,7 +729,7 @@ window.IT4593.OLD_EXAMS = [
     svg: null,
     opts: [
       "Chi phí và độ phức tạp phần cứng luôn thấp hơn.",
-      "Kháng tạp âm tốt hơn và thuận lợi cho việc ứng dụng các kỹ thuật xử lý tín hiệu tiên tiến (nén, mã hóa sửa lỗi, bảo mật).",
+      "Kháng tạp âm tốt hơn và thuận lợi cho việc ứng dụng các kỹ thuật xử lý tín hiệu tiên tiến.",
       "Không bao giờ cần đồng bộ thời gian.",
       "Không chịu ảnh hưởng bởi giới hạn băng thông."
     ],
@@ -795,7 +795,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Trong sơ đồ khối tổng quát của hệ thống truyền thông số, vai trò của <b>bộ chuyển đổi đầu vào</b> (input transducer) là gì?",
     svg: null,
     opts: [
-      "Chuyển đổi thông điệp/tín hiệu vật lý (âm thanh, hình ảnh) thành tín hiệu điện.",
+      "Chuyển đổi dữ liệu tương tự sang tín hiệu điện.",
       "Lọc nhiễu tần số cao.",
       "Thêm bit kiểm tra chẵn lẻ.",
       "Điều chế tín hiệu lên sóng mang cao tần."
@@ -902,8 +902,8 @@ window.IT4593.OLD_EXAMS = [
     q: "Xét tín hiệu hữu hạn $x(t) = -\\frac{1}{3}t + 1$ với $0 \\le t \\le 3$ và bằng $0$ ngoài khoảng đó. Kết luận nào đúng?",
     svg: null,
     opts: [
-      "Là tín hiệu năng lượng (với $E = 1$, $P = 0$).",
-      "Là tín hiệu công suất (với $P = 1/3$).",
+      "Là tín hiệu năng lượng.",
+      "Là tín hiệu công suất.",
       "Không phải tín hiệu năng lượng cũng không phải tín hiệu công suất.",
       "Có năng lượng vô hạn."
     ],
@@ -1066,7 +1066,7 @@ window.IT4593.OLD_EXAMS = [
     type: "mc",
     q: "Trong hệ thống 2-PAM, khi độ mở dọc của <b>biểu đồ mắt (eye diagram)</b> càng lớn thì hiệu năng chống nhiễu của hệ thống sẽ:",
     svg: null,
-    opts: ["Tăng (tốt hơn, BER giảm).", "Giảm (kém hơn).", "Không thay đổi.", "Không thể đánh giá."],
+    opts: ["Tăng.", "Giảm (kém hơn).", "Không thay đổi.", "Không thể đánh giá."],
     ans: 0,
     hint: "Độ mở dọc mắt chính là biên độ dự phòng chống nhiễu (noise margin).",
     exp: "Mắt mở càng rộng chứng tỏ ISI càng nhỏ và biên độ dự phòng chống nhiễu càng lớn, nên <b>hiệu năng hệ thống tăng</b>."
@@ -1113,7 +1113,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Thời gian rung chuyển (<b>time jitter</b>) là gì?",
     svg: null,
     opts: [
-      "Độ lệch vị trí của các xung (so với thời điểm lý tưởng).",
+      "Độ lệch vị trí của các xung.",
       "Thay đổi tần số.",
       "Thay đổi biên độ.",
       "Tất cả đáp án trên."
@@ -1159,7 +1159,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Chọn tất cả các mục đích quan trọng của việc <b>điều chế (modulation)</b> lên sóng mang cao tần trong truyền thông vô tuyến:",
     svg: null,
     opts: [
-      "Cho phép dùng kích thước ăng-ten khả thi (tỷ lệ với bước sóng $\\lambda = c/f_0$).",
+      "Cho phép dùng kích thước ăng-ten khả thi.",
       "Cho phép ghép kênh/truyền tải đồng thời nhiều luồng tín hiệu ở các dải tần khác nhau (FDM).",
       "Đưa phổ tín hiệu vào vùng tần số thuận lợi để truyền xa qua kênh.",
       "Loại bỏ hoàn toàn nhu cầu có bộ lọc tại phía thu."
@@ -1173,7 +1173,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Trong mô hình hệ thống truyền thông $\\mathbf{u}_T \\to s(t) \\to r(t) = s(t) + n(t)$, phát biểu nào sau đây <b>ĐÚNG</b>?",
     svg: null,
     opts: [
-      "Khôi phục $s(t)$ từ $r(t)$ là một quá trình không mất mát (không có lỗi).",
+      "Khôi phục $s(t)$ từ $r(t)$ là một quá trình không mất mát.",
       "Khôi phục $\\mathbf{u}_T$ từ $s(t)$ là một quá trình mất mát.",
       "Khôi phục $s(t)$ từ $r(t)$ là một quá trình mất mát (có lỗi).",
       "Không có đáp án đúng."
@@ -1242,7 +1242,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Phát biểu nào sau đây đúng về <b>bộ lọc phối hợp</b> (matched filter)?",
     svg: null,
     opts: [
-      "Nó đo lường mức độ tương quan giữa tín hiệu nhận được và tín hiệu mẫu phát đi $s(t)$ (thông qua tích chập với đáp ứng xung đảo thời gian $h(t) = s^*(T-t)$).",
+      "Nó đo lường mức độ tương quan giữa tín hiệu nhận được và tín hiệu mẫu phát đi $s(t)$.",
       "Đặc tính của bộ lọc phối hợp được thiết kế phù hợp với tín hiệu đầu vào.",
       "Đáp ứng xung của bộ lọc phối hợp phụ thuộc trực tiếp vào hình dạng xung tín hiệu.",
       "Tất cả các đáp án trên đều đúng."
@@ -1279,7 +1279,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Ví dụ nào sau đây là các bộ lọc dùng để thỏa mãn tiêu chuẩn Nyquist không có ISI trong hệ thống truyền thông số?",
     svg: null,
     opts: [
-      "Cả bộ lọc Raised Cosine (RC) và Root Raised Cosine (RRC, khi ghép cặp Tx+Rx).",
+      "Cả bộ lọc Raised Cosine (RC) và Root Raised Cosine (RRC).",
       "Chỉ bộ lọc Raised Cosine.",
       "Chỉ bộ lọc Root Raised Cosine đơn lẻ.",
       "Bộ lọc Cosine đơn thuần."
@@ -1315,7 +1315,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Chọn tất cả các phát biểu <b>ĐÚNG</b> về bộ lọc <b>Root Raised Cosine (RRC)</b>:",
     svg: null,
     opts: [
-      "Đáp ứng xung được xác định bởi hàm root raised cosine (không phải hàm chữ nhật hay hàm sin đơn thuần).",
+      "Đáp ứng xung được xác định bởi hàm root raised cosine.",
       "Khi đặt đồng bộ ở cả phía phát và phía thu, RRC giúp giảm/triệt tiêu ISI tại điểm lấy mẫu tối ưu.",
       "Đáp ứng tần số $|H_{\\text{RRC}}(f)| = \\sqrt{H_{\\text{RC}}(f)}$.",
       "RRC có thể triệt tiêu hoàn toàn mọi loại tạp âm nhiệt AWGN trên mọi tần số."
@@ -1416,7 +1416,7 @@ window.IT4593.OLD_EXAMS = [
     opts: [
       "Hệ thống không tồn tại vì từ 2 vector cơ sở chỉ xây dựng được 2 tín hiệu.",
       "Bộ thu lọc phối hợp cần dùng tới 512 bộ lọc tương ứng với 512 tín hiệu.",
-      "Bộ thu tương quan phức tạp hơn bộ thu lọc phối hợp (theo quan điểm đề gốc; cả hai chỉ cần $d = 2$ nhánh tương ứng 2 vector cơ sở).",
+      "Bộ thu tương quan phức tạp hơn bộ thu sử dụng bộ lọc phối hợp (matched filter).",
       "Bộ thu lọc phối hợp cần 514 bộ lọc (512 + 2)."
     ],
     ans: 2,
@@ -1757,13 +1757,13 @@ window.IT4593.OLD_EXAMS = [
     topic: "Nguyên lý tối ưu ML",
     source: "Đề CK 20241 · #c8ae9b",
     type: "mc",
-    q: "Với các ký hiệu phát đồng xác suất trên kênh AWGN, câu nào sau đây đúng về tiêu chuẩn <b>hợp lý cực đại (ML criterion)</b>?",
+    q: "Câu nào sau đây đúng về phương pháp cực đại hóa tương đồng (ML criterion)?",
     svg: null,
     opts: [
-      "ML chỉ cho nghiệm tối ưu cục bộ.",
-      "ML chỉ áp dụng được riêng cho kênh AWGN.",
-      "ML xác định xác suất lỗi nhỏ nhất có thể đạt được (tương đương MAP khi các ký hiệu đồng xác suất).",
-      "Luôn tồn tại tiêu chuẩn tốt hơn ML ngay cả khi các ký hiệu đồng xác suất."
+      "Phương pháp ML có thể cho nghiệm tối ưu cục bộ nếu hệ thống truyền thông quá phức tạp.",
+      "Phương pháp ML chỉ áp dụng được trong trường hợp kênh truyền AWGN.",
+      "Phương pháp ML xác định xác suất lỗi nhỏ nhất mà một hệ thống có thể đạt được.",
+      "Tùy vào hệ thống thực tế và điều kiện kênh truyền, có thể tồn tại phương pháp cho kết quả tốt hơn phương pháp ML."
     ],
     ans: 2,
     hint: "Khi $P(s_i) = 1/m$, tiêu chuẩn ML trùng khớp hoàn toàn với tiêu chuẩn MAP (tối ưu Bayes).",
@@ -1809,8 +1809,8 @@ window.IT4593.OLD_EXAMS = [
     q: "Cho một bộ thu lý tưởng về mặt phần cứng (không sai số lượng tử/tính toán). Quá trình khôi phục dữ liệu tại bộ thu xảy ra lỗi ở bước nào?",
     svg: null,
     opts: [
-      "Chỉ khi ra quyết định khôi phục ký hiệu điều chế đã gửi đi (từ vector $\\rho$ bị nhiễu AWGN).",
-      "Khi thực hiện ánh xạ ngược của nhãn nhị phân (không gian Hamming).",
+      "Chỉ khi ra quyết định khôi phục ký hiệu điều chế đã gửi đi.",
+      "Khi thực hiện ánh xạ ngược của nhãn nhị phân.",
       "Cả khi khôi phục ký hiệu lẫn khi ánh xạ ngược nhãn nhị phân.",
       "Không xảy ra lỗi do phần cứng lý tưởng."
     ],
@@ -1899,9 +1899,9 @@ window.IT4593.OLD_EXAMS = [
     q: "Chọn tất cả các phát biểu <b>ĐÚNG</b> về <b>hiệu suất sử dụng phổ</b> (spectral efficiency $\\eta$):",
     svg: null,
     opts: [
-      "Cho biết số bit thông tin truyền đi trong một giây trên một đơn vị băng thông ($\\text{bit/s/Hz}$ hoặc $\\text{bps/Hz}$) ứng với một phương pháp điều chế cho trước.",
+      "Cho biết số bit thông tin truyền đi trong một giây trên một đơn vị băng thông (bps/Hz).",
       "Có đơn vị là $\\text{bit/s/Hz}$ (bps/Hz).",
-      "Có đơn vị là $\\text{bit/s/W}$ (số bit trên một đơn vị công suất).",
+      "Có đơn vị là $\\text{bit/s/W}$.",
       "Được tính bằng $\\eta = R_b / B$."
     ],
     ans: [0, 1, 3],
@@ -2008,7 +2008,7 @@ window.IT4593.OLD_EXAMS = [
     opts: [
       "Dữ liệu nhị phân được biểu diễn theo $m$ giá trị thay đổi của tần số.",
       "Không có phương án đúng.",
-      "Dữ liệu nhị phân được biểu diễn theo $m$ giá trị thay đổi của góc pha tín hiệu cosine (sóng mang).",
+      "Dữ liệu nhị phân được biểu diễn theo $m$ giá trị thay đổi của góc pha tín hiệu cosine.",
       "Dữ liệu nhị phân được biểu diễn theo $m$ giá trị thay đổi của biên độ."
     ],
     ans: 2,
@@ -2063,7 +2063,7 @@ window.IT4593.OLD_EXAMS = [
       "Dữ liệu nhị phân được biểu diễn theo 4 mức biên độ tín hiệu băng gốc.",
       "Dữ liệu nhị phân được biểu diễn theo 4 mức giá trị tùy ý.",
       "Dữ liệu nhị phân được biểu diễn theo 4 mức tần số tín hiệu.",
-      "Dữ liệu nhị phân được biểu diễn theo 4 mức biên độ tín hiệu cosine (sóng mang)."
+      "Dữ liệu nhị phân được biểu diễn theo 4 mức biên độ tín hiệu cosine."
     ],
     ans: 3,
     hint: "ASK là điều chế thông dải trên sóng mang cosine $f_0 \\ne 0$ (khác với PAM ở băng gốc).",
@@ -2123,7 +2123,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Hãy xác định <b>năng lượng</b> của tín hiệu $g(t) = 5\\sin(2\\pi f t + \\pi/2)$ ($f > 0$, xét trên $(-\\infty, \\infty)$):",
     svg: null,
     opts: [
-      "$E = \\infty$ (đây là tín hiệu công suất có $P = 12.5$).",
+      "$E = \\infty$",
       "$E = 12.5$.",
       "$E = 25$.",
       "$E = 0$."
@@ -2252,7 +2252,7 @@ window.IT4593.OLD_EXAMS = [
     svg: null,
     opts: [
       "Hệ thống chắc chắn bị hiện tượng nhiễu ISI với bất kỳ lựa chọn hàm $x(t)$ nào.",
-      "Luôn tồn tại lựa chọn hàm $x(t)$ (ví dụ xung Raised Cosine — khi $p(t), h(t)$ là cặp bộ lọc RRC) để hệ thống loại bỏ được hiện tượng nhiễu ISI.",
+      "Luôn tồn tại lựa chọn hàm $x(t)$ để hệ thống loại bỏ được hiện tượng nhiễu ISI.",
       "Cả A và B đều không đúng.",
       "Cả A và B đều đúng."
     ],
@@ -2377,7 +2377,7 @@ window.IT4593.OLD_EXAMS = [
     type: "mc",
     q: "Có bao nhiêu thành phần tần số trong phổ (từ biến đổi Fourier) của một xung vuông đơn lẻ trên $[-T/2, T/2]$?",
     svg: null,
-    opts: ["1", "2", "3", "Không xác định được (vô số liên tục)."],
+    opts: ["1", "2", "3", "Không xác định được."],
     ans: 3,
     hint: "$\\mathcal{F}\\{\\mathrm{rect}(t/T)\\} = T\\operatorname{sinc}(fT)$.",
     exp: "Phổ của xung vuông đơn là hàm $T\\operatorname{sinc}(fT)$ trải liên tục trên toàn trục tần số $(-\\infty, +\\infty)$, chứa vô số thành phần tần số nên <b>không xác định được</b> theo một số hữu hạn 1, 2 hay 3."
@@ -2712,7 +2712,7 @@ window.IT4593.OLD_EXAMS = [
     type: "mc",
     q: "Điều chế <b>$m$-PAM</b> là:",
     svg: null,
-    opts: ["Điều chế cấm dải.", "Điều chế thông dải.", "Điều chế thông thấp (băng gốc).", "Điều chế thông cao."],
+    opts: ["Điều chế cấm dải.", "Điều chế thông dải.", "Điều chế băng tần cơ sở.", "Điều chế thông cao."],
     ans: 2,
     hint: "Phổ của $m$-PAM tập trung quanh $f = 0\\,\\text{Hz}$.",
     exp: "<b>$m$-PAM</b> là điều chế thông thấp (băng tần cơ sở / baseband modulation)."
@@ -2739,7 +2739,7 @@ window.IT4593.OLD_EXAMS = [
     q: "Trong phương thức điều chế <b>$m$-PSK</b> (năng lượng ký hiệu $E_s$ cố định), xác suất lỗi tăng lên khi $m$ tăng vì:",
     svg: null,
     opts: [
-      "Đối với năng lượng hữu hạn, kích thước các vùng Voronoi giảm (điểm chòm sao xích lại gần nhau hơn).",
+      "Đối với năng lượng hữu hạn, kích thước các vùng Voronoi giảm.",
       "Nhiễu nhiệt tăng.",
       "Bộ phát hiện maximum likelihood không hoạt động tốt.",
       "Không có đáp án đúng."

@@ -66,7 +66,7 @@ window.IT4593.CHAPTER_QUESTIONS[2] = [
     svg: null,
     opts: [
       "Linh hoạt, dễ triển khai, phạm vi rộng.",
-      "Độ tin cậy cao và khả năng truyền tải dữ liệu với băng thông rất lớn (ví dụ: cáp quang).",
+      "Độ tin cậy cao và khả năng truyền tải dữ liệu với băng thông rất lớn.",
       "Dễ bị nhiễu từ các nguồn sóng khác và các yếu tố môi trường.",
       "Dễ bị nghe trộm hoặc đánh cắp dữ liệu."
     ],
@@ -120,7 +120,7 @@ window.IT4593.CHAPTER_QUESTIONS[2] = [
     svg: null,
     opts: [
       "$s(t) = 2\\cos^2(2\\pi f_0 t)$",
-      "$s(t) = \\mathrm{const}$ (hằng số khác 0)",
+      "$s(t) = C \\ne 0$",
       "$s(t) = e^{j2\\pi f_0 t}$",
       "$s(t) = P_T(t)$"
     ],
