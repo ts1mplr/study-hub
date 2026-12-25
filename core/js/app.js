@@ -33,6 +33,7 @@ window.STUDY_HUB.App = (function () {
     theoryRead: {},
     lectureRead: {},
     orders: {},
+    optOrders: {},
     filters: { ch: "all", phase: "all", term: "all", type: "all", status: "all" },
     cur: 0,
     hintOpen: false,
@@ -361,6 +362,7 @@ window.STUDY_HUB.App = (function () {
     appState.theoryRead = stored.theoryRead;
     appState.lectureRead = stored.lectureRead;
     appState.orders = stored.orders;
+    appState.optOrders = {};
     appState.fc = {
       ch: "all", mastery: "all", idx: 0, flipped: false,
       list: (subject.data.flashcards || []).slice()
@@ -702,7 +704,9 @@ window.STUDY_HUB.App = (function () {
 
     el.btnShuffle.onclick = () => {
       const k = Views.Quiz.orderKey(appState);
-      appState.orders[k] = shuffle(Views.Quiz.orderedIds(appState, Views.Quiz.poolForTab(appState)));
+      const pool = Views.Quiz.poolForTab(appState);
+      appState.orders[k] = shuffle(Views.Quiz.orderedIds(appState, pool));
+      pool.forEach(q => { if (appState.optOrders) delete appState.optOrders[q.id]; });
       appState.cur = 0;
       appState.pinnedId = null;
       saveSubjectState();
@@ -719,7 +723,10 @@ window.STUDY_HUB.App = (function () {
       }
       resetArmed = false;
       el.btnReset.textContent = "Làm lại phần đang lọc";
-      Views.Quiz.currentList(appState).forEach(id => { delete appState.answers[id]; });
+      Views.Quiz.currentList(appState).forEach(id => {
+        delete appState.answers[id];
+        if (appState.optOrders) delete appState.optOrders[id];
+      });
       appState.pinnedId = null;
       saveSubjectState();
       Views.Quiz.drawQuiz(ctx);
@@ -804,14 +811,18 @@ window.STUDY_HUB.App = (function () {
       else if (ev.key === "ArrowLeft") Views.Quiz.moveCur(ctx, -1);
       else if (ev.key.toLowerCase() === "f") Views.Quiz.toggleFlag(ctx, id);
       else if (ev.key.toLowerCase() === "h") { const b = E("btnHint"); if (b) b.click(); }
-      else if (/^[1-4]$/.test(ev.key)) {
-        const idx = +ev.key - 1;
+      else if (/^[1-6]$/.test(ev.key)) {
+        const dispIdx = +ev.key - 1;
         const inExam = appState.tab === "mock_exam";
         const a = Views.Quiz.activeBucket(appState)[id] || {};
         const live = inExam ? !appState.exam.submitted : !a.checked;
         const effType = Grader.effectiveType(q);
-        if (live && (effType === "mc" || effType === "ms") && idx < q.opts.length) {
-          Views.Quiz.selectOption(ctx, id, idx);
+        if (live && (effType === "mc" || effType === "ms") && dispIdx < q.opts.length) {
+          const ord = Views.Quiz.getOptionOrder(appState, q);
+          const origIdx = Array.isArray(ord) ? ord[dispIdx] : dispIdx;
+          if (origIdx !== undefined && origIdx < q.opts.length) {
+            Views.Quiz.selectOption(ctx, id, origIdx);
+          }
         }
       } else if (ev.key === "Enter") {
         const c = E("btnCheck") || E("btnRevealEssay"); if (c) c.click();

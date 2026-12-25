@@ -84,6 +84,23 @@ window.STUDY_HUB.Views.Quiz = (function () {
     return state.tab;
   }
 
+  function getOptionOrder(state, q) {
+    if (!q || !Array.isArray(q.opts) || q.opts.length < 2) return null;
+    if (state.tab === "mock_exam" && state.exam) {
+      return Array.isArray(q.optOrder) && q.optOrder.length === q.opts.length
+        ? q.optOrder
+        : q.opts.map((_, i) => i);
+    }
+    state.optOrders = state.optOrders || {};
+    if (!Array.isArray(state.optOrders[q.id]) || state.optOrders[q.id].length !== q.opts.length) {
+      const Grader = window.STUDY_HUB.Grader;
+      state.optOrders[q.id] = Grader && Grader.computeOptionOrder
+        ? Grader.computeOptionOrder(q)
+        : q.opts.map((_, i) => i);
+    }
+    return state.optOrders[q.id];
+  }
+
   function orderedIds(state, pool) {
     const k = orderKey(state);
     const valid = new Set(pool.map(q => q.id));
@@ -296,38 +313,43 @@ window.STUDY_HUB.Views.Quiz = (function () {
     const visualSpec = q.visual || q.svg;
     if (visualSpec) h += Media.render(visualSpec, state.subject);
 
+    const optOrder = (effType === "mc" || effType === "ms") ? getOptionOrder(state, q) : null;
+    const renderOrder = optOrder || (Array.isArray(q.opts) ? q.opts.map((_, i) => i) : []);
+
     if (effType === "essay") {
       // Pure essay problem: no options or input box — show only the stem (+ visual if original had one)
     } else if (effType === "mc") {
       h += `<div class="opts${locked ? " locked" : ""}">`;
-      q.opts.forEach((opt, i) => {
+      renderOrder.forEach((origIdx, dispPos) => {
+        const opt = q.opts[origIdx];
         let cls = "opt";
         if (locked) {
-          if (i === q.ans) cls += " right";
-          else if (i === a.pick) cls += " wrong";
-        } else if (i === a.pick) cls += " sel";
-        h += `<div class="${cls}" data-i="${i}"><span class="k">${LETTERS[i]}</span><div class="opt-txt">${opt}</div></div>`;
+          if (origIdx === q.ans) cls += " right";
+          else if (origIdx === a.pick) cls += " wrong";
+        } else if (origIdx === a.pick) cls += " sel";
+        h += `<div class="${cls}" data-i="${origIdx}"><span class="k">${LETTERS[dispPos]}</span><div class="opt-txt">${opt}</div></div>`;
       });
       h += `</div>`;
     } else if (effType === "ms") {
       const picks = Array.isArray(a.pick) ? a.pick : [];
       h += `<div class="ms-note">Chọn tất cả đáp án đúng (dạng hộp kiểm)</div>`;
       h += `<div class="opts${locked ? " locked" : ""}">`;
-      q.opts.forEach((opt, i) => {
+      renderOrder.forEach((origIdx, dispPos) => {
+        const opt = q.opts[origIdx];
         let cls = "opt is-ms";
         let badge = "";
         if (locked) {
-          const st = Grader.msOptionState(q, picks, i);
+          const st = Grader.msOptionState(q, picks, origIdx);
           if (st === "right") cls += " right";
           else if (st === "wrong") { cls += " wrong"; badge = `<span class="badge-wrong">Chọn nhầm</span>`; }
           else if (st === "missed") { cls += " missed"; badge = `<span class="badge-miss">Thiếu</span>`; }
-        } else if (picks.includes(i)) {
+        } else if (picks.includes(origIdx)) {
           cls += " sel";
         }
         const mark = locked
-          ? (cls.includes("right") ? "✓" : (cls.includes("wrong") ? "✕" : (cls.includes("missed") ? "!" : LETTERS[i])))
-          : (picks.includes(i) ? "✓" : LETTERS[i]);
-        h += `<div class="${cls}" data-i="${i}"><span class="k">${mark}</span><div class="opt-txt">${opt}</div>${badge}</div>`;
+          ? (cls.includes("right") ? "✓" : (cls.includes("wrong") ? "✕" : (cls.includes("missed") ? "!" : LETTERS[dispPos])))
+          : (picks.includes(origIdx) ? "✓" : LETTERS[dispPos]);
+        h += `<div class="${cls}" data-i="${origIdx}"><span class="k">${mark}</span><div class="opt-txt">${opt}</div>${badge}</div>`;
       });
       h += `</div>`;
     } else if (Grader.isTextSA(q)) {
@@ -386,7 +408,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
       h += `</div>`;
 
       if (locked) {
-        const ansTxt = Grader.formatAnswer(q);
+        const ansTxt = Grader.formatAnswer(q, optOrder);
         h += `<div class="fb show ${a.ok ? "ok" : "bad"}">
           <h4>${a.ok ? "✓ Chính xác!" : `✕ Chưa đúng — Đáp án chuẩn: ${ansTxt}`}</h4>
           <div class="fb-exp">${q.exp || ""}</div>
@@ -420,6 +442,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
     };
     if (E("btnRetry")) E("btnRetry").onclick = () => {
       delete state.answers[id];
+      if (state.optOrders) delete state.optOrders[id];
       state.hintOpen = false;
       state.essayOpen = false;
       if (state.filters.status !== "all") state.pinnedId = id;
@@ -711,6 +734,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
     poolForTab,
     orderKey,
     orderedIds,
+    getOptionOrder,
     getQById,
     currentList,
     activeBucket,

@@ -238,6 +238,22 @@ try {
   if (JSON.stringify(pinnedBad) !== JSON.stringify(["q1"])) {
     fail("Quiz.currentList failed to keep pinnedId='q1' under status='bad': " + JSON.stringify(pinnedBad));
   }
+  const ordRef = Grader.computeOptionOrder({ type: "mc", opts: ["X", "Y", "Cả A và B đều đúng.", "Cả A và B đều sai."], ans: 2 });
+  if (JSON.stringify(ordRef) !== "[0,1,2,3]") fail("computeOptionOrder should lock letter-ref opts: " + JSON.stringify(ordRef));
+  const ordBin = Grader.computeOptionOrder({ type: "mc", opts: ["Đúng", "Sai"], ans: 0 });
+  if (JSON.stringify(ordBin) !== "[0,1]") fail("computeOptionOrder should lock binary True/False opts: " + JSON.stringify(ordBin));
+  for (let i = 0; i < 20; i++) {
+    const ordTail = Grader.computeOptionOrder({ type: "mc", opts: ["Một", "Hai", "Ba", "Tất cả các đáp án trên đều đúng."], ans: 3 });
+    if (ordTail[3] !== 3 || JSON.stringify(ordTail.slice(0, 3).sort()) !== "[0,1,2]") {
+      fail("computeOptionOrder broke tail anchor: " + JSON.stringify(ordTail));
+    }
+  }
+  if (Grader.formatAnswer({ type: "mc", opts: ["a", "b", "c", "d"], ans: 0 }, [2, 3, 0, 1]) !== "C") {
+    fail("formatAnswer(mc, optOrder) mismatch");
+  }
+  if (Grader.formatAnswer({ type: "ms", opts: ["a", "b", "c", "d"], ans: [0, 3] }, [2, 3, 0, 1]) !== "B, C") {
+    fail("formatAnswer(ms, optOrder) mismatch");
+  }
 } catch (e) {
   fail("Quiz view smoke test threw: " + e.message);
 }

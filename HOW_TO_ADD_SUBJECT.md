@@ -79,6 +79,10 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
   - Cụm tab `Tất cả · Giữa kỳ · Cuối kỳ` (`#examPhaseTabs`) và dropdown học kỳ 5 chữ số (`#fExamTerm`) tự đếm khớp theo subtab đang chọn (tự ẩn khi xem `Tính toán đổi số`).
 - **Giữ câu vừa chấm khi lọc Trạng thái (`pinnedId`):**
   - Khi lọc `Chưa làm` / `Làm sai` / `Đã gắn cờ`, câu vừa kiểm tra được ghim lại trên màn hình để xem đúng/sai và lời giải, chỉ bỏ ghim khi bấm `Câu tiếp →` / `← Câu trước` hoặc chọn ô khác (định vị đúng `targetId` trước khi bỏ ghim để không bỏ sót câu).
+- **Đảo thứ tự đáp án ngẫu nhiên chống overfit (`Grader.computeOptionOrder`):**
+  - Tự động xáo trộn thứ tự các phương án `mc` / `ms` ở cả chế độ Luyện tập và Thi thử, nhưng vẫn lưu chỉ số gốc (`origIdx`) để tương thích 100% với `localStorage` & Supabase Cloud Sync.
+  - Tự giữ nguyên thứ tự đối với câu tham chiếu chữ cái (`"Cả A và B đều đúng"`), câu nhị phân `Đúng/Sai`, `Có/Không` hoặc câu đặt `shuffleOpts: false`; tự neo các phương án đuôi (`"Tất cả các đáp án trên"`, `"Không có đáp án đúng"`) ở cuối danh sách.
+  - Đáp án tự đảo lại khi bấm **Làm lại câu này**, **Trộn thứ tự câu**, **Làm lại phần đang lọc** hoặc tạo đề **Thi thử** mới; phím số `1`–`6` ánh xạ đúng theo vị trí đang hiển thị và nhãn đáp án chuẩn (`A/B/C/D`) quy đổi qua `Grader.formatAnswer(q, optOrder)`. Khi soạn `exp`, **tránh ghi cứng `"Chọn A/B/C/D"`**.
 - **Mobile & PWA:** sidebar thu gọn `< / >`, khóa cuộn nền `body.side-open`, ngăn kéo `100dvh`, `sw.js` dùng `{ cache: "no-cache" }` + `updateViaCache: "none"` chống cache cũ trên GitHub Pages.
 
 ---

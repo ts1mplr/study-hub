@@ -87,9 +87,11 @@ window.STUDY_HUB.Exam = (function () {
       if (chKeys.every(c => byCh[c].length === 0)) break;
     }
 
+    const Grader = window.STUDY_HUB.Grader;
     const items = shuffle(chosen).map((entry, idx) => {
       const base = entry.kind === "gen" ? entry.gen.generate() : entry.q;
-      return Object.assign({}, base, { examId: `ex_${idx}_${base.id}` });
+      const optOrder = Grader && Grader.computeOptionOrder ? Grader.computeOptionOrder(base) : null;
+      return Object.assign({}, base, { examId: `ex_${idx}_${base.id}`, optOrder });
     });
 
     const durationSec = Math.max(60, (cfg.minutes || 60) * 60);

@@ -90,14 +90,54 @@ window.STUDY_HUB.Grader = (function () {
     return "neutral";
   }
 
-  function formatAnswer(q) {
+  const LETTER_REF_RE = /(?:^\s*[A-E]\s*[:.)]\s|\b(?:cả|phương án|đáp án|câu|ở|lựa chọn|ý)\s+[A-E]\b|\b[A-E]\s*(?:và|,|&)\s*[A-E]\b)/i;
+  const TAIL_ANCHOR_RE = /^(?:tất cả(?:\s+các)?\s+(?:đáp án|phương án|câu|lựa chọn|ý|phát biểu|điều)(?:\s+(?:trên|ở trên))?(?:\s+đều\s+(?:đúng|sai|chính xác))?|tất cả\s+đều\s+(?:đúng|sai|chính xác)|(?:không có|không)\s+(?:đáp án|phương án|câu|lựa chọn)(?:\s+nào)?(?:\s+(?:trên|ở trên))?(?:\s+(?:đúng|chính xác))?|đáp án khác|phương án khác|(?:các|những)\s+(?:đáp án|phương án)\s+(?:trên|ở trên)\s+đều\s+(?:đúng|sai)|all of the above|none of the above)\s*\.?$/i;
+  const BINARY_FIXED_RE = /^(?:đúng|sai|có|không|true|false|yes|no)\s*\.?$/i;
+
+  function computeOptionOrder(q) {
+    if (!q || !Array.isArray(q.opts) || q.opts.length < 2) return null;
+    const identity = q.opts.map((_, i) => i);
+    if (q.shuffleOpts === false) return identity;
+    const plains = q.opts.map(o => String(o === null || o === undefined ? "" : o).replace(/<[^>]+>/g, "").trim());
+    if (q.opts.length === 2 && plains.every(p => BINARY_FIXED_RE.test(p))) return identity;
+    if (plains.some(p => LETTER_REF_RE.test(p))) return identity;
+
+    const movable = [];
+    const anchored = [];
+    for (let i = 0; i < plains.length; i++) {
+      if (TAIL_ANCHOR_RE.test(plains[i])) anchored.push(i);
+      else movable.push(i);
+    }
+    for (let i = movable.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = movable[i];
+      movable[i] = movable[j];
+      movable[j] = tmp;
+    }
+    return movable.concat(anchored);
+  }
+
+  function formatAnswer(q, optOrder) {
     const LETTERS = "ABCDEFGH";
     const t = effectiveType(q);
     if (t === "essay") return "Bài tự luận (xem lời giải tham khảo bên dưới)";
-    if (t === "mc") return LETTERS[q.ans] || String(q.ans);
-    if (t === "ms") return (q.ans || []).slice().sort((a, b) => a - b).map(i => LETTERS[i] || i).join(", ");
+    if (t === "mc") {
+      const dispIdx = Array.isArray(optOrder) ? optOrder.indexOf(q.ans) : q.ans;
+      const idx = dispIdx >= 0 ? dispIdx : q.ans;
+      return LETTERS[idx] || String(q.ans);
+    }
+    if (t === "ms") {
+      return (q.ans || [])
+        .map(origIdx => {
+          const d = Array.isArray(optOrder) ? optOrder.indexOf(origIdx) : origIdx;
+          return d >= 0 ? d : origIdx;
+        })
+        .sort((a, b) => a - b)
+        .map(i => LETTERS[i] || i)
+        .join(", ");
+    }
     return q.disp !== undefined ? q.disp : `${q.ans}${q.unit ? " " + q.unit : ""}`;
   }
 
-  return { parseNum, effectiveType, isTextSA, hasAnswer, grade, msOptionState, formatAnswer };
+  return { parseNum, effectiveType, isTextSA, hasAnswer, grade, msOptionState, computeOptionOrder, formatAnswer };
 })();
