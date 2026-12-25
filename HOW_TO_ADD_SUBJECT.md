@@ -69,6 +69,18 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
 - Không dùng Markdown thô (`` `...` ``, `**...**`) trong trường HTML; dùng `<code>...</code>` và `<b>...</b>`.
 - Với câu `mc`, nếu `exp` có `Đáp án ...: <b>...</b>` thì nội dung trong `<b>` phải khớp chính xác `opts[ans]`.
 
+### 2.6. Chuẩn Thi thử GK/CK (Tab 4), Tách Tự luận & Giữ câu khi lọc (Tab 2)
+- **Tab 4 · Thi thử (`Giữa kỳ` & `Cuối kỳ`):**
+  - Khai báo trong `config.js` (`features.tabs.mock_exam`): `{ enabled: true, label: "Thi thử", defaultCount, defaultMinutes, midtermCount, midtermMinutes, midtermChapters }`.
+  - Hỗ trợ nút chuyển 2 chế độ **`📝 Thi thử Giữa kỳ`** / **`🎓 Thi thử Cuối kỳ`** và tùy chọn **`Chỉ bốc từ ngân hàng Đề Giữa kỳ / Cuối kỳ cũ`** (`onlyPhaseOld`). Tự động loại câu `type: "essay"` khỏi đề thi thử chấm tự động.
+  - **Chế độ thi mù như bài thi thật (`examLive`):** trong suốt lúc thi chưa nộp bài, tự động ẩn sạch tag Chương/Slide, Dạng câu, Chủ đề, dòng `Nguồn`, tooltip ô lưới câu hỏi, nút `Thống kê theo chương`, Gợi ý, Lời giải và Ngăn kéo công thức — chỉ hiện lại đầy đủ sau khi nộp bài.
+- **Tab 2 · Tách riêng Trắc nghiệm & Tự luận:**
+  - Tự động tách `Trắc nghiệm đề cũ` (mở mặc định khi môn có tự luận), `Tự luận đề cũ` (`type: "essay"`), `Tính toán đổi số` (`generators.js`) và `Tất cả`.
+  - Cụm tab `Tất cả · Giữa kỳ · Cuối kỳ` (`#examPhaseTabs`) và dropdown học kỳ 5 chữ số (`#fExamTerm`) tự đếm khớp theo subtab đang chọn (tự ẩn khi xem `Tính toán đổi số`).
+- **Giữ câu vừa chấm khi lọc Trạng thái (`pinnedId`):**
+  - Khi lọc `Chưa làm` / `Làm sai` / `Đã gắn cờ`, câu vừa kiểm tra được ghim lại trên màn hình để xem đúng/sai và lời giải, chỉ bỏ ghim khi bấm `Câu tiếp →` / `← Câu trước` hoặc chọn ô khác (định vị đúng `targetId` trước khi bỏ ghim để không bỏ sót câu).
+- **Mobile & PWA:** sidebar thu gọn `< / >`, khóa cuộn nền `body.side-open`, ngăn kéo `100dvh`, `sw.js` dùng `{ cache: "no-cache" }` + `updateViaCache: "none"` chống cache cũ trên GitHub Pages.
+
 ---
 
 ## 3. Quy trình 6 bước chuẩn triển khai môn mới (End-to-End Playbook)
@@ -78,11 +90,11 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
    - Lập bảng kiểm kê đầy đủ: số chương, số câu `Câu X.Y`, bài tập `Bài tập X.Y`, danh sách từng file đề thi cũ kèm mã học kỳ 5 chữ số và số câu **đọc được** vs **bỏ qua do mờ/cắt chữ**.
 2. **Bước 2 — Dựng khung môn từ `subjects/_template/`:**
    - Copy `subjects/_template/` thành `subjects/<id>/` (VD: `subjects/it4172/`).
-   - Chỉnh `config.js` (`id`, `code`, `name`, `subtitle`, `semester`, `category`, `icon`, `accent`, `lectureSearchPlaceholder`, `chapters`, `features.katex`, `features.drawer/formulas/calculators/chapterStats`, `features.tabs`).
+   - Chỉnh `config.js` (`id`, `code`, `name`, `subtitle`, `semester`, `category`, `icon`, `accent`, `lectureSearchPlaceholder`, `chapters`, `features.katex`, `features.drawer/formulas/calculators/chapterStats`, `features.tabs`, đặc biệt cấu hình `mock_exam` gồm `defaultCount`, `defaultMinutes`, `midtermCount`, `midtermMinutes`, `midtermChapters`).
    - Đổi tên biến toàn cục riêng (VD: `window.STUDY_HUB_IT4172_CONFIG`, `window.STUDY_HUB_IT4172_DATA`).
    - Tách dữ liệu theo mô-đun:
      - `data/chapters/ch01.js..`
-     - `data/old-exams.js` (chỉ chứa đề thi thật 100%, không trộn câu `"đổi số"`)
+     - `data/old-exams.js` (chỉ chứa đề thi thật 100%, không trộn câu `"đổi số"`; bài tự luận gốc bắt buộc dùng `type: "essay"`)
      - `data/generators.js` (chỉ dùng nếu cần luyện bài tập đổi số riêng)
      - `data/flashcards.js`
      - `data/formulas.js` (nếu có)
@@ -95,7 +107,7 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
    - Đối chiếu từng câu chữ PDF vs `lnXX.js` (mục tiêu ≥ 99%–100% nguyên văn, không lược đoạn).
    - Kiểm đếm `N/N` câu `Câu X.Y` và từng đề thi cũ tồn tại 1-1 với đủ 4 phương án A/B/C/D.
    - **Đối chiếu chéo ở mức block câu hỏi** giữa `chapters/` và toàn bộ đề thi để gắn đầy đủ nhãn năm/kỳ thi chuẩn 5 chữ số (`· Quiz 20251`, `· Đề GK 20242`, `· Đề CK ...`) vào trường `source`.
-   - Quét tự động đảm bảo **không** có đề nào (`q`) bị lộ công thức, `erfc(...)`, đổi sẵn `dB → tuyến tính`, spoiler đáp án, toán tử `??`, Markdown thô, lỗi LaTeX (`katex: true`) hoặc thiếu escape HTML (`katex: false`); đồng thời xác nhận **không** có câu thuần chữ nào bị tự gắn thêm `svg`/`visual` khi đề gốc không có hình.
+   - Quét tự động đảm bảo **không** có đề nào (`q`) bị lộ công thức, `erfc(...)`, đổi sẵn `dB → tuyến tính`, spoiler đáp án, toán tử `??`, Markdown thô, lỗi LaTeX (`katex: true`) hoặc thiếu escape HTML (`katex: false`); **không** có mở ngoặc giải thích tự thêm trong `opts`; đồng thời xác nhận **không** có câu thuần chữ nào bị tự gắn thêm `svg`/`visual` khi đề gốc không có hình.
 4. **Bước 4 — BẮT BUỘC kiểm tra lại đáp án 2 lớp độc lập (đặc biệt với Đề cũ):**
    - **Lớp 1 (Python):** Viết script Python tính và đối chiếu 100% câu tính toán (`ans`, `tol`, `disp`, đơn vị) và kiểm tra khớp `exp` với `opts[ans]`.
    - **Lớp 2 (Gemini Neon High Review):** Rà soát chéo toàn bộ câu hỏi trong `old-exams.js` (và `chXX.js`, `lnXX.js`) trực tiếp với PDF gốc: xác nhận lại đề nguyên văn, đáp án đúng (`ans`), phương án nhiễu, lời giải (`exp`), hình vẽ/SVG — sửa triệt để mọi sai lệch trước khi sang bước 5.
@@ -113,6 +125,18 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
    ```
 6. **Bước 6 — Commit cục bộ, cập nhật Graphify & đẩy lên GitHub:**
    - Commit cục bộ trên `main`, chạy `/graphify` (AST + Semantic) để cập nhật `graphify-out/`, rồi chạy `git push origin main`.
+
+### Checklist 10 điểm bắt buộc trước khi push môn mới
+1. [ ] Tài liệu nguồn giữ nguyên **chỉ đọc (read-only)**; đã kiểm kê đầy đủ từng PDF (text vs ảnh scan, câu bỏ qua do mờ/cắt chữ).
+2. [ ] `lecture/lnXX.js` trích nguyên văn 100% Lecture Notes và là nhánh mặc định ở Tab 5.
+3. [ ] `chapters/chXX.js` & `old-exams.js` nguyên văn 1-1, **0 câu bịa**, **0 câu `"đổi số"`** trộn vào đề cũ.
+4. [ ] Không lộ công thức, đổi sẵn dB, `erfc(...)` hay spoiler trong đề (`q`) trừ khi PDF gốc ghi sẵn.
+5. [ ] Không mở ngoặc giải thích/dịch nghĩa tự thêm trong các phương án đáp án (`opts`).
+6. [ ] Không tự vẽ/thêm ảnh hoặc SVG khi đề gốc không có hình; hình gốc (nếu có) không chứa nhãn lộ đáp án.
+7. [ ] Bài tự luận gốc dùng đúng `type: "essay"` (không gán số, không tạo đáp án giả, tự tách nhánh ở Tab 2 & loại khỏi Thi thử).
+8. [ ] Mọi câu hỏi đều có `source` theo mã học kỳ 5 chữ số HUST (`20211`–`20251`), cấu hình đủ `mock_exam` (`midtermChapters`, `midtermCount`, `midtermMinutes`).
+9. [ ] Đã kiểm tra đáp án **2 lớp độc lập**: script Python + rà soát **Gemini Neon (High)** trực tiếp với PDF gốc.
+10. [ ] Đã chạy `python build.py`, `node scripts/audit_and_proof.mjs --write-proof` & `--check-proof` (`ERRORS: 0`, `PROOF CHECK PASSED`) và cập nhật `graphify-out/`.
 
 ---
 

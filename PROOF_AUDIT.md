@@ -1,9 +1,9 @@
 # Study Hub — Proof of Audit & Answer Verification
 
 > **Content SHA-256:** `cf47c201f559a915`
-> **Generated At:** `2026-12-25T11:54:28.593Z`
+> **Generated At:** `2026-12-25T12:02:27.543Z`
 > **Automated Audit Status:** **PASS (0 errors)**
-> **Static Questions Verified:** **892** · **Dynamic Generators:** **20** (600 test runs) · **Theory Sections:** **120** · **Full Lecture Sections:** **172** · **KaTeX Expressions:** **13531** · **Visuals/SVGs:** **231**
+> **Static Questions Verified:** **892** · **Dynamic Generators:** **20** (600 test runs) · **Theory Sections:** **120** · **Full Lecture Sections:** **172** · **KaTeX Expressions:** **13511** · **Visuals/SVGs:** **231**
 
 Tệp này là **bằng chứng bắt buộc (proof)** trước mỗi lần `git push`. Git hook `.git/hooks/pre-push` tự động chạy:
 
@@ -74,7 +74,7 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 - [x] Unique question / generator / flashcard IDs across every subject
 - [x] `Grader.grade()` tested on all **892** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
 - [x] All **20** dynamic generators executed **30×** each (**600/600** valid)
-- [x] All **13531** KaTeX expressions parsed strictly with zero errors
+- [x] All **13511** KaTeX expressions parsed strictly with zero errors
 - [x] All **231** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
 - [x] Zero duplicate `mc` options, zero `exp` vs `opts[ans]` mismatches
 - [x] Zero leaked PDF headers/URLs, zero combining-dot OCR artifacts (`U+0323`), zero raw Markdown backticks/bold in HTML fields
