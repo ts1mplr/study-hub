@@ -188,6 +188,43 @@ try {
   if (exTest.items.some(it => it.type === "essay") || exTest.items.length !== 1) {
     fail("Exam.createExam failed to exclude type: 'essay' questions");
   }
+  const mockPinState = {
+    tab: "practice_exam",
+    tab2Sub: "old",
+    pinnedId: "q1",
+    orders: {},
+    filters: { ch: "all", phase: "all", term: "all", type: "all", status: "todo" },
+    answers: { q1: { checked: true, ok: true } },
+    flags: {},
+    genCache: {},
+    subject: {
+      data: {
+        chapterQuestionsFlat: [],
+        theoryQuiz: [],
+        generators: [],
+        oldExams: [
+          { id: "q1", chapter: 1, type: "mc", source: "Đề CK 20241" },
+          { id: "q2", chapter: 1, type: "mc", source: "Đề CK 20241" },
+          { id: "q3", chapter: 1, type: "mc", source: "Đề CK 20241" },
+        ],
+      },
+    },
+  };
+  const pinnedTodo = sandbox.STUDY_HUB.Views.Quiz.currentList(mockPinState);
+  if (JSON.stringify(pinnedTodo) !== JSON.stringify(["q1", "q2", "q3"])) {
+    fail("Quiz.currentList failed to keep pinnedId='q1' under status='todo': " + JSON.stringify(pinnedTodo));
+  }
+  mockPinState.pinnedId = null;
+  const unpinnedTodo = sandbox.STUDY_HUB.Views.Quiz.currentList(mockPinState);
+  if (JSON.stringify(unpinnedTodo) !== JSON.stringify(["q2", "q3"]) || unpinnedTodo.indexOf("q2") !== 0) {
+    fail("Quiz.currentList unpinned todo mismatch: " + JSON.stringify(unpinnedTodo));
+  }
+  mockPinState.filters.status = "bad";
+  mockPinState.pinnedId = "q1";
+  const pinnedBad = sandbox.STUDY_HUB.Views.Quiz.currentList(mockPinState);
+  if (JSON.stringify(pinnedBad) !== JSON.stringify(["q1"])) {
+    fail("Quiz.currentList failed to keep pinnedId='q1' under status='bad': " + JSON.stringify(pinnedBad));
+  }
 } catch (e) {
   fail("Quiz view smoke test threw: " + e.message);
 }

@@ -37,6 +37,7 @@ window.STUDY_HUB.App = (function () {
     cur: 0,
     hintOpen: false,
     essayOpen: false,
+    pinnedId: null,
     fc: { ch: "all", mastery: "all", idx: 0, flipped: false, list: [] },
     exam: null,
     examTimer: null,
@@ -339,6 +340,7 @@ window.STUDY_HUB.App = (function () {
     appState.exam = null;
     appState.hintOpen = false;
     appState.essayOpen = false;
+    appState.pinnedId = null;
     appState.cur = 0;
     appState.filters = { ch: "all", phase: "all", term: "all", type: "all", status: "all" };
     appState.theoryQuery = "";
@@ -454,6 +456,7 @@ window.STUDY_HUB.App = (function () {
           appState.cur = 0;
           appState.hintOpen = false;
           appState.essayOpen = false;
+          appState.pinnedId = null;
           appState.filters.phase = "all";
           appState.filters.term = "all";
           renderExamTermFilter();
@@ -480,7 +483,7 @@ window.STUDY_HUB.App = (function () {
           : "Đọc tóm tắt lý thuyết rồi chuyển ngay sang làm câu hỏi trắc nghiệm tương ứng.";
         el.subtabs.innerHTML = `${pills.join("")}<span class="subtabs-note">${noteText}</span>`;
         el.subtabs.querySelectorAll(".pill").forEach(p => {
-          p.onclick = () => { appState.tab5Sub = p.dataset.sub; appState.cur = 0; appState.hintOpen = false; renderTabs(); renderMain(); };
+          p.onclick = () => { appState.tab5Sub = p.dataset.sub; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; appState.pinnedId = null; renderTabs(); renderMain(); };
         });
       } else {
         el.subtabs.classList.add("hidden");
@@ -550,6 +553,7 @@ window.STUDY_HUB.App = (function () {
             appState.cur = 0;
             appState.hintOpen = false;
             appState.essayOpen = false;
+            appState.pinnedId = null;
             renderExamTermFilter();
             Views.Quiz.drawQuiz(ctx);
           };
@@ -609,6 +613,7 @@ window.STUDY_HUB.App = (function () {
     appState.cur = 0;
     appState.hintOpen = false;
     appState.essayOpen = false;
+    appState.pinnedId = null;
     appState.filters.phase = "all";
     appState.filters.term = "all";
     renderExamTermFilter();
@@ -685,17 +690,18 @@ window.STUDY_HUB.App = (function () {
     el.btnHubImport.onclick = () => el.hubImportFile.click();
     el.hubImportFile.onchange = ev => { handleImportFile(ev.target.files[0], null); ev.target.value = ""; };
 
-    el.fChapter.onchange = () => { appState.filters.ch = el.fChapter.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; Views.Quiz.drawQuiz(ctx); };
+    el.fChapter.onchange = () => { appState.filters.ch = el.fChapter.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; appState.pinnedId = null; Views.Quiz.drawQuiz(ctx); };
     if (el.fExamTerm) {
-      el.fExamTerm.onchange = () => { appState.filters.term = el.fExamTerm.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; Views.Quiz.drawQuiz(ctx); };
+      el.fExamTerm.onchange = () => { appState.filters.term = el.fExamTerm.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; appState.pinnedId = null; Views.Quiz.drawQuiz(ctx); };
     }
-    el.fType.onchange = () => { appState.filters.type = el.fType.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; Views.Quiz.drawQuiz(ctx); };
-    el.fStatus.onchange = () => { appState.filters.status = el.fStatus.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; Views.Quiz.drawQuiz(ctx); };
+    el.fType.onchange = () => { appState.filters.type = el.fType.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; appState.pinnedId = null; Views.Quiz.drawQuiz(ctx); };
+    el.fStatus.onchange = () => { appState.filters.status = el.fStatus.value; appState.cur = 0; appState.hintOpen = false; appState.essayOpen = false; appState.pinnedId = null; Views.Quiz.drawQuiz(ctx); };
 
     el.btnShuffle.onclick = () => {
       const k = Views.Quiz.orderKey(appState);
       appState.orders[k] = shuffle(Views.Quiz.orderedIds(appState, Views.Quiz.poolForTab(appState)));
       appState.cur = 0;
+      appState.pinnedId = null;
       saveSubjectState();
       Views.Quiz.drawQuiz(ctx);
     };
@@ -711,6 +717,7 @@ window.STUDY_HUB.App = (function () {
       resetArmed = false;
       el.btnReset.textContent = "Làm lại phần đang lọc";
       Views.Quiz.currentList(appState).forEach(id => { delete appState.answers[id]; });
+      appState.pinnedId = null;
       saveSubjectState();
       Views.Quiz.drawQuiz(ctx);
     };

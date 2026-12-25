@@ -39,6 +39,9 @@ window.STUDY_HUB.Views.Modals = (function () {
         state.tab = "chapters";
         state.filters.ch = r.dataset.ch;
         state.cur = 0;
+        state.hintOpen = false;
+        state.essayOpen = false;
+        state.pinnedId = null;
         ctx.populateFilters();
         closeStatsModal(ctx);
         ctx.renderTabs();

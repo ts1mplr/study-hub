@@ -121,9 +121,12 @@ window.STUDY_HUB.Views.Quiz = (function () {
         if (state.filters.type !== "gen" && Grader.effectiveType(q) !== state.filters.type) return false;
       }
       const a = state.answers[id];
-      if (state.filters.status === "todo" && a && a.checked) return false;
-      if (state.filters.status === "bad" && !(a && a.checked && !a.ok)) return false;
-      if (state.filters.status === "flagged" && !state.flags[id]) return false;
+      const isPinned = state.pinnedId && id === state.pinnedId;
+      if (!isPinned) {
+        if (state.filters.status === "todo" && a && a.checked) return false;
+        if (state.filters.status === "bad" && !(a && a.checked && !a.ok)) return false;
+        if (state.filters.status === "flagged" && !state.flags[id]) return false;
+      }
       return true;
     });
   }
@@ -198,7 +201,14 @@ window.STUDY_HUB.Views.Quiz = (function () {
           state.exam.showResult = false;
           updateSubmitBtnText(ctx);
         }
-        state.cur = i;
+        if (state.pinnedId && id !== state.pinnedId) {
+          state.pinnedId = null;
+          const fresh = currentList(state);
+          const nextIdx = fresh.indexOf(id);
+          state.cur = nextIdx >= 0 ? nextIdx : 0;
+        } else {
+          state.cur = i;
+        }
         state.hintOpen = false;
         state.essayOpen = false;
         if (ctx.closeSidePanel) ctx.closeSidePanel(true);
@@ -394,12 +404,14 @@ window.STUDY_HUB.Views.Quiz = (function () {
     if (E("btnEssayOk")) E("btnEssayOk").onclick = () => {
       state.answers[id] = { pick: "ok", ok: true, checked: true };
       state.essayOpen = true;
+      if (state.filters.status !== "all") state.pinnedId = id;
       ctx.saveSubjectState();
       drawQuiz(ctx);
     };
     if (E("btnEssayReview")) E("btnEssayReview").onclick = () => {
       state.answers[id] = { pick: "review", ok: false, checked: true };
       state.essayOpen = true;
+      if (state.filters.status !== "all") state.pinnedId = id;
       ctx.saveSubjectState();
       drawQuiz(ctx);
     };
@@ -407,6 +419,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
       delete state.answers[id];
       state.hintOpen = false;
       state.essayOpen = false;
+      if (state.filters.status !== "all") state.pinnedId = id;
       ctx.saveSubjectState();
       drawQuiz(ctx);
     };
@@ -494,7 +507,10 @@ window.STUDY_HUB.Views.Quiz = (function () {
     a.ok = Grader.grade(q, a.pick) === true;
     a.checked = true;
     b[id] = a;
-    if (state.tab !== "mock_exam") ctx.saveSubjectState();
+    if (state.tab !== "mock_exam") {
+      if (state.filters.status !== "all") state.pinnedId = id;
+      ctx.saveSubjectState();
+    }
     drawQuiz(ctx);
   }
 
@@ -503,7 +519,10 @@ window.STUDY_HUB.Views.Quiz = (function () {
     const f = activeFlags(state);
     if (f[id]) delete f[id];
     else f[id] = true;
-    if (state.tab !== "mock_exam") ctx.saveSubjectState();
+    if (state.tab !== "mock_exam") {
+      if (state.filters.status === "flagged") state.pinnedId = id;
+      ctx.saveSubjectState();
+    }
     drawQuiz(ctx);
   }
 
@@ -514,6 +533,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
     state.genCache[id] = gen.generate();
     delete state.answers[id];
     state.hintOpen = false;
+    if (state.filters.status !== "all") state.pinnedId = id;
     ctx.saveSubjectState();
     drawQuiz(ctx);
   }
@@ -522,7 +542,16 @@ window.STUDY_HUB.Views.Quiz = (function () {
     const state = ctx.state;
     const list = currentList(state);
     if (!list.length) return;
-    state.cur = Math.min(list.length - 1, Math.max(0, state.cur + delta));
+    const targetIdx = Math.min(list.length - 1, Math.max(0, state.cur + delta));
+    const targetId = list[targetIdx];
+    if (state.pinnedId && targetId !== state.pinnedId) {
+      state.pinnedId = null;
+      const fresh = currentList(state);
+      const newIdx = fresh.indexOf(targetId);
+      state.cur = newIdx >= 0 ? newIdx : Math.min(fresh.length - 1, Math.max(0, targetIdx));
+    } else {
+      state.cur = targetIdx;
+    }
     state.hintOpen = false;
     state.essayOpen = false;
     drawQuiz(ctx);
