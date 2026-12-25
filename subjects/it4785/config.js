@@ -33,7 +33,7 @@ window.STUDY_HUB_IT4785_CONFIG = {
       chapters: { enabled: true, label: "Ôn theo chương" },
       practice_exam: { enabled: true, label: "Đề cũ & Thực hành động" },
       flashcards: { enabled: true, label: "Flashcard & So sánh" },
-      mock_exam: { enabled: true, label: "Thi thử cuối kỳ", defaultCount: 40, defaultMinutes: 60 },
+      mock_exam: { enabled: true, label: "Thi thử", defaultCount: 40, defaultMinutes: 60, midtermCount: 25, midtermMinutes: 45, midtermChapters: [1, 2, 3, 4, 5, 6, 7] },
       theory: { enabled: true, label: "Học lý thuyết" }
     }
   }

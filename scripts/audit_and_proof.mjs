@@ -188,6 +188,19 @@ try {
   if (exTest.items.some(it => it.type === "essay") || exTest.items.length !== 1) {
     fail("Exam.createExam failed to exclude type: 'essay' questions");
   }
+  const midTest = sandbox.STUDY_HUB.Exam.createExam(
+    { count: 10, minutes: 45, chapters: [1, 2], includeGen: false, examMode: "midterm", onlyPhaseOld: true },
+    [{ id: "ch_mc", chapter: 1, type: "mc", source: "LectureNotes Câu 1.1", q: "Q", opts: ["A", "B"], ans: 0 }],
+    [
+      { id: "gk_mc", chapter: 1, type: "mc", source: "Đề GK 20242 · #1", q: "GK", opts: ["A", "B"], ans: 0 },
+      { id: "gk_es", chapter: 1, type: "essay", source: "Đề GK1 20231 · Tự luận", q: "GE", exp: "S" },
+      { id: "ck_mc", chapter: 2, type: "mc", source: "Đề CK 20241 · #2", q: "CK", opts: ["A", "B"], ans: 0 },
+    ],
+    []
+  );
+  if (midTest.examMode !== "midterm" || midTest.items.length !== 1 || midTest.items[0].id !== "gk_mc") {
+    fail("Exam.createExam midterm onlyPhaseOld failed: " + JSON.stringify(midTest.items.map(x => x.id)));
+  }
   const mockPinState = {
     tab: "practice_exam",
     tab2Sub: "old",

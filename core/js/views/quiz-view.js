@@ -195,7 +195,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
       }
       if (flags[id]) b.classList.add("flagged");
       if (i === state.cur) b.classList.add("cur");
-      b.title = q ? `Ch.${q.chapter} · ${q.topic || ""}` : "";
+      b.title = inLiveExam ? `Câu ${i + 1}` : (q ? `Ch.${q.chapter} · ${q.topic || ""}` : "");
       b.onclick = () => {
         if (state.tab === "mock_exam" && state.exam && state.exam.showResult) {
           state.exam.showResult = false;
@@ -267,14 +267,17 @@ window.STUDY_HUB.Views.Quiz = (function () {
     const chInfo = cm[q.chapter];
     const isFlagged = !!flags[id];
 
-    Drawer.syncChapter(q.chapter);
+    if (!examLive) Drawer.syncChapter(q.chapter);
 
     let h = `<div class="meta">`;
-    h += `<span class="tag t-ch">Ch.${q.chapter}${chInfo && chInfo.slide ? ` · ${chInfo.slide}` : ""}</span>`;
-    h += typeBadge(q);
-    if (q.topic) h += `<span class="tag">${q.topic}</span>`;
-    h += `<div class="meta-right">`;
+    if (!examLive) {
+      h += `<span class="tag t-ch">Ch.${q.chapter}${chInfo && chInfo.slide ? ` · ${chInfo.slide}` : ""}</span>`;
+      h += typeBadge(q);
+      if (q.topic) h += `<span class="tag">${q.topic}</span>`;
+    }
+    h += `<div class="meta-right"${examLive ? ' style="margin-left:0;width:100%"' : ""}>`;
     h += `<span class="qno">Câu ${state.cur + 1} / ${list.length}</span>`;
+    if (examLive) h += `<span style="flex:1"></span>`;
     if (!examLive && q.hint) {
       h += `<button type="button" class="btn sm${state.hintOpen ? " on" : ""}" id="btnHint" title="Phím tắt: H">💡 Gợi ý</button>`;
     }
@@ -284,7 +287,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
     }
     h += `</div></div>`;
 
-    if (q.source) h += `<div class="q-source-line"><span class="src-lbl">Nguồn:</span>${formatSourceHtml(q.source)}</div>`;
+    if (!examLive && q.source) h += `<div class="q-source-line"><span class="src-lbl">Nguồn:</span>${formatSourceHtml(q.source)}</div>`;
     if (!examLive && state.hintOpen && q.hint) {
       h += `<div class="hint-box"><b>Gợi ý:</b> ${q.hint}</div>`;
     }
@@ -568,8 +571,22 @@ window.STUDY_HUB.Views.Quiz = (function () {
     const maxAvail = d.chapterQuestionsFlat.filter(q => q.type !== "essay").length
       + d.oldExams.filter(q => q.type !== "essay").length
       + d.generators.length;
-    el.examCfgWrap.innerHTML = Exam.renderConfigHtml(s, maxAvail);
+    const mode = state.examMode === "midterm" ? "midterm" : "final";
+    let gkOldCount = 0;
+    let ckOldCount = 0;
+    d.oldExams.filter(q => q.type !== "essay").forEach(q => {
+      const meta = extractExamMeta(q);
+      if (meta.phases.includes("gk")) gkOldCount++;
+      if (meta.phases.includes("ck")) ckOldCount++;
+    });
+    el.examCfgWrap.innerHTML = Exam.renderConfigHtml(s, maxAvail, { mode, gkOldCount, ckOldCount });
 
+    el.examCfgWrap.querySelectorAll(".exam-mode-tab").forEach(btn => {
+      btn.onclick = () => {
+        state.examMode = btn.dataset.mode === "midterm" ? "midterm" : "final";
+        renderExamConfig(ctx);
+      };
+    });
     el.examCfgWrap.querySelectorAll(".ex-preset-n").forEach(b => {
       b.onclick = () => { E("exCount").value = b.dataset.n; };
     });
@@ -579,24 +596,42 @@ window.STUDY_HUB.Views.Quiz = (function () {
     E("exChAll").onclick = () => el.examCfgWrap.querySelectorAll(".exam-ch-cb").forEach(cb => { cb.checked = true; });
     E("exChNone").onclick = () => el.examCfgWrap.querySelectorAll(".exam-ch-cb").forEach(cb => { cb.checked = false; });
 
+    const onlyPhaseCb = E("exOnlyPhaseOld");
+    const genCbEl = E("exIncludeGen");
+    const genWrapEl = E("exIncludeGenWrap");
+    if (onlyPhaseCb && genCbEl) {
+      const syncGenLock = () => {
+        genCbEl.disabled = onlyPhaseCb.checked;
+        if (genWrapEl) genWrapEl.style.opacity = onlyPhaseCb.checked ? "0.5" : "1";
+      };
+      onlyPhaseCb.onchange = syncGenLock;
+      syncGenLock();
+    }
+
     E("exStartBtn").onclick = () => {
       const selected = [...el.examCfgWrap.querySelectorAll(".exam-ch-cb:checked")].map(cb => +cb.value);
       if (!selected.length) {
         E("exCfgErr").textContent = "Hãy chọn ít nhất 1 chương / phần.";
         return;
       }
-      const count = Math.max(1, parseInt(E("exCount").value, 10) || 40);
-      const minutes = Math.max(1, parseInt(E("exMinutes").value, 10) || 60);
-      const genCb = E("exIncludeGen");
-      const includeGen = genCb ? genCb.checked : false;
-      state.exam = Exam.createExam({ count, minutes, chapters: selected, includeGen }, d.chapterQuestionsFlat, d.oldExams, d.generators);
+      const count = Math.max(1, parseInt(E("exCount").value, 10) || (mode === "midterm" ? 25 : 40));
+      const minutes = Math.max(1, parseInt(E("exMinutes").value, 10) || (mode === "midterm" ? 45 : 60));
+      const onlyPhaseOld = !!(onlyPhaseCb && onlyPhaseCb.checked);
+      const includeGen = !onlyPhaseOld && (genCbEl ? genCbEl.checked : false);
+      state.exam = Exam.createExam(
+        { count, minutes, chapters: selected, includeGen, examMode: mode, onlyPhaseOld },
+        d.chapterQuestionsFlat, d.oldExams, d.generators
+      );
       if (!state.exam.ids.length) {
         state.exam = null;
-        E("exCfgErr").textContent = "Không có câu hỏi nào trong các chương đã chọn.";
+        E("exCfgErr").textContent = onlyPhaseOld
+          ? `Không có câu hỏi Đề ${mode === "midterm" ? "Giữa kỳ" : "Cuối kỳ"} cũ nào trong các chương đã chọn.`
+          : "Không có câu hỏi nào trong các chương đã chọn.";
         return;
       }
       state.cur = 0;
       state.hintOpen = false;
+      state.essayOpen = false;
       startExamTimer(ctx);
       ctx.renderTabs();
       ctx.renderMain();

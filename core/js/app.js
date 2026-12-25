@@ -40,6 +40,7 @@ window.STUDY_HUB.App = (function () {
     pinnedId: null,
     fc: { ch: "all", mastery: "all", idx: 0, flipped: false, list: [] },
     exam: null,
+    examMode: "final",
     examTimer: null,
     genCache: {},
     genById: {}
@@ -420,7 +421,7 @@ window.STUDY_HUB.App = (function () {
       chapters: `${d.chapterQuestionsFlat.length} câu`,
       practice_exam: `${d.oldExams.length + d.generators.length} bài`,
       flashcards: `${d.flashcards.length} thẻ`,
-      mock_exam: appState.exam && !appState.exam.submitted ? "Đang thi" : `${tCfg.mock_exam.defaultCount || 40} câu`,
+      mock_exam: appState.exam && !appState.exam.submitted ? (appState.exam.examMode === "midterm" ? "Đang thi GK" : "Đang thi CK") : "GK / CK",
       theory: `${(d.lectureNotes && d.lectureNotes.length) ? d.lectureNotes.length : d.theoryNotes.length} ch · ${d.theoryQuiz.length} câu`
     };
 
@@ -652,6 +653,8 @@ window.STUDY_HUB.App = (function () {
     el.sidePractice.classList.toggle("hidden", inExam);
     el.sideExam.classList.toggle("hidden", !inExam);
     el.examTimerBox.classList.toggle("hidden", !inExam);
+    const hideChStats = (inExam && !appState.exam.submitted) || appState.subject.features.chapterStats === false || !appState.subject.chapters.length;
+    if (el.btnChStats) el.btnChStats.classList.toggle("hidden", hideChStats);
     if (inExam) Views.Quiz.updateSubmitBtnText(ctx);
     Views.Quiz.drawQuiz(ctx);
   }
