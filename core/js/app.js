@@ -351,8 +351,12 @@ window.STUDY_HUB.App = (function () {
     appState.lectureCh = (subject.data.lectureNotes && subject.data.lectureNotes.length)
       ? subject.data.lectureNotes[0].chapter
       : (subject.chapters.length ? subject.chapters[0].num : 1);
-    const hasOldEssay = (subject.data.oldExams || []).some(q => q.type === "essay");
-    appState.tab2Sub = hasOldEssay ? "old" : "all";
+    const oldAll = subject.data.oldExams || [];
+    const hasOldEssay = oldAll.some(q => q.type === "essay");
+    const oldMcqInit = oldAll.filter(q => q.type !== "essay");
+    const hasOldTheoryAndCalc = oldMcqInit.some(q => Views.Quiz.classifyQuestionKind(q) === "theory")
+      && oldMcqInit.some(q => Views.Quiz.classifyQuestionKind(q) === "calc");
+    appState.tab2Sub = (hasOldEssay || hasOldTheoryAndCalc) ? "old" : "all";
     appState.tab5Sub = (subject.data.lectureNotes && subject.data.lectureNotes.length) ? "lecture" : "read";
 
     const stored = Store.loadSubject(subject.id);
@@ -435,12 +439,19 @@ window.STUDY_HUB.App = (function () {
     });
 
     const oldMcqList = d.oldExams.filter(q => q.type !== "essay");
+    const oldTheoryList = oldMcqList.filter(q => Views.Quiz.classifyQuestionKind(q) === "theory");
+    const oldCalcList = oldMcqList.filter(q => Views.Quiz.classifyQuestionKind(q) === "calc");
+    const hasTheoryCalcSplit = oldTheoryList.length > 0 && oldCalcList.length > 0;
     const oldEssayList = d.oldExams.filter(q => q.type === "essay");
-    if (appState.tab === "practice_exam" && (oldEssayList.length > 0 || (d.oldExams.length > 0 && d.generators.length > 0))) {
+    if (appState.tab === "practice_exam" && (oldEssayList.length > 0 || hasTheoryCalcSplit || (d.oldExams.length > 0 && d.generators.length > 0))) {
       el.subtabs.classList.remove("hidden");
       const pills = [];
       if (oldMcqList.length > 0) {
         pills.push(`<button type="button" class="pill${appState.tab2Sub === "old" ? " on" : ""}" data-sub="old">Trắc nghiệm đề cũ (${oldMcqList.length})</button>`);
+      }
+      if (hasTheoryCalcSplit) {
+        pills.push(`<button type="button" class="pill${appState.tab2Sub === "old_theory" ? " on" : ""}" data-sub="old_theory">Câu lý thuyết (${oldTheoryList.length})</button>`);
+        pills.push(`<button type="button" class="pill${appState.tab2Sub === "old_calc" ? " on" : ""}" data-sub="old_calc">Câu tính toán (${oldCalcList.length})</button>`);
       }
       if (oldEssayList.length > 0) {
         pills.push(`<button type="button" class="pill${appState.tab2Sub === "essay" ? " on" : ""}" data-sub="essay">Tự luận đề cũ (${oldEssayList.length})</button>`);
@@ -510,6 +521,12 @@ window.STUDY_HUB.App = (function () {
     let genList = rawGen;
     if (appState.tab2Sub === "old") {
       oldList = rawOld.filter(q => q.type !== "essay");
+      genList = [];
+    } else if (appState.tab2Sub === "old_theory") {
+      oldList = rawOld.filter(q => q.type !== "essay" && Views.Quiz.classifyQuestionKind(q) === "theory");
+      genList = [];
+    } else if (appState.tab2Sub === "old_calc") {
+      oldList = rawOld.filter(q => q.type !== "essay" && Views.Quiz.classifyQuestionKind(q) === "calc");
       genList = [];
     } else if (appState.tab2Sub === "essay") {
       oldList = rawOld.filter(q => q.type === "essay");

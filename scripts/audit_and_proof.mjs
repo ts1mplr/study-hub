@@ -254,6 +254,25 @@ try {
   if (Grader.formatAnswer({ type: "ms", opts: ["a", "b", "c", "d"], ans: [0, 3] }, [2, 3, 0, 1]) !== "B, C") {
     fail("formatAnswer(ms, optOrder) mismatch");
   }
+  const cqk = sandbox.STUDY_HUB.Views.Quiz.classifyQuestionKind;
+  if (cqk({ type: "mc", kind: "calc" }) !== "calc") fail("classifyQuestionKind explicit kind='calc' failed");
+  if (cqk({ type: "sa", ans: 42 }) !== "calc") fail("classifyQuestionKind numeric sa failed");
+  if (cqk({ type: "mc" }) !== "theory") fail("classifyQuestionKind default mc failed");
+  const mockSplitSubj = {
+    data: {
+      chapterQuestionsFlat: [], theoryQuiz: [], generators: [],
+      oldExams: [
+        { id: "ot1", type: "mc", q: "T" },
+        { id: "oc1", type: "mc", kind: "calc", q: "C" },
+        { id: "oc2", type: "sa", ans: 5, q: "S" },
+        { id: "oe1", type: "essay", q: "E" },
+      ],
+    },
+  };
+  const ptTheory = sandbox.STUDY_HUB.Views.Quiz.poolForTab({ tab: "practice_exam", tab2Sub: "old_theory", subject: mockSplitSubj, genCache: {} });
+  const ptCalc = sandbox.STUDY_HUB.Views.Quiz.poolForTab({ tab: "practice_exam", tab2Sub: "old_calc", subject: mockSplitSubj, genCache: {} });
+  if (JSON.stringify(ptTheory.map(x => x.id)) !== '["ot1"]') fail("poolForTab old_theory mismatch: " + JSON.stringify(ptTheory.map(x => x.id)));
+  if (JSON.stringify(ptCalc.map(x => x.id)) !== '["oc1","oc2"]') fail("poolForTab old_calc mismatch: " + JSON.stringify(ptCalc.map(x => x.id)));
 } catch (e) {
   fail("Quiz view smoke test threw: " + e.message);
 }

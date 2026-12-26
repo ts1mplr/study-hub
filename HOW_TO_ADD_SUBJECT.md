@@ -74,8 +74,8 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
   - Khai báo trong `config.js` (`features.tabs.mock_exam`): `{ enabled: true, label: "Thi thử", defaultCount, defaultMinutes, midtermCount, midtermMinutes, midtermChapters }`.
   - Hỗ trợ nút chuyển 2 chế độ **`📝 Thi thử Giữa kỳ`** / **`🎓 Thi thử Cuối kỳ`** và tùy chọn **`Chỉ bốc từ ngân hàng Đề Giữa kỳ / Cuối kỳ cũ`** (`onlyPhaseOld`). Tự động loại câu `type: "essay"` khỏi đề thi thử chấm tự động.
   - **Chế độ thi mù như bài thi thật (`examLive`):** trong suốt lúc thi chưa nộp bài, tự động ẩn sạch tag Chương/Slide, Dạng câu, Chủ đề, dòng `Nguồn`, tooltip ô lưới câu hỏi, nút `Thống kê theo chương`, Gợi ý, Lời giải và Ngăn kéo công thức — chỉ hiện lại đầy đủ sau khi nộp bài.
-- **Tab 2 · Tách riêng Trắc nghiệm & Tự luận:**
-  - Tự động tách `Trắc nghiệm đề cũ` (mở mặc định khi môn có tự luận), `Tự luận đề cũ` (`type: "essay"`), `Tính toán đổi số` (`generators.js`) và `Tất cả`.
+- **Tab 2 · Tách riêng Trắc nghiệm (Lý thuyết / Tính toán) & Tự luận:**
+  - Tự động tách `Trắc nghiệm đề cũ` (mở mặc định khi môn có tự luận hoặc có cả lý thuyết & tính toán), **`Câu lý thuyết`**, **`Câu tính toán`** (dựa trên nhãn tường minh `kind: "calc" | "theory"` trên câu hỏi `old-exams.js`; nếu bỏ trống thì `sa` số / `gen` tự xếp vào `calc`, còn lại `theory`), `Tự luận đề cũ` (`type: "essay"`), `Tính toán đổi số` (`generators.js`) và `Tất cả`.
   - Cụm tab `Tất cả · Giữa kỳ · Cuối kỳ` (`#examPhaseTabs`) và dropdown học kỳ 5 chữ số (`#fExamTerm`) tự đếm khớp theo subtab đang chọn (tự ẩn khi xem `Tính toán đổi số`).
 - **Giữ câu vừa chấm khi lọc Trạng thái (`pinnedId`):**
   - Khi lọc `Chưa làm` / `Làm sai` / `Đã gắn cờ`, câu vừa kiểm tra được ghim lại trên màn hình để xem đúng/sai và lời giải, chỉ bỏ ghim khi bấm `Câu tiếp →` / `← Câu trước` hoặc chọn ô khác (định vị đúng `targetId` trước khi bỏ ghim để không bỏ sót câu).

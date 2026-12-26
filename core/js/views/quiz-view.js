@@ -59,6 +59,14 @@ window.STUDY_HUB.Views.Quiz = (function () {
     }).join("");
   }
 
+  function classifyQuestionKind(q) {
+    if (!q) return "theory";
+    if (q.kind === "calc" || q.kind === "theory") return q.kind;
+    if (q.type === "gen") return "calc";
+    if (q.type === "sa" && typeof q.ans === "number") return "calc";
+    return "theory";
+  }
+
   function poolForTab(state) {
     const s = state.subject;
     if (!s) return [];
@@ -70,6 +78,8 @@ window.STUDY_HUB.Views.Quiz = (function () {
       const oldEssay = old.filter(q => q.type === "essay");
       const gen = (s.data.generators || []).map(g => state.genCache[g.id]);
       if (state.tab2Sub === "old") return oldMcq;
+      if (state.tab2Sub === "old_theory") return oldMcq.filter(q => classifyQuestionKind(q) === "theory");
+      if (state.tab2Sub === "old_calc") return oldMcq.filter(q => classifyQuestionKind(q) === "calc");
       if (state.tab2Sub === "essay") return oldEssay;
       if (state.tab2Sub === "gen") return gen;
       return old.concat(gen);
@@ -731,6 +741,7 @@ window.STUDY_HUB.Views.Quiz = (function () {
     extractExamMeta,
     extractExamTerms,
     matchesExamFilter,
+    classifyQuestionKind,
     poolForTab,
     orderKey,
     orderedIds,
