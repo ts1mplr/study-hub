@@ -156,7 +156,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
   {
     "chapter": 3,
     "topic": "Cấu trúc Project & Tài nguyên",
-    "source": "Ngân hàng IT4785 · Câu 1957",
+    "source": "Ngân hàng IT4785 · Câu 1957 · Đề GK 20201 · Đề 1 · Câu 14 · Đề GK 20231 · #f2e",
     "type": "mc",
     "q": "Muốn thiết lập Activity nào chạy đầu tiên thì thiết lập ở đâu?",
     "opts": [

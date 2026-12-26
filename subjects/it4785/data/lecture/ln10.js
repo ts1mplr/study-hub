@@ -45,6 +45,7 @@ window.STUDY_HUB_IT4785_DATA.lectureNotes.push({
         holder.textView.text = data.get(position).toString()
     }
 }</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Đoạn mã <code>NumberListAdapter</code> trong giáo trình gốc bỏ sót hàm bắt buộc phải ghi đè của <code>RecyclerView.Adapter</code> là <code>override fun getItemCount(): Int = data.size</code>.</div>
 <p>Chúng ta sẽ ghi đè <code>onCreateViewHolder()</code> để inflate layout và gọi <code>ViewHolder</code>, đồng thời ghi đè <code>onBindViewHolder()</code> để gán (bind) dữ liệu.</p>
 <p>Trong <code>MainActivity</code>, chúng ta thiết lập <code>RecyclerView</code>. Lưu ý rằng chúng ta khởi tạo <code>NumberListAdapter</code> bằng cách tạo một danh sách các số từ 0 đến 100. Sau đó, chúng ta gán adapter này cho <code>RecyclerView</code>.</p>
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>override fun onCreate(savedInstanceState: Bundle?) {
@@ -149,10 +150,17 @@ override fun onBindViewHolder(holder: NumberListAdapter.IntViewHolder,
 <p>Trong các bài giảng trước, chúng ta đã tìm hiểu cách sử dụng <code>Transformations</code> trên <code>LiveData</code> để tính toán dữ liệu mới. Một phần công việc đó có thể được chuyển sang file layout XML, bằng cách tạo ra các attribute (thuộc tính) cụ thể được đánh giá (evaluate) tại thời gian chạy.</p>
 <p>Bất kỳ attribute nào trong một thẻ view đều có thể được ghi đè bởi một binding adapter. Đây là cách để đóng gói code nhằm xử lý cách một thuộc tính được diễn giải. Bạn có thể ghi đè các attribute trong namespace <code>android</code> hoặc tạo attribute của riêng mình. Bạn có thể chỉ định phương thức nào sẽ được gọi và cung cấp logic binding tùy chỉnh. Các binding adapter nên thực hiện các lời gọi framework thích hợp để gán giá trị cho View.</p>
 <p>Để minh họa, chúng ta thêm một <code>TextView</code> trong layout của item trong danh sách như sau:</p>
+<div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>&lt;TextView
+    android:id="@+id/base2_number"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textSize="24sp"
+    app:base2Number="@{num}"/&gt;</code></pre></div>
 <h4>Thuộc tính tùy chỉnh - custom atrribute</h4>
 <p>Để minh hoạ điều này, chúng ta đã thêm một <code>TextView</code> thứ hai (có resource ID là <code>base2_number</code>) vào layout của item, nhằm hiển thị cùng một số nhưng dưới dạng nhị phân (base 2). Để ngắn gọn, toàn bộ file XML layout của item sẽ không được liệt kê ở đây.</p>
 <p>Sơ đồ minh họa một item trong danh sách nếu nó đại diện cho số 5. <code>TextView</code> thứ hai sẽ hiển thị giá trị nhị phân của nó (101).</p>
 <p>Quay lại với phần thảo luận về binding adapter, chúng ta cần một attribute cho View muốn thay đổi — trong trường hợp này là <code>TextView</code>. Binding tùy chỉnh sẽ nằm trong namespace <code>app</code> để tránh xung đột với các attribute do framework cung cấp. Lưu ý rằng chúng ta không cần chỉ định thêm <code>android:text</code> cho <code>TextView</code> vì hàm binding sẽ tự động thực hiện điều đó khi <code>app:base2number</code> được gán.</p>
+<div class="th-note"><b>Lưu ý đính chính:</b> Tên thuộc tính có phân biệt chữ hoa/thường: đoạn văn gốc ghi nhầm <code>app:base2number</code> (chữ <code>n</code> thường), trong khi XML và annotation <code>@BindingAdapter("base2Number")</code> phía dưới đều dùng <code>app:base2Number</code> (chữ <code>N</code> hoa).</div>
 <h4>Thêm binding adapter</h4>
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>@BindingAdapter("base2Number")
 fun TextView.setBase2Number(item: Int) {
@@ -253,6 +261,7 @@ fun TextView.setBase2Number(item: Int) {
         }
     }
 }</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Đoạn mã trên gọi <code>getItem(position) as Color</code> (và kiểm tra <code>is Int</code> ở <code>getItemViewType</code>), nhưng ở mục 10.1 lớp <code>NumberListAdapter</code> lại khai báo là <code>ListAdapter&lt;Int, IntViewHolder&gt;</code> nên không thể chứa đối tượng <code>Color</code>. Để hỗ trợ nhiều kiểu item view, cần đổi kiểu adapter thành <code>ListAdapter&lt;Any, RecyclerView.ViewHolder&gt;</code> hoặc dùng một <code>sealed class</code> bao bọc các loại dữ liệu (kèm <code>DiffUtil.ItemCallback</code> tương ứng).</div>
 <p>Trong <code>onBindViewHolder()</code>, chúng ta sử dụng kiểu lớp của <code>ViewHolder</code> để gán giá trị cho các biến được expose trong binding, sau đó gọi <code>executePendingBindings()</code> để đảm bảo thông tin kích thước được cập nhật chính xác.</p>`
     },
     {

@@ -263,7 +263,7 @@ apply plugin: 'kotlin-android-extensions'</code></pre></div>
     }
   ],
   examTraps: [
-    "Thứ tự bắt buộc của 3 phiên bản SDK: minSdkVersion <= targetSdkVersion <= compileSdkVersion.",
+    "Thứ tự bắt buộc của 3 phiên bản SDK: minSdkVersion &lt;= targetSdkVersion &lt;= compileSdkVersion.",
     "Quy ước đặt tên tài nguyên trong thư mục res/ dùng chữ cái thường và dấu gạch dưới; truy cập bằng R.&lt;resource_type&gt;.&lt;resource_name&gt;.",
     "Khai báo ID cho View trong XML dùng cú pháp @+id/name và phải đảm bảo duy nhất cho từng View.",
     "FrameLayout chồng các View con lên nhau nếu có nhiều hơn 1 View; LinearLayout xếp theo hàng/cột dựa trên orientation (vertical hoặc horizontal).",

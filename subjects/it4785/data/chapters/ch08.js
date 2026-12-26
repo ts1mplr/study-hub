@@ -353,5 +353,21 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     "hint": "Tên hàm chuyển Flow thành đối tượng State&lt;T&gt; của Compose.",
     "exp": "<b>collectAsState()</b> (hoặc <code>collectAsStateWithLifecycle()</code>) chuyển <code>StateFlow&lt;T&gt;</code> thành Compose <code>State&lt;T&gt;</code>.",
     "id": "it4785_ch08_021"
+  },
+  {
+    "chapter": 8,
+    "topic": "ViewModel & UI State",
+    "source": "Ngân hàng IT4785 · Câu 1976",
+    "type": "mc",
+    "q": "Phát biểu nào sau đây là đúng về ViewModel?",
+    "opts": [
+      "ViewModel chỉ được tạo một lần trong lần đầu tiên Activity gọi onCreate, hoặc Fragment gọi onCreateView; các lần gọi lại onCreate hoặc onCreateView do cấu hình thay đổi, ViewModel sẽ không được tạo mới nữa.",
+      "ViewModel sẽ được tạo mới mỗi khi ứng dụng gọi onCreate",
+      "ViewModel chỉ được tạo mới một lần và không bao giờ tạo lại kể cả khi ứng dụng gọi lại onCreate"
+    ],
+    "ans": 0,
+    "hint": "ViewModel tồn tại xuyên suốt các thay đổi cấu hình (như xoay màn hình) nhưng vẫn bị hủy khi Activity/Fragment kết thúc thực sự.",
+    "exp": "<b>ViewModel</b> được lưu giữ bởi <code>ViewModelStore</code> qua các thay đổi cấu hình (xoay màn hình, đổi ngôn ngữ), nên không bị tạo mới khi <code>onCreate()</code> hoặc <code>onCreateView()</code> chạy lại do configuration change; nó chỉ bị gọi <code>onCleared()</code> khi chủ sở hữu kết thúc vĩnh viễn.",
+    "id": "it4785_ch08_022"
   }
 ];

@@ -101,6 +101,37 @@
       ]
     },
     {
+      "id": "it3180",
+      "code": "IT3180",
+      "semester": "2026.1",
+      "dir": "subjects/it3180",
+      "enabled": true,
+      "katex": false,
+      "output": "Study_Hub_IT3180.html",
+      "scripts": [
+        "subjects/it3180/config.js",
+        "subjects/it3180/renderer.js",
+        "subjects/it3180/calculators.js",
+        "subjects/it3180/data/formulas.js",
+        "subjects/it3180/data/chapters/ch01.js",
+        "subjects/it3180/data/chapters/ch02.js",
+        "subjects/it3180/data/chapters/ch03.js",
+        "subjects/it3180/data/chapters/ch04.js",
+        "subjects/it3180/data/chapters/ch05.js",
+        "subjects/it3180/data/chapters/ch06.js",
+        "subjects/it3180/data/chapters/ch07.js",
+        "subjects/it3180/data/chapters/ch08.js",
+        "subjects/it3180/data/chapters/ch09.js",
+        "subjects/it3180/data/old-exams.js",
+        "subjects/it3180/data/generators.js",
+        "subjects/it3180/data/flashcards.js",
+        "subjects/it3180/data/theory-notes.js",
+        "subjects/it3180/data/lecture-notes.js",
+        "subjects/it3180/data/theory-quiz.js",
+        "subjects/it3180/data/register.js"
+      ]
+    },
+    {
       "id": "sample_cs",
       "code": "SAMPLE101",
       "semester": "Template",

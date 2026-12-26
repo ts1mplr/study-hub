@@ -215,6 +215,7 @@ plusOneButtonA.setOnClickListener {
           binding.plusOneButtonA.setOnClickListener {
                viewModel.incrementScore(true)
           }</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Đoạn mã <code>MainActivity</code> trong giáo trình gốc bị cắt thiếu hai dấu ngoặc nhọn đóng <code>}</code> ở cuối (cho phương thức <code>onCreate()</code> và lớp <code>MainActivity</code>).</div>
 <p>Giờ đây, mọi thay đổi đối với điểm số của đội A hoặc đội B sẽ tự động cập nhật các <code>TextView</code> trong layout. Mỗi khi phương thức <code>incrementScore()</code> được gọi, thay đổi sẽ được phản ánh ngay lập tức trên UI.</p>
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class ScoreViewModel : ViewModel() {
      private val _scoreA = MutableLiveData&lt;Int&gt;(0)
@@ -243,7 +244,8 @@ plusOneButtonA.setOnClickListener {
 <p>Trong đoạn code này, giả sử một trận đấu kết thúc khi một đội đạt 10 điểm. Hàm <code>map</code> sẽ quan sát <code>scoreA</code> trong <code>ViewModel</code> và tạo ra một <code>LiveData</code> mới chứa một chuỗi <code>String</code>. Đối tượng <code>LiveData</code> này có thể được quan sát để kích hoạt thay đổi trong UI.</p>
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>val result: LiveData&lt;String&gt; = Transformations.map(viewModel.scoreA) {
      x -&gt; if (x &gt; 10) "A Wins" else ""
-}</code></pre></div>`
+}</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Có hai điểm cần lưu ý ở đoạn mã giáo trình gốc: (1) Phần văn bản ghi <i>"đạt 10 điểm"</i> nhưng điều kiện trong code viết <code>x &gt; 10</code> (chỉ đúng từ 11 điểm trở lên — muốn tính cả mốc 10 điểm phải dùng <code>x &gt;= 10</code>). (2) Lớp <code>Transformations.map(...)</code> đã bị gỡ bỏ từ <code>lifecycle-livedata-ktx</code> 2.6.0 trở lên; với <code>lifecycle_version = "2.8.0"</code> ở mục 8.2, cần dùng extension function <code>viewModel.scoreA.map { x -&gt; ... }</code> (import từ <code>androidx.lifecycle.map</code>).</div>`
     },
     {
       heading: "8.6. Tóm tắt chương",

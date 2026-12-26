@@ -5,7 +5,7 @@ window.STUDY_HUB_IT4785_DATA.lectureNotes.push({
   chapter: 5,
   title: "Bố cục - Layout",
   slide: "Giáo trình · Ch.5",
-  pages: "tr. 76–98",
+  pages: "tr. 76–95",
   shortChapter: 4,
   quizChapter: 4,
   summary: "Nguyên lý hiển thị giao diện Android (dp, mật độ màn hình, 3 bước Measure/Layout/Draw, margin vs padding), thiết kế giao diện phẳng và hiệu năng cao với ConstraintLayout (ràng buộc tương đối, bias, match_constraint 0dp, Chains, Guideline, Group), giảm findViewById bằng Data binding, và hiển thị danh sách lớn hiệu quả bằng RecyclerView (Adapter, ViewHolder, LayoutManager).",
@@ -67,7 +67,13 @@ Ví dụ với TextView trên:<br>
 <p><b>Sử dụng match_constraint:</b> trong LinearLayout, chúng ta sử dụng <code>match_parent</code> để mô tả một view chiếm nhiều không gian nhất có thể. Với ConstraintLayout, chúng ta không nên sử dụng <code>match_parent</code> cho view vì sẽ làm view chiếm hết không gian của các view khác, thay vào đó, chúng ta sử dụng <b>match_constraint</b>. Trong file XML, chế độ này sẽ được chọn bằng cách thiết lập giá trị width hoặc height là <code>0dp</code> (match_constraint).</p>
 <p><b>Chains:</b> Chúng ta cũng có thể móc xích (Chains) các view với nhau: các view được liên kết với nhau bởi các ràng buộc hai chiều.</p>
 <p>Thực hiện trong Layout Editor như sau: chọn các view cần móc xích, chọn Chains, chọn &quot;Create a horizontal or vertical chain&quot;.</p>
-<p>Các view có thể móc xích theo một trong 4 loại sau. Ngoài ra các khoảng trống cũng có thể thiết lập giữa các view.</p>`
+<p>Các view có thể móc xích theo một trong 4 loại sau. Ngoài ra các khoảng trống cũng có thể thiết lập giữa các view.</p>
+<ul>
+  <li><b>Spread Chain</b></li>
+  <li><b>Spread Inside Chain</b></li>
+  <li><b>Weighted Chain</b></li>
+  <li><b>Packed Chain</b></li>
+</ul>`
     },
     {
       heading: "5.3. Các chủ đề nâng cao với ConstraintLayout",
@@ -126,13 +132,14 @@ layout_constraintGuide_percent</code></pre></div>
     &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
 &lt;/layout&gt;</code></pre></div>
 <p>Trong mã nguồn Activity, thay vì gọi <code>setContentView()</code>, ta gọi <code>DataBindingUtil.setContentView()</code> và truyền vào Activity (<code>this</code>) và resource ID của layout. Biến binding trả về bởi hàm này sẽ cho phép ta truy cập đến tất cả các view. Lưu ý rằng ta không cần gọi <code>findViewById</code> trước khi truy cập đến các View.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>Replace this
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>// Replace this
 setContentView(R.layout.activity_main)
-with this
+// with this
 val binding: ActivityMainBinding = DataBindingUtil.setContentView(
     this, R.layout.activity_main)
 
 binding.username = "Melissa"</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Trong file layout XML ở trên, <code>username</code> là một <code>TextView</code> (không phải biến <code>String</code>), nên phải gán vào thuộc tính văn bản: <code>binding.username.text = "Melissa"</code> (thay vì <code>binding.username = "Melissa"</code>).</div>
 <p>Ngoài ra, thay vì sửa đổi các View được binding trong code, ta có thể thiết lập trực tiếp trong layout. Ở phần đầu của file XML layout, ta thêm thẻ <code>&lt;data&gt;</code> để khai biến thêm một biến (trong ví dụ này là <code>name</code>). Sau đó ta sử dụng biến này để hiển thị trong TextView.</p>
 <p>Trong mã nguồn Activity, ta thiết lập nội dung của TextView bằng cách thiết lập giá trị của biến <code>name</code> này (trong đối tượng binding).</p>
 <div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>&lt;layout&gt;
@@ -219,6 +226,7 @@ binding.username = "Melissa"</code></pre></div>
         holder.textView.text = data.get(position).toString()
     }
     override fun getItemCount(): Int = data.size</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Đoạn mã <code>class MyAdapter</code> trong giáo trình gốc bị thiếu dấu ngoặc nhọn đóng <code>}</code> ở cuối lớp.</div>
 <p>Cuối cùng, thiết lập adapter với RecyclerView trong file mã nguồn của <code>MainActivity</code>.</p>
 <ul>
   <li>Tìm tham chiếu đến RecyclerView trong layout.</li>
@@ -249,7 +257,7 @@ binding.username = "Melissa"</code></pre></div>
     }
   ],
   examTraps: [
-    "Thứ tự 3 bước Android hiển thị View lên màn hình: Measure pass -> Layout pass -> Draw.",
+    "Thứ tự 3 bước Android hiển thị View lên màn hình: Measure pass -&gt; Layout pass -&gt; Draw.",
     "Padding thêm khoảng trống bên trong hình chữ nhật của View, còn Margin thêm khoảng trống bên ngoài giữa View và các View xung quanh.",
     "Trong ConstraintLayout, không nên dùng match_parent cho View con mà dùng match_constraint (giá trị 0dp). Nên dùng start/end thay cho left/right để hỗ trợ ngôn ngữ viết từ phải qua trái.",
     "Guideline chỉ là đường thẳng ảo phục vụ thiết kế (không hiển thị trên thiết bị); đặt vị trí bằng layout_constraintGuide_begin, layout_constraintGuide_end hoặc layout_constraintGuide_percent (0 đến 1).",

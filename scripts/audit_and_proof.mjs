@@ -285,7 +285,7 @@ try {
 }
 
 // 3. Per-subject deep audit
-const OCR_LEAK_RE = /Tr\s*ở\s*lại\s*lộ\s*trình|developer\.android\.com\/courses\/pathways|Bài học \d+:.*Tr\s*ở|Điền vào chỗ trống Nhập một hoặc nhiều từ|\u0323|Retrot(?![a-z])|hiển th(?![ịi])|giá tr(?![ịiự])|d\s+ch vụ|RecylerView|RecycleView|Acitivity|ImageButon|graddle|trìn h đơn|Sta a new Android|Add RTL suppo(?![a-z])|Đúng hay dai:/i;
+const OCR_LEAK_RE = /Tr\s*ở\s*lại\s*lộ\s*trình|developer\.android\.com\/courses\/pathways|Bài học \d+:.*Tr\s*ở|Điền vào chỗ trống Nhập một hoặc nhiều từ|\u0323|Retrot(?![a-z])|hiển th(?![ịi])|giá tr(?![ịiựả])|d\s+ch vụ|RecylerView|RecycleView|Acitivity|ImageButon|graddle|trìn h đơn|Sta a new Android|Add RTL suppo(?![a-z])|Đúng hay dai:/i;
 const RAW_MD_RE = /`[^`]+`|\*\*[^*]+\*\*/;
 const ALLOWED_HTML_TAG = /^<\/?(?:b|i|code|br|ul|ol|li|p|span|strong|em|sup|sub|div|h[1-6]|table|thead|tbody|tr|th|td|details|summary|hr|pre)\b/i;
 
@@ -705,8 +705,12 @@ Nếu dữ liệu câu hỏi, \`grader.js\`, \`svg-renderer.js\` hoặc \`manife
 | IT4593 Full Theory \`th07\`–\`th11\` (from 269p LectureNotes) | 5 ch | — | 5 math/example fixes (\`th08\`, \`th09\` 4-PAM, \`th10\` DC/3–6 dB/\`x/4\`, \`th11\` \`3/2\` & \`1.545e-3\`) | 4 notes | PASS |
 | IT4593 Verbatim Lecture Notes \`ln01\`–\`ln06\` (incl. essay exercises) | 6 ch | — | 8 textbook typo/ref fixes (\`ln01\` VR/AR, \`ln02\` Eq 2.10/2.14/2.16/2.17, \`ln05\` Eq 5.22/\`j≠l\`) | 4 notes | PASS |
 | IT4593 Verbatim Lecture Notes \`ln07\`–\`ln12\` (incl. Ch.12 MATLAB labs) | 6 ch | — | 4 fixes (\`ln09\` \`P*(f)\`, \`ln10\` Thm 10.1 norm, \`ln11\` raw \`>\`/\`<\`, \`ln12\` MATLAB \`reshape\`) | 1 note | PASS |
-| **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\` | — | PASS |
-| **Total** | **851 Qs/gens + 11 short + 12 full LN ch** | **5 fixed → 0 remaining** | **48 fixed → 0 remaining** | **92 fixed → 0 remaining** | **ALL PASS** |
+| IT4785 Upgraded Old Exams (\`old_001\`–\`150\`) & \`ch08_022\` (2026-12-26) | 151 | 1 (\`old_044\` Gradle \`[0,1,3]\`) | 6 verbatim opt/stem fixes (\`014/018/021/023/026/132\`) | 18 (10 glosses + 8 \`exp\` bold) | PASS |
+| IT4785 Verbatim Lecture Notes \`ln01\`–\`ln11\` (2026-12-26) | 11 ch / 68 secs | — | 2 missing PDF embeds (\`ln06\` Safe Args table, \`ln10\` XML) + 18 errata notes | 6 (\`pages\`, chains, HTML escapes) | PASS |
+| IT3180 Old Exams (\`old_m25/g24/c19/c22/g23\` + 7 essays, 2026-12-26) | 148 | 3 (\`c22_79cacd/ce86db/def710\`) | 15 (\`m25_22/c22_7874fe\`, 10 double-esc UML, 3 essay \`exp\`) | 8 (SVGs, watermark, letter ref) | PASS |
+| IT3180 Chapters \`ch01\`–\`ch09\`, Theory Notes, TQ & FC (2026-12-26) | 413 Qs + 9 ch + 36 TQ + 40 FC | 8 (IT4082E \`Q4/Q38/Q58\` + LMS \`ch03_028/06_037/08_003/09_087\`) | 28 (4 SVG fixes + 14 missing-fig + 10 dups removed) | 30 (prefixes, OMR leak, typos, errata) | PASS |
+| **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\`; \`it3180/renderer.js\` AON edges | — | PASS |
+| **Total** | **1,563 Qs/gens + 20 short + 23 full LN ch + 40 IT3180 FC** | **17 fixed → 0 remaining** | **97 fixed → 0 remaining** | **154 fixed → 0 remaining** | **ALL PASS** |
 
 ---
 

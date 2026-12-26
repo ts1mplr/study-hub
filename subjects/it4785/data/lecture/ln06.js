@@ -5,7 +5,7 @@ window.STUDY_HUB_IT4785_DATA.lectureNotes.push({
   chapter: 6,
   title: "Điều hướng các màn hình trong Android",
   slide: "Giáo trình · Ch.6",
-  pages: "tr. 99–112",
+  pages: "tr. 96–112",
   shortChapter: 6,
   quizChapter: 6,
   summary: "Điều hướng giữa nhiều Activity bằng Explicit/Implicit Intent, xây dựng App Bar, Navigation Drawer và Menus (res/menu, onCreateOptionsMenu, onOptionsItemSelected), tái sử dụng giao diện với Fragment (androidx.fragment.app.Fragment), điều hướng kiến trúc một Activity nhiều Fragment bằng Navigation Component (NavGraph, NavHostFragment, NavController), truyền dữ liệu an toàn kiểu với Safe Args, và nguyên lý Back Stack (LIFO).",
@@ -194,7 +194,8 @@ implementation "androidx.navigation:navigation-ui-ktx:$nav_version"</code></pre>
     fun navigateToDetail() {
         navController.navigate(R.id.action_welcomeFragment_to_detailFragment)
     }
-}</code></pre></div>`
+}</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Đoạn mã giáo trình khai báo <code>val navController</code> cục bộ bên trong <code>onCreate()</code> nên hàm <code>navigateToDetail()</code> không thể truy cập được. Cần khai báo <code>private lateinit var navController: NavController</code> ở cấp lớp (rồi gán <code>navController = findNavController(R.id.myNavHostFragment)</code> trong <code>onCreate()</code>).</div>`
     },
     {
       heading: "6.5. Truyền dữ liệu",
@@ -240,6 +241,66 @@ implementation "androidx.navigation:navigation-ui-ktx:$nav_version"</code></pre>
         android:defaultValue="1.0" /&gt;
 &lt;/fragment&gt;</code></pre></div>
 <p>Bảng sau mô tả các kiểu dữ liệu cho các tham số được hỗ trợ trong Android bao gồm các kiểu dữ liệu cơ bản như số, kiểu logic boolean, kiểu xâu ký tự string và các kiểu dữ liệu phức tạp hơn như kiểu mảng dữ liệu hay kiểu enum.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Type Syntax (<code>app:argType=&lt;type&gt;</code>)</th>
+      <th>Supports Default Values</th>
+      <th>Supports Null Values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Integer</td>
+      <td><code>"integer"</code></td>
+      <td>Yes</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>Float</td>
+      <td><code>"float"</code></td>
+      <td>Yes</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>Long</td>
+      <td><code>"long"</code></td>
+      <td>Yes</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>Boolean</td>
+      <td><code>"boolean"</code></td>
+      <td>Yes (<code>"true"</code> or <code>"false"</code>)</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>String</td>
+      <td><code>"string"</code></td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Array</td>
+      <td>above type + <code>"[]"</code><br>(for example, <code>"string[]"</code>, <code>"long[]"</code>)</td>
+      <td>Yes (only <code>"@null"</code>)</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Enum</td>
+      <td>Fully qualified name of the enum</td>
+      <td>Yes</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>Resource reference</td>
+      <td><code>"reference"</code></td>
+      <td>Yes</td>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table>
 <p>Việc tạo ra action để liên kết từ Fragment nguồn đến Fragment đích đã được mô tả ở trên. Dưới đây là một ví dụ cụ thể với action từ <code>InputFragment</code> tới <code>MultiplyFragment</code>.</p>
 <div class="code-block"><div class="code-head"><span>XML (nav_graph.xml)</span></div><pre><code>&lt;fragment
     android:id="@+id/fragment_input"
@@ -262,6 +323,7 @@ implementation "androidx.navigation:navigation-ui-ktx:$nav_version"</code></pre>
         view.findNavController().navigate(action)
     }
 }</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Trong Kotlin, giá trị mặc định <code>?: 0.0</code> có kiểu <code>Double</code> nên <code>n1</code>, <code>n2</code> sẽ được suy luận thành kiểu chung (<code>Any</code>/<code>Number</code>) thay vì <code>Float</code>. Phải sửa thành <code>?: 0.0f</code> để khớp với tham số kiểu <code>float</code> của <code>actionToMultiplyFragment(n1, n2)</code>.</div>
 <p>Cuối cùng ta cần tìm lại các tham số trong Fragment đích. <code>MultiplyFragmentArgs</code> cũng là lớp được tạo ra tự động để nhận các tham số này. <code>navArgs</code> đến từ <code>androidx.navigation.fragment.navArgs</code>. Sau khi giao diện Fragment được tạo ra thì ta đã có thể truy cập và sử dụng các tham số này. Trong ví dụ này, ta cập nhật TextView bằng tích của hai số nhận được.</p>
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class MultiplyFragment : Fragment() {
     val args: MultiplyFragmentArgs by navArgs()

@@ -308,11 +308,6 @@ window.STUDY_HUB_IT4785_DATA = window.STUDY_HUB_IT4785_DATA || {};
           type: "gen",
           inputType: "mc",
           q: "<b>Tình huống:</b> " + c.prompt + "<br>Chuỗi phương thức callback nào được hệ thống gọi đúng thứ tự?",
-          visual: {
-            kind: "lifecycle",
-            highlight: [],
-            caption: "Sơ đồ tham chiếu vòng đời Activity"
-          },
           opts: opts,
           ans: ansIdx,
           hint: "Phân biệt rõ: mất focus (onPause), bị che khuất hoàn toàn (onStop), hủy hẳn (onDestroy).",

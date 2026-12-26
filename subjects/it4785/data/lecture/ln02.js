@@ -122,7 +122,7 @@ drive(speed = "turtle-like") =&gt; driving turtle-like</code></pre></div>
 <p><b>Tham số bắt buộc</b></p>
 <p>Nếu không chỉ định giá trị mặc định cho một tham số, giá trị truyền vào tương ứng là bắt buộc.</p>
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>fun tempToday(day: String, temp: Int) {
-     println("Today is $day and it’s $temp degrees.")
+     println("Today is $day and it's $temp degrees.")
 }</code></pre></div>
 <p>Hàm <code>tempToday()</code> nhận hai tham số, <code>day</code> và <code>temp</code>, cả hai đều là bắt buộc.</p>
 <p>Các hàm có thể có sự kết hợp của tham số mặc định và bắt buộc.</p>
@@ -193,6 +193,7 @@ println(encodeMsg("abc", enc1))</code></pre></div>
 <p>Sử dụng toán tử <code>::</code> để truyền một hàm được đặt tên như một tham số cho một hàm khác.</p>
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>fun enc2(input:String): String = input.reversed()
 encodeMessage("abc", ::enc2)</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Giáo trình gốc viết nhầm tên hàm là <code>encodeMessage</code> trong khi hàm đã định nghĩa phía trên là <code>fun encodeMsg</code>. Khi chạy thực tế cần sửa thành <code>encodeMsg("abc", ::enc2)</code>.</div>
 <p>Toán tử <code>::</code> cho Kotlin biết rằng bạn đang truyền tham chiếu hàm như một tham số, và không cố gắng gọi hàm.</p>
 <p><b>Cú pháp gọi tham số cuối cùng</b></p>
 <p>Khi làm việc với các hàm bậc cao, Kotlin ưu tiên rằng bất kỳ tham số nào nhận một hàm là tham số cuối cùng. Kotlin có một cú pháp đặc biệt, được gọi là cú pháp gọi tham số cuối cùng, giúp mã trở nên ngắn gọn hơn.</p>

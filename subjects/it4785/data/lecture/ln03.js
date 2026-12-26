@@ -166,6 +166,7 @@ set(value) {
      field = value
 }
 person.fullName = "Jane Smith"</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Ở ví dụ getter phía trên, <code>firstName</code> và <code>lastName</code> được khai báo là <code>val</code> nên không thể gán lại bên trong <code>set(value)</code>; muốn đoạn setter này biên dịch được cần đổi chúng thành <code>var</code> (và đặt thuộc tính <code>fullName</code> bên trong thân lớp <code>Person</code>).</div>
 <p>Đối với thuộc tính đó, bạn cũng có thể định nghĩa một hàm setter tùy chỉnh nhận một chuỗi duy nhất và chia nó thành các thành phần tên và họ. Bạn có thể thiết lập <code>fullName</code> như một thuộc tính, sử dụng <code>person.fullName = &lt;tên mới&gt;</code>, là “Jane Smith” trong ví dụ. Hàm <code>set()</code> cơ bản sẽ được gọi.</p>
 <p><b>Hàm thành viên</b></p>
 <p>Ngoài các hàm tạo và thuộc tính, các lớp cũng có thể có các hàm thành viên. Khai báo các hàm theo các quy tắc chúng ta đã thảo luận trong “Các hàm” ở Bài 2.</p>
@@ -227,14 +228,14 @@ class D: C()</code></pre></div>
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>abstract class Food {
      abstract val kcal : Int
      abstract val name : String
-     fun consume() = println("I’m eating \${name}")
+     fun consume() = println("I'm eating \${name}")
 }
 class Pizza() : Food() {
      override val kcal = 600
      override val name = "Pizza"
 }
 fun main() {
-     Pizza().consume()    // "I’m eating Pizza"
+     Pizza().consume()    // "I'm eating Pizza"
 }</code></pre></div>
 <p>Lớp trừu tượng chia sẻ một vài điểm chung với giao diện khi chúng đều không được sử dụng trực tiếp và có các phương thức và thuộc tính cần phải viết chồng ở lớp con. Lớp trừu tượng khác với giao diện ở chỗ nó có thể có các thuộc tính hoặc phương thức được định nghĩa một cách đầy đủ và được kế thừa ở lớp con. Trong ví dụ trên, lớp <code>Pizza</code> kế thừa phương thức <code>consume()</code> từ lớp trừu tượng <code>Food</code>, nó không phải định nghĩa lại phương thức này nhưng phải viết chồng thuộc tính <code>kcal</code> và <code>name</code>.</p>`
     },
@@ -250,6 +251,7 @@ fun main() {
   <li>Hàm mở rộng không thay đổi bất kỳ thứ gì trong lớp gốc. Chúng chỉ thêm chức năng mới ở mức biên dịch, và mã bytecode của lớp gốc vẫn giữ nguyên. Ví dụ, nếu bạn mở rộng lớp <code>List&lt;Int&gt;</code> với hàm <code>fun List&lt;Int&gt;.sumEven(): Int ...</code> , lớp <code>List</code> không bị chỉnh sửa; hàm này chỉ tồn tại trong scope của file hoặc module nơi bạn định nghĩa nó.</li>
   <li>Hàm mở rộng không phải là thành viên thực sự của lớp, nên chúng không thể truy cập các thành viên <code>private</code> hoặc <code>protected</code> của lớp đó. Ví dụ, nếu lớp <code>Person</code> có biến private <code>private val secret: String</code>, thì hàm mở rộng <code>fun Person.revealSecret() println(secret)</code> sẽ báo lỗi biên dịch vì không thấy <code>secret</code>.</li>
 </ul>
+<div class="th-note"><b>Lưu ý đính chính:</b> Trong giáo trình gốc, cú pháp <code>fun Person.revealSecret() println(secret)</code> bị thiếu cặp ngoặc nhọn <code>{ ... }</code> hoặc dấu <code>=</code>; cú pháp đúng là <code>fun Person.revealSecret() { println(secret) }</code> (hoặc <code>= println(secret)</code>), và vẫn sẽ báo lỗi biên dịch vì không truy cập được thuộc tính <code>private val secret</code>.</div>
 <p><b>Lý do sử dụng các hàm mở rộng:</b></p>
 <ul>
   <li>Trong Kotlin, nhiều lớp (đặc biệt là các lớp trong thư viện chuẩn hoặc thư viện bên thứ ba) được đánh dấu là <code>final</code>, nghĩa là chúng không thể được kế thừa để mở rộng chức năng. Hàm mở rộng cung cấp một cách để thêm các phương thức mới mà không cần kế thừa.</li>
@@ -260,7 +262,8 @@ fun main() {
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>fun Int.isOdd(): Boolean { return this % 2 == 1 }
 
 \\\\ Call isOdd() on an Int
-3.isOdd()</code></pre></div>`
+3.isOdd()</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Giáo trình gốc dùng nhầm hai dấu gạch chéo ngược <code>\\</code> cho dòng chú thích; cú pháp chú thích một dòng trong Kotlin là <code>// Call isOdd() on an Int</code>.</div>`
     },
     {
       heading: "3.4. Các lớp đặc biệt",

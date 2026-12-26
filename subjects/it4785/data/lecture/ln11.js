@@ -118,6 +118,7 @@ kapt "com.squareup.moshi:moshi-kotlin-codegen:$moshi_version"</code></pre></div>
 <p>Trong mã nguồn ứng dụng, dịch vụ (service) Retrofit là nơi bạn khai báo tất cả các endpoint HTTP dự định sử dụng. Dưới đây là ví dụ về giao diện (interface) <code>SimpleService</code>.</p>
 <p>Mỗi endpoint của web API mà bạn muốn truy cập cần được biểu diễn bằng một phương thức trong interface, kèm annotation chỉ rõ loại yêu cầu (dựa trên phương thức/động từ HTTP) và đường dẫn URL tương đối. Đồng thời, hãy khai báo các tham số liên quan đến endpoint và kiểu trả về phù hợp ngay trong chữ ký phương thức.</p>
 <p>Hàm <code>listPosts()</code> truy xuất danh sách bài viết từ một endpoint của API có đường dẫn kết thúc bằng <code>/posts</code>. URL cơ sở (base URL) sẽ được khai báo ở phần sau.</p>
+<div class="th-note"><b>Lưu ý đính chính:</b> Trong đoạn văn giáo trình gốc ghi tên hàm là <code>listPosts()</code>, nhưng trong interface <code>SimpleService</code> phía trên tên hàm thực tế là <code>listAll()</code>.</div>
 <p>Bạn có thể đã để ý một số annotation khác được sử dụng:</p>
 <ul>
   <li><code>@Path</code>: Cho phép tạo hàm làm việc với URL động. Đối số phương thức <code>userId</code> sẽ được chèn vào endpoint của API có dạng <code>/posts/userId</code>.</li>
@@ -134,6 +135,7 @@ kapt "com.squareup.moshi:moshi-kotlin-codegen:$moshi_version"</code></pre></div>
     .build()
 
 val service = retrofit.create(SimpleService::class.java)</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> URL truyền vào <code>.baseUrl("https://example.com")</code> bị thiếu dấu gạch chéo cuối <code>/</code>; Retrofit bắt buộc base URL kết thúc bằng <code>/</code> (ví dụ <code>"https://example.com/"</code>), nếu không sẽ ném lỗi <code>IllegalArgumentException</code> khi chạy (runtime).</div>
 <p>Để tạo được service thực tế, trước hết bạn cần tạo một đối tượng <code>Retrofit</code> bằng <code>Retrofit.Builder()</code> với URL cơ sở (base URL) và các bộ chuyển đổi (converter) tùy chọn dùng để kiểm soát cách yêu cầu được xử lý. Đối tượng <code>Retrofit</code> sau đó sẽ sử dụng interface của service để tạo ra một triển khai cụ thể của service đó.</p>
 <h4>Biểu đồ end-to-end</h4>
 <p>Sơ đồ end-to-end này minh họa cách ứng dụng gửi một yêu cầu HTTP và nhận lại phản hồi. Tiếp theo, chúng ta sẽ nói về cách phân tích (parse) phản hồi bằng thư viện như Moshi.</p>
@@ -163,6 +165,7 @@ data class Post (
     val thumbnail: String,
     val closedCaptions: String?)</code></pre></div>
 <p>Đây là phần hiện thực (implementation) cho lớp <code>Post</code> trong mã nguồn. Việc bổ sung hỗ trợ Moshi cho một lớp đơn giản như tạo một entity trong Room — chỉ cần thêm annotation <code>@JsonClass</code>. Cơ chế này sử dụng reflection để sinh mã phục vụ việc mã hóa/tuần tự hóa đối tượng thành JSON. Chúng ta đặt <code>generateAdapter = true</code> để tự động tạo một adapter đảm nhiệm việc ánh xạ dữ liệu ở phía sau (behind the scenes).</p>
+<div class="th-note"><b>Lưu ý đính chính:</b> Giáo trình gốc diễn đạt chưa chính xác khi nói <code>@JsonClass(generateAdapter = true)</code> sử dụng reflection. Thực tế, <code>@JsonClass(generateAdapter = true)</code> sử dụng cơ chế <b>sinh mã tại thời điểm biên dịch (compile-time code generation qua <code>kapt</code>/<code>ksp</code>)</b>, KHÔNG dùng reflection (còn <code>KotlinJsonAdapterFactory()</code> ở đoạn thiết lập Moshi phía dưới mới là cơ chế dùng reflection).</div>
 <h4>Ví dụ JSON code</h4>
 <div class="code-block"><div class="code-head"><span>JSON</span></div><pre><code>{
     "title":"Android Jetpack: EmojiCompat",
@@ -192,6 +195,7 @@ object API {
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>viewModelScope.launch {
     Log.d("posts", API.retrofitService.searchPosts("query"))
 }</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Trong <code>SimpleService</code> đã định nghĩa phía trên, tên hàm là <code>search("query")</code> (không phải <code>searchPosts("query")</code>). Đồng thời, <code>Log.d(tag, msg)</code> yêu cầu tham số thứ hai kiểu <code>String</code>, trong khi hàm trả về <code>List&lt;Post&gt;</code> nên cần gọi thêm <code>.toString()</code> (tức <code>API.retrofitService.search("query").toString()</code>).</div>
 <p>Tại đây, chúng ta sử dụng hàm của Retrofit trong <code>viewModelScope</code> để truy xuất danh sách bài viết dựa trên truy vấn tìm kiếm.</p>`
     },
     {
@@ -208,6 +212,7 @@ object API {
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>Glide.with(fragment)
     .load(url)
     .into(imageView);</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Đoạn mã Kotlin trong giáo trình gốc còn sót dấu chấm phẩy <code>;</code> kiểu Java ở cuối câu lệnh <code>.into(imageView);</code> (không cần thiết trong Kotlin).</div>
 <h4>Tùy chỉnh request với RequestOptions</h4>
 <ul>
   <li>Áp dụng để cắt ảnh (crop)</li>
@@ -232,6 +237,7 @@ fun bindImage(imgView: ImageView, imgUrl: String?) {
 }</code></pre></div>
 <p>Trên đây là một ví dụ về <code>RequestOptions</code> trong một request của Glide, được sử dụng trong ngữ cảnh với Binding Adapter.</p>
 <p>Giả sử có một thuộc tính tùy chỉnh trên <code>ImageView</code>, gọi là <code>imgUrl</code>, dùng để chỉ định URL của ảnh cần tải từ mạng. Ảnh sau đó sẽ được nạp vào <code>ImageView</code> tương ứng thông qua Glide.</p>
+<div class="th-note"><b>Lưu ý đính chính:</b> Phần văn bản ghi nhầm tên thuộc tính là <code>imgUrl</code> (trùng với tên tham số hàm <code>bindImage</code>), trong khi annotation ở đoạn code phía trên khai báo thuộc tính XML là <code>@BindingAdapter("imageUrl")</code> (dùng <code>app:imageUrl</code> trong layout).</div>
 <p>Trong request của Glide, chúng ta chỉ định <code>RequestOptions</code>, bao gồm ảnh hiển thị tạm thời (placeholder) cho đến khi ảnh thực được tải từ mạng, hoặc ảnh thay thế được hiển thị khi xảy ra lỗi.</p>
 <p>Lưu ý rằng thay vì truyền trực tiếp lifecycle owner vào Glide, chúng ta truyền vào chính <code>imgView</code>. Điều này là hợp lệ vì Glide sẽ tự động lan truyền (propagate) ngược lên cho đến khi tìm thấy lifecycle owner của view.</p>`
     },
@@ -270,7 +276,7 @@ fun bindImage(imgView: ImageView, imgUrl: String?) {
     }
   ],
   examTraps: [
-    "Ba cấp độ bảo vệ quyền trong Android: normal (tự cấp khi cài, không thể thu hồi), signature (chỉ cho app ký cùng chứng chỉ) và dangerous (phải xin tại runtime khi thiết bị chạy Android 6.0 / API 23 trở lên và targetSdkVersion >= 23).",
+    "Ba cấp độ bảo vệ quyền trong Android: normal (tự cấp khi cài, không thể thu hồi), signature (chỉ cho app ký cùng chứng chỉ) và dangerous (phải xin tại runtime khi thiết bị chạy Android 6.0 / API 23 trở lên và targetSdkVersion &gt;= 23).",
     "Quyền INTERNET và ACCESS_NETWORK_STATE thuộc nhóm normal — chỉ cần khai báo bằng &lt;uses-permission&gt; trong AndroidManifest.xml, không cần hộp thoại xin quyền lúc runtime.",
     "Ngay cả khi người dùng đã cấp quyền dangerous, họ vẫn có thể tắt lại trong cài đặt hệ thống (hoặc chọn one-time permission từ Android 11) — luôn kiểm tra và yêu cầu quyền trước khi dùng để tránh SecurityException.",
     "Nhầm annotation Retrofit: @Path chèn tham số vào URL động (/posts/{userId}), @Query gắn query parameter (?filter=query), @Body gửi đối tượng trong phần thân HTTP request; kết hợp với Coroutines thì hàm trong interface phải có từ khóa suspend.",

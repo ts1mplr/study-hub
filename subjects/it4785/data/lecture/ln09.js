@@ -87,6 +87,7 @@ window.STUDY_HUB_IT4785_DATA.lectureNotes.push({
      val hex: String,
      val name: String
 }</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Giáo trình gốc viết nhầm cặp dấu ngoặc nhọn <code>{ ... }</code> thay cho ngoặc tròn <code>( ... )</code> của constructor chính trong <code>data class</code>; cú pháp đúng là <code>data class Color(val hex: String, val name: String)</code>.</div>
 <p>Nói chung, annotation là các ghi chú dùng để giải thích hoặc làm nổi bật những từ hoặc đoạn văn trong một văn bản. Tương tự, trong các ngôn ngữ lập trình, annotation gắn metadata vào code của bạn và có thể cung cấp thêm thông tin cho trình biên dịch. (Ví dụ: trong Java, bạn có thể quen thuộc với <code>@Override</code> khi ghi đè phương thức của lớp cha trong lớp con.)</p>
 <p>Room sử dụng thông tin này để tự động sinh code cho bạn. Bạn có thể tìm thấy danh sách đầy đủ các annotation trong phần Room package summary reference.</p>
 <p>Hãy cùng xem các annotation được dùng với entity, tức là các lớp ánh xạ tới bảng SQLite. Entity thường được cài đặt dưới dạng data class.</p>
@@ -101,6 +102,7 @@ data class Color {
      @ColumnInfo(name = "hex_color") val hex: String,
      val name: String
 }</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Cú pháp đúng phải dùng ngoặc tròn <code>data class Color(...)</code> thay cho <code>{ ... }</code>. Đồng thời, để có thể khởi tạo <code>Color(hex = "#6200EE", name = "purple")</code> mà không cần truyền tham số <code>_id</code> (như ở mục 9.1.3 và 9.3), cần gán giá trị mặc định cho khóa chính: <code>@PrimaryKey(autoGenerate = true) val _id: Int = 0</code>.</div>
 <p>Để truy cập dữ liệu của ứng dụng bằng thư viện Room, bạn sẽ làm việc với các <b>data access objects</b> (viết tắt là <b>DAO</b>). Hãy định nghĩa các tương tác với cơ sở dữ liệu mà bạn muốn có ngay trong lớp DAO, thay vì dùng query builder hoặc truy vấn trực tiếp.</p>
 <p>Room cũng kiểm tra (xác minh) tất cả các truy vấn trong các lớp Dao khi ứng dụng được biên dịch, vì vậy nếu có vấn đề trong một truy vấn, bạn sẽ được thông báo ngay lập tức. Bên cạnh đó, DAO giúp bạn dễ dàng mock việc truy cập cơ sở dữ liệu khi kiểm thử ứng dụng.</p>
 <p><code>@Dao</code> đánh dấu interface của chúng ta là một DAO. Lưu ý rằng nó chứa các phương thức được đánh dấu với <code>@Query</code>, <code>@Insert</code>, <code>@Update</code>, và <code>@Delete</code>, chính là các thao tác mà chúng ta muốn thực hiện trên cơ sở dữ liệu <code>colors</code>.</p>
@@ -339,7 +341,8 @@ fun save(color: Color) {
      }
 }
 
-...</code></pre></div>`
+...</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Constructor khai báo tham số là <code>val dao: ColorDao</code> nhưng trong hàm <code>save()</code> giáo trình lại gọi nhầm tên biến <code>colorDao.insert(color)</code>; cần thống nhất sửa thành <code>dao.insert(color)</code>.</div>`
     },
     {
       heading: "9.3. Kiểm thử với CSDL",
@@ -370,6 +373,7 @@ class DatabaseTest {
      private val blue = Color(hex = "#0000FF", name = "blue")
 
      ...</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Trong Kotlin, không được phép kết hợp <code>lateinit</code> với <code>val</code> (<code>private lateinit val</code> gây lỗi biên dịch); phải khai báo là <code>private lateinit var colorDao: ColorDao</code> và <code>private lateinit var db: ColorDatabase</code>.</div>
 <p>Trong hàm được đánh dấu với <code>@Before</code>, chúng ta tạo database và instance DAO. Hàm này sẽ được chạy trước mỗi test case trong lớp.</p>
 <p>Để giữ cho cơ sở dữ liệu production (chứa dữ liệu thực của người dùng) không bị ảnh hưởng, chúng ta khởi tạo một <b>in-memory database</b> cho mục đích kiểm thử, và nó sẽ bị huỷ bỏ khi không còn sử dụng.</p>
 <p>Hàm <code>closeDb()</code>, được đánh dấu với <code>@After</code>, thực hiện việc dọn dẹp sau khi mỗi test hoàn tất.</p>
@@ -391,7 +395,8 @@ fun closeDb() = db.close()</code></pre></div>
           colorDao.insert(red, green, blue)
           val colors = colorDao.getAll()
           assert(colors.size == 3)
-     }</code></pre></div>`
+     }</code></pre></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Nếu <code>insert()</code> và <code>getAll()</code> trong <code>ColorDao</code> được đánh dấu là <code>suspend</code> (như ở mục 9.2.1), thì không thể gọi trực tiếp trong hàm kiểm thử thông thường mà phải bọc bên trong coroutine builder như <code>runBlocking { ... }</code>.</div>`
     },
     {
       heading: "9.4. Tóm tắt chương",
@@ -409,7 +414,7 @@ fun closeDb() = db.close()</code></pre></div>
     "Trong @Query của Room, tên bảng/cột phải khớp với khai báo ở @Entity/@ColumnInfo (ví dụ bảng colors, cột hex_color), và tham số hàm được tham chiếu bằng dấu hai chấm (:name, :hex).",
     "Singleton RoomDatabase cần kết hợp @Volatile (đảm bảo đọc/ghi trực tiếp bộ nhớ chính, hiển thị tức thời cho các thread) và synchronized(this) (đảm bảo chỉ khởi tạo duy nhất 1 instance).",
     "Đánh dấu hàm bằng suspend KHÔNG có nghĩa là hàm đó tự động chạy trên background thread — muốn chuyển thread phải dùng dispatcher phù hợp như withContext(Dispatchers.IO).",
-    "Phân biệt 3 Dispatcher: Main (cập nhật UI), IO (CSDL, mạng, file — blocking), Default (tính toán nặng CPU-intensive). Frame UI cần render trong <16ms để đạt 60 fps, tránh hiện tượng jank.",
+    "Phân biệt 3 Dispatcher: Main (cập nhật UI), IO (CSDL, mạng, file — blocking), Default (tính toán nặng CPU-intensive). Frame UI cần render trong &lt;16ms để đạt 60 fps, tránh hiện tượng jank.",
     "launch không trả về kết quả (dùng tạo coroutine job), còn async trả về kết quả thông qua await. Coroutine khởi chạy trong viewModelScope sẽ tự động bị huỷ khi ViewModel bị cleared.",
     "Khi kiểm thử CSDL Room, dùng Room.inMemoryDatabaseBuilder() để không ảnh hưởng dữ liệu production và đóng DB trong hàm @After. (Lưu ý: trong slide gốc giáo trình có ghi private lateinit val và data class Color { ... }, khi code Kotlin thực tế phải dùng lateinit var và data class Color(...))."
   ]

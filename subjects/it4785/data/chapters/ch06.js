@@ -123,7 +123,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
   {
     "chapter": 6,
     "topic": "Intent (Explicit & Implicit)",
-    "source": "Ngân hàng IT4785 · Câu 1956",
+    "source": "Ngân hàng IT4785 · Câu 1956 · Đề GK 20201 · Đề 1 · Câu 15 · Đề GK 20231 · #865fie",
     "type": "mc",
     "q": "Mô tả nào sau đây là sai về implicit intent?",
     "opts": [
@@ -174,7 +174,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
   {
     "chapter": 6,
     "topic": "Menu (Options/Context/Popup)",
-    "source": "Ngân hàng IT4785 · Câu 1965",
+    "source": "Ngân hàng IT4785 · Câu 1965 · Đề GK 20201 · Đề 1 · Câu 19",
     "type": "mc",
     "q": "Ta thường dùng context menu cho đối tượng view nào sau đây?",
     "opts": [
@@ -207,7 +207,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
   {
     "chapter": 6,
     "topic": "Fragment & Điều hướng",
-    "source": "Ngân hàng IT4785 · Câu 1947",
+    "source": "Ngân hàng IT4785 · Câu 1947 · Đề GK 20201 · Đề 1 · Câu 24",
     "type": "mc",
     "q": "Đáp án nào sau đây là đúng về Fragment trong Android?",
     "opts": [

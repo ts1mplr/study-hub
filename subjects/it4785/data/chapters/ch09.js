@@ -39,7 +39,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
   {
     "chapter": 9,
     "topic": "Đa luồng & UI Thread",
-    "source": "Ngân hàng IT4785 · Câu 1966",
+    "source": "Ngân hàng IT4785 · Câu 1966 · Đề GK 20201 · Đề 1 · Câu 22",
     "type": "mc",
     "q": "Tác vụ quản lý việc phản hồi các tương tác với người dùng chạy ở thread nào?",
     "opts": [

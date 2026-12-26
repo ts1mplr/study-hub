@@ -264,7 +264,7 @@ window.STUDY_HUB_IT4785_DATA.lectureNotes.push({
     "Phân biệt onPause() và onStop(): ở onPause(), Activity mất focus nhưng VẪN còn hiển thị (tránh chạy tác vụ đồng bộ kéo dài vì thời gian rất ngắn); ở onStop(), Activity KHÔNG còn hiển thị.",
     "Trong Fragment, onCreateView() chỉ nên inflate layout; logic thiết lập UI và bind dữ liệu nên đặt trong onViewCreated() vì lúc này View chắc chắn đã sẵn sàng.",
     "Chỉ lưu lượng dữ liệu tối thiểu (như ID hoặc văn bản ô nhập liệu) trong Bundle của saved instance state — không lưu dữ liệu lớn.",
-    "Mức độ log trong Logcat từ thấp đến cao: Log.v() (Verbose) < Log.d() (Debug) < Log.i() (Info) < Log.w() (Warning) < Log.e() (Error); log debug bị loại bỏ khi chạy thực tế, còn info/warning/error luôn được giữ lại.",
+    "Mức độ log trong Logcat từ thấp đến cao: Log.v() (Verbose) &lt; Log.d() (Debug) &lt; Log.i() (Info) &lt; Log.w() (Warning) &lt; Log.e() (Error); log debug bị loại bỏ khi chạy thực tế, còn info/warning/error luôn được giữ lại.",
     "Back stack hoạt động theo cơ chế LIFO (last in, first out); với ứng dụng quiz hoặc luồng đặc biệt, có thể ghi đè hành vi mặc định để pop nhiều destination về màn hình ban đầu chỉ với một lần nhấn Back."
   ]
 });

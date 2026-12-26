@@ -1,8 +1,8 @@
 window.STUDY_HUB_IT4785_CONFIG = {
   id: "it4785",
   code: "IT4785",
-  name: "Lập trình Di động (Android)",
-  subtitle: "Trường CNTT&TT, ĐHBK Hà Nội · Kotlin, XML Views & Jetpack Compose",
+  name: "Phát triển ứng dụng di động (Android)",
+  subtitle: "Trường CNTT&TT, ĐHBK Hà Nội · PTUDCTBDD · Kotlin, XML Views & Jetpack Compose",
   semester: "2026.1",
   category: "Lập trình & Phần mềm",
   icon: "🤖",

@@ -188,6 +188,7 @@ val text = """
 val numberOfCats = 2
 "I have $numberOfDogs dogs" + " and $numberOfCats cats"</code></pre></div>
 <div class="th-note"><code>=&gt; I have 2 dogs and 3 cats</code></div>
+<div class="th-note"><b>Lưu ý đính chính:</b> Giáo trình gốc in nhầm thứ tự hai số ở dòng kết quả (<code>I have 2 dogs and 3 cats</code>). Với <code>val numberOfDogs = 3</code> và <code>val numberOfCats = 2</code>, kết quả thực tế khi chạy là <code>I have 3 dogs and 2 cats</code>.</div>
 <p>Bạn có thể tạo mẫu chuỗi bằng cách kết hợp chúng với các giá trị. Trong ví dụ này, <code>$numberOfDogs</code> và <code>$numberOfCats</code> được thay thế bằng giá trị của các biến đó. Đây được gọi là nội suy biến.</p>
 <p>Chuỗi ký tự có thể chứa các biểu thức mẫu; các đoạn mã được đánh giá và kết quả của chúng được nối vào chuỗi.</p>
 <p>Biểu thức mẫu bắt đầu bằng dấu đô la (<code>$</code>) và có thể là một giá trị đơn giản:</p>
@@ -279,7 +280,7 @@ if (numberOfStudents in 1..100) {
 <div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>when (results) {
      0  -&gt; println("No results")
      in 1..39 -&gt; println("Got results!")
-     else -&gt; println("That’s a lot of results!")
+     else -&gt; println("That's a lot of results!")
 }</code></pre></div>
 <div class="th-note"><code>=&gt; That’s a lot of results!</code></div>
 <p>Ngoài câu lệnh <code>when</code>, cũng có thể định nghĩa một biểu thức <code>when</code> cung cấp giá trị trả về.</p>
