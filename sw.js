@@ -1,7 +1,7 @@
 // Study Hub Service Worker (network-first for app files, cache-first for vendor/icons)
 // Only registered on https:// or localhost — never affects file:// single-file HTML bundles.
 // PRECACHE:START
-const CACHE_NAME = "study-hub-0555455f";
+const CACHE_NAME = "study-hub-cb015553";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -124,7 +124,50 @@ const PRECACHE_URLS = [
   "./subjects/it3180/data/theory-notes.js",
   "./subjects/it3180/data/lecture-notes.js",
   "./subjects/it3180/data/theory-quiz.js",
-  "./subjects/it3180/data/register.js"
+  "./subjects/it3180/data/register.js",
+  "./subjects/it3120/config.js",
+  "./subjects/it3120/renderer.js",
+  "./subjects/it3120/calculators.js",
+  "./subjects/it3120/data/formulas.js",
+  "./subjects/it3120/data/chapters/ch01.js",
+  "./subjects/it3120/data/chapters/ch02.js",
+  "./subjects/it3120/data/chapters/ch03.js",
+  "./subjects/it3120/data/chapters/ch04.js",
+  "./subjects/it3120/data/chapters/ch05.js",
+  "./subjects/it3120/data/chapters/ch06.js",
+  "./subjects/it3120/data/chapters/ch07.js",
+  "./subjects/it3120/data/chapters/ch08.js",
+  "./subjects/it3120/data/chapters/ch09.js",
+  "./subjects/it3120/data/chapters/ch10.js",
+  "./subjects/it3120/data/chapters/ch11.js",
+  "./subjects/it3120/data/old-exams.js",
+  "./subjects/it3120/data/generators.js",
+  "./subjects/it3120/data/flashcards.js",
+  "./subjects/it3120/data/theory-notes.js",
+  "./subjects/it3120/data/lecture-notes.js",
+  "./subjects/it3120/data/theory-quiz.js",
+  "./subjects/it3120/data/register.js",
+  "./subjects/it4172/config.js",
+  "./subjects/it4172/renderer.js",
+  "./subjects/it4172/calculators.js",
+  "./subjects/it4172/data/formulas.js",
+  "./subjects/it4172/data/chapters/ch01.js",
+  "./subjects/it4172/data/chapters/ch02.js",
+  "./subjects/it4172/data/chapters/ch03.js",
+  "./subjects/it4172/data/chapters/ch04.js",
+  "./subjects/it4172/data/chapters/ch05.js",
+  "./subjects/it4172/data/old-exams.js",
+  "./subjects/it4172/data/generators.js",
+  "./subjects/it4172/data/flashcards.js",
+  "./subjects/it4172/data/theory-notes.js",
+  "./subjects/it4172/data/lecture-notes.js",
+  "./subjects/it4172/data/lecture/ln01.js",
+  "./subjects/it4172/data/lecture/ln02.js",
+  "./subjects/it4172/data/lecture/ln03.js",
+  "./subjects/it4172/data/lecture/ln04.js",
+  "./subjects/it4172/data/lecture/ln05.js",
+  "./subjects/it4172/data/theory-quiz.js",
+  "./subjects/it4172/data/register.js"
 ];
 // PRECACHE:END
 

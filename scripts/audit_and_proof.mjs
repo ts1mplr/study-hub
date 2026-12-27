@@ -285,7 +285,7 @@ try {
 }
 
 // 3. Per-subject deep audit
-const OCR_LEAK_RE = /Tr\s*ở\s*lại\s*lộ\s*trình|developer\.android\.com\/courses\/pathways|Bài học \d+:.*Tr\s*ở|Điền vào chỗ trống Nhập một hoặc nhiều từ|\u0323|Retrot(?![a-z])|hiển th(?![ịi])|giá tr(?![ịiựả])|d\s+ch vụ|RecylerView|RecycleView|Acitivity|ImageButon|graddle|trìn h đơn|Sta a new Android|Add RTL suppo(?![a-z])|Đúng hay dai:/i;
+const OCR_LEAK_RE = /Tr\s*ở\s*lại\s*lộ\s*trình|developer\.android\.com\/courses\/pathways|Bài học \d+:.*Tr\s*ở|Điền vào chỗ trống Nhập một hoặc nhiều từ|\u0323|Retrot(?![a-z])|\bhiển th(?![ịi])|\bgiá tr(?![ịiựả])|d\s+ch vụ|RecylerView|RecycleView|Acitivity|ImageButon|graddle|trìn h đơn|Sta a new Android|Add RTL suppo(?![a-z])|Đúng hay dai:/i;
 const RAW_MD_RE = /`[^`]+`|\*\*[^*]+\*\*/;
 const ALLOWED_HTML_TAG = /^<\/?(?:b|i|code|br|ul|ol|li|p|span|strong|em|sup|sub|div|h[1-6]|table|thead|tbody|tr|th|td|details|summary|hr|pre)\b/i;
 
@@ -709,8 +709,12 @@ Nếu dữ liệu câu hỏi, \`grader.js\`, \`svg-renderer.js\` hoặc \`manife
 | IT4785 Verbatim Lecture Notes \`ln01\`–\`ln11\` (2026-12-26) | 11 ch / 68 secs | — | 2 missing PDF embeds (\`ln06\` Safe Args table, \`ln10\` XML) + 18 errata notes | 6 (\`pages\`, chains, HTML escapes) | PASS |
 | IT3180 Old Exams (\`old_m25/g24/c19/c22/g23\` + 7 essays, 2026-12-26) | 148 | 3 (\`c22_79cacd/ce86db/def710\`) | 15 (\`m25_22/c22_7874fe\`, 10 double-esc UML, 3 essay \`exp\`) | 8 (SVGs, watermark, letter ref) | PASS |
 | IT3180 Chapters \`ch01\`–\`ch09\`, Theory Notes, TQ & FC (2026-12-26) | 413 Qs + 9 ch + 36 TQ + 40 FC | 8 (IT4082E \`Q4/Q38/Q58\` + LMS \`ch03_028/06_037/08_003/09_087\`) | 28 (4 SVG fixes + 14 missing-fig + 10 dups removed) | 30 (prefixes, OMR leak, typos, errata) | PASS |
+| IT3120 Chapters \`ch01\`–\`ch11\`, Theory Notes, TQ & FC (2026-12-27) | 72 Qs + 11 ch + 44 TQ + 44 FC | 3 (\`ch01_012/013\`, \`ch04_012\`) | 8 (7 hardcoded A/B/C/D opts + \`ch06_006\` SVG) | 6 (ECF sign, letter ref, topic, formula, \`tq04_001\`) | PASS |
+| IT3120 Old Exams (GK 20242, CK 20181–20252 + 26 essays, 2026-12-27) | 278 | 1 (\`old_150\` BCE rule) | 5 (\`old_253/254/259/260/263\` UML/HTML) | 9 (4 letter refs, 6 \`title→caption\`, \`Q25/#92ff38\`, \`old_165\`) | PASS |
+| IT4172 Verbatim LN \`ln01\`–\`ln05\`, Theory Notes, TQ & FC (2026-12-27) | 5 full LN ch + 5 ch + 30 TQ + 32 FC | 0 | 0 | 5 (\`ln03\` \`&\`, \`ln04/05\` traps, Cheb II & pole note, table \`$$\`) | PASS |
+| IT4172 Chapters \`ch01\`–\`ch05\`, Old Exams & 10 Gens (2026-12-27) | 72 Qs + 91 old + 10 gens | 0 | 7 (\`ch03_003\` poles, \`gen_02\` \`r4\`, \`gen_05\` \`$\`, \`ch04\` \`\\\\;\`, \`dbbe7a\`, 4 spoilers, \`ck211_b1\`) | 6 (\`gen_07/08/09\`, \`e5e136/298e35\`, \`ck211_c4\`, \`ck221_c3\`, \`ch01_009\`) | PASS |
 | **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\`; \`it3180/renderer.js\` AON edges | — | PASS |
-| **Total** | **1,563 Qs/gens + 20 short + 23 full LN ch + 40 IT3180 FC** | **17 fixed → 0 remaining** | **97 fixed → 0 remaining** | **154 fixed → 0 remaining** | **ALL PASS** |
+| **Total** | **2,160 Qs/gens + 36 short + 28 full LN ch + 116 FC** | **21 fixed → 0 remaining** | **117 fixed → 0 remaining** | **180 fixed → 0 remaining** | **ALL PASS** |
 
 ---
 
