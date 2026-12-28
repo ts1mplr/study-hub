@@ -197,6 +197,34 @@
       ]
     },
     {
+      "id": "em1180",
+      "code": "EM1180",
+      "semester": "2026.1",
+      "dir": "subjects/em1180",
+      "enabled": true,
+      "katex": false,
+      "output": "Study_Hub_EM1180.html",
+      "scripts": [
+        "subjects/em1180/config.js",
+        "subjects/em1180/renderer.js",
+        "subjects/em1180/calculators.js",
+        "subjects/em1180/data/formulas.js",
+        "subjects/em1180/data/chapters/ch01.js",
+        "subjects/em1180/data/chapters/ch02.js",
+        "subjects/em1180/data/chapters/ch03.js",
+        "subjects/em1180/data/chapters/ch04.js",
+        "subjects/em1180/data/chapters/ch05.js",
+        "subjects/em1180/data/chapters/ch06.js",
+        "subjects/em1180/data/old-exams.js",
+        "subjects/em1180/data/generators.js",
+        "subjects/em1180/data/flashcards.js",
+        "subjects/em1180/data/theory-notes.js",
+        "subjects/em1180/data/lecture-notes.js",
+        "subjects/em1180/data/theory-quiz.js",
+        "subjects/em1180/data/register.js"
+      ]
+    },
+    {
       "id": "sample_cs",
       "code": "SAMPLE101",
       "semester": "Template",

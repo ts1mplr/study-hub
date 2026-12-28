@@ -89,6 +89,13 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
 
 ## 3. Quy trình 6 bước chuẩn triển khai môn mới (End-to-End Playbook)
 
+### Phân loại 2 nhánh môn học (`profile`: `full` vs `qa_only`)
+
+| Profile | Đối tượng | Tabs bật | Nội dung cần nạp vs bỏ qua |
+|---|---|---|---|
+| **`full`** *(mặc định)* | Môn kỹ thuật / chuyên ngành (`IT4593`, `IT4785`, `IT3180`, `IT3120`, `IT4172`) | Đủ 5 tab (`chapters`, `practice_exam`, `flashcards`, `mock_exam`, `theory` 3 nhánh) | Nạp đầy đủ câu hỏi, đề cũ, lý thuyết rút gọn, giáo trình đầy đủ, flashcards, công thức/máy tính (tùy môn) |
+| **`qa_only`** | **Môn học thuộc dễ học** — đại cương / kinh tế quản lý / trắc nghiệm LMS (VD: `EM1180` VHKD) | `chapters` + `mock_exam` *(chỉ bật `practice_exam` nếu có đề cũ riêng; tắt `theory`, `flashcards`, `drawer`)* | **Chỉ nạp câu hỏi & đáp án** (`chapters/ch01.js..`). Để rỗng `theory-notes.js`, `lecture-notes.js`, `theory-quiz.js`, `flashcards.js`, `formulas.js`, `generators.js`, `calculators.js` no-op; `katex: false`. `audit_and_proof.mjs` tự bỏ qua warning thiếu lý thuyết/FC/công thức nhưng **vẫn bắt buộc** Zero Fabrication, nguyên văn, kiểm chứng 2 lớp (Python + Gemini Neon High), đảo đáp án an toàn, proof gate `ERRORS: 0` và cập nhật Graphify. |
+
 1. **Bước 1 — Khảo sát & trích xuất tài liệu nguồn (read-only):**
    - Dùng `pypdf` (`extraction_mode="layout"`) trích toàn văn giáo trình và đề thi cũ có text chọn được ra thư mục tạm (`scratch/`), đồng thời đọc trực tiếp các trang PDF ảnh scan bằng vision.
    - Lập bảng kiểm kê đầy đủ: số chương, số câu `Câu X.Y`, bài tập `Bài tập X.Y`, danh sách từng file đề thi cũ kèm mã học kỳ 5 chữ số và số câu **đọc được** vs **bỏ qua do mờ/cắt chữ**.

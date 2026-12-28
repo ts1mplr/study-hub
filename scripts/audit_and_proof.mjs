@@ -520,6 +520,8 @@ for (const subj of Registry.getSubjects()) {
   }
 
   // Chapter coverage
+  const isQaOnly = subj.profile === "qa_only"
+    || (subj.features && subj.features.tabs && subj.features.tabs.theory && subj.features.tabs.theory.enabled === false);
   for (const chObj of subj.chapters) {
     const ch = chObj.num;
     const cq = subj.data.chapterQuestionsMap[ch] || [];
@@ -528,9 +530,11 @@ for (const subj of Registry.getSubjects()) {
     const fc = subj.data.flashcards.filter(x => x.chapter === ch).length;
     const tq = subj.data.theoryQuiz.filter(x => x.chapter === ch).length;
     if (cq.length === 0) fail(`${subj.code} Ch.${ch}: 0 chapter questions`);
-    if (fm === 0) warn(`${subj.code} Ch.${ch}: 0 formula items`);
-    if (tn === 0) warn(`${subj.code} Ch.${ch}: 0 theory notes`);
-    if (fc === 0) warn(`${subj.code} Ch.${ch}: 0 flashcards`);
+    if (!isQaOnly) {
+      if (fm === 0) warn(`${subj.code} Ch.${ch}: 0 formula items`);
+      if (tn === 0) warn(`${subj.code} Ch.${ch}: 0 theory notes`);
+      if (fc === 0) warn(`${subj.code} Ch.${ch}: 0 flashcards`);
+    }
     chStats.push({
       ch,
       total: cq.length,
@@ -713,8 +717,9 @@ Nếu dữ liệu câu hỏi, \`grader.js\`, \`svg-renderer.js\` hoặc \`manife
 | IT3120 Old Exams (GK 20242, CK 20181–20252 + 26 essays, 2026-12-27) | 278 | 1 (\`old_150\` BCE rule) | 5 (\`old_253/254/259/260/263\` UML/HTML) | 9 (4 letter refs, 6 \`title→caption\`, \`Q25/#92ff38\`, \`old_165\`) | PASS |
 | IT4172 Verbatim LN \`ln01\`–\`ln05\`, Theory Notes, TQ & FC (2026-12-27) | 5 full LN ch + 5 ch + 30 TQ + 32 FC | 0 | 0 | 5 (\`ln03\` \`&\`, \`ln04/05\` traps, Cheb II & pole note, table \`$$\`) | PASS |
 | IT4172 Chapters \`ch01\`–\`ch05\`, Old Exams & 10 Gens (2026-12-27) | 72 Qs + 91 old + 10 gens | 0 | 7 (\`ch03_003\` poles, \`gen_02\` \`r4\`, \`gen_05\` \`$\`, \`ch04\` \`\\\\;\`, \`dbbe7a\`, 4 spoilers, \`ck211_b1\`) | 6 (\`gen_07/08/09\`, \`e5e136/298e35\`, \`ck211_c4\`, \`ck221_c3\`, \`ch01_009\`) | PASS |
+| EM1180 VHKD \`qa_only\` \`ch01\`–\`ch06\` (LMS PDF, 2026-12-28) | 145 (151 refs − 6 dups) | 2 (\`ch04_008\`, \`ch04_013\` PDF key errors) | 1 (\`ch03_003\` Moodle-shuffled \`Cả A và C\`) | 5 (12 \`trên→còn lại\`, 6 errata notes, 20 \`.</b>.\`) | PASS |
 | **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\`; \`it3180/renderer.js\` AON edges | — | PASS |
-| **Total** | **2,160 Qs/gens + 36 short + 28 full LN ch + 116 FC** | **21 fixed → 0 remaining** | **117 fixed → 0 remaining** | **180 fixed → 0 remaining** | **ALL PASS** |
+| **Total** | **2,305 Qs/gens + 36 short + 28 full LN ch + 116 FC** | **23 fixed → 0 remaining** | **118 fixed → 0 remaining** | **185 fixed → 0 remaining** | **ALL PASS** |
 
 ---
 

@@ -1,9 +1,9 @@
 # Study Hub — Proof of Audit & Answer Verification
 
-> **Content SHA-256:** `14c56975ec4006a2`
-> **Generated At:** `2026-12-27T12:45:10.687Z`
+> **Content SHA-256:** `410a66cc11b0a571`
+> **Generated At:** `2026-12-28T09:48:44.375Z`
 > **Automated Audit Status:** **PASS (0 errors)**
-> **Static Questions Verified:** **2195** · **Dynamic Generators:** **30** (900 test runs) · **Theory Sections:** **200** · **Full Lecture Sections:** **202** · **KaTeX Expressions:** **20468** · **Visuals/SVGs:** **301**
+> **Static Questions Verified:** **2340** · **Dynamic Generators:** **30** (900 test runs) · **Theory Sections:** **200** · **Full Lecture Sections:** **202** · **KaTeX Expressions:** **20463** · **Visuals/SVGs:** **301**
 
 Tệp này là **bằng chứng bắt buộc (proof)** trước mỗi lần `git push`. Git hook `.git/hooks/pre-push` tự động chạy:
 
@@ -37,8 +37,9 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 | IT3120 Old Exams (GK 20242, CK 20181–20252 + 26 essays, 2026-12-27) | 278 | 1 (`old_150` BCE rule) | 5 (`old_253/254/259/260/263` UML/HTML) | 9 (4 letter refs, 6 `title→caption`, `Q25/#92ff38`, `old_165`) | PASS |
 | IT4172 Verbatim LN `ln01`–`ln05`, Theory Notes, TQ & FC (2026-12-27) | 5 full LN ch + 5 ch + 30 TQ + 32 FC | 0 | 0 | 5 (`ln03` `&`, `ln04/05` traps, Cheb II & pole note, table `$$`) | PASS |
 | IT4172 Chapters `ch01`–`ch05`, Old Exams & 10 Gens (2026-12-27) | 72 Qs + 91 old + 10 gens | 0 | 7 (`ch03_003` poles, `gen_02` `r4`, `gen_05` `$`, `ch04` `\\;`, `dbbe7a`, 4 spoilers, `ck211_b1`) | 6 (`gen_07/08/09`, `e5e136/298e35`, `ck211_c4`, `ck221_c3`, `ch01_009`) | PASS |
+| EM1180 VHKD `qa_only` `ch01`–`ch06` (LMS PDF, 2026-12-28) | 145 (151 refs − 6 dups) | 2 (`ch04_008`, `ch04_013` PDF key errors) | 1 (`ch03_003` Moodle-shuffled `Cả A và C`) | 5 (12 `trên→còn lại`, 6 errata notes, 20 `.</b>.`) | PASS |
 | **Core / Renderer Fixes** | — | — | `grader.js` relative tolerance floor (`<1e-6`); `svg-renderer.js` `showNearest: false`; `it4785/renderer.js` `isHl`; `it3180/renderer.js` AON edges | — | PASS |
-| **Total** | **2,160 Qs/gens + 36 short + 28 full LN ch + 116 FC** | **21 fixed → 0 remaining** | **117 fixed → 0 remaining** | **180 fixed → 0 remaining** | **ALL PASS** |
+| **Total** | **2,305 Qs/gens + 36 short + 28 full LN ch + 116 FC** | **23 fixed → 0 remaining** | **118 fixed → 0 remaining** | **185 fixed → 0 remaining** | **ALL PASS** |
 
 ---
 
@@ -115,14 +116,25 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 | Ch.4 | 10 | 2 | 2 | 3 | 6 | 8 | 9 | 1 |
 | Ch.5 | 6 | 5 | 1 | 0 | 6 | 4 | 5 | 1 |
 
+### EM1180 — Văn hóa kinh doanh (`katex: false`)
+
+| Chương | Câu ôn | MC | MS | SA | Theory Quiz | Flashcard | Công thức | Lý thuyết |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ch.1 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ch.2 | 33 | 33 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ch.3 | 52 | 52 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ch.4 | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ch.5 | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ch.6 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+
 ## 3. Automated Checks Verified (0 Errors)
 
-- [x] `node --check` syntax check across all 156 core, shared & enabled subject scripts
+- [x] `node --check` syntax check across all 173 core, shared & enabled subject scripts
 - [x] Zero `??` nullish coalescing operators (safe for older mobile WebViews)
 - [x] Unique question / generator / flashcard IDs across every subject
-- [x] `Grader.grade()` tested on all **2195** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
+- [x] `Grader.grade()` tested on all **2340** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
 - [x] All **30** dynamic generators executed **30×** each (**900/900** valid)
-- [x] All **20468** KaTeX expressions parsed strictly with zero errors
+- [x] All **20463** KaTeX expressions parsed strictly with zero errors
 - [x] All **301** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
 - [x] Zero duplicate `mc` options, zero `exp` vs `opts[ans]` mismatches
 - [x] Zero leaked PDF headers/URLs, zero combining-dot OCR artifacts (`U+0323`), zero raw Markdown backticks/bold in HTML fields
@@ -131,12 +143,13 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 
 | Bundle | Size | External Links | External Scripts | KaTeX Included |
 |---|---:|---:|---:|---|
-| `dist/Study_Hub_All.html` | 4445.2 KB | 0 | 0 | true |
+| `dist/Study_Hub_All.html` | 4537.6 KB | 0 | 0 | true |
 | `dist/Study_Hub_IT4593.html` | 2147.8 KB | 0 | 0 | true |
 | `dist/Study_Hub_IT4785.html` | 1006.2 KB | 0 | 0 | false |
 | `dist/Study_Hub_IT3180.html` | 827.6 KB | 0 | 0 | false |
 | `dist/Study_Hub_IT3120.html` | 735.8 KB | 0 | 0 | false |
 | `dist/Study_Hub_IT4172.html` | 1361.5 KB | 0 | 0 | true |
+| `dist/Study_Hub_EM1180.html` | 343.0 KB | 0 | 0 | false |
 
 ---
 
