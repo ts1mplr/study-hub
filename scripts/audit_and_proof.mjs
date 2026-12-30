@@ -787,8 +787,11 @@ Nếu dữ liệu câu hỏi, \`grader.js\`, \`svg-renderer.js\` hoặc \`manife
 | IT4172 Chapters \`ch01\`–\`ch05\`, Old Exams & 10 Gens (2026-12-27) | 72 Qs + 91 old + 10 gens | 0 | 7 (\`ch03_003\` poles, \`gen_02\` \`r4\`, \`gen_05\` \`$\`, \`ch04\` \`\\\\;\`, \`dbbe7a\`, 4 spoilers, \`ck211_b1\`) | 6 (\`gen_07/08/09\`, \`e5e136/298e35\`, \`ck211_c4\`, \`ck221_c3\`, \`ch01_009\`) | PASS |
 | EM1180 VHKD \`qa_only\` \`ch01\`–\`ch06\` (LMS PDF, 2026-12-28) | 145 (151 refs − 6 dups) | 2 (\`ch04_008\`, \`ch04_013\` PDF key errors) | 1 (\`ch03_003\` Moodle-shuffled \`Cả A và C\`) | 5 (12 \`trên→còn lại\`, 6 errata notes, 20 \`.</b>.\`) | PASS |
 | IT3120 Full Slide Notes \`ln01\`–\`ln11\` (L01–L11, 1,029 slides, 2026-12-30) | 11 ch / 87 secs / 62 tables | 0 | 0 | 10 (minor polish: UML 1990/1994, counts, Slide 21/42–43/78/80, Step 5 note) | PASS |
+| IT4785 Đề GK 20261 (40 câu) & Non-XML Banks (2026-12-31) | 119 old + 218 ch + 50 TQ + 32 FC | 0 (40/40 GK261 blind-verified; C15=\`C. HI!\`) | 6 (purged \`ch04_053\`, \`ch09_018\`, \`ch08_011/012\`, \`ch06_018/019\`, \`old_009/010/091\`; fixed \`ch09_006/023\`) | 26 (C11/C36 verbatim, 23 hints/topics, \`old_130\`) | PASS |
+| IT4785 Compose Slide Notes \`ln01\`–\`ln05\` (2026-12-31) | 5 ch / 47 secs (337 slides) | 0 | 1 (\`ln01\` 4 escaped \`\\\\n\`) | 9 (\`examTraps[2]\`, 8 styled tables) | PASS |
+| IT4785 Compose Slide Notes \`ln06\`–\`ln09\` (2026-12-31) | 4 ch / 27 secs (333 slides) | 0 | 1 (\`ln07\` \`acitivity\` OCR typo) | 3 (\`ln08\` \`companition\`, \`ln07\` quote & M3 dp) | PASS |
 | **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\`; \`it3180/renderer.js\` AON edges; \`theory-view.js\` \`hasLectureNotes\` & cross-chapter jump fix + runtime smoke test (2026-12-31) | — | PASS |
-| **Total** | **2,305 Qs/gens + 36 short + 39 full LN ch + 116 FC** | **23 fixed → 0 remaining** | **118 fixed → 0 remaining** | **195 fixed → 0 remaining** | **ALL PASS** |
+| **Total** | **2,246 Qs/gens + 46 short + 37 full LN ch + 176 FC** | **23 fixed → 0 remaining** | **126 fixed → 0 remaining** | **233 fixed → 0 remaining** | **ALL PASS** |
 
 ---
 

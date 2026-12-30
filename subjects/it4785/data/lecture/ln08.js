@@ -3,266 +3,528 @@ window.STUDY_HUB_IT4785_DATA.lectureNotes = window.STUDY_HUB_IT4785_DATA.lecture
 
 window.STUDY_HUB_IT4785_DATA.lectureNotes.push({
   chapter: 8,
-  title: "Kiến trúc ứng dụng (Tầng giao diện)",
-  slide: "Giáo trình · Ch.8",
-  pages: "tr. 125–137",
-  shortChapter: 8,
-  quizChapter: 8,
-  summary: "Giới thiệu technical debt, Android Jetpack và nguyên tắc separation of concerns trong kiến trúc ứng dụng (MVVM, MVI); cách sử dụng ViewModel (abstract class, onCleared(), delegate by viewModels()) với ứng dụng mẫu KabaddiKounter; tích hợp Data Binding với layout XML; quan sát dữ liệu tự động qua LiveData/MutableLiveData (Observer, lifecycleOwner) và biến đổi dữ liệu với Transformations.map().",
+  title: "Compose Unit 5: Coroutines, Retrofit, DI & Coil",
+  slide: "Slide Lesson 8 · Đầy đủ",
+  pages: "66 slides",
+  shortChapter: 9,
+  quizChapter: 9,
+  summary: "Toàn bộ Unit 5 Jetpack Compose (66 slides): lập trình bất đồng bộ với Kotlin Coroutines (suspend, launch/Job, runBlocking, async/Deferred/await, join/cancel/withTimeout/NonCancellable, CoroutineContext, Dispatchers, withContext, CoroutineScope, lifecycleScope, viewModelScope, rememberCoroutineScope và LaunchedEffect); nền tảng HTTP/REST; gọi Web API với Retrofit 3.0.0 + OkHttp + Moshi/KSP (và ghi chú ngắn về Kotlinx Serialization ở codelab Google); quyền INTERNET/ACCESS_NETWORK_STATE; xử lý loading/error/data trong PostViewModel; tầng dữ liệu với Repository pattern, Constructor Dependency Injection, AppContainer, PostApplication và ViewModelProvider.Factory; cùng tải và hiển thị ảnh từ Internet bằng Coil (AsyncImage, ImageRequest).",
   sections: [
     {
-      heading: "8.1. Kiến trúc ứng dụng Android",
-      bodyHtml: `<p>Khi bạn đưa các giải pháp vá lỗi ngắn hạn vào ứng dụng (thay vì làm việc theo kế hoạch và áp dụng best practices), ứng dụng của bạn có thể bắt đầu tích lũy <b>technical debt</b>. Technical debt là chi phí cho việc phải làm lại trong tương lai, do đã bỏ qua những công việc lẽ ra nên được thực hiện ngay từ đầu.</p>
-<p>Technical debt có thể phát sinh từ các yếu tố bên ngoài như hạn chót cho một tính năng, một bài tập ở trường, hoặc một lỗi khẩn cấp cần được sửa gấp. Một chuỗi các bản vá nhanh có thể trông như một giải pháp dễ dàng, và trong một số trường hợp hiếm hoi thì việc chọn cách sửa tạm có thể chấp nhận được. Tuy nhiên, với những dự án có nhiều mốc (milestone), việc không cân nhắc kỹ các quyết định thiết kế khi phạm vi dự án mở rộng có thể gây hại về lâu dài.</p>
-<p>Mặc dù một số technical debt là không thể tránh khỏi, chiến lược tốt nhất là nhận thức được nó và cố gắng giảm thiểu bằng cách tuân thủ best practices.</p>
-<p>Các ví dụ về quyết định ngắn hạn trong Android có thể dẫn đến technical debt, và làm cho việc mở rộng ứng dụng trở nên khó khăn, thiếu linh hoạt và kém khả năng mở rộng:</p>
+      heading: "8.1. Lập trình bất đồng bộ và nền tảng Kotlin Coroutines",
+      bodyHtml: `<p>Trong ứng dụng di động, gọi mạng hoặc truy xuất CSDL đồng bộ trên main thread sẽ làm đứng giao diện (UI). Slide hệ thống hóa các hướng tiếp cận bất đồng bộ trong Android:</p>
 <ul>
-  <li>Tuỳ biến ứng dụng cho một thiết bị cụ thể thay vì tính đến nhiều thiết bị khác nhau → giới hạn phạm vi người dùng mà ứng dụng có thể tiếp cận.</li>
-  <li>Sao chép và dán code của bên thứ ba vào file mà không thực sự hiểu nó → dễ gây xung đột và lỗi không mong muốn.</li>
-  <li>Đặt toàn bộ business logic vào file Activity → khiến file trở nên quá lớn và khó quản lý.</li>
-  <li>Hardcode các chuỗi hiển thị với người dùng trong code → gây khó khăn cho việc localization sang các ngôn ngữ khác.</li>
+  <li><b>Thread + Handler/Looper</b>: Cấp thấp, phải tự quản lý đồng bộ dữ liệu và vòng đời.</li>
+  <li><b>ExecutorService</b>: Chạy song song theo thread pool (thường gặp trong dự án cũ).</li>
+  <li><b>Kotlin Coroutines + Flow</b>: Cách tiếp cận hiện đại với <code>suspend</code>, <code>Dispatcher</code>, <code>viewModelScope</code> và <code>lifecycleScope</code>.</li>
+  <li><b>WorkManager</b>: Cho công việc nền cần đảm bảo chạy, có ràng buộc mạng/sạc và tồn tại ngay cả sau khi ứng dụng đóng.</li>
 </ul>
-<p>Trong các nội dung tiếp theo, chúng ta sẽ tập trung vào app architecture. Một app architecture tốt sẽ đảm bảo rằng ứng dụng của bạn có thể mở rộng, đáng tin cậy và dễ quản lý. Khi có một cấu trúc rõ ràng quy định nơi mà business logic thuộc về trong ứng dụng, code sẽ dễ hiểu hơn và các lập trình viên có thể dễ dàng cộng tác cũng như duy trì tính nhất quán giữa các module.</p>
-<p>Để giúp bạn xây dựng ứng dụng với app architecture tốt, chúng ta sẽ sử dụng <b>Android Jetpack</b>. Thực tế, bạn đã từng dùng các thư viện Jetpack khi làm việc với <code>ConstraintLayout</code>, <code>RecyclerView</code>, và các thư viện trong gói <code>androidx.*</code>.</p>
-<div class="th-def">
-  <b>Android Jetpack</b> là một tập hợp các thư viện, công cụ, và tài liệu hướng dẫn giúp bạn viết các ứng dụng chất lượng cao một cách dễ dàng hơn. Các thành phần này giúp bạn tuân thủ best practices, giảm bớt việc viết boilerplate code, và đơn giản hóa các tác vụ phức tạp. Hướng dẫn về kiến trúc app trong Jetpack (Jetpack guide) được liên kết bên dưới là một tài liệu rất hữu ích.
-</div>
-<p>Hướng dẫn “Guide to app architecture” trong Jetpack nói về các nguyên tắc kiến trúc phổ biến cần tuân thủ. Một trong số đó là <b>phân tách mối quan tâm</b> (separation of concerns). Hình minh họa này không chỉ ra một mẫu thiết kế cụ thể nào cần tuân theo, nhưng nó cho thấy một cách cơ bản để tách biệt và cô lập các phần xử lý công việc.</p>
-<p>Activity hoặc Fragment chịu trách nhiệm hiển thị dữ liệu, ghi nhận input từ người dùng và các sự kiện từ hệ thống Android. Nó đóng vai trò như một <b>controller cho UI</b>.</p>
-<p><code>ViewModel</code> chứa toàn bộ dữ liệu cần thiết để vẽ UI, cũng như các hàm để giữ cho UI luôn được cập nhật. Sau này trong bài học, chúng ta sẽ nói kỹ hơn về cách <code>LiveData</code> có thể giúp bạn giữ cho UI luôn cập nhật.</p>
-<p>Trong các bài giảng tiếp theo, chúng ta sẽ thảo luận về những thành phần cụ thể kiểm soát cách chúng ta cung cấp dữ liệu cho ViewModel.</p>
-<p>Có thể bạn đã từng nghe đến các mẫu thiết kế kiến trúc như <b>MVVM</b> (Model–View–ViewModel), <b>MVI</b> (Model–View–Interactor), và nhiều mẫu khác. Những mẫu thiết kế này đưa ra định hướng tổng quát về cách ứng dụng của bạn nên được tổ chức.</p>
-<p>Các thành phần kiến trúc trong thư viện Jetpack cung cấp cho bạn những công cụ cụ thể để triển khai các mẫu thiết kế đó. Trong bài học này, chúng ta sẽ tập trung vào các thành phần kiến trúc đó.</p>`
-    },
-    {
-      heading: "8.2. ViewModel",
-      bodyHtml: `<p>Trong sơ đồ trước, bạn có thể đã chú ý đến lớp <code>ViewModel</code>, vốn là một phần của các thành phần kiến trúc Android. Hãy cùng thảo luận tại sao chúng ta cần lớp này.</p>
-<p>Framework Android quản lý vòng đời của các UI controller như Activity và Fragment. Framework có thể quyết định huỷ hoặc tạo lại một UI controller để phản ứng với các hành động của người dùng hoặc các sự kiện hệ thống nằm ngoài tầm kiểm soát của bạn. Nếu hệ thống huỷ hoặc tạo lại UI controller, mọi dữ liệu tạm thời lưu trong đó sẽ bị mất.</p>
-<p>Bởi vì các UI controller chủ yếu chịu trách nhiệm hiển thị thông tin cho người dùng và xử lý các sự kiện nhập liệu, chúng ta không muốn chất thêm trách nhiệm quản lý dữ liệu cho chúng. Do đó, chúng ta cần một thực thể riêng để quản lý dữ liệu, và đó chính là <code>ViewModel</code>.</p>
-<p>Thêm dependency sau vào <code>build.gradle (Module: app)</code>:</p>
-<div class="code-block"><div class="code-head"><span>Gradle</span></div><pre><code>dependencies {
-     def lifecycle_version = "2.8.0"
-     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version"
-     implementation "androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version"
-     implementation "androidx.lifecycle:lifecycle-runtime-ktx:$lifecycle_version"
-}</code></pre></div>
-<p><code>ViewModel</code> là lớp chịu trách nhiệm chuẩn bị và quản lý dữ liệu cho UI, còn Activity hoặc Fragment sẽ hiển thị dữ liệu từ <code>ViewModel</code>. Tuy nhiên, <code>ViewModel</code> không nên giữ tham chiếu trực tiếp tới các view trong cây view, hoặc tham chiếu tới chính Activity hay Fragment. Điều này giúp tách biệt việc quản lý dữ liệu ra khỏi logic của UI controller.</p>
-<p>Các đối tượng <code>ViewModel</code> được gắn với một <code>Lifecycle</code> (mỗi Activity và Fragment đều có <code>Lifecycle</code>). Các <code>ViewModel</code> sẽ tự động được giữ lại khi có thay đổi cấu hình, nhờ vậy dữ liệu mà chúng lưu giữ vẫn sẵn sàng cho instance tiếp theo của Activity hoặc Fragment. <code>ViewModel</code> sẽ ở trong bộ nhớ cho đến khi <code>Lifecycle</code> mà nó gắn với bị huỷ hoàn toàn.</p>
-<p>Sơ đồ này minh họa vòng đời của một <code>ViewModel</code> song song với Activity liên kết của nó, khi Activity trải qua các thay đổi vòng đời khác nhau. <code>ViewModel</code> vẫn được giữ lại ngay cả khi có thay đổi cấu hình (khi Activity bị huỷ và tạo lại).</p>
-<div class="th-note">Lưu ý rằng chúng ta không còn cần phải thủ công lưu và khôi phục trạng thái từ <code>Bundle</code> nữa, bởi vì ta có thể lấy lại cùng một instance của <code>ViewModel</code> sau khi thay đổi cấu hình và thiết lập lại UI. <code>ViewModel</code> sẽ tồn tại trong bộ nhớ cho đến khi Activity kết thúc, và sau đó phương thức <code>onCleared()</code> của <code>ViewModel</code> sẽ được gọi để dọn dẹp tài nguyên.</div>
-<p>Để thấy cách <code>ViewModel</code> được sử dụng trong một ứng dụng, hãy cùng xem một số bước cần thiết để tạo một ứng dụng ghi điểm cho môn <b>Kabaddi</b> — một môn thể thao đối kháng phổ biến ở Nam Á. Trong Kabaddi, có hai đội, mỗi đội gồm bảy người chơi, và điểm số được cộng theo bội số +1 hoặc +2 cho một trong hai đội.</p>
-<p>Trước khi chúng ta xem code để tạo một <code>ViewModel</code>, cần lưu ý rằng <code>ViewModel</code> là một <b>abstract class</b> trong Kotlin. Nếu bạn còn nhớ từ các bài học Kotlin trước, một abstract class thì không thể được khởi tạo trực tiếp, mà phải được kế thừa. Nó có phương thức protected <code>onCleared()</code>, được gọi khi <code>ViewModel</code> không còn được sử dụng và sẽ bị huỷ.</p>
-<p>Để tạo một <code>ViewModel</code> cho ứng dụng <b>KabaddiKounter</b>, trước tiên hãy tạo lớp <code>ScoreViewModel</code> kế thừa từ <code>ViewModel</code> trừu tượng. <code>ScoreViewModel</code> sẽ lưu trữ hai điểm số kiểu <code>Int</code>, một cho đội A và một cho đội B.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class ScoreViewModel : ViewModel() {
-     var scoreA : Int = 0
-     var scoreB : Int = 0
-     fun incrementScore(isTeamA: Boolean) {
-          if (isTeamA) {
-               scoreA++
-          }
-          else {
-               scoreB++
-          }
-     }
-}</code></pre></div>
-<p>Trong <code>MainActivity</code>, hãy sử dụng Kotlin property delegate <code>by viewModels()</code> (từ thư viện <code>activity-ktx</code>) để lấy <code>ScoreViewModel</code>.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class MainActivity : AppCompatActivity() {
-     // Delegate provided by androidx.activity.viewModels
-     val viewModel: ScoreViewModel by viewModels()
+<p><b>Nguyên tắc triển khai bắt buộc</b>: hủy tác vụ đúng vòng đời, xử lý lỗi/timeout và luôn chuyển về Main thread trước khi cập nhật UI.</p>
 
-     override fun onCreate(savedInstanceState: Bundle?) {
-          ...
-          val scoreViewA: TextView = findViewById(R.id.scoreA)
-          scoreViewA.text = viewModel.scoreA.toString()
-     }
-}</code></pre></div>
-<p>Chúng ta thêm một click listener cho nút +1 của đội A, thao tác này sẽ tăng điểm bằng cách gọi đến <code>ViewModel</code>. Sau đó, ta cập nhật <code>TextView</code> với điểm số mới. Chúng ta sẽ cải tiến sau để không phải tự cập nhật <code>TextView</code> thủ công nữa.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>val scoreViewA: TextView = findViewById(R.id.scoreA)
-val plusOneButtonA: Button = findViewById(R.id.plusOne_teamA)
+<h3>Coroutines và hàm suspend</h3>
+<p><b>Coroutines</b> là cơ chế bất đồng bộ nhẹ hơn Thread, tốn ít bộ nhớ hơn, cho phép viết code theo phong cách tuần tự nhưng <b>không chặn luồng UI</b>, và chuyển ngữ cảnh (nền ↔ giao diện) rất linh hoạt. Dùng cho kết nối Internet và CSDL (Room).</p>
+<div class="code-block"><div class="code-head"><span>Kotlin (ví dụ đầu tiên với suspend)</span></div><pre><code>import kotlinx.coroutines.*
 
-plusOneButtonA.setOnClickListener {
-     viewModel.incrementScore(true)
-     scoreViewA.text = viewModel.scoreA.toString()
-}</code></pre></div>`
-    },
-    {
-      heading: "8.3. Data Binding",
-      bodyHtml: `<p>Các đối tượng <code>ViewModel</code> lưu giữ dữ liệu trong ứng dụng của bạn. Trong layout, sẽ đơn giản hơn nếu instance của <code>ViewModel</code> có thể giao tiếp trực tiếp với các View, mà không cần phụ thuộc vào UI controller như một tầng trung gian.</p>
-<p>Bằng cách truyền các đối tượng <code>ViewModel</code> vào data binding, bạn có thể tự động hoá một phần việc giao tiếp giữa các View và <code>ViewModel</code>.</p>
-<p>Kiến trúc không sử dụng data binding / Sử dụng data binding (xem sơ đồ trong giáo trình).</p>
-<p>Chúng ta có thể sử dụng một <code>ViewModel</code> trong layout XML giống như bất kỳ đối tượng nào khác. Lưu ý rằng việc khai báo này không tự động bind một <code>ViewModel</code>. Nó chỉ khai báo rằng sẽ có một <code>ScoreViewModel</code> được expose cho binding này.</p>
-<div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>&lt;layout&gt;
-   &lt;data&gt;
-         &lt;variable
-              name="viewModel"
-              type="com.example.kabaddikounter.ScoreViewModel" /&gt;
-   &lt;/data&gt;
-   &lt;ConstraintLayout .. /&gt;
-&lt;/layout&gt;</code></pre></div>
-<p>Đây là nơi chúng ta thực sự gắn một <code>ViewModel</code> vào binding.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class MainActivity : AppCompatActivity() {
-     val viewModel: ScoreViewModel by viewModels()
-     override fun onCreate(savedInstanceState: Bundle?) {
-          super.onCreate(savedInstanceState)
-          val binding: ActivityMainBinding = DataBindingUtil.setContentView(this,
-               R.layout.activity_main)
-          binding.viewModel = viewModel
-          ...</code></pre></div>
-<p>Sau khi hoàn tất bước binding, chúng ta có thể sử dụng <code>ViewModel</code> đó trong một biểu thức data binding trong layout XML. Khi view được inflate lần đầu, <code>TextView</code> này sẽ phản ánh đúng điểm số của Team A.</p>
-<p>Trong file <code>activity_main.xml</code>:</p>
-<div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>&lt;TextView
-     android:id="@+id/scoreViewA"
-     android:text="@{viewModel.scoreA.toString()}" /&gt;
-          ...</code></pre></div>
-<p>Khi nút được bấm, chúng ta vẫn cần cập nhật <code>TextView</code> vì thuộc tính <code>android:text</code> của <code>TextView</code> chỉ được thiết lập khi view được khởi tạo. Nó không tự cập nhật khi <code>ViewModel</code> thay đổi. Chúng ta sẽ xử lý vấn đề đó ở phần tiếp theo.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>override fun onCreate(savedInstanceState: Bundle?) {
-     ...
-   val binding: ActivityMainBinding = DataBindingUtil.setContentView(this,
-           R.layout.activity_main)
+fun main() = runBlocking {
+    launch { doWorld() }
+    println("Hello")
+}
 
-    binding.plusOneButtonA.setOnClickListener {
-         viewModel.incrementScore(true)
-         binding.scoreViewA.text = viewModel.scoreA.toString()
-    }
-}</code></pre></div>`
-    },
-    {
-      heading: "8.4. LiveData",
-      bodyHtml: `<p>Mẫu thiết kế observer mô tả việc một đối tượng (subject hoặc observable) duy trì danh sách các đối tượng phụ thuộc (observers) để thông báo khi trạng thái của subject thay đổi.</p>
-<p>Data binding đã giúp giảm bớt một số phép gán và lời gọi hàm trong UI của chúng ta. Tuy vậy, chúng ta vẫn phải chủ động cập nhật các View khi giá trị trong <code>ViewModel</code> thay đổi. Có một cách tốt hơn.</p>
-<p>Mẫu thiết kế observer quy định cách giao tiếp giữa một đối tượng observable (hay còn gọi là subject của việc quan sát) và các observer. Một observable sẽ thông báo cho các observer khi có sự thay đổi trong trạng thái của nó.</p>
-<div class="th-def">
-  Trong ứng dụng của chúng ta, chúng ta sẽ sử dụng <b>LiveData</b>, một data holder có khả năng quan sát (observable) và nhận biết vòng đời (lifecycle-aware). Về cơ bản, <code>LiveData</code> là một lớp bao bọc quanh bất kỳ kiểu dữ liệu nào. Ví dụ: <code>LiveData&lt;Int&gt;</code> có thể chứa một giá trị kiểu <code>Int</code>. Vì dữ liệu đã được bao bọc bởi <code>LiveData</code>, chúng ta có thể quan sát các thay đổi của dữ liệu đó.
-</div>
-<p>Theo mẫu thiết kế observer mà chúng ta vừa nhắc đến, <code>LiveData</code> đóng vai trò là observable, và ta có thể thêm các observer để lắng nghe sự thay đổi dữ liệu. Các observer này sẽ là các UI Controller như Activity hoặc Fragment, những thành phần muốn biết khi dữ liệu thay đổi để cập nhật UI. Các lớp <code>LiveData</code> đóng vai trò quan trọng trong việc truyền dữ liệu từ <code>ViewModel</code> tới Fragment hoặc Activity.</p>
-<p>Khi nhìn vào phương thức, hãy lưu ý rằng một <code>Observer</code> được thêm cùng với một <code>LifecycleOwner</code>, và <code>Observer</code> chỉ nhận cập nhật khi <code>LifecycleOwner</code> đang ở trạng thái active.</p>
-<p><code>LiveData</code> không có các phương thức public để cập nhật dữ liệu bên trong, bạn có thể xem nó như dạng “chỉ đọc”. Ngược lại, lớp <code>MutableLiveData</code> cung cấp các phương thức public là <code>setValue(T)</code> và <code>postValue(T)</code>.</p>
-<p>Trong thực tế, <code>MutableLiveData</code> thường được khai báo như một biến private trong <code>ViewModel</code>, và sau đó <code>ViewModel</code> chỉ expose một đối tượng <code>LiveData</code> bất biến ra ngoài cho các observer. Điều này đảm bảo nguyên tắc separation of concerns: <code>ViewModel</code> chịu trách nhiệm triển khai logic và cập nhật <code>MutableLiveData</code>, trong khi vai trò của UI chỉ đơn thuần là phản ứng lại với những thay đổi giá trị trong <code>LiveData</code>.</p>
+suspend fun doWorld() {
+    delay(5000L)
+    println("World")
+}
+// Kết quả: "Hello" in ngay, "World" xuất hiện sau 5 giây.</code></pre></div>
 <table>
   <thead>
     <tr>
-      <th><code>LiveData&lt;T&gt;</code></th>
-      <th><code>MutableLiveData&lt;T&gt;</code></th>
+      <th>Cơ chế</th>
+      <th>Hành vi</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>
-        <ul>
-          <li>Dùng để quan sát dữ liệu.</li>
-          <li>Chỉ có thể đọc dữ liệu, không thể thay đổi giá trị bên trong.</li>
-          <li>Thường được expose ra ngoài từ ViewModel để UI quan sát.</li>
-        </ul>
-      </td>
-      <td>
-        <ul>
-          <li>Kế thừa từ <code>LiveData&lt;T&gt;</code>.</li>
-          <li>Có thể ghi dữ liệu thông qua <code>setValue(T)</code> hoặc <code>postValue(T)</code>.</li>
-          <li>Thường được khai báo private trong ViewModel để giữ quyền cập nhật dữ liệu.</li>
-        </ul>
-      </td>
+      <td><b>Hàm blocking</b></td>
+      <td>Dừng hẳn luồng (thread) cho đến khi hàm kết thúc; các tác vụ khác trên luồng đó phải chờ.</td>
+    </tr>
+    <tr>
+      <td><b>Hàm <code>suspend</code></b></td>
+      <td>Chỉ <b>tạm dừng coroutine</b> nếu chưa có kết quả mà <b>không dừng thread</b>, nhường thread cho coroutine khác chạy. Chỉ được gọi bên trong coroutine hoặc hàm <code>suspend</code> khác.</td>
+    </tr>
+    <tr>
+      <td><b><code>delay(ms)</code></b></td>
+      <td>Hàm <code>suspend</code> tạm dừng coroutine một khoảng thời gian mà không block thread.</td>
     </tr>
   </tbody>
 </table>
-<p>Ở đây, chúng ta đã cập nhật code của <code>ViewModel</code> để sử dụng <code>LiveData</code>. Chúng ta không muốn bất kỳ đối tượng hoặc observer bên ngoài nào có thể thay đổi điểm số, vì vậy ta dùng một <code>MutableLiveData</code> dạng private và một <code>LiveData</code> dạng public (không thể bị gán lại). Lưu ý rằng biến <code>_scoreA</code> được khởi tạo thành 1 <code>MutableLiveData</code> chứa giá trị <code>Int</code> bằng 0. Khi cần tăng điểm, ta chỉ thay đổi <code>_scoreA</code>. Nếu bất kỳ bên ngoài nào truy cập thuộc tính <code>scoreA</code> công khai, lớp sẽ trả về <code>_scoreA</code> dưới dạng một <code>LiveData</code> bất biến.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class ScoreViewModel : ViewModel() {
+<div class="th-note">Ghi chú phiên bản trên slide 8: Slide minh họa Gradle cũ bằng Groovy với <code>kotlinx-coroutines-core-jvm:1.5.0</code>, <code>core:1.2.1</code>, <code>android:1.1.1</code>. Các dự án Android hiện đại dùng Kotlin DSL (<code>build.gradle.kts</code>) và các bản coroutines mới hơn tương thích Kotlin/AGP.</div>`
+    },
+    {
+      heading: "8.2. Coroutine Builders: launch, runBlocking và async",
+      bodyHtml: `<p>Kotlin cung cấp 3 hàm khởi tạo (builder) chính:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Builder</th>
+      <th>Kiểu trả về</th>
+      <th>Block thread?</th>
+      <th>Mục đích sử dụng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b><code>launch()</code></b></td>
+      <td><code>Job</code></td>
+      <td>Không</td>
+      <td>Chạy công việc đồng thời mà không cần trả về giá trị kết quả (fire-and-forget có quản lý vòng đời).</td>
+    </tr>
+    <tr>
+      <td><b><code>runBlocking()</code></b></td>
+      <td><code>T</code></td>
+      <td><b>Có</b></td>
+      <td>Cầu nối giữa mã blocking và mã suspending; đợi toàn bộ coroutine bên trong xong mới trả về. Chủ yếu dùng trong <code>main()</code> / unit test, tránh gọi trên UI thread.</td>
+    </tr>
+    <tr>
+      <td><b><code>async()</code></b></td>
+      <td><code>Deferred&lt;T&gt;</code> (con của <code>Job</code>)</td>
+      <td>Không</td>
+      <td>Chạy công việc song song và <b>có trả về kết quả</b> qua <code>await()</code>.</td>
+    </tr>
+  </tbody>
+</table>
 
-     private val _scoreA = MutableLiveData&lt;Int&gt;(0)
-     val scoreA: LiveData&lt;Int&gt;
-          get() = _scoreA
+<h3>Ví dụ launch() và lifecycleScope</h3>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>launch {
+    delay(2000L)
+    println("Third message!")
+}
+launch {
+    delay(1000L)
+    println("Second message!")
+}
+println("First message!")
+// Thứ tự in: First -&gt; Second (sau 1s) -&gt; Third (sau 2s)
 
-     fun incrementScore(isTeamA: Boolean) {
-          if (isTeamA) {
-                _scoreA.value = _scoreA.value!! + 1
-          }
-          ...</code></pre></div>
-<p>Bây giờ khi đã thiết lập xong, chúng ta có thể tạo một observer để theo dõi <code>scoreA</code> và cập nhật <code>TextView</code> tương ứng trên màn hình mỗi khi người dùng nhấn nút +1. Lưu ý rằng chúng ta có thể sử dụng phiên bản SAM của interface <code>Observer</code> (<code>onChanged(t: T)</code> được chuyển đổi thành SAM).</p>
-<p>Thiết lập sự kiện click để tăng điểm trong <code>ViewModel</code>:</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>binding.plusOneButtonA.setOnClickListener {
-     viewModel.incrementScore(true)
+// Trên Android: chỉ định Dispatcher rõ ràng
+val job1 = lifecycleScope.launch(Dispatchers.IO) {
+    // Thực hiện kết nối Internet / CSDL
+}
+val job2 = lifecycleScope.launch(Dispatchers.Main) {
+    // Cập nhật giao diện
 }</code></pre></div>
-<p>Tạo observer để cập nhật điểm số của đội A trên màn hình:</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>val scoreA_Observer = Observer&lt;Int&gt; { newValue -&gt;
-     binding.scoreViewA.text = newValue.toString()
-}</code></pre></div>
-<p>Thêm observer vào <code>scoreA</code> LiveData trong <code>ViewModel</code>:</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>viewModel.scoreA.observe(this, scoreA_Observer)</code></pre></div>
-<p>Trong các mục tiếp theo, chúng ta sẽ xem trạng thái cuối cùng của code khi đã tích hợp <code>LiveData</code>. Với cách này, chúng ta đã giảm đáng kể lượng code cần viết để giữ cho UI luôn đồng bộ với dữ liệu.</p>
-<p>Chúng ta gán thuộc tính <code>text</code> của <code>TextView</code> trực tiếp bằng biến <code>ViewModel</code>. Cách này sẽ loại bỏ nhu cầu phải viết observer cho <code>LiveData</code>.</p>
-<div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>&lt;layout&gt;
-    &lt;data&gt;
-         &lt;variable
-              name="viewModel"
-              type="com.example.kabaddikounter.ScoreViewModel" /&gt;
-    &lt;/data&gt;
-    &lt;ConstraintLayout ..&gt;
-         &lt;TextView ...
-              android:id="@+id/scoreViewA"
-              android:text="@{viewModel.scoreA.toString()}" /&gt;
-         ...
-   &lt;/ConstraintLayout&gt;
-&lt;/layout&gt;</code></pre></div>
-<p>Chúng ta gán <code>viewModel</code> cho đối tượng <code>binding</code>, đồng thời chỉ định activity hiện tại làm <code>lifecycleOwner</code>.</p>
-<div class="th-note">Lưu ý rằng lúc này chúng ta không còn cần đối tượng observer. Chúng ta cũng không cần cập nhật <code>TextView</code> điểm số thủ công khi nút +1 được nhấn.</div>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class MainActivity : AppCompatActivity() {
-     val viewModel: ScoreViewModel by viewModels()
-     override fun onCreate(savedInstanceState: Bundle?) {
-          super.onCreate(savedInstanceState)
-          val binding: ActivityMainBinding = DataBindingUtil
-          .setContentView(this, R.layout.activity_main)
-          binding.viewModel = viewModel
-          binding.lifecycleOwner = this
-          binding.plusOneButtonA.setOnClickListener {
-               viewModel.incrementScore(true)
-          }</code></pre></div>
-<div class="th-note"><b>Lưu ý đính chính:</b> Đoạn mã <code>MainActivity</code> trong giáo trình gốc bị cắt thiếu hai dấu ngoặc nhọn đóng <code>}</code> ở cuối (cho phương thức <code>onCreate()</code> và lớp <code>MainActivity</code>).</div>
-<p>Giờ đây, mọi thay đổi đối với điểm số của đội A hoặc đội B sẽ tự động cập nhật các <code>TextView</code> trong layout. Mỗi khi phương thức <code>incrementScore()</code> được gọi, thay đổi sẽ được phản ánh ngay lập tức trên UI.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class ScoreViewModel : ViewModel() {
-     private val _scoreA = MutableLiveData&lt;Int&gt;(0)
-     val scoreA : LiveData&lt;Int&gt;
-          get() = _scoreA
-     private val _scoreB = MutableLiveData&lt;Int&gt;(0)
-     val scoreB : LiveData&lt;Int&gt;
-          get() = _scoreB
-     fun incrementScore(isTeamA: Boolean) {
-          if (isTeamA) {
-               _scoreA.value = _scoreA.value!! + 1
-          } else {
-               _scoreB.value = _scoreB.value!! + 1
-          }
-     }
+
+<h3>Ví dụ runBlocking()</h3>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>fun main() {
+    runBlocking {
+        delay(2000L)
+        println("First message!")
+    }
+    println("Second message!")
+}
+// First message! in sau 2 giây, Second message! in sau cùng (vì thread bị block).</code></pre></div>
+
+<h3>Ví dụ async() và await() chạy song song</h3>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>runBlocking {
+    val value1: Deferred&lt;Int&gt; = async {
+        println("Compute value 1")
+        delay(3000L)
+        println("Return value 1")
+        return@async Random.nextInt(10, 100)
+    }
+    val value2: Deferred&lt;Int&gt; = async {
+        println("Compute value 2")
+        delay(1000L)
+        println("Return value 2")
+        return@async Random.nextInt(10, 100)
+    }
+    println("Value 1: \${value1.await()}")
+    println("Value 2: \${value2.await()}")
+}
+/* Kết quả:
+Compute value 1
+Compute value 2
+Return value 2   (xong sau 1s)
+Return value 1   (xong sau 3s)
+Value 1: 57      (in trước vì gọi value1.await() trước)
+Value 2: 84
+*/</code></pre></div>
+
+<h3>Chờ, hủy và giới hạn thời gian coroutine</h3>
+<ul>
+  <li><b><code>job.join()</code></b>: Tạm dừng coroutine hiện tại cho đến khi <code>job</code> hoàn thành.</li>
+  <li><b><code>cancel()</code></b>: Gọi trên <code>Job</code>, <code>CoroutineScope</code> hoặc <code>CoroutineContext</code> (có thể truyền <code>CancellationException</code> hoặc message/cause). <b>Lưu ý quan trọng</b>: <code>cancel()</code> <b>không hủy được</b> coroutine đang chạy với ngữ cảnh <code>NonCancellable</code>.</li>
+  <li><b><code>withTimeout(timeMillis)</code></b>: Giới hạn thời gian chạy coroutine (tính bằng ms); nếu quá hạn sẽ ném <code>TimeoutCancellationException</code>.</li>
+</ul>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>// join()
+val job1 = launch { repeat(10) { delay(1000L); println("Job1: \${it + 1}") } }
+val job2 = launch {
+    println("Waiting for job1 complete...")
+    job1.join()
+    repeat(10) { delay(1000L); println("Job2: \${it + 1}") }
+}
+
+// cancel() sau 5 giây -&gt; job1 chỉ đếm đến 4 rồi dừng
+val cancelJob = launch {
+    delay(5000L)
+    job1.cancel()
+}
+
+// withTimeout(5000L) với mỗi bước 800ms -&gt; in đến Counting: 6 rồi ném TimeoutCancellationException
+withTimeout(5000L) {
+    repeat(10) {
+        delay(800L)
+        println("Counting: \${it + 1}")
+    }
 }</code></pre></div>`
     },
     {
-      heading: "8.5. Transform LiveData",
-      bodyHtml: `<p>Chúng ta có thể sử dụng các phương thức <b>Transformation</b> để thao tác dữ liệu trên <code>LiveData</code> gốc và trả về một đối tượng <code>LiveData</code>. Những phép biến đổi này sẽ không được tính toán trừ khi có một observer đang quan sát <code>LiveData</code> được trả về.</p>
-<p>Các phương thức này nhận vào hai tham số:</p>
+      heading: "8.3. CoroutineContext, Dispatchers, CoroutineScope và Compose Effects",
+      bodyHtml: `<p>Mọi coroutine chạy trong một <b><code>CoroutineContext</code></b> với 2 thành phần chính: <b><code>Job</code></b> (nắm thông tin lifecycle của coroutine) và <b><code>Dispatcher</code></b> (quyết định thread thực thi).</p>
+<table>
+  <thead>
+    <tr>
+      <th>Dispatcher</th>
+      <th>Luồng thực thi và mục đích</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b><code>Dispatchers.Main</code></b></td>
+      <td>Main / UI thread — cập nhật giao diện Compose.</td>
+    </tr>
+    <tr>
+      <td><b><code>Dispatchers.IO</code></b></td>
+      <td>Background thread pool tối ưu cho tác vụ I/O (mạng, HTTP, đọc/ghi file, Room DB).</td>
+    </tr>
+    <tr>
+      <td><b><code>Dispatchers.Default</code></b></td>
+      <td>Background thread pool tối ưu cho tính toán nặng CPU (sắp xếp, parse lớn, xử lý ảnh). <i>(Errata slide 28: ghi nhầm <code>Dispatchers.Defaults</code>; đúng phải là <code>Dispatchers.Default</code> như slide 29.)</i></td>
+    </tr>
+    <tr>
+      <td><b><code>newSingleThreadContext("name")</code></b></td>
+      <td>Tạo một thread riêng mới có tên chỉ định (tốn tài nguyên, hạn chế lạm dụng).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Chuyển đổi ngữ cảnh bằng withContext()</h3>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>runBlocking {
+    println("Started in \${Thread.currentThread().name}")
+    withContext(Dispatchers.IO) {
+        println("Changed to \${Thread.currentThread().name}")
+    }
+    println("Back to \${Thread.currentThread().name}")
+}
+// Output: Started in main -&gt; Changed to DefaultDispatcher-worker-1 -&gt; Back to main</code></pre></div>
+
+<h3>Các loại CoroutineScope</h3>
+<p><code>CoroutineScope</code> gắn coroutine vào vòng đời của đối tượng chủ quản: khi chủ quản kết thúc, toàn bộ coroutine bên trong scope tự động bị hủy.</p>
 <ul>
-  <li><code>source LiveData</code> (nguồn dữ liệu gốc).</li>
-  <li>Một <code>function</code> dùng để thao tác dữ liệu từ source <code>LiveData</code>.</li>
+  <li><b><code>CoroutineScope(context)</code></b>: Interface cơ bản, tự tạo scope với context tùy chọn (tự gọi <code>scope.cancel()</code> khi xong).</li>
+  <li><b><code>GlobalScope</code></b>: Tồn tại suốt vòng đời ứng dụng (dễ rò rỉ tài nguyên nếu không cẩn thận).</li>
+  <li><b><code>MainScope</code></b>: Tạo scope với context mặc định là Main thread.</li>
+  <li><b><code>lifecycleScope</code></b>: Gắn với vòng đời của <code>LifecycleOwner</code> (ví dụ Activity).</li>
+  <li><b><code>viewModelScope</code></b>: Gắn với vòng đời của <code>ViewModel</code> — chuẩn cho gọi API / Room trong MVVM.</li>
 </ul>
-<p>Trong đoạn code này, giả sử một trận đấu kết thúc khi một đội đạt 10 điểm. Hàm <code>map</code> sẽ quan sát <code>scoreA</code> trong <code>ViewModel</code> và tạo ra một <code>LiveData</code> mới chứa một chuỗi <code>String</code>. Đối tượng <code>LiveData</code> này có thể được quan sát để kích hoạt thay đổi trong UI.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>val result: LiveData&lt;String&gt; = Transformations.map(viewModel.scoreA) {
-     x -&gt; if (x &gt; 10) "A Wins" else ""
+
+<h3>Sử dụng Coroutines trong Jetpack Compose</h3>
+<p>Có 2 tình huống chính (đều gắn với vòng đời composition/Activity):</p>
+<table>
+  <thead>
+    <tr>
+      <th>Tình huống</th>
+      <th>API Compose</th>
+      <th>Cơ chế hoạt động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Khi có sự kiện người dùng</b> (bấm nút, cuộn danh sách...)</td>
+      <td><code>rememberCoroutineScope()</code></td>
+      <td>Lấy <code>CoroutineScope</code> gắn với vị trí Composable trong composition; gọi <code>scope.launch { ... }</code> bên trong callback <code>onClick</code>.</td>
+    </tr>
+    <tr>
+      <td><b>Khi Composable xuất hiện hoặc state/key thay đổi</b></td>
+      <td><code>LaunchedEffect(key)</code></td>
+      <td>Tự động chạy coroutine khi vào Composition. Dùng <code>Unit</code> để chỉ chạy 1 lần lúc xuất hiện; truyền <code>link</code> để <b>hủy coroutine cũ và chạy lại</b> mỗi khi <code>link</code> đổi.</td>
+    </tr>
+  </tbody>
+</table>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>// 1. Chạy khi bấm nút
+val scope = rememberCoroutineScope()
+var isProcessing by remember { mutableStateOf(false) }
+var message by remember { mutableStateOf("Chưa chạy") }
+Button(onClick = {
+    scope.launch {
+        isProcessing = true
+        message = "Đang chạy"
+        try {
+            delay(5000.milliseconds)
+            message = "Hoàn thành"
+        } finally {
+            isProcessing = false
+        }
+    }
+}) { Text("Click here") }
+
+// 2. Tự chạy một lần khi vào màn hình
+LaunchedEffect(Unit) {
+    message = "Đang khởi tạo. Vui lòng chờ."
+    try {
+        delay(5000.milliseconds)
+        isProcessing = true
+    } finally {
+        message = "Nhấn nút để bắt đầu."
+        isProcessing = false
+    }
+}
+
+// 3. Tự chạy lại (và hủy job cũ) khi key thay đổi
+LaunchedEffect(link) {
+    message = "Downloading"
+    isProcessing = true
+    try {
+        // Download file
+        message = "Done"
+    } catch (ex: Exception) {
+        message = "Failed"
+    } finally {
+        isProcessing = false
+    }
 }</code></pre></div>
-<div class="th-note"><b>Lưu ý đính chính:</b> Có hai điểm cần lưu ý ở đoạn mã giáo trình gốc: (1) Phần văn bản ghi <i>"đạt 10 điểm"</i> nhưng điều kiện trong code viết <code>x &gt; 10</code> (chỉ đúng từ 11 điểm trở lên — muốn tính cả mốc 10 điểm phải dùng <code>x &gt;= 10</code>). (2) Lớp <code>Transformations.map(...)</code> đã bị gỡ bỏ từ <code>lifecycle-livedata-ktx</code> 2.6.0 trở lên; với <code>lifecycle_version = "2.8.0"</code> ở mục 8.2, cần dùng extension function <code>viewModel.scoreA.map { x -&gt; ... }</code> (import từ <code>androidx.lifecycle.map</code>).</div>`
+<p><i>Codelab tham khảo (slide 37):</i> <code>basic-android-kotlin-compose-coroutines-android-studio</code>.</p>`
     },
     {
-      heading: "8.6. Tóm tắt chương",
-      bodyHtml: `<p>Trong bài học 8, bạn đã học cách:</p>
+      heading: "8.4. HTTP, REST API và Thư viện Retrofit (với Moshi và KSP)",
+      bodyHtml: `<p><b>HTTP</b> trả lời câu hỏi “gửi như thế nào” (request/response gồm headers như <code>Content-Type</code>, body JSON/form và status code <code>2xx</code>, <code>4xx</code>, <code>5xx</code>). <b>REST</b> trả lời câu hỏi “thiết kế API ra sao”: URL đại diện tài nguyên rõ ràng, <b>stateless</b> (mỗi request tự đủ ngữ cảnh), dùng chuẩn HTTP method và thường trả JSON:</p>
 <ul>
-  <li>Tuân theo thiết kế kiến trúc ứng dụng tốt và nguyên tắc separation of concerns để giúp ứng dụng dễ bảo trì hơn và giảm technical debt.</li>
-  <li>Tạo một <code>ViewModel</code> để lưu dữ liệu tách biệt khỏi UI controller.</li>
-  <li>Sử dụng <code>ViewModel</code> cùng với data binding để tạo UI phản hồi nhanh hơn với ít code hơn.</li>
-  <li>Sử dụng observer để tự động nhận cập nhật từ <code>LiveData</code>.</li>
-</ul>`
+  <li><b><code>GET</code></b>: Đọc tài nguyên.</li>
+  <li><b><code>POST</code></b>: Tạo tài nguyên mới.</li>
+  <li><b><code>PUT</code> / <code>PATCH</code></b>: Cập nhật tài nguyên (toàn phần / một phần).</li>
+  <li><b><code>DELETE</code></b>: Xóa tài nguyên.</li>
+</ul>
+
+<h3>Vị trí của Retrofit và 4 lợi ích</h3>
+<p>Luồng xử lý: <b>Android App → Retrofit Interface → OkHttp (kết nối, cache, timeout, interceptor) → HTTP/JSON → REST API Server</b>. Retrofit mang lại 4 lợi ích: (1) ít mã dư thừa nhờ annotation (<code>@GET</code>, <code>@POST</code>, <code>@Body</code>...), (2) kiểu dữ liệu an toàn (map JSON sang data class), (3) dễ mở rộng theo kiến trúc sạch (API service / repository / UI), và (4) dễ kiểm thử (mock interface hoặc đổi <code>baseUrl</code>).</p>
+
+<h3>Bước 1 và 2: Quyền AndroidManifest.xml và Gradle dependencies</h3>
+<div class="code-block"><div class="code-head"><span>XML (AndroidManifest.xml)</span></div><pre><code>&lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+&lt;uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /&gt;</code></pre></div>
+<div class="code-block"><div class="code-head"><span>Kotlin (build.gradle.kts — project)</span></div><pre><code>plugins {
+    id("com.google.devtools.ksp") version "2.3.4" apply false
+}</code></pre></div>
+<div class="code-block"><div class="code-head"><span>Kotlin (build.gradle.kts — module app)</span></div><pre><code>plugins {
+    id("com.google.devtools.ksp")
+}
+
+dependencies {
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-moshi:3.0.0")
+    implementation("com.squareup.moshi:moshi:1.15.2")
+    implementation("com.squareup.moshi:moshi-kotlin:1.15.2")
+    ksp("com.squareup.moshi:moshi-kotlin-codegen:1.15.2")
+}</code></pre></div>
+<div class="th-note">Lưu ý phân biệt converter JSON: Slide IT4785 HUST 2026.1 dùng <b>Moshi + KSP</b> (<code>converter-moshi</code>, <code>@JsonClass(generateAdapter = true)</code>). Trong khi đó codelab Mars Photos trên developer.android.com thường dùng <code>kotlinx.serialization</code> (<code>@Serializable</code>) — cả hai đều là converter JSON hiện đại tương thích Retrofit + Coroutines.</div>
+
+<h3>Bước 3, 4 và 5: Data Model, API Service Interface và Retrofit Singleton</h3>
+<p>Dùng Web API thử nghiệm <b>JSONPlaceholder</b> (<code>https://jsonplaceholder.typicode.com/</code>) với các endpoint <code>GET /posts</code>, <code>GET /posts/1</code>, <code>GET /posts/1/comments</code>, <code>GET /comments?postId=1</code>, <code>POST /posts</code>, <code>PUT /posts/1</code>, <code>PATCH /posts/1</code>, <code>DELETE /posts/1</code>.</p>
+<div class="code-block"><div class="code-head"><span>Kotlin (Model và Service)</span></div><pre><code>@JsonClass(generateAdapter = true)
+data class Post(
+    val id: Int,
+    val userId: Int,
+    val title: String,
+    val body: String
+)
+
+interface PostService {
+    @GET("posts")
+    suspend fun getPosts(): List&lt;Post&gt;
+
+    @GET("posts/{postId}")
+    suspend fun getPost(@Path("postId") postId: Int): Post
+
+    @POST("posts")
+    suspend fun createPost(@Body post: Post): Int
+
+    @PUT("posts/{postId}")
+    suspend fun updatePost(@Path("postId") postId: Int, @Body post: Post): Int
+
+    // Lưu ý errata slide 46: gốc thiếu dấu } sau postId -&gt; sửa chuẩn là "posts/{postId}"
+    @DELETE("posts/{postId}")
+    suspend fun deletePost(@Path("postId") postId: Int): Int
+}</code></pre></div>
+<div class="th-note">Errata quan trọng trên Slide 46: (1) <code>@DELETE("posts/{postId")</code> bị thiếu dấu ngoặc nhọn đóng <code>}</code>, đúng phải là <code>"posts/{postId}"</code>. (2) Các hàm <code>createPost</code>, <code>updatePost</code>, <code>deletePost</code> trên slide khai báo kiểu trả về <code>Int</code>, nhưng trên thực tế JSONPlaceholder trả về JSON object <code>Post</code> cho <code>POST</code>/<code>PUT</code> và object rỗng <code>{}</code> (nên dùng <code>Response&lt;Unit&gt;</code> hoặc <code>Post</code>) cho <code>DELETE</code> — nếu parse sang <code>Int</code> lúc chạy sẽ gặp lỗi JSON parse!</div>
+<div class="code-block"><div class="code-head"><span>Kotlin (Retrofit singleton object)</span></div><pre><code>object PostAPI {
+    private val moshi = Moshi.Builder()
+        .add(KotlinJsonAdapterFactory())
+        .build()
+
+    private val retrofit = Retrofit.Builder()
+        .addConverterFactory(MoshiConverterFactory.create(moshi))
+        .baseUrl("https://jsonplaceholder.typicode.com/")
+        .build()
+
+    val service: PostService by lazy {
+        retrofit.create(PostService::class.java)
+    }
+}</code></pre></div>
+<p><i>Lưu ý nhỏ slide 47:</i> Khi đã gắn <code>@JsonClass(generateAdapter = true)</code> với KSP codegen, Moshi dùng adapter sinh sẵn tại compile-time; việc thêm <code>KotlinJsonAdapterFactory()</code> đóng vai trò fallback reflection cho các lớp không gắn annotation.</p>
+
+<h3>Gọi API đúng chuẩn trong ViewModel (thay vì gọi thẳng trong Composable)</h3>
+<p>Gọi trực tiếp <code>PostAPI.service.getPosts()</code> trong nút bấm Composable (ví dụ <code>Test1</code> slide 48) vừa thiếu <code>try/catch</code> (dễ crash khi mất mạng), vừa vi phạm tách tầng. Cách chuẩn là quản lý trạng thái tải/lỗi/dữ liệu bằng <code>PostUiState</code> và <code>viewModelScope.launch</code>:</p>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>data class PostUiState(
+    val posts: List&lt;Post&gt; = emptyList(),
+    val isLoading: Boolean = false,
+    val error: String? = null
+)
+
+class PostViewModel : ViewModel() {
+    private val _uiState = MutableStateFlow(PostUiState())
+    val uiState: StateFlow&lt;PostUiState&gt; = _uiState.asStateFlow()
+
+    fun loadPosts() {
+        if (_uiState.value.isLoading) return // tránh gọi trùng khi đang tải
+        _uiState.update { it.copy(isLoading = true, error = null) }
+        viewModelScope.launch {
+            try {
+                val posts = PostAPI.service.getPosts()
+                _uiState.update {
+                    it.copy(posts = posts, isLoading = false, error = null)
+                }
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(isLoading = false, error = e.message)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun Test2(postViewModel: PostViewModel = viewModel(), modifier: Modifier = Modifier) {
+    val uiState by postViewModel.uiState.collectAsState()
+    Column(modifier = modifier) {
+        Button(onClick = { postViewModel.loadPosts() }) {
+            Text("Load data")
+        }
+        if (uiState.isLoading) CircularProgressIndicator()
+        uiState.error?.let { message -&gt; Text(text = message) }
+        LazyColumn {
+            items(items = uiState.posts) { post -&gt;
+                Column {
+                    Text(text = post.title, fontWeight = FontWeight.Bold)
+                    Text(text = post.body)
+                }
+            }
+        }
+    }
+}</code></pre></div>
+<p><i>Codelab tham khảo (slide 52):</i> <code>basic-android-kotlin-compose-getting-data-internet</code>.</p>`
+    },
+    {
+      heading: "8.5. Data Layer, Repository và Manual Dependency Injection",
+      bodyHtml: `<p><b>Data Layer</b> cung cấp dữ liệu cho UI/domain layer và giữ vai trò <b>Single Source of Truth (SSOT)</b> ổn định. Các data sources có thể là REST API, Room database, DataStore, file hoặc cache.</p>
+<p><b>Repository</b> là lớp trung gian giữa ViewModel và các data sources:</p>
+<ul>
+  <li>Ẩn chi tiết nơi lấy dữ liệu (REST API, Room, DataStore, cache).</li>
+  <li>Quyết định nguồn dữ liệu phù hợp (đọc cache trước, gọi network khi cần, đồng bộ local/remote).</li>
+  <li>Chuyển đổi DTO / Entity thành model dùng chung cho phần còn lại của ứng dụng.</li>
+  <li>Giúp code dễ kiểm thử vì ViewModel chỉ phụ thuộc <b>interface</b> repository thay vì implementation cụ thể.</li>
+</ul>
+
+<h3>Dependency Injection (DI) bằng tay (Manual DI)</h3>
+<p>Chuỗi phụ thuộc điển hình: <code>ViewModel → Repository → ApiService</code>. Thay vì khởi tạo cứng đối tượng phụ thuộc bên trong lớp (gây khó thay bằng fake/mock khi test), ta áp dụng <b>Constructor Injection</b>: khai báo phụ thuộc bên ngoài và truyền vào qua hàm khởi tạo:</p>
+<div class="code-block"><div class="code-head"><span>Kotlin (Repository và AppContainer)</span></div><pre><code>interface PostRepository {
+    suspend fun getPosts(): List&lt;Post&gt;
+}
+
+class NetworkPostRepository : PostRepository {
+    override suspend fun getPosts(): List&lt;Post&gt; = PostAPI.service.getPosts()
+}
+// Khuyến nghị khi test: truyền PostService qua constructor:
+// class NetworkPostRepository(private val api: PostService) : PostRepository
+
+class AppContainer {
+    val postRepository: PostRepository by lazy {
+        NetworkPostRepository()
+    }
+}
+
+class PostApplication : Application() {
+    lateinit var container: AppContainer
+    override fun onCreate() {
+        super.onCreate()
+        container = AppContainer()
+    }
+}</code></pre></div>
+<p>Bắt buộc khai báo lớp <code>Application</code> trong <code>AndroidManifest.xml</code> (nếu quên, <code>this[APPLICATION_KEY] as PostApplication</code> sẽ ném <code>ClassCastException</code> lúc chạy!):</p>
+<div class="code-block"><div class="code-head"><span>XML (AndroidManifest.xml)</span></div><pre><code>&lt;application
+    android:name=".PostApplication"
+    android:allowBackup="true" ...&gt;</code></pre></div>
+
+<h3>Khởi tạo ViewModel có tham số bằng ViewModelProvider.Factory</h3>
+<p>Vì <code>PostViewModel</code> nhận tham số <code>postRepository</code> trong constructor nên hàm <code>viewModel()</code> mặc định không tự tạo được. Cần khai báo <code>Factory</code> trong <code>companion object</code>:</p>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class PostViewModel(val postRepository: PostRepository) : ViewModel() {
+    // ... loadPosts() gọi postRepository.getPosts() thay vì PostAPI.service.getPosts()
+
+    companion object {
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val application = (this[APPLICATION_KEY] as PostApplication)
+                val postRepository = application.container.postRepository
+                PostViewModel(postRepository)
+            }
+        }
+    }
+}
+
+// Khởi tạo trong Composable
+val postViewModel: PostViewModel = viewModel(factory = PostViewModel.Factory)</code></pre></div>
+<p><i>Codelab tham khảo (slide 62):</i> <code>basic-android-kotlin-compose-add-repository</code>.</p>`
+    },
+    {
+      heading: "8.6. Tải và hiển thị ảnh từ Internet với Coil",
+      bodyHtml: `<p><b>Coil</b> (Coroutine Image Loader) là thư viện tải ảnh hiện đại dành cho Kotlin và Jetpack Compose, tích hợp trực tiếp qua composable <code>AsyncImage</code>.</p>
+
+<h3>Khai báo thư viện</h3>
+<div class="code-block"><div class="code-head"><span>Kotlin (build.gradle.kts)</span></div><pre><code>implementation("io.coil-kt:coil-compose:2.4.0")</code></pre></div>
+
+<h3>Sử dụng AsyncImage cơ bản và nâng cao với ImageRequest</h3>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>// Ví dụ đơn giản
+AsyncImage(
+    model = "https://lebavui.id.vn/walls/wall1.jpg",
+    contentDescription = ""
+)
+
+// Thêm placeholder, error, hiệu ứng crossfade và cắt ảnh tròn
+AsyncImage(
+    model = ImageRequest.Builder(LocalContext.current)
+        .data("https://lebavui.id.vn/walls/wall1.jpg")
+        .placeholder(R.drawable.ic_placeholder)
+        .error(R.drawable.ic_error)
+        .crossfade(true)
+        .build(),
+    contentDescription = "",
+    contentScale = ContentScale.Crop,
+    modifier = Modifier.clip(CircleShape)
+)</code></pre></div>
+<ul>
+  <li><b><code>placeholder(...)</code></b>: Ảnh hiển thị tạm trong lúc đang tải.</li>
+  <li><b><code>error(...)</code></b>: Ảnh hiển thị khi tải thất bại.</li>
+  <li><b><code>crossfade(true)</code></b>: Hiệu ứng mờ dần chuyển tiếp mượt khi ảnh tải xong.</li>
+  <li><b><code>contentScale = ContentScale.Crop</code></b>: Phóng vừa khung và cắt phần thừa để giữ tỷ lệ ảnh.</li>
+</ul>
+<p><i>Codelabs tham khảo (slide 66):</i> <code>basic-android-kotlin-compose-load-images</code>, <code>basic-android-kotlin-compose-practice-amphibians-app</code>, <code>basic-android-kotlin-compose-bookshelf</code>.</p>`
     }
   ],
   examTraps: [
-    "ViewModel KHÔNG được giữ tham chiếu trực tiếp tới các View, Activity hoặc Fragment để tránh vi phạm phân tách mối quan tâm và rò rỉ bộ nhớ.",
-    "ViewModel là abstract class nên không khởi tạo trực tiếp mà phải kế thừa; phương thức protected onCleared() được gọi khi Lifecycle gắn với ViewModel bị huỷ hoàn toàn (không bị gọi khi chỉ xoay màn hình).",
-    "Khi kết hợp Data Binding với LiveData, BẮT BUỘC phải gán binding.lifecycleOwner = this (trong Activity) nếu không UI sẽ không tự cập nhật khi LiveData thay đổi.",
-    "Phân biệt LiveData&lt;T&gt; (chỉ đọc, expose public ra UI) và MutableLiveData&lt;T&gt; (ghi qua setValue(T)/postValue(T), khai báo private bên trong ViewModel).",
-    "Transformations.map() mang tính lazy: phép biến đổi sẽ KHÔNG được tính toán trừ khi có ít nhất một observer đang quan sát LiveData kết quả."
+    "Hàm suspend chỉ tạm dừng coroutine chứ KHÔNG block thread hiện tại; ngược lại runBlocking() BLOCK luồng hiện tại cho đến khi mọi coroutine bên trong kết thúc (chỉ nên dùng trong main()/test, không dùng trên Main/UI thread).",
+    "Phân biệt launch() (trả về Job, không trả kết quả) vs async() (trả về Deferred&lt;T&gt;, lấy kết quả bằng await()). Khi hai async() chạy song song (3s và 1s), tác vụ 1s xong trước nhưng thứ tự in kết quả vẫn phụ thuộc thứ tự gọi await().",
+    "cancel() không hủy được coroutine đang chạy trong ngữ cảnh NonCancellable. withTimeout(ms) ném TimeoutCancellationException nếu tác vụ không hoàn thành kịp thời hạn.",
+    "Dispatcher trên slide 28 có typo Dispatchers.Defaults — API chuẩn của Kotlin Coroutines là Dispatchers.Default (dành cho tác vụ nặng CPU); tác vụ mạng/file/DB phải dùng Dispatchers.IO và cập nhật UI trên Dispatchers.Main.",
+    "Trong Jetpack Compose: nhớ phân biệt rememberCoroutineScope() (chạy coroutine theo sự kiện như onClick) và LaunchedEffect(key) (tự chạy khi vào composition và tự hủy coroutine cũ để chạy lại mỗi khi key thay đổi).",
+    "Gọi Retrofit bắt buộc phải khai báo &lt;uses-permission android:name=\"android.permission.INTERNET\" /&gt; trong AndroidManifest.xml và bọc lời gọi mạng trong try/catch bên trong viewModelScope.launch (có cờ isLoading tránh gọi trùng). Chú ý errata slide 46: @DELETE(\"posts/{postId\") thiếu dấu '}' đóng.",
+    "Khi triển khai Manual DI với Application container và ViewModelProvider.Factory, bắt buộc phải khai báo android:name=\".PostApplication\" trong thẻ &lt;application&gt; của AndroidManifest.xml và truyền factory vào viewModel(factory = PostViewModel.Factory), nếu không ứng dụng sẽ crash ngay lúc khởi tạo.",
+    "Slide IT4785 2026.1 dùng Moshi + KSP (@JsonClass(generateAdapter = true), converter-moshi), không phải kotlinx.serialization — nhớ đúng annotation và factory tương ứng của từng bộ converter khi làm bài thi."
   ]
 });

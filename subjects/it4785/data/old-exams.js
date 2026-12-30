@@ -2,116 +2,804 @@ window.STUDY_HUB_IT4785_DATA = window.STUDY_HUB_IT4785_DATA || {};
 
 window.STUDY_HUB_IT4785_DATA.oldExams = [
   {
-    "id": "it4785_old_001",
-    "chapter": 10,
-    "topic": "Code Completion · SQLite execSQL",
-    "source": "Ngân hàng IT4785 (điền code) · Câu 15423",
-    "type": "sa",
-    "saMode": "text",
-    "q": "Hoàn thành lệnh xóa bản ghi trong bảng <code>tblUsers</code> theo danh sách <code>listUsernames</code>. Điền tên <b>phương thức</b> của đối tượng <code>db</code> (kiểu <code>SQLiteDatabase</code>) vào chỗ trống <code>/*[1]*/</code>:",
-    "visual": {
-      "kind": "code",
-      "lang": "java",
-      "title": "DeleteUsers.java",
-      "code": "for (String username : listUsernames) {\n    db./*[1]*/(\"delete from tblUsers where username = '\" + username + \"'\");\n}"
-    },
-    "ans": "execSQL",
-    "acceptText": [
-      "execsql"
+    "id": "it4785_gk261_001",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · Biến",
+    "source": "Đề GK 20261 · Mã đề A · Câu 1",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Trong Kotlin, từ khóa nào dùng để khai báo biến không thể gán lại giá trị?",
+    "opts": [
+      "var",
+      "val",
+      "const",
+      "let"
     ],
-    "disp": "execSQL",
-    "hint": "Phương thức dùng để thực thi câu lệnh SQL không trả về dữ liệu (INSERT, UPDATE, DELETE, CREATE TABLE).",
-    "exp": "<b>db.execSQL(sql)</b> thực thi trực tiếp một câu lệnh SQL không trả về tập kết quả (như <code>DELETE</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>CREATE TABLE</code>)."
+    "ans": 1,
+    "hint": "Phân biệt từ khóa khai báo biến chỉ đọc và biến có thể thay đổi trong Kotlin.",
+    "exp": "Đáp án đúng: <b>val</b>. Trong Kotlin, <code>val</code> khai báo biến chỉ đọc (read-only), không thể gán lại giá trị sau khi khởi tạo; <code>var</code> cho phép gán lại."
   },
   {
-    "id": "it4785_old_002",
-    "chapter": 9,
-    "topic": "Code Completion · AsyncTask Generic",
-    "source": "Ngân hàng IT4785 (điền code) · Câu 15424",
-    "type": "sa",
-    "saMode": "text",
-    "q": "Khai báo lớp <code>SlowTask</code> kế thừa <code>AsyncTask</code> để tải file với: Tham số là địa chỉ file (<code>String</code>), Tiến trình là số byte đã tải (<code>int</code>), Kết quả trả về (<code>boolean</code>). Điền <b>danh sách 3 kiểu dữ liệu Generic</b> cách nhau bởi dấu phẩy vào chỗ trống <code>/*[?]*/</code> (chú ý phân biệt lớp Wrapper):",
-    "visual": {
-      "kind": "code",
-      "lang": "java",
-      "title": "SlowTask.java",
-      "code": "private class SlowTask extends AsyncTask</*[?]*/ > {\n    @Override\n    protected Boolean doInBackground(String... urls) { ... }\n}"
-    },
-    "ans": "String, Integer, Boolean",
-    "acceptText": [
-      "string,integer,boolean",
-      "string, integer, boolean"
+    "id": "it4785_gk261_002",
+    "chapter": 2,
+    "topic": "Kotlin · Hàm",
+    "source": "Đề GK 20261 · Mã đề A · Câu 2",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Hàm trong Kotlin được khai báo bằng từ khóa nào?",
+    "opts": [
+      "function",
+      "def",
+      "fun",
+      "void"
     ],
-    "disp": "String, Integer, Boolean",
-    "hint": "Generic trong Java KHÔNG chấp nhận kiểu nguyên thủy (int, boolean) mà phải dùng lớp Wrapper.",
-    "exp": "3 tham số kiểu của <code>AsyncTask&lt;Params, Progress, Result&gt;</code> phải là lớp đối tượng (Wrapper class): <b>String, Integer, Boolean</b>."
+    "ans": 2,
+    "hint": "Nhớ cú pháp khai báo hàm cơ bản của Kotlin.",
+    "exp": "Đáp án đúng: <b>fun</b>. Kotlin sử dụng từ khóa <code>fun</code> để khai báo hàm."
   },
   {
-    "id": "it4785_old_003",
-    "chapter": 10,
-    "topic": "Code Completion · SQLite update",
-    "source": "Ngân hàng IT4785 (điền code) · Câu 15425",
-    "type": "sa",
-    "saMode": "text",
-    "q": "Đoạn mã sau cập nhật cột <code>password</code> của user trong bảng <code>tblUsers</code> theo <code>editUsername</code> và <code>editPassword</code>. Điền <b>tên phương thức</b> vào chỗ trống <code>/*[1]*/</code>:",
-    "visual": {
-      "kind": "code",
-      "lang": "java",
-      "title": "UpdatePassword.java",
-      "code": "ContentValues values = new ContentValues();\nvalues.put(\"password\", editPassword.getText().toString());\ndb./*[1]*/(\"tblUsers\", values, \"username = '\" + editUsername.getText().toString() + \"'\", null);"
-    },
-    "ans": "update",
-    "acceptText": [
-      "update"
+    "id": "it4785_gk261_003",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · Kiểu trả về",
+    "source": "Đề GK 20261 · Mã đề A · Câu 3",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Nếu một hàm không trả về giá trị hữu ích nào, kiểu dữ liệu trả về của hàm là gì?",
+    "opts": [
+      "Int",
+      "Boolean",
+      "Null",
+      "Unit"
     ],
-    "disp": "update",
-    "hint": "Phương thức của SQLiteDatabase nhận (table, ContentValues, whereClause, whereArgs).",
-    "exp": "<b>db.update(table, values, whereClause, whereArgs)</b> cập nhật bản ghi khớp điều kiện và trả về số dòng bị ảnh hưởng."
+    "ans": 3,
+    "hint": "Kiểu tương đương với void trong Java/C.",
+    "exp": "Đáp án đúng: <b>Unit</b>. Trong Kotlin, kiểu trả về mặc định của hàm không trả về giá trị là <code>Unit</code> (tương đương <code>void</code> trong Java/C)."
   },
   {
-    "id": "it4785_old_004",
-    "chapter": 10,
-    "topic": "Code Completion · SQLite rawQuery",
-    "source": "Ngân hàng IT4785 (điền code) · Câu 15426 (1/2)",
-    "type": "sa",
-    "saMode": "text",
-    "q": "Hoàn thành lệnh truy vấn toàn bộ bản ghi trong bảng <code>tblUsers</code> bằng <code>SQLiteDatabase</code>. Điền tên <b>phương thức</b> vào <code>/*[1]*/</code>:",
-    "visual": {
-      "kind": "code",
-      "lang": "java",
-      "title": "QueryAllUsers.java",
-      "code": "Cursor cs = db./*[1]*/(\"select * from tblUsers\", null);\ncs.moveToPosition(-1);\nwhile (cs.moveToNext()) {\n    int userId = cs.getInt(0);\n    String username = cs.getString(1);\n    int idx = cs.getColumnIndex(\"password\");\n    String password = cs.getString(idx);\n    Log.v(\"TAG\", userId + \" \" + username + \" \" + password);\n}"
-    },
-    "ans": "rawQuery",
-    "acceptText": [
-      "rawquery"
+    "id": "it4785_gk261_004",
+    "chapter": 2,
+    "topic": "Kotlin · Sequence & Bộ lọc",
+    "source": "Đề GK 20261 · Mã đề A · Câu 4",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Cho <code>val filtered = instruments.asSequence().filter { it[0] == 'v' }</code>. Nhận định nào đúng?",
+    "opts": [
+      "filtered là một List mới chứa các phần tử bắt đầu bằng 'v'",
+      "Bộ lọc chạy ngay lập tức trên toàn bộ danh sách (eager)",
+      "Bộ lọc chỉ chạy khi cần và muốn có danh sách kết quả phải gọi filtered.toList()",
+      "Không thể chuyển filtered trở lại thành List"
     ],
-    "disp": "rawQuery",
-    "hint": "Khác với execSQL(), câu lệnh SELECT phải dùng hàm trả về Cursor.",
-    "exp": "<b>db.rawQuery(sql, selectionArgs)</b> thực thi câu truy vấn SELECT SQL và trả về đối tượng <code>Cursor</code> để duyệt từng dòng kết quả."
+    "ans": 2,
+    "hint": "Phân biệt Collection (eager) và Sequence (lazy) trong Kotlin.",
+    "exp": "Đáp án đúng: <b>Bộ lọc chỉ chạy khi cần và muốn có danh sách kết quả phải gọi filtered.toList()</b>. <code>asSequence()</code> tạo ra một <code>Sequence</code> đánh giá lười (lazy): các phép biến đổi trung gian như <code>filter</code> chỉ thực thi khi có thao tác kết thúc như <code>toList()</code>."
   },
   {
-    "id": "it4785_old_005",
-    "chapter": 10,
-    "topic": "Code Completion · Cursor Duyệt dữ liệu",
-    "source": "Ngân hàng IT4785 (điền code) · Câu 15426 (2/2)",
-    "type": "sa",
-    "saMode": "text",
-    "q": "Trong đoạn mã duyệt <code>Cursor</code> sau, điền phương thức lấy <b>chỉ số (index) của cột</b> có tên <code>\"password\"</code> vào chỗ trống <code>/*[1]*/</code>:",
+    "id": "it4785_gk261_005",
+    "chapter": 2,
+    "topic": "Kotlin OOP · Singleton",
+    "source": "Đề GK 20261 · Mã đề A · Câu 5",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Khi chỉ muốn một thực thể duy nhất của lớp tồn tại (singleton), ta dùng từ khóa nào thay cho class?",
+    "opts": [
+      "object",
+      "static",
+      "companion",
+      "single"
+    ],
+    "ans": 0,
+    "hint": "Kotlin không có từ khóa static như Java.",
+    "exp": "Đáp án đúng: <b>object</b>. Từ khóa <code>object</code> trong Kotlin dùng để khai báo một singleton — chỉ có duy nhất một thực thể tồn tại."
+  },
+  {
+    "id": "it4785_gk261_006",
+    "chapter": 2,
+    "topic": "Kotlin OOP · Visibility modifier",
+    "source": "Đề GK 20261 · Mã đề A · Câu 6",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Mức hiển thị mặc định của các biến và phương thức của lớp trong Kotlin là gì?",
+    "opts": [
+      "private",
+      "protected",
+      "public",
+      "internal"
+    ],
+    "ans": 2,
+    "hint": "Khác với Java (mặc định package-private), Kotlin chọn phạm vi rộng nhất.",
+    "exp": "Đáp án đúng: <b>public</b>. Mặc định mọi khai báo lớp, thuộc tính và phương thức trong Kotlin đều có phạm vi truy cập <code>public</code>."
+  },
+  {
+    "id": "it4785_gk261_007",
+    "chapter": 4,
+    "topic": "Compose State · Switch",
+    "source": "Đề GK 20261 · Mã đề A · Câu 7",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Người dùng chạm vào Switch. Điều gì xảy ra?",
     "visual": {
       "kind": "code",
-      "lang": "java",
-      "title": "CursorIndex.java",
-      "code": "cs.moveToPosition(-1);\nwhile (cs.moveToNext()) {\n    int idx = cs./*[1]*/(\"password\");\n    String password = cs.getString(idx);\n}"
+      "lang": "kotlin",
+      "code": "var notifications by remember { mutableStateOf(false) }\nRow(verticalAlignment = Alignment.CenterVertically) {\n    Switch(checked = notifications, onCheckedChange = {})\n    Text(\"Nhận thông báo\")\n}"
     },
-    "ans": "getColumnIndex",
-    "acceptText": [
-      "getcolumnindex",
-      "getcolumnindexorthrow"
+    "opts": [
+      "Switch chuyển sang bật vì người dùng đã chạm",
+      "Lỗi biên dịch vì lambda onCheckedChange rỗng",
+      "Switch bật và notifications tự đổi thành true",
+      "Switch vẫn tắt"
     ],
-    "disp": "getColumnIndex",
-    "hint": "Bắt đầu bằng getColumn...",
-    "exp": "<b>cs.getColumnIndex(\"password\")</b> trả về vị trí chỉ số (bắt đầu từ 0) của cột <code>password</code>, hoặc -1 nếu không tìm thấy."
+    "ans": 3,
+    "hint": "Kiểm tra xem callback onCheckedChange có cập nhật state notifications hay không.",
+    "exp": "Đáp án đúng: <b>Switch vẫn tắt</b>. <code>Switch</code> trong Compose là thành phần có trạng thái được điều khiển (stateless/controlled) theo <code>checked = notifications</code>. Vì <code>onCheckedChange = {}</code> rỗng nên <code>notifications</code> vẫn là <code>false</code>, Switch vẫn tắt."
+  },
+  {
+    "id": "it4785_gk261_008",
+    "chapter": 2,
+    "topic": "Kotlin · Function reference",
+    "source": "Đề GK 20261 · Mã đề A · Câu 8",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Trong lệnh <code>encodeMsg(\"abc\", ::enc2)</code>, toán tử <code>::</code> có vai trò gì?",
+    "opts": [
+      "Chuyển tham chiếu đến hàm enc2 làm đối số, không gọi hàm",
+      "Gọi hàm enc2 và truyền kết quả vào encodeMsg",
+      "Khai báo enc2 là hàm lambda",
+      "Truy cập hàm tĩnh của lớp enc2"
+    ],
+    "ans": 0,
+    "hint": "Xem cách truyền một hàm có sẵn vào hàm bậc cao trong Kotlin.",
+    "exp": "Đáp án đúng: <b>Chuyển tham chiếu đến hàm enc2 làm đối số, không gọi hàm</b>. Toán tử <code>::</code> (function reference) tạo tham chiếu đến hàm <code>enc2</code> để truyền làm đối số cho higher-order function mà không thực thi hàm ngay."
+  },
+  {
+    "id": "it4785_gk261_009",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · Phép chia số nguyên",
+    "source": "Đề GK 20261 · Mã đề A · Câu 9",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Biến <code>val r = 7 / 2</code> có kiểu và giá trị nào?",
+    "opts": [
+      "kotlin.Double = 3.5",
+      "kotlin.Int = 3",
+      "kotlin.Int = 4",
+      "kotlin.Double = 3.0"
+    ],
+    "ans": 1,
+    "hint": "Chú ý kiểu dữ liệu của hai toán hạng 7 và 2.",
+    "exp": "Đáp án đúng: <b>kotlin.Int = 3</b>. Cả <code>7</code> và <code>2</code> đều là literal kiểu <code>Int</code> nên phép chia <code>7 / 2</code> là phép chia nguyên, trả về <code>kotlin.Int</code> có giá trị <code>3</code>."
+  },
+  {
+    "id": "it4785_gk261_010",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · String template",
+    "source": "Đề GK 20261 · Mã đề A · Câu 10",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Đoạn mã sau in ra gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "val a = 4\nval b = 6\nprintln(\"Sum: ${a + b}, a=$a\")"
+    },
+    "opts": [
+      "Sum: 4 + 6, a=4",
+      "Sum: 46, a=4",
+      "Sum: 10, a=4",
+      "Sum: a + b, a=4"
+    ],
+    "ans": 2,
+    "hint": "Phân biệt $biến và ${biểu_thức} trong chuỗi Kotlin.",
+    "exp": "Đáp án đúng: <b>Sum: 10, a=4</b>. Trong string template của Kotlin, <code>${a + b}</code> tính biểu thức <code>4 + 6 = 10</code>, còn <code>$a</code> chèn giá trị <code>4</code> nên kết quả là <code>Sum: 10, a=4</code>."
+  },
+  {
+    "id": "it4785_gk261_011",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · Biểu thức when",
+    "source": "Đề GK 20261 · Mã đề A · Câu 11",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Với <code>val results = 39</code>, biểu thức <code>when</code> sau in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "when (results) {\n    0 -> println(\"No Results\")\n    in 1..39 -> println(\"Got results!\")\n    else -> println(\"That's lots of results!\")\n}"
+    },
+    "opts": [
+      "Got results!",
+      "No results",
+      "That's lots of results!",
+      "Không in gì"
+    ],
+    "ans": 0,
+    "hint": "Kiểm tra xem toán tử .. có bao gồm cận trên 39 hay không.",
+    "exp": "Đáp án đúng: <b>Got results!</b>. Trong Kotlin, dải <code>1..39</code> bao gồm cả hai đầu mút (inclusive), nên <code>39 in 1..39</code> là đúng và in ra <code>Got results!</code>."
+  },
+  {
+    "id": "it4785_gk261_012",
+    "chapter": 2,
+    "topic": "Kotlin · Tham số mặc định & đặt tên",
+    "source": "Đề GK 20261 · Mã đề A · Câu 12",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Cho hàm sau. Lời gọi nào <b>không</b> hợp lệ?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "fun reformat(str: String,\n    divideByCamelHumps: Boolean,\n    wordSeparator: Char,\n    normalizeCase: Boolean = true) { ... }"
+    },
+    "opts": [
+      "reformat(\"x\", false, '_')",
+      "reformat(\"x\", false, '_', false)",
+      "reformat(\"x\", divideByCamelHumps = false, wordSeparator = '_')",
+      "reformat(\"x\", false)"
+    ],
+    "ans": 3,
+    "hint": "Xác định các tham số không có giá trị mặc định trong chữ ký hàm.",
+    "exp": "Đáp án đúng: <b>reformat(\"x\", false)</b>. Tham số <code>wordSeparator: Char</code> không có giá trị mặc định nên bắt buộc phải truyền. Lời gọi <code>reformat(\"x\", false)</code> bị thiếu đối số cho <code>wordSeparator</code>."
+  },
+  {
+    "id": "it4785_gk261_013",
+    "chapter": 2,
+    "topic": "Kotlin · Lambda",
+    "source": "Đề GK 20261 · Mã đề A · Câu 13",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Đoạn mã sau in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "val f: (Int) -> Int = { it * 3 }\nprintln(f(f(2)))"
+    },
+    "opts": [
+      "6",
+      "18",
+      "12",
+      "36"
+    ],
+    "ans": 1,
+    "hint": "Tính lần lượt từ lời gọi hàm bên trong ra bên ngoài.",
+    "exp": "Đáp án đúng: <b>18</b>. Ta có <code>f(2) = 2 * 3 = 6</code>, sau đó <code>f(f(2)) = f(6) = 6 * 3 = 18</code>."
+  },
+  {
+    "id": "it4785_gk261_014",
+    "chapter": 2,
+    "topic": "Kotlin OOP · Kế thừa & Interface",
+    "source": "Đề GK 20261 · Mã đề A · Câu 14",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Cho <code>open class Animal</code>, <code>open class Bird</code>, <code>interface Swimmer</code>, <code>interface Flyer</code>. Khai báo nào hợp lệ?",
+    "opts": [
+      "class Duck : Animal(), Swimmer, Flyer",
+      "class Duck : Animal(), Bird()",
+      "class Duck : Swimmer(), Flyer()",
+      "class Duck : Animal(), Bird(), Swimmer"
+    ],
+    "ans": 0,
+    "hint": "Kiểm tra số lớp cha tối đa và cách viết constructor khi kế thừa/triển khai interface.",
+    "exp": "Đáp án đúng: <b>class Duck : Animal(), Swimmer, Flyer</b>. Kotlin chỉ hỗ trợ đơn kế thừa lớp (có gọi constructor <code>()</code>) và đa triển khai interface (không có dấu <code>()</code>). Vì vậy chỉ <code>class Duck : Animal(), Swimmer, Flyer</code> hợp lệ."
+  },
+  {
+    "id": "it4785_gk261_015",
+    "chapter": 2,
+    "topic": "Kotlin OOP · Extension function",
+    "source": "Đề GK 20261 · Mã đề A · Câu 15",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Đoạn mã sau in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "fun String.shout(): String = this.toUpperCase() + \"!\"\nprintln(\"hi\".shout())"
+    },
+    "opts": [
+      "hi!",
+      "Hi!",
+      "HI!",
+      "Lỗi biên dịch vì String không phải lớp open"
+    ],
+    "ans": 2,
+    "hint": "Extension function có thể thêm vào lớp final; theo dõi kỹ kết quả của toUpperCase().",
+    "exp": "Đáp án đúng: <b>HI!</b>. Extension function không yêu cầu lớp đích phải là <code>open</code>. Gọi <code>\"hi\".shout()</code> thực thi <code>\"hi\".toUpperCase() + \"!\"</code>, trả về <code>HI!</code> (lưu ý: đáp án gốc trên bảng khóa ghi nhầm B — kết quả thực thi chuẩn Kotlin là C: <code>HI!</code>)."
+  },
+  {
+    "id": "it4785_gk261_016",
+    "chapter": 1,
+    "topic": "Kiến trúc Android",
+    "source": "Đề GK 20261 · Mã đề A · Câu 16",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Ứng dụng của bạn cần gửi tin nhắn SMS mà không tự xây dựng chức năng này. Theo kiến trúc nền tảng Android, bạn tận dụng thành phần nào?",
+    "opts": [
+      "Linux Kernel",
+      "Ứng dụng hệ thống",
+      "Hardware Abstraction Layer",
+      "Native C/C++ Libraries"
+    ],
+    "ans": 1,
+    "hint": "Xem lại 5 tầng trong kiến trúc phần mềm Android.",
+    "exp": "Đáp án đúng: <b>Ứng dụng hệ thống</b>. Các ứng dụng hệ thống (System Apps) như Nhắn tin (SMS), Danh bạ, Trình duyệt, Điện thoại được cài sẵn ở tầng trên cùng và ứng dụng bên thứ ba có thể tận dụng chúng thay vì tự xây lại."
+  },
+  {
+    "id": "it4785_gk261_017",
+    "chapter": 1,
+    "topic": "Tổng quan Android · Thách thức",
+    "source": "Đề GK 20261 · Mã đề A · Câu 17",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Nhóm phát triển muốn ứng dụng chạy ổn định cả trên Android 5.0 Lollipop lẫn Android 9.0 Pie. Đây là thách thức nào trong phát triển ứng dụng Android?",
+    "opts": [
+      "Khả năng tương thích",
+      "Hiệu năng",
+      "Bảo mật",
+      "Tiếp thị"
+    ],
+    "ans": 0,
+    "hint": "Từ khóa: chạy ổn định trên nhiều phiên bản Android khác nhau.",
+    "exp": "Đáp án đúng: <b>Khả năng tương thích</b>. Sự phân mảnh nhiều phiên bản hệ điều hành Android trên các thiết bị khiến việc đảm bảo ứng dụng chạy ổn định trên nhiều API level là thách thức về <b>khả năng tương thích</b> (compatibility)."
+  },
+  {
+    "id": "it4785_gk261_018",
+    "chapter": 2,
+    "topic": "Kotlin · Higher-order function",
+    "source": "Đề GK 20261 · Mã đề A · Câu 18",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Đoạn mã sau in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "fun encodeMsg(msg: String, encode: (String) -> String): String {\n    return encode(msg)\n}\nfun enc2(input: String): String = input.reversed()\nprintln(encodeMsg(encodeMsg(\"abc\", ::enc2)) { it.toUpperCase() })"
+    },
+    "opts": [
+      "ABC",
+      "cba",
+      "abc",
+      "CBA"
+    ],
+    "ans": 3,
+    "hint": "Thực hiện bước đảo chuỗi bên trong trước rồi mới chuyển chữ hoa.",
+    "exp": "Đáp án đúng: <b>CBA</b>. Lời gọi bên trong <code>encodeMsg(\"abc\", ::enc2)</code> đảo ngược chuỗi thành <code>\"cba\"</code>. Sau đó lời gọi bên ngoài áp dụng trailing lambda <code>{ it.toUpperCase() }</code> thành <code>\"CBA\"</code>."
+  },
+  {
+    "id": "it4785_gk261_019",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · Vòng lặp while & do-while",
+    "source": "Đề GK 20261 · Mã đề A · Câu 19",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Sau khi chạy đoạn mã sau, dòng cuối in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "var bicycles = 0\nwhile (bicycles < 50) {\n    bicycles++\n}\ndo {\n    bicycles--\n} while (bicycles > 50)\nprintln(bicycles)"
+    },
+    "opts": [
+      "50",
+      "51",
+      "49",
+      "0"
+    ],
+    "ans": 2,
+    "hint": "Nhớ sự khác nhau giữa while và do-while ở lần lặp đầu tiên.",
+    "exp": "Đáp án đúng: <b>49</b>. Sau vòng <code>while (bicycles &lt; 50)</code>, <code>bicycles</code> có giá trị <code>50</code>. Vòng <code>do-while</code> luôn chạy ít nhất 1 lần nên giảm <code>bicycles</code> xuống <code>49</code>; điều kiện <code>49 &gt; 50</code> sai nên vòng dừng và in <code>49</code>."
+  },
+  {
+    "id": "it4785_gk261_020",
+    "chapter": 2,
+    "topic": "Kotlin · Collections & Transformations",
+    "source": "Đề GK 20261 · Mã đề A · Câu 20",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Đoạn mã sau in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "val sets = listOf(setOf(1, 2, 3), setOf(4, 5), setOf(1, 2))\nprintln(sets.flatten().filter { it > 1 }.map { it * 2 })"
+    },
+    "opts": [
+      "[4, 6, 8, 10]",
+      "[4, 6, 8, 10, 4]",
+      "[2, 3, 4, 5, 2]",
+      "[6, 8, 10]"
+    ],
+    "ans": 1,
+    "hint": "Lưu ý flatten() trả về List (không tự loại bỏ phần tử trùng lặp).",
+    "exp": "Đáp án đúng: <b>[4, 6, 8, 10, 4]</b>. <code>flatten()</code> gộp thành <code>List</code> giữ nguyên phần tử trùng: <code>[1, 2, 3, 4, 5, 1, 2]</code>. <code>filter { it &gt; 1 }</code> còn <code>[2, 3, 4, 5, 2]</code>. <code>map { it * 2 }</code> cho ra <code>[4, 6, 8, 10, 4]</code>."
+  },
+  {
+    "id": "it4785_gk261_021",
+    "chapter": 2,
+    "topic": "Kotlin OOP · Khối init",
+    "source": "Đề GK 20261 · Mã đề A · Câu 21",
+    "type": "mc",
+    "kind": "calc",
+    "q": "<code>Square(3)</code> in ra gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "class Square(val side: Int) {\n    init { print(\"A$side\") }\n    init { print(\"B${side * 2}\") }\n}"
+    },
+    "opts": [
+      "B6A3",
+      "A3B6",
+      "A3",
+      "Lỗi biên dịch vì có nhiều khối init"
+    ],
+    "ans": 1,
+    "hint": "Kiểm tra thứ tự thực thi của các khối init trong lớp Kotlin.",
+    "exp": "Đáp án đúng: <b>A3B6</b>. Một lớp Kotlin có thể có nhiều khối <code>init</code> và chúng được thực thi tuần tự từ trên xuống dưới theo thứ tự xuất hiện: khối 1 in <code>A3</code>, khối 2 in <code>B6</code> → <code>A3B6</code>."
+  },
+  {
+    "id": "it4785_gk261_022",
+    "chapter": 3,
+    "topic": "Jetpack Compose · remember",
+    "source": "Đề GK 20261 · Mã đề A · Câu 22",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Trong <code>var result by remember { mutableStateOf(1) }</code>, hàm <code>remember</code> có vai trò gì?",
+    "opts": [
+      "Tạo state quan sát được",
+      "Cho phép đọc/ghi trực tiếp như một biến",
+      "Cập nhật cây UI",
+      "Lưu object qua các lần recomposition"
+    ],
+    "ans": 3,
+    "hint": "Phân biệt vai trò của remember, mutableStateOf và từ khóa by.",
+    "exp": "Đáp án đúng: <b>Lưu object qua các lần recomposition</b>. <code>mutableStateOf(1)</code> tạo state quan sát được, từ khóa <code>by</code> ủy quyền để đọc/ghi trực tiếp như biến, còn <code>remember</code> lưu giữ đối tượng state đó qua các lần recomposition để không bị khởi tạo lại."
+  },
+  {
+    "id": "it4785_gk261_023",
+    "chapter": 3,
+    "topic": "Jetpack Compose · Layout cơ bản",
+    "source": "Đề GK 20261 · Mã đề A · Câu 23",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Layout composable nào sắp xếp các phần tử con theo chiều ngang?",
+    "opts": [
+      "Box",
+      "Column",
+      "Row",
+      "Nest"
+    ],
+    "ans": 2,
+    "hint": "Nhớ 3 layout composable cơ bản trong Compose.",
+    "exp": "Đáp án đúng: <b>Row</b>. Trong Jetpack Compose: <code>Row</code> xếp con theo chiều ngang, <code>Column</code> xếp con theo chiều dọc, và <code>Box</code> xếp chồng các con lên nhau."
+  },
+  {
+    "id": "it4785_gk261_024",
+    "chapter": 3,
+    "topic": "Tài nguyên Android · strings.xml",
+    "source": "Đề GK 20261 · Mã đề A · Câu 24",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Tài nguyên chuỗi <code>app_name</code> trong <code>res/values/strings.xml</code> được tham chiếu trong mã như thế nào?",
+    "opts": [
+      "R.drawable.app_name",
+      "res.values.app_name",
+      "R.string.app_name",
+      "strings.app_name"
+    ],
+    "ans": 2,
+    "hint": "Cú pháp truy cập tài nguyên chuỗi qua lớp R.",
+    "exp": "Đáp án đúng: <b>R.string.app_name</b>. Các tài nguyên chuỗi trong <code>res/values/strings.xml</code> được truy cập thông qua lớp <code>R</code> theo cú pháp <code>R.string.&lt;tên_chuỗi&gt;</code>, tức là <code>R.string.app_name</code>."
+  },
+  {
+    "id": "it4785_gk261_025",
+    "chapter": 4,
+    "topic": "Compose UI · TextField",
+    "source": "Đề GK 20261 · Mã đề A · Câu 25",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Tham số nào của <code>TextField</code> là hàm callback được gọi khi giá trị thay đổi?",
+    "opts": [
+      "value",
+      "label",
+      "onValueChange",
+      "keyboardOptions"
+    ],
+    "ans": 2,
+    "hint": "Tìm tham số bắt đầu bằng \"on...\" nhận sự kiện thay đổi giá trị.",
+    "exp": "Đáp án đúng: <b>onValueChange</b>. <code>TextField</code> nhận <code>value</code> là chuỗi hiển thị hiện tại và <code>onValueChange: (String) -&gt; Unit</code> là lambda callback được gọi mỗi khi người dùng thay đổi nội dung nhập."
+  },
+  {
+    "id": "it4785_gk261_026",
+    "chapter": 4,
+    "topic": "Compose UI · Checkbox",
+    "source": "Đề GK 20261 · Mã đề A · Câu 26",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Trạng thái của <code>Checkbox</code> được điều khiển và cập nhật qua cặp tham số nào?",
+    "opts": [
+      "selected và onClick",
+      "value và onValueChange",
+      "enabled và onClick",
+      "checked và onCheckedChange"
+    ],
+    "ans": 3,
+    "hint": "Tương tự Switch, Checkbox quản lý trạng thái bật/tắt kiểu Boolean.",
+    "exp": "Đáp án đúng: <b>checked và onCheckedChange</b>. <code>Checkbox</code> trong Compose nhận trạng thái Boolean qua <code>checked</code> và callback cập nhật trạng thái qua <code>onCheckedChange</code>."
+  },
+  {
+    "id": "it4785_gk261_027",
+    "chapter": 5,
+    "topic": "Material Design 3 · MaterialTheme",
+    "source": "Đề GK 20261 · Mã đề A · Câu 27",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Cách đọc màu primary từ theme trong Compose là gì?",
+    "opts": [
+      "MaterialTheme.typography.primary",
+      "Color.primary",
+      "MaterialTheme.shapes.primary",
+      "MaterialTheme.colorScheme.primary"
+    ],
+    "ans": 3,
+    "hint": "Xem lại 3 thuộc tính chính của MaterialTheme: colorScheme, typography, shapes.",
+    "exp": "Đáp án đúng: <b>MaterialTheme.colorScheme.primary</b>. Trong Material 3 cho Compose, bảng màu được truy cập qua <code>MaterialTheme.colorScheme</code> (ví dụ <code>MaterialTheme.colorScheme.primary</code>)."
+  },
+  {
+    "id": "it4785_gk261_028",
+    "chapter": 4,
+    "topic": "Compose State · Recomposition",
+    "source": "Đề GK 20261 · Mã đề A · Câu 28",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Điều gì xảy ra khi người dùng nhấn nút Roll?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "@Composable\nfun DiceResult() {\n    var result = 1\n    Column {\n        Text(\"Kết quả: $result\")\n        Button(onClick = { result = 5 }) { Text(\"Roll\") }\n    }\n}"
+    },
+    "opts": [
+      "Text hiển thị \"Kết quả: 5\"",
+      "Lỗi biên dịch",
+      "Text vẫn hiển thị \"Kết quả: 1\"",
+      "Ứng dụng dừng đột ngột"
+    ],
+    "ans": 2,
+    "hint": "Kiểm tra xem biến result có được Compose theo dõi để vẽ lại UI hay không.",
+    "exp": "Đáp án đúng: <b>Text vẫn hiển thị \"Kết quả: 1\"</b>. <code>var result = 1</code> là biến cục bộ thông thường, không phải Compose <code>State</code> (như <code>remember { mutableStateOf(1) }</code>). Do đó thay đổi <code>result = 5</code> không kích hoạt recomposition và UI vẫn hiển thị <code>Kết quả: 1</code>."
+  },
+  {
+    "id": "it4785_gk261_029",
+    "chapter": 4,
+    "topic": "Kotlin Null Safety · Elvis operator",
+    "source": "Đề GK 20261 · Mã đề A · Câu 29",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Với <code>amountInput = \"12.5x\"</code>, biến <code>amount</code> có giá trị nào?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "val amount = amountInput.toDoubleOrNull() ?: 0.0"
+    },
+    "opts": [
+      "12.5",
+      "null",
+      "0.0",
+      "NumberFormatException"
+    ],
+    "ans": 2,
+    "hint": "Theo dõi kết quả của toDoubleOrNull() khi chuỗi có ký tự chữ và toán tử Elvis ?:.",
+    "exp": "Đáp án đúng: <b>0.0</b>. Chuỗi <code>\"12.5x\"</code> không phải số hợp lệ nên <code>toDoubleOrNull()</code> trả về <code>null</code> (không ném ngoại lệ). Toán tử Elvis <code>?: 0.0</code> thay thế <code>null</code> bằng <code>0.0</code>."
+  },
+  {
+    "id": "it4785_gk261_030",
+    "chapter": 4,
+    "topic": "Compose UI · KeyboardOptions",
+    "source": "Đề GK 20261 · Mã đề A · Câu 30",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Ô nhập email cần bàn phím kiểu số và nút hành động Done. Giá trị nào đúng cho tham số <code>keyboardOptions</code>?",
+    "opts": [
+      "KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done)",
+      "KeyboardOptions(keyboardType = ImeAction.Done, imeAction = KeyboardType.Email)",
+      "KeyboardOptions(visualTransformation = KeyboardType.Number)",
+      "KeyboardOptions(imeAction = KeyboardType.Number)"
+    ],
+    "ans": 0,
+    "hint": "Kiểm tra kỹ tên tham số và kiểu enum KeyboardType / ImeAction.",
+    "exp": "Đáp án đúng: <b>KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done)</b>. Phương án A là lựa chọn duy nhất đúng cả tên tham số lẫn kiểu dữ liệu khớp yêu cầu \"bàn phím kiểu số và nút hành động Done\" trong đề bài (<code>keyboardType = KeyboardType.Number</code>, <code>imeAction = ImeAction.Done</code>). Phương án B bị hoán đổi tên tham số và kiểu (<code>ImeAction</code> gán vào <code>keyboardType</code> và ngược lại). (Đề gốc in chữ \"Ô nhập email cần bàn phím kiểu số...\".)"
+  },
+  {
+    "id": "it4785_gk261_031",
+    "chapter": 4,
+    "topic": "Compose UI · Slider state",
+    "source": "Đề GK 20261 · Mã đề A · Câu 31",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Khai báo state nào phù hợp cho <code>Slider</code> có <code>valueRange = 0f..100f</code> và giá trị ban đầu 50?",
+    "opts": [
+      "var volume by remember { mutableIntStateOf(50) }",
+      "var volume by remember { mutableFloatStateOf(50f) }",
+      "var volume by remember { mutableStateOf(\"50\") }",
+      "var volume = 50f"
+    ],
+    "ans": 1,
+    "hint": "Chú ý kiểu dữ liệu của valueRange trên Slider.",
+    "exp": "Đáp án đúng: <b>var volume by remember { mutableFloatStateOf(50f) }</b>. Composable <code>Slider</code> nhận giá trị kiểu <code>Float</code> (khớp <code>valueRange = 0f..100f</code>) và cần được bọc trong <code>remember</code> để kích hoạt recomposition khi kéo thanh trượt."
+  },
+  {
+    "id": "it4785_gk261_032",
+    "chapter": 5,
+    "topic": "Compose Lists · LazyColumn padding",
+    "source": "Đề GK 20261 · Mã đề A · Câu 32",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Đoạn mã sau có vấn đề gì nếu mục tiêu là mỗi thẻ cách nhau và cách mép?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "LazyColumn(modifier = Modifier.padding(8.dp)) {\n    items(affirmationList) { affirmation ->\n        AffirmationCard(affirmation = affirmation)\n    }\n}"
+    },
+    "opts": [
+      "Padding áp lên toàn bộ danh sách nên các thẻ vẫn sát nhau",
+      "Mỗi thẻ tự cách nhau 8dp",
+      "Lỗi biên dịch vì LazyColumn không nhận modifier",
+      "Padding bị bỏ qua hoàn toàn"
+    ],
+    "ans": 0,
+    "hint": "Phân biệt padding lên container danh sách và khoảng cách giữa từng item.",
+    "exp": "Đáp án đúng: <b>Padding áp lên toàn bộ danh sách nên các thẻ vẫn sát nhau</b>. <code>Modifier.padding(8.dp)</code> đặt trực tiếp trên <code>LazyColumn</code> chỉ tạo khoảng đệm ở viền ngoài toàn bộ danh sách; muốn các thẻ cách nhau cần thêm <code>verticalArrangement = Arrangement.spacedBy(...)</code> hoặc đặt padding trên từng item."
+  },
+  {
+    "id": "it4785_gk261_033",
+    "chapter": 5,
+    "topic": "Compose Lists · GridCells.Fixed",
+    "source": "Đề GK 20261 · Mã đề A · Câu 33",
+    "type": "mc",
+    "kind": "calc",
+    "q": "<code>LazyVerticalGrid(columns = GridCells.Fixed(2))</code> hiển thị 7 mục. Lưới có bao nhiêu hàng?",
+    "opts": [
+      "3",
+      "3,5",
+      "7",
+      "4"
+    ],
+    "ans": 3,
+    "hint": "Số hàng phải là số nguyên chứa đủ cả 7 mục.",
+    "exp": "Đáp án đúng: <b>4</b>. Với 2 cột cố định và 7 phần tử: 3 hàng đầu chứa 6 phần tử, phần tử thứ 7 nằm ở hàng thứ 4 (<code>ceil(7 / 2) = 4</code> hàng)."
+  },
+  {
+    "id": "it4785_gk261_034",
+    "chapter": 5,
+    "topic": "Compose Lists · GridCells.Adaptive",
+    "source": "Đề GK 20261 · Mã đề A · Câu 34",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Một lưới dùng <code>GridCells.Adaptive(minSize = 128.dp)</code> trên màn hình rộng 400dp (bỏ qua padding). Lưới có bao nhiêu cột?",
+    "opts": [
+      "3",
+      "4",
+      "2",
+      "1"
+    ],
+    "ans": 0,
+    "hint": "Mỗi cột phải đạt độ rộng tối thiểu 128dp.",
+    "exp": "Đáp án đúng: <b>3</b>. <code>GridCells.Adaptive</code> bố trí tối đa số cột sao cho mỗi cột rộng ít nhất <code>minSize</code>: <code>floor(400 / 128) = floor(3.125) = 3</code> cột (nếu 4 cột thì mỗi cột chỉ rộng 100dp &lt; 128dp)."
+  },
+  {
+    "id": "it4785_gk261_035",
+    "chapter": 5,
+    "topic": "Compose UI · Image ContentScale",
+    "source": "Đề GK 20261 · Mã đề A · Câu 35",
+    "type": "mc",
+    "kind": "theory",
+    "q": "<code>Image</code> sau được hiển thị như thế nào trong <code>Card</code>?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "Image(\n    painter = painterResource(affirmation.imageResourceId),\n    contentDescription = null,\n    modifier = Modifier.fillMaxWidth().height(194.dp),\n    contentScale = ContentScale.Crop\n)"
+    },
+    "opts": [
+      "Ảnh giữ kích thước gốc, rộng 194dp",
+      "Ảnh cao 194dp, rộng bằng ảnh gốc, hai bên có khoảng trống",
+      "Ảnh lấp đầy toàn bộ màn hình",
+      "Ảnh rộng hết chiều ngang, cao 194dp, phần thừa bị cắt để lấp đầy khung"
+    ],
+    "ans": 3,
+    "hint": "Nhớ cách hoạt động của ContentScale.Crop so với Fit.",
+    "exp": "Đáp án đúng: <b>Ảnh rộng hết chiều ngang, cao 194dp, phần thừa bị cắt để lấp đầy khung</b>. <code>fillMaxWidth().height(194.dp)</code> định khung ảnh rộng hết chiều ngang Card và cao 194dp; <code>ContentScale.Crop</code> giữ nguyên tỷ lệ ảnh, phóng/thu để lấp đầy khung và cắt phần dư bên ngoài."
+  },
+  {
+    "id": "it4785_gk261_036",
+    "chapter": 4,
+    "topic": "Kiểm thử Android · Unit Test",
+    "source": "Đề GK 20261 · Mã đề A · Câu 36",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Giả sử <code>calculateTip</code> bị viết nhầm thành <code>return amount * tipPercent / 10</code>. Test <code>assertEquals(20.0, actual, 0.001)</code> với <code>amount = 100.0</code> và <code>tipPercent = 20.0</code> cho kết quả gì?",
+    "opts": [
+      "Test đạt vì có sai số cho phép 0.001",
+      "Test không đạt",
+      "Lỗi biên dịch",
+      "Test bị bỏ qua"
+    ],
+    "ans": 1,
+    "hint": "Tính giá trị actual từ công thức bị viết nhầm rồi so sánh với 20.0.",
+    "exp": "Đáp án đúng: <b>Test không đạt</b>. Với công thức sai, <code>actual = 100.0 * 20.0 / 10 = 200.0</code>. Chênh lệch so với giá trị kỳ vọng <code>20.0</code> là <code>180.0 &gt; 0.001</code> nên assertion thất bại (test không đạt)."
+  },
+  {
+    "id": "it4785_gk261_037",
+    "chapter": 3,
+    "topic": "Jetpack Compose · Annotation",
+    "source": "Đề GK 20261 · Mã đề A · Câu 37",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Trong Jetpack Compose, hàm mô tả giao diện người dùng được đánh dấu bằng chú thích nào?",
+    "opts": [
+      "@Preview",
+      "@Composable",
+      "@Compose",
+      "@UIElement"
+    ],
+    "ans": 1,
+    "hint": "Phân biệt annotation đánh dấu hàm UI và annotation xem trước trong Android Studio.",
+    "exp": "Đáp án đúng: <b>@Composable</b>. Annotation <code>@Composable</code> báo cho Compose compiler rằng hàm đó mô tả một phần giao diện người dùng."
+  },
+  {
+    "id": "it4785_gk261_038",
+    "chapter": 4,
+    "topic": "Compose State · Property delegation",
+    "source": "Đề GK 20261 · Mã đề A · Câu 38",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Với khai báo <code>var records by remember { mutableStateOf&lt;Set&lt;Any&gt;&gt;(emptySet()) }</code>, biến <code>records</code> được đọc/ghi với kiểu nào?",
+    "opts": [
+      "MutableState&lt;Set&lt;Any&gt;&gt;",
+      "Any",
+      "List&lt;Any&gt;",
+      "Set&lt;Any&gt;"
+    ],
+    "ans": 3,
+    "hint": "Phân biệt khai báo bằng dấu = và ủy quyền bằng từ khóa by.",
+    "exp": "Đáp án đúng: <b>Set&lt;Any&gt;</b>. Toán tử ủy quyền thuộc tính <code>by</code> tự động gọi <code>getValue</code>/<code>setValue</code> trên <code>MutableState&lt;Set&lt;Any&gt;&gt;</code>, nên biến <code>records</code> được đọc/ghi trực tiếp với kiểu <code>Set&lt;Any&gt;</code>."
+  },
+  {
+    "id": "it4785_gk261_039",
+    "chapter": 4,
+    "topic": "Compose State · Stateless Composable",
+    "source": "Đề GK 20261 · Mã đề A · Câu 39",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Cho <code>Counter</code> stateless (nút hiển thị <code>\"Count: $count\"</code> và gọi <code>onIncrement</code> khi nhấn). Người dùng nhấn mỗi nút 3 lần. Ba nút hiển thị gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "@Composable\nfun CounterApp() {\n    var counter1 by remember { mutableIntStateOf(1) }\n    var counter2 by remember { mutableIntStateOf(1) }\n    var counter3 by remember { mutableIntStateOf(2) }\n    Column {\n        Counter(\"Đếm số tự nhiên\", counter1) {}\n        Counter(\"Đếm số lẻ\", counter2) {}\n        Counter(\"Đếm số chẵn\", counter3) {}\n    }\n}"
+    },
+    "opts": [
+      "Count: 4, Count: 4, Count: 5",
+      "Count: 3, Count: 3, Count: 3",
+      "Count: 1, Count: 1, Count: 2",
+      "Count: 4, Count: 4, Count: 4"
+    ],
+    "ans": 2,
+    "hint": "Kiểm tra nội dung các lambda trailing {} được truyền vào từng Counter.",
+    "exp": "Đáp án đúng: <b>Count: 1, Count: 1, Count: 2</b>. Cả ba lời gọi <code>Counter(...)</code> đều truyền lambda <code>onIncrement</code> rỗng <code>{}</code> nên không có state nào thay đổi khi nhấn. Giá trị hiển thị vẫn giữ nguyên ban đầu: <code>1, 1, 2</code>."
+  },
+  {
+    "id": "it4785_gk261_040",
+    "chapter": 4,
+    "topic": "Compose UI · PasswordVisualTransformation",
+    "source": "Đề GK 20261 · Mã đề A · Câu 40",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Người dùng nhập <code>\"abc123\"</code> vào ô mật khẩu. Lệnh <code>Text(\"Độ dài: ${password.length}, giá trị: $password\")</code> hiển thị nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "var password by remember { mutableStateOf(\"\") }\nTextField(\n    value = password,\n    onValueChange = { password = it },\n    singleLine = true,\n    visualTransformation = PasswordVisualTransformation()\n)\nText(\"Độ dài: ${password.length}, giá trị: $password\")"
+    },
+    "opts": [
+      "Độ dài: 6, giá trị: ••••••",
+      "Độ dài: 0, giá trị: (rỗng)",
+      "Không hiển thị gì vì singleLine = true",
+      "Độ dài: 6, giá trị: abc123"
+    ],
+    "ans": 3,
+    "hint": "VisualTransformation chỉ tác động lên lớp hiển thị hay thay đổi cả dữ liệu state?",
+    "exp": "Đáp án đúng: <b>Độ dài: 6, giá trị: abc123</b>. <code>PasswordVisualTransformation()</code> chỉ thay đổi cách hiển thị ký tự thành dấu chấm bên trong <code>TextField</code>, không mã hóa hay thay đổi chuỗi gốc lưu trong state <code>password</code>. Do đó <code>Text</code> bên dưới vẫn in ra giá trị thật <code>abc123</code> với độ dài 6."
   },
   {
     "id": "it4785_old_006",
@@ -156,72 +844,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "disp": "getInt",
     "hint": "Tương tự getString() cho kiểu String.",
     "exp": "Để lấy giá trị kiểu <code>int</code> theo khóa từ <code>JSONObject</code>, gọi <b>j.getInt(\"age\")</b>."
-  },
-  {
-    "id": "it4785_old_008",
-    "chapter": 10,
-    "topic": "Code Completion · SQLite db.query",
-    "source": "Ngân hàng IT4785 (điền code) · Câu 15428",
-    "type": "sa",
-    "saMode": "text",
-    "q": "Đoạn mã sau kiểm tra xem bảng <code>tblUsers</code> có chứa bản ghi có <code>username</code> khớp với ô nhập liệu hay không. Điền <b>tên phương thức</b> trả về số bản ghi của <code>Cursor c</code> vào <code>/*[1]*/</code>:",
-    "visual": {
-      "kind": "code",
-      "lang": "java",
-      "title": "FindUser.java",
-      "code": "String[] columns = {\"username\", \"password\"};\nCursor c = db.query(\"tblUsers\", columns, \"username='\" + editUsername.getText().toString() + \"'\", null, null, null, null);\nboolean found = c./*[1]*/() > 0;"
-    },
-    "ans": "getCount",
-    "acceptText": [
-      "getcount"
-    ],
-    "disp": "getCount",
-    "hint": "Phương thức của Cursor đếm tổng số dòng kết quả.",
-    "exp": "<b>c.getCount()</b> trả về tổng số dòng dữ liệu (records) trong <code>Cursor</code>."
-  },
-  {
-    "id": "it4785_old_009",
-    "chapter": 6,
-    "topic": "Code Completion · AlertDialog.Builder",
-    "source": "Ngân hàng IT4785 (điền code) · Câu 17504 (1/2)",
-    "type": "sa",
-    "saMode": "text",
-    "q": "Trong đoạn mã tạo <code>AlertDialog</code> có 3 nút (<code>Có</code>, <code>Không</code>, <code>Hủy</code>), điền <b>phương thức</b> đặt nút thứ 3 (<code>\"Hủy\"</code>) vào <code>/*[1]*/</code>:",
-    "visual": {
-      "kind": "code",
-      "lang": "java",
-      "title": "ConfirmDialog.java",
-      "code": "new AlertDialog.Builder(this)\n    .setTitle(\"Thoát khỏi ứng dụng\")\n    .setMessage(\"Bạn có lưu nội dung đang chỉnh sửa không?\")\n    .setPositiveButton(\"Có\", null)\n    .setNegativeButton(\"Không\", null)\n    ./*[1]*/(\"Hủy\", null)\n    .create()\n    .show();"
-    },
-    "ans": "setNeutralButton",
-    "acceptText": [
-      "setneutralbutton"
-    ],
-    "disp": "setNeutralButton",
-    "hint": "Có 3 nút chuẩn: Positive (xác nhận), Negative (từ chối) và ... (trung lập / hủy).",
-    "exp": "<code>AlertDialog.Builder</code> hỗ trợ tối đa 3 nút hành động: <code>setPositiveButton</code>, <code>setNegativeButton</code>, và <b>setNeutralButton</b>."
-  },
-  {
-    "id": "it4785_old_010",
-    "chapter": 6,
-    "topic": "Code Completion · AlertDialog show",
-    "source": "Ngân hàng IT4785 (điền code) · Câu 17504 (2/2)",
-    "type": "sa",
-    "saMode": "text",
-    "q": "Sau khi gọi <code>.create()</code> trên <code>AlertDialog.Builder</code>, phương thức nào được gọi cuối cùng để hiển thị hộp thoại lên màn hình?",
-    "visual": {
-      "kind": "code",
-      "lang": "java",
-      "title": "ShowDialog.java",
-      "code": "new AlertDialog.Builder(this)\n    .setTitle(\"Thông báo\")\n    .setMessage(\"Lưu thành công!\")\n    .setPositiveButton(\"OK\", null)\n    .create()\n    ./*[1]*/();"
-    },
-    "ans": "show",
-    "acceptText": [
-      "show"
-    ],
-    "disp": "show",
-    "hint": "Tương tự phương thức hiển thị của Toast.",
-    "exp": "<b>.show()</b> hiển thị đối tượng <code>AlertDialog</code> lên màn hình. Nếu quên gọi <code>show()</code>, hộp thoại sẽ không xuất hiện."
   },
   {
     "id": "it4785_old_011",
@@ -303,106 +925,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "<code>when</code> trong Kotlin là phiên bản mạnh mẽ và linh hoạt hơn của câu lệnh <b>switch</b> trong Java/C."
   },
   {
-    "id": "it4785_old_015",
-    "chapter": 4,
-    "topic": "Đề GK 20231 · Kế thừa lớp Button",
-    "source": "Đề GK 20231 · #2599de · Đề GK 20241 · 154043 · Câu 1",
-    "type": "mc",
-    "q": "Lớp cha trực tiếp (direct parent class) của lớp <code>Button</code> trong Android là lớp nào?",
-    "opts": [
-      "android.widget.View",
-      "android.view.TextView",
-      "android.view.View",
-      "android.widget.TextView"
-    ],
-    "ans": 3,
-    "hint": "Button thực chất là một TextView có thể nhấn được; để ý package widget vs view.",
-    "exp": "Phân cấp kế thừa chuẩn: <code>java.lang.Object → android.view.View → android.widget.TextView → android.widget.Button</code>. Do đó lớp cha trực tiếp là <b>android.widget.TextView</b>."
-  },
-  {
-    "id": "it4785_old_016",
-    "chapter": 4,
-    "topic": "Đề GK 20231 · ImageView scaleType",
-    "source": "Đề GK 20231 · #39fb6d · Đề GK 20211 · Lớp 128730 · Câu 11",
-    "type": "mc",
-    "q": "Giá trị nào của thuộc tính <code>scaleType</code> trên <code>ImageView</code> giúp co giãn ảnh vừa khung mà <b>giữ nguyên tỷ lệ khung hình</b> (không bị cắt xén ảnh)?",
-    "opts": [
-      "centerInside",
-      "fitXY",
-      "centerCrop",
-      "center"
-    ],
-    "ans": 0,
-    "hint": "fitXY làm méo ảnh; centerCrop cắt bớt rìa ảnh; center không co giãn.",
-    "exp": "<b>centerInside</b> thu nhỏ ảnh vừa khung (giữ nguyên kích thước nếu ảnh đã nhỏ hơn khung) mà vẫn giữ đúng tỷ lệ gốc (aspect ratio) và không cắt mất nội dung ảnh."
-  },
-  {
-    "id": "it4785_old_017",
-    "chapter": 4,
-    "topic": "Đề GK 20231 · EditText Password",
-    "source": "Đề GK 20231 · #b9bc89 · Đề GK 20201 · Đề 1 · Câu 16",
-    "type": "sa",
-    "saMode": "text",
-    "q": "Để một <code>EditText</code> hiển thị dạng mật khẩu (ẩn ký tự thành dấu <code>•</code> hoặc <code>*</code>), cần gán thuộc tính <code>android:inputType</code> giá trị là gì?",
-    "ans": "textPassword",
-    "acceptText": [
-      "textpassword"
-    ],
-    "disp": "textPassword",
-    "hint": "Ghép từ text + Password (camelCase).",
-    "exp": "Đặt <code>android:inputType=\"textPassword\"</code> giúp ẩn ký tự người dùng nhập vào ô mật khẩu."
-  },
-  {
-    "id": "it4785_old_018",
-    "chapter": 4,
-    "topic": "Đề GK 20231 · Phân biệt nhiều Button",
-    "source": "Đề GK 20231 · #6b8296 · Đề GK 20241 · 151903 · Câu 20",
-    "type": "mc",
-    "q": "Nếu nhiều <code>Button</code> trong cùng 1 Activity đều gọi <code>setOnClickListener(this)</code>, trong hàm callback <code>onClick(v: View)</code> ta phân biệt nút nào vừa được bấm bằng thuộc tính nào?",
-    "opts": [
-      "Dựa vào thứ tự khai báo trong file XML",
-      "Dựa vào tên của nút",
-      "Dựa vào vị trí của nút trên màn hình",
-      "Dựa vào định danh của nút"
-    ],
-    "ans": 3,
-    "hint": "So sánh trong khối when (v.id) { R.id.btnA -&gt; ... }.",
-    "exp": "<b>Dựa vào định danh của nút</b>: sử dụng <code>view.id</code> (Java: <code>view.getId()</code>) để đối chiếu với các định danh <code>R.id.*</code> trong khối <code>when</code> / <code>switch</code>."
-  },
-  {
-    "id": "it4785_old_019",
-    "chapter": 4,
-    "topic": "Đề GK 20231 · Sự kiện nhấn giữ",
-    "source": "Đề GK 20231 · #fd9ca3 · Đề GK 20241 · Test A · Câu 2 · Đề GK 20241 · 151903 · Câu 4",
-    "type": "mc",
-    "q": "Phương thức nào của <code>View</code> dùng để bắt sự kiện người dùng <b>nhấn và giữ</b> (press and hold) trên nút bấm?",
-    "opts": [
-      "setLongClickListener",
-      "setOnLongClickListener",
-      "setOnClickListener",
-      "setOnLongTouchListener"
-    ],
-    "ans": 1,
-    "hint": "Tất cả listener sự kiện tương tác trong Android đều bắt đầu bằng setOn...",
-    "exp": "<b>setOnLongClickListener</b> đăng ký lắng nghe sự kiện nhấn giữ (callback trả về <code>Boolean</code> — <code>true</code> nếu đã tiêu thụ sự kiện)."
-  },
-  {
-    "id": "it4785_old_020",
-    "chapter": 8,
-    "topic": "Đề GK 20231 · Tên lớp Data Binding",
-    "source": "Đề GK 20231 · #eeb70a",
-    "type": "sa",
-    "saMode": "text",
-    "q": "Nếu layout của Activity tên là <code>activity_sample.xml</code> (của <code>SampleActivity</code>), tên lớp Binding được Android tự động sinh ra khi bật Data Binding / View Binding là gì?",
-    "ans": "ActivitySampleBinding",
-    "acceptText": [
-      "activitysamplebinding"
-    ],
-    "disp": "ActivitySampleBinding",
-    "hint": "Chuyển tên file XML từ snake_case sang PascalCase rồi thêm hậu tố Binding.",
-    "exp": "Quy tắc đặt tên Binding class: bỏ dấu <code>_</code>, viết hoa chữ cái đầu mỗi từ và nối hậu tố <code>Binding</code> → <b>ActivitySampleBinding</b>."
-  },
-  {
     "id": "it4785_old_021",
     "chapter": 7,
     "topic": "Đề GK 20231 · Dialog che một phần Activity",
@@ -418,58 +940,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "ans": 1,
     "hint": "Phân biệt 'mất focus' và 'không còn nhìn thấy'.",
     "exp": "Vì Activity vẫn nhìn thấy ở phía sau hộp thoại, hệ thống chỉ gọi <b>onPause()</b>, KHÔNG gọi <code>onStop()</code>."
-  },
-  {
-    "id": "it4785_old_022",
-    "chapter": 7,
-    "topic": "Đề GK 20231 · Fragment onCreateView",
-    "source": "Đề GK 20231 · #57a5",
-    "type": "mc",
-    "q": "Đúng hay Sai: Phương thức <code>onCreateView()</code> chỉ được gọi <b>một lần duy nhất</b> trong toàn bộ vòng đời của một Fragment?",
-    "opts": [
-      "Đúng (True)",
-      "Sai (False)"
-    ],
-    "ans": 1,
-    "hint": "Khi Fragment nằm trong Back Stack và người dùng quay lại, view của Fragment có thể bị hủy và tạo lại.",
-    "exp": "<b>Sai (False)</b>. View của Fragment có vòng đời riêng; <code>onCreateView()</code> có thể được gọi nhiều lần (VD: khi người dùng rời Fragment vào Back Stack khiến <code>onDestroyView()</code> chạy rồi quay lại)."
-  },
-  {
-    "id": "it4785_old_023",
-    "chapter": 7,
-    "topic": "Đề GK 20231 · Fragment onViewCreated",
-    "source": "Đề GK 20231 · #698a49",
-    "type": "ms",
-    "q": "Trong vòng đời Fragment, những công việc nào NÊN được thực hiện trong <code>onViewCreated()</code>?",
-    "opts": [
-      "Inflate layout XML",
-      "Ánh xạ/binding các đối tượng View với thuộc tính trong Fragment",
-      "Cấu hình Options Menu",
-      "Thiết lập thuộc tính cho từng View riêng lẻ, ví dụ gắn adapter cho RecyclerView"
-    ],
-    "ans": [
-      1,
-      3
-    ],
-    "hint": "Việc inflate layout thuộc về onCreateView(), còn onViewCreated() chạy ngay sau khi View đã tồn tại.",
-    "exp": "Các công việc nên làm trong <code>onViewCreated()</code> gồm: <b>Ánh xạ/binding các đối tượng View với thuộc tính trong Fragment</b> và <b>Thiết lập thuộc tính cho từng View riêng lẻ, ví dụ gắn adapter cho RecyclerView</b>. Việc inflate layout XML thuộc về <code>onCreateView()</code>, còn cấu hình Options Menu được xử lý ở các callback menu (ví dụ <code>onCreateOptionsMenu()</code> / <code>MenuProvider</code>)."
-  },
-  {
-    "id": "it4785_old_024",
-    "chapter": 6,
-    "topic": "Đề GK 20231 · Nút Up với Navigation",
-    "source": "Đề GK 20231 · #7dc5ec",
-    "type": "sa",
-    "saMode": "text",
-    "q": "Phương thức nào cần được ghi đè (override) trong Host Activity để nút mũi tên quay lại (Up button) trên App Bar hoạt động đúng với Jetpack Navigation (Fragment)?",
-    "ans": "onSupportNavigateUp",
-    "acceptText": [
-      "onsupportnavigateup",
-      "onsupportnavigateup()"
-    ],
-    "disp": "onSupportNavigateUp()",
-    "hint": "Trả về navController.navigateUp() || super.onSupportNavigateUp().",
-    "exp": "Ghi đè <b>onSupportNavigateUp()</b> trong Activity chứa <code>NavHostFragment</code> để chuyển tiếp sự kiện nhấn nút Up trên ActionBar/Toolbar cho <code>NavController</code>."
   },
   {
     "id": "it4785_old_025",
@@ -591,84 +1061,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "<b>Toast</b> hiện thông báo ngắn trực tiếp trên thiết bị người dùng, còn <b>Logcat</b> ghi nhật ký theo mức độ (<code>Log.v/d/i/w/e</code>) để lập trình viên theo dõi trong Android Studio."
   },
   {
-    "id": "it4785_old_031",
-    "chapter": 3,
-    "topic": "Đề GK 20231 · ConstraintLayout XML",
-    "source": "Đề GK 20231 · #0e8ea2",
-    "type": "mc",
-    "q": "Xét hai <code>TextView</code> trong <code>ConstraintLayout</code>: <code>tvA</code> có <code>app:layout_constraintStart_toStartOf=\"parent\"</code> và <code>tvB</code> có <code>app:layout_constraintTop_toTopOf=\"@id/tvA\"</code>. Phát biểu nào ĐÚNG?",
-    "visual": {
-      "kind": "code",
-      "lang": "xml",
-      "title": "constraint_demo.xml",
-      "code": "<TextView\n    android:id=\"@+id/tvA\"\n    app:layout_constraintStart_toStartOf=\"parent\"\n    app:layout_constraintTop_toTopOf=\"parent\" />\n<TextView\n    android:id=\"@+id/tvB\"\n    app:layout_constraintStart_toEndOf=\"@id/tvA\"\n    app:layout_constraintTop_toTopOf=\"@id/tvA\" />"
-    },
-    "opts": [
-      "Cạnh bắt đầu của tvA căn theo cạnh Start của parent, và cạnh trên của tvA thẳng hàng với cạnh Top của tvB.",
-      "tvA nằm ngay phía trên tvB theo chiều dọc.",
-      "tvB nằm đè hoàn toàn lên tvA.",
-      "tvA được căn giữa màn hình theo chiều ngang."
-    ],
-    "ans": 0,
-    "hint": "Đọc từng ràng buộc: constraint&lt;Cạnh của View này&gt;_to&lt;Cạnh của View đích&gt;Of.",
-    "exp": "<b>Cạnh bắt đầu của tvA căn theo cạnh Start của parent, và cạnh trên của tvA thẳng hàng với cạnh Top của tvB</b>. Cụ thể, <code>Start_toStartOf=\"parent\"</code> neo mép trái (bắt đầu) của <code>tvA</code> sát parent; <code>Top_toTopOf=\"@id/tvA\"</code> căn đỉnh của <code>tvB</code> ngang bằng đỉnh của <code>tvA</code>."
-  },
-  {
-    "id": "it4785_old_032",
-    "chapter": 7,
-    "topic": "Đề GK 20231 · onCreate() tasks",
-    "source": "Đề GK 20231 · #2ad9e",
-    "type": "ms",
-    "q": "Những công việc nào sau đây PHÙ HỢP để thực hiện trong phương thức <code>onCreate()</code> của Activity?",
-    "opts": [
-      "Cấu hình View, ví dụ đặt LayoutManager cho RecyclerView",
-      "Xác định các mục hiển thị trong Options Menu",
-      "Lấy dữ liệu extras từ Intent đã khởi chạy Activity",
-      "Xử lý sự kiện nhấn vào mục trong Options Menu"
-    ],
-    "ans": [
-      0,
-      2
-    ],
-    "hint": "Options Menu được khởi tạo trong onCreateOptionsMenu() và xử lý trong onOptionsItemSelected().",
-    "exp": "Trong <code>onCreate()</code> ta thực hiện khởi tạo giao diện (<code>setContentView</code>, cấu hình <code>RecyclerView</code>) và đọc <code>intent.extras</code>. Phần menu thuộc <code>onCreateOptionsMenu()</code> / <code>onOptionsItemSelected()</code>."
-  },
-  {
-    "id": "it4785_old_033",
-    "chapter": 4,
-    "topic": "Đề GK 20231 · ScrollView",
-    "source": "Đề GK 20231 · #000ae4 · Đề GK 20241 · Test A · Câu 5",
-    "type": "mc",
-    "q": "Khi Activity có quá nhiều điều khiển nhập liệu khiến chiều cao layout vượt quá chiều cao màn hình điện thoại, nên dùng <code>ViewGroup</code> nào?",
-    "opts": [
-      "ScrollView",
-      "LinearLayout",
-      "HorizontalScrollView",
-      "VerticalScrollView"
-    ],
-    "ans": 0,
-    "hint": "ScrollView chuẩn của Android cuộn theo chiều dọc (không có lớp VerticalScrollView).",
-    "exp": "<b>ScrollView</b> cho phép cuộn nội dung theo chiều dọc khi chiều cao layout lớn hơn màn hình. Android không có lớp <code>VerticalScrollView</code>."
-  },
-  {
-    "id": "it4785_old_034",
-    "chapter": 4,
-    "topic": "Đề GK 20231 · Kế thừa RadioGroup",
-    "source": "Đề GK 20231 · #020c37",
-    "type": "mc",
-    "q": "Lớp <code>RadioGroup</code> kế thừa trực tiếp từ lớp nào trong Android?",
-    "opts": [
-      "LinearLayout",
-      "RelativeLayout",
-      "android.widget.view",
-      "ConstraintLayout",
-      "ViewGroup"
-    ],
-    "ans": 0,
-    "hint": "RadioGroup xếp các RadioButton theo một hàng ngang hoặc một cột dọc.",
-    "exp": "<code>RadioGroup</code> kế thừa trực tiếp từ <b>LinearLayout</b> (<code>android.widget.LinearLayout</code>, nên có thuộc tính <code>android:orientation</code> để xếp dọc hoặc ngang)."
-  },
-  {
     "id": "it4785_old_035",
     "chapter": 1,
     "topic": "Đề GK 20231 · Cách tiếp cận phát triển Android",
@@ -691,23 +1083,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "Ứng dụng Android có thể được phát triển bằng <b>Native (Java/Kotlin)</b>, <b>Web-based (hybrid/PWA)</b> hoặc đa nền tảng như <b>Flutter</b>. UWP là của Windows và Objective-C là của Apple."
   },
   {
-    "id": "it4785_old_036",
-    "chapter": 6,
-    "topic": "Đề GK 20231 · onCreateOptionsMenu",
-    "source": "Đề GK 20231 · #0bcca0",
-    "type": "mc",
-    "q": "Nếu ghi đè phương thức callback <code>onCreateOptionsMenu()</code> trong Activity, bạn đang tạo loại menu nào?",
-    "opts": [
-      "Popup Menu",
-      "ActionBar Menu",
-      "Context Menu",
-      "Navigation Drawer Menu"
-    ],
-    "ans": 1,
-    "hint": "Menu nằm trên thanh công cụ ứng dụng (App Bar / Action Bar).",
-    "exp": "<code>onCreateOptionsMenu()</code> khởi tạo các mục của <b>ActionBar Menu</b> (Options Menu)."
-  },
-  {
     "id": "it4785_old_037",
     "chapter": 7,
     "topic": "Đề GK 20231 · onSaveInstanceState",
@@ -722,7 +1097,7 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     ],
     "ans": 3,
     "hint": "Bundle của onSaveInstanceState chỉ giữ dữ liệu tạm thời nhỏ trong bộ nhớ phiên làm việc.",
-    "exp": "<code>onSaveInstanceState()</code> chỉ dùng cho dữ liệu trạng thái UI nhỏ và tạm thời khi Activity bị tạo lại do đổi cấu hình hoặc hệ thống thu hồi. Để <b>lưu lâu dài trên thẻ nhớ SD / đĩa</b> phải dùng file storage, SharedPreferences hoặc SQLite/Room."
+    "exp": "<code>onSaveInstanceState()</code> chỉ dùng cho dữ liệu trạng thái UI nhỏ và tạm thời khi Activity bị tạo lại do đổi cấu hình hoặc hệ thống thu hồi. Để <b>lưu lâu dài trên thẻ nhớ SD / đĩa</b> phải dùng file storage, DataStore hoặc SQLite/Room."
   },
   {
     "id": "it4785_old_038",
@@ -796,28 +1171,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "Nếu chỉ có một ứng dụng đáp ứng Implicit Intent, hệ thống sẽ mở thẳng ứng dụng đó chứ KHÔNG hiện hộp thoại chọn app (app chooser). Cho nên phát biểu &quot;<b>Implicit intent luôn khiến hệ thống hỏi người dùng nên mở ứng dụng nào</b>&quot; là <b>SAI</b>."
   },
   {
-    "id": "it4785_old_042",
-    "chapter": 4,
-    "topic": "Đề GK 20231 · Mục đích của RadioGroup",
-    "source": "Đề GK 20231 · #3dc7d2",
-    "type": "ms",
-    "q": "Mục đích của việc sử dụng <code>RadioGroup</code> là gì?",
-    "opts": [
-      "Gom nhóm các đối tượng RadioButton",
-      "Sắp xếp các RadioButton theo hàng hoặc theo cột",
-      "Thay thế hoàn toàn LinearLayout",
-      "Biến RadioButton hoạt động giống CheckBox",
-      "Xác định RadioButton nào đang được chọn"
-    ],
-    "ans": [
-      0,
-      1,
-      4
-    ],
-    "hint": "RadioGroup đảm bảo chọn loại trừ nhau trong cùng nhóm và cung cấp checkedRadioButtonId.",
-    "exp": "<b>RadioGroup</b> dùng để gom nhóm các <code>RadioButton</code> (chọn duy nhất một), sắp xếp theo hàng/cột (vì kế thừa <code>LinearLayout</code>) và xác định nút đang được chọn qua <code>checkedRadioButtonId</code>."
-  },
-  {
     "id": "it4785_old_043",
     "chapter": 1,
     "topic": "Đề GK 20231 · Thách thức phát triển Android",
@@ -876,40 +1229,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     ],
     "hint": "Android hỗ trợ JVM (Java/Kotlin) và NDK (C/C++).",
     "exp": "Các ngôn ngữ lập trình Android <b>native</b> gồm <b>Java</b>, <b>Kotlin</b> và <b>C/C++</b> (thông qua Android NDK). HTML/CSS/JavaScript dành cho hướng web/hybrid."
-  },
-  {
-    "id": "it4785_old_046",
-    "chapter": 6,
-    "topic": "Đề GK 20231 · Context Menu",
-    "source": "Đề GK 20231 · #6300",
-    "type": "mc",
-    "q": "Loại menu nào sẽ mở ra khi người dùng nhấn và giữ một widget trong một khoảng thời gian?",
-    "opts": [
-      "Instant Menu",
-      "Context Menu",
-      "Drawer Menu",
-      "Option Menu"
-    ],
-    "ans": 1,
-    "hint": "Menu ngữ cảnh gắn với một view cụ thể qua registerForContextMenu().",
-    "exp": "Nhấn giữ vào một view đã đăng ký sẽ kích hoạt <b>Context Menu</b> (menu ngữ cảnh)."
-  },
-  {
-    "id": "it4785_old_047",
-    "chapter": 3,
-    "topic": "Đề GK 20231 · ImageView setImageResource",
-    "source": "Đề GK 20231 · #65acb4 · Đề GK 20241 · Test A · Câu 5 (11/12)",
-    "type": "mc",
-    "q": "Giả sử có ảnh <code>mobile.png</code> trong thư mục <code>res/drawable</code>. Phương thức nào dùng để đặt ảnh đó làm nguồn cho <code>ImageView</code>?",
-    "opts": [
-      "setImageResource(R.id.mobile)",
-      "setImageResource(R.drawable.mobile)",
-      "setImageDrawable(R.drawable.mobile)",
-      "setImageResource(R.drawable.mobile.png)"
-    ],
-    "ans": 1,
-    "hint": "Tài nguyên trong res/drawable bỏ phần mở rộng .png và dùng setImageResource(Int).",
-    "exp": "Dùng <b>setImageResource(R.drawable.mobile)</b>. Lưu ý <code>R.drawable.mobile</code> là số nguyên resource ID (không có đuôi <code>.png</code>), còn <code>setImageDrawable()</code> nhận đối tượng <code>Drawable</code> chứ không nhận <code>Int</code>."
   },
   {
     "id": "it4785_old_048",
@@ -1008,24 +1327,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "<b>Implicit Intent</b> thường dùng để <b>mở một Activity (hoặc thực hiện tác vụ) ở ứng dụng khác</b> dựa trên action và data, không cần chỉ định class cụ thể."
   },
   {
-    "id": "it4785_old_053",
-    "chapter": 4,
-    "topic": "Đề GK 20231 · Chọn nhiều sở thích",
-    "source": "Đề GK 20231 · #9d90db",
-    "type": "mc",
-    "q": "Giả sử viết ứng dụng khảo sát 5 sở thích của người dùng, mỗi người có thể chọn nhiều sở thích. Control nhập liệu nào phù hợp nhất?",
-    "opts": [
-      "RadioButton",
-      "RecyclerView",
-      "DropDownList",
-      "ListView",
-      "CheckBox"
-    ],
-    "ans": 4,
-    "hint": "RadioButton chỉ chọn một; cần điều khiển cho phép chọn nhiều độc lập.",
-    "exp": "<b>CheckBox</b> cho phép người dùng đánh dấu đồng thời nhiều lựa chọn độc lập trong danh sách sở thích."
-  },
-  {
     "id": "it4785_old_054",
     "chapter": 7,
     "topic": "Đề GK 20231 · Các callback vòng đời Activity",
@@ -1078,28 +1379,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "ans": 2,
     "hint": "Phiên bản cuối cùng dùng tên bánh công khai là Android 9 Pie.",
     "exp": "Từ <b>Android 10</b> (năm 2019), Google ngừng dùng tên đồ ngọt cho tên phiên bản thương mại và chỉ gọi theo số (Android 10, 11, 12...)."
-  },
-  {
-    "id": "it4785_old_057",
-    "chapter": 4,
-    "topic": "Đề GK 20231 · Widget bấm được có ảnh",
-    "source": "Đề GK 20231 · #be7dd2",
-    "type": "ms",
-    "q": "Những widget view nào có thể dùng để tạo một đối tượng có thể nhấn (clickable) kèm nội dung hình ảnh?",
-    "opts": [
-      "Button",
-      "ImageButton",
-      "ImageView",
-      "Image",
-      "TextView"
-    ],
-    "ans": [
-      0,
-      1,
-      2
-    ],
-    "hint": "Mọi lớp con của View đều hỗ trợ setOnClickListener(); lớp Image không tồn tại trong android.widget.",
-    "exp": "<b>Button</b> (kèm <code>drawableLeft</code>/background), <b>ImageButton</b> và <b>ImageView</b> (gắn <code>setOnClickListener</code>) đều dùng được làm nút có nội dung ảnh."
   },
   {
     "id": "it4785_old_058",
@@ -1241,23 +1520,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "Khi Activity khởi tạo và hiển thị lần đầu, hệ thống gọi tuần tự: <b>onCreate() → onStart() → onResume()</b>."
   },
   {
-    "id": "it4785_old_066",
-    "chapter": 4,
-    "topic": "Đề GK 20201 · LinearLayout",
-    "source": "Đề GK 20201 · Đề 1 · Câu 4 · Đề GK 20211 · Lớp 128730 · Câu 2",
-    "type": "mc",
-    "q": "Kiểu layout nào sắp xếp các đối tượng con của nó theo một hàng hoặc một cột?",
-    "opts": [
-      "LinearLayout",
-      "FrameLayout",
-      "RelativeLayout",
-      "ConstraintLayout"
-    ],
-    "ans": 0,
-    "hint": "Điều khiển hướng sắp xếp bằng android:orientation=\"horizontal\" hoặc \"vertical\".",
-    "exp": "<b>LinearLayout</b> sắp xếp các view con nối tiếp nhau theo một chiều duy nhất: một hàng (<code>horizontal</code>) hoặc một cột (<code>vertical</code>)."
-  },
-  {
     "id": "it4785_old_067",
     "chapter": 7,
     "topic": "Đề GK 20201 · Thay đổi cấu hình thiết bị",
@@ -1307,23 +1569,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "ans": 2,
     "hint": "Đơn vị tự co giãn theo cả mật độ màn hình và tùy chỉnh cỡ chữ của người dùng.",
     "exp": "<b>sp</b> (scale-independent pixels) là đơn vị chuẩn cho cỡ chữ vì tôn trọng cả mật độ điểm ảnh lẫn thiết lập cỡ chữ trợ năng của người dùng."
-  },
-  {
-    "id": "it4785_old_070",
-    "chapter": 4,
-    "topic": "Đề GK 20201 · View xếp chồng nhau",
-    "source": "Đề GK 20201 · Đề 1 · Câu 8",
-    "type": "mc",
-    "q": "Theo ngân hàng câu hỏi IT4785, layout nào dưới đây cho phép view này nằm chồng lên view khác trong Android?",
-    "opts": [
-      "LinearLayout",
-      "RelativeLayout",
-      "FrameLayout",
-      "GridLayout"
-    ],
-    "ans": 1,
-    "hint": "Đáp án chuẩn trong ngân hàng HUST câu 1954.",
-    "exp": "Theo đáp án chuẩn môn học HUST (Ngân hàng câu 1954), đáp án là <b>RelativeLayout</b>. Lưu ý kỹ thuật: trên thực tế cả <code>FrameLayout</code> lẫn <code>ConstraintLayout</code> cũng cho phép xếp chồng view con."
   },
   {
     "id": "it4785_old_071",
@@ -1376,38 +1621,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "<b>Muffin</b> không phải là tên phiên bản Android. Ba tên còn lại đều là các bản Android chính thức (1.5 Cupcake, 2.3 Gingerbread, 3.0 Honeycomb)."
   },
   {
-    "id": "it4785_old_074",
-    "chapter": 4,
-    "topic": "Đề GK 20201 · Số view con trực tiếp của ScrollView",
-    "source": "Đề GK 20201 · Đề 1 · Câu 12",
-    "type": "mc",
-    "q": "Đúng hay Sai: Đối tượng <code>ScrollView</code> cho phép khai báo nhiều view con trực tiếp bên trong, và khi cuộn thì tất cả view con sẽ cuộn cùng nhau?",
-    "opts": [
-      "Đúng",
-      "Sai"
-    ],
-    "ans": 1,
-    "hint": "Nếu cần nhiều widget trong ScrollView, ta phải bọc chúng trong một ViewGroup duy nhất.",
-    "exp": "<b>Sai</b>. <code>ScrollView</code> chỉ được phép chứa <b>duy nhất 1 view con trực tiếp</b> (thường là <code>LinearLayout</code> hoặc <code>ConstraintLayout</code>) rồi đặt các view khác bên trong view con đó."
-  },
-  {
-    "id": "it4785_old_075",
-    "chapter": 4,
-    "topic": "Đề GK 20201 · TextView autoLink",
-    "source": "Đề GK 20201 · Đề 1 · Câu 13",
-    "type": "mc",
-    "q": "Trong <code>TextView</code>, cần thiết lập thuộc tính nào để tự động nhận diện và tạo liên kết web trong nội dung text?",
-    "opts": [
-      "android:autoLink=\"web\"",
-      "android:autoLink=\"url\"",
-      "android:autoConnect=\"web\"",
-      "android:autoLink=\"html\""
-    ],
-    "ans": 0,
-    "hint": "Các giá trị hợp lệ của android:autoLink gồm none, web, email, phone, map, all.",
-    "exp": "Đặt <b>android:autoLink=\"web\"</b> để <code>TextView</code> tự biến địa chỉ URL thành liên kết có thể nhấn mở trình duyệt."
-  },
-  {
     "id": "it4785_old_076",
     "chapter": 3,
     "topic": "Đề GK 20201 · Bộ lọc Logcat cho Log.d()",
@@ -1440,23 +1653,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "ans": 1,
     "hint": "Nút Back pop Activity ở đỉnh back stack, có thể quay về ứng dụng trước đó.",
     "exp": "Hệ điều hành Android tự quản lý <b>back stack</b> (cơ chế LIFO) và xử lý điều hướng lùi khi người dùng nhấn Back."
-  },
-  {
-    "id": "it4785_old_078",
-    "chapter": 6,
-    "topic": "Đề GK 20201 · Context menu trên danh sách",
-    "source": "Đề GK 20201 · Đề 1 · Câu 19",
-    "type": "mc",
-    "q": "Ta thường dùng Context Menu cho đối tượng view nào sau đây?",
-    "opts": [
-      "Button",
-      "EditText",
-      "RecyclerView",
-      "CheckBox"
-    ],
-    "ans": 2,
-    "hint": "Context menu rất phổ biến để hiện thao tác Sửa / Xóa trên từng mục danh sách.",
-    "exp": "<b>RecyclerView</b> (hoặc ListView) thường gắn Context Menu để cung cấp các thao tác ngữ cảnh trên từng phần tử danh sách."
   },
   {
     "id": "it4785_old_079",
@@ -1527,40 +1723,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "Project Android mặc định gồm <code>java/</code> (mã nguồn), <code>res/</code> (tài nguyên) và <code>AndroidManifest.xml</code>; KHÔNG có <b>thư mục config</b>."
   },
   {
-    "id": "it4785_old_083",
-    "chapter": 7,
-    "topic": "Đề GK 20201 · Đặc điểm của Fragment",
-    "source": "Đề GK 20201 · Đề 1 · Câu 24",
-    "type": "mc",
-    "q": "Phát biểu nào sau đây là ĐÚNG về Fragment trong Android?",
-    "opts": [
-      "Fragment là một phần giao diện trong Activity và có cùng hệt vòng đời với Activity",
-      "Một Activity chỉ có thể chứa một Fragment",
-      "Fragment có thể hoạt động độc lập không gắn với Activity nào",
-      "Fragment có vòng đời riêng của mình"
-    ],
-    "ans": 3,
-    "hint": "Fragment bắt buộc phải nằm trong Activity host, nhưng có các callback riêng như onCreateView/onViewCreated/onDestroyView.",
-    "exp": "<b>Fragment có vòng đời riêng của mình</b> (gắn với và phụ thuộc vào vòng đời Activity chủ quản). Fragment <b>không thể</b> chạy độc lập mà thiếu Activity host."
-  },
-  {
-    "id": "it4785_old_084",
-    "chapter": 4,
-    "topic": "Đề GK 20201 · Thuộc tính màu chữ TextView",
-    "source": "Đề GK 20201 · Đề 1 · Câu 25",
-    "type": "mc",
-    "q": "Thuộc tính nào cho phép thiết lập màu sắc chữ của <code>TextView</code> trong XML?",
-    "opts": [
-      "textColor",
-      "color",
-      "foregroundColor",
-      "foreground"
-    ],
-    "ans": 0,
-    "hint": "Dạng android:textColor=\"#RRGGBB\" hoặc \"@color/...\"",
-    "exp": "Dùng thuộc tính <b>android:textColor</b> để thay đổi màu chữ hiển thị của <code>TextView</code>."
-  },
-  {
     "id": "it4785_old_085",
     "chapter": 3,
     "topic": "Đề GK 20201 · File tài nguyên chuỗi",
@@ -1576,23 +1738,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "ans": 2,
     "hint": "Tên file ở dạng số nhiều trong thư mục res/values/.",
     "exp": "Tài nguyên chuỗi chuẩn của Android được khai báo trong <b>res/values/strings.xml</b>."
-  },
-  {
-    "id": "it4785_old_086",
-    "chapter": 9,
-    "topic": "Đề GK 20201 · Bản chất AsyncTask",
-    "source": "Đề GK 20201 · Đề 1 · Câu 27",
-    "type": "mc",
-    "q": "Bản chất của <code>AsyncTask</code> trong Android là gì?",
-    "opts": [
-      "Giống thread bình thường của Java được đóng gói lại và lập trình viên tự quản lý lịch chạy thread",
-      "Tạo ra một tác vụ chạy ngầm, người lập trình trực tiếp quản lý thời điểm task được chạy",
-      "Tạo ra một tác vụ chạy ngầm, hệ điều hành/executor quản lý việc thực thi task",
-      "Giống như một process riêng trong Linux"
-    ],
-    "ans": 2,
-    "hint": "Đối chiếu Ngân hàng câu 1971 của môn IT4785.",
-    "exp": "Theo giáo trình và ngân hàng IT4785 (câu 1971), <b>AsyncTask tạo ra một task chạy ngầm và hệ điều hành (executor pool) quản lý việc thực thi task</b> thay vì lập trình viên tự điều phối thread thủ công. Lưu ý: API này đã bị deprecated từ API 30 để chuyển sang Kotlin Coroutines."
   },
   {
     "id": "it4785_old_087",
@@ -1629,22 +1774,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "Phát biểu &quot;Logcat <b>chỉ</b> hiển thị thông tin do lập trình viên chủ động xuất ra&quot; là <b>SAI</b>, vì Logcat còn tự động ghi rất nhiều nhật ký hệ thống, crash stacktrace, GC, vòng đời Activity và thông điệp từ các thư viện."
   },
   {
-    "id": "it4785_old_089",
-    "chapter": 4,
-    "topic": "Đề GK 20211 · Lớp cơ sở của giao diện đồ họa",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 1",
-    "type": "mc",
-    "q": "Lớp nào được kế thừa để tạo thành các đối tượng giao diện đồ họa (widget) trong Android?",
-    "opts": [
-      "ViewGroup",
-      "Activity",
-      "View"
-    ],
-    "ans": 2,
-    "hint": "Lớp cha cơ sở của Button, TextView, ImageView và cả ViewGroup.",
-    "exp": "<b>View</b> (<code>android.view.View</code>) là lớp cơ sở cho mọi thành phần giao diện đồ họa trong Android."
-  },
-  {
     "id": "it4785_old_090",
     "chapter": 3,
     "topic": "Đề GK 20211 · Thư mục mã nguồn Java",
@@ -1662,40 +1791,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "Thư mục <b>src/</b> chứa mã nguồn ứng dụng (cụ thể <code>src/main/java</code> hoặc <code>src/main/kotlin</code>)."
   },
   {
-    "id": "it4785_old_091",
-    "chapter": 6,
-    "topic": "Đề GK 20211 · Đóng AlertDialog",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 4",
-    "type": "mc",
-    "q": "Phương thức nào được sử dụng để đóng một đối tượng <code>AlertDialog</code> đang hiển thị trên màn hình?",
-    "opts": [
-      "shutdown()",
-      "dismiss()",
-      "close()",
-      "destroy()"
-    ],
-    "ans": 1,
-    "hint": "Hộp thoại dùng dismiss(), Activity dùng finish().",
-    "exp": "Gọi <b>dismiss()</b> để ẩn và đóng hộp thoại <code>AlertDialog</code> đang mở."
-  },
-  {
-    "id": "it4785_old_092",
-    "chapter": 4,
-    "topic": "Đề GK 20211 · Ánh xạ view bằng findViewById",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 6",
-    "type": "mc",
-    "q": "Để tìm đối tượng view được định nghĩa trong file layout XML từ mã Java/Kotlin, ta dùng phương thức nào?",
-    "opts": [
-      "findViewById()",
-      "findViewByName()",
-      "findViewByTag()",
-      "findViewByTitle()"
-    ],
-    "ans": 0,
-    "hint": "Truyền tham số R.id.ten_view.",
-    "exp": "<b>findViewById(R.id.*)</b> trả về tham chiếu tới đối tượng View tương ứng trong cây layout đã inflate."
-  },
-  {
     "id": "it4785_old_093",
     "chapter": 3,
     "topic": "Đề GK 20211 · Nội dung không có trong AndroidManifest.xml",
@@ -1711,91 +1806,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "ans": 2,
     "hint": "Dependencies thư viện được cấu hình trong Gradle.",
     "exp": "<b>Các thư viện được sử dụng</b> (dependencies) được khai báo trong <code>build.gradle</code>, không nằm trong <code>AndroidManifest.xml</code>."
-  },
-  {
-    "id": "it4785_old_094",
-    "chapter": 4,
-    "topic": "Đề GK 20211 · Mã màu xanh lá cây ARGB",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 8",
-    "type": "mc",
-    "q": "Chọn cách thiết lập thuộc tính để đổi màu chữ thành <b>màu xanh lá cây</b> trong file XML?",
-    "opts": [
-      "textColor=\"#FF00FF00\"",
-      "textColor=\"#FFFF0000\"",
-      "textColor=\"#FF000000\"",
-      "textColor=\"#FF0000FF\""
-    ],
-    "ans": 0,
-    "hint": "Định dạng #AARRGGBB: FF là độ đục tối đa, GG là kênh Green.",
-    "exp": "<b>#FF00FF00</b> có Alpha=<code>FF</code>, Red=<code>00</code>, Green=<code>FF</code>, Blue=<code>00</code> nên cho màu xanh lá cây thuần. (<code>#FFFF0000</code> là đỏ, <code>#FF0000FF</code> là xanh dương, <code>#FF000000</code> là đen.)"
-  },
-  {
-    "id": "it4785_old_095",
-    "chapter": 5,
-    "topic": "Đề GK 20211 · Danh sách cuộn ngang",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 9",
-    "type": "mc",
-    "q": "Kiểu đối tượng nào có thể dùng để tạo danh sách cuộn theo chiều ngang?",
-    "opts": [
-      "ListView",
-      "GridView",
-      "ScrollView",
-      "RecyclerView"
-    ],
-    "ans": 3,
-    "hint": "Cấu hình LinearLayoutManager với orientation HORIZONTAL.",
-    "exp": "<b>RecyclerView</b> hỗ trợ danh sách cuộn ngang linh hoạt thông qua <code>LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)</code>."
-  },
-  {
-    "id": "it4785_old_096",
-    "chapter": 4,
-    "topic": "Đề GK 20211 · Margin vs Padding",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 10",
-    "type": "mc",
-    "q": "Thuộc tính nào quy định khoảng cách bên ngoài (giữa các đối tượng) khi thiết kế giao diện?",
-    "opts": [
-      "padding",
-      "spacing",
-      "distance",
-      "margin"
-    ],
-    "ans": 3,
-    "hint": "Padding là khoảng cách bên trong giữa viền và nội dung.",
-    "exp": "<b>margin</b> (<code>android:layout_margin</code>) xác định khoảng cách giữa view hiện tại với các view xung quanh hoặc cạnh parent."
-  },
-  {
-    "id": "it4785_old_097",
-    "chapter": 3,
-    "topic": "Đề GK 20211 · Thư mục chứa file layout XML",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 12",
-    "type": "mc",
-    "q": "Các file XML thiết kế giao diện màn hình nằm trong thư mục nào?",
-    "opts": [
-      "/res/values",
-      "/src",
-      "/res/layout",
-      "/assets"
-    ],
-    "ans": 2,
-    "hint": "Tên thư mục đúng với vai trò bố cục giao diện.",
-    "exp": "Tất cả file XML thiết kế giao diện được đặt trong <b>/res/layout</b>."
-  },
-  {
-    "id": "it4785_old_098",
-    "chapter": 4,
-    "topic": "Đề GK 20211 · Sự kiện nhấn nút",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 13",
-    "type": "mc",
-    "q": "Phương thức nào của <code>Button</code> được dùng để đăng ký xử lý sự kiện khi nút được nhấn?",
-    "opts": [
-      "setOnClickListener()",
-      "setOnTapListener()",
-      "setOnItemClickListener()",
-      "setOnTouchListener()"
-    ],
-    "ans": 0,
-    "hint": "Listener chuẩn cho sự kiện click đơn trên View.",
-    "exp": "Dùng <b>setOnClickListener()</b> để bắt sự kiện người dùng nhấn vào <code>Button</code>."
   },
   {
     "id": "it4785_old_099",
@@ -1832,23 +1842,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "<b>Log.v()</b> (Verbose) là phương thức hợp lệ của lớp <code>android.util.Log</code> để ghi thông tin ra Logcat."
   },
   {
-    "id": "it4785_old_101",
-    "chapter": 4,
-    "topic": "Đề GK 20211 · layout_gravity trong LinearLayout",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 16",
-    "type": "mc",
-    "q": "Thuộc tính <code>layout_gravity</code> của một view chỉ có thể thiết lập theo một trong hai hướng (trái/phải hoặc trên/dưới) khi đặt trong layout nào?",
-    "opts": [
-      "RelativeLayout",
-      "ConstraintLayout",
-      "FrameLayout",
-      "LinearLayout"
-    ],
-    "ans": 3,
-    "hint": "Chiều chính đã do android:orientation quyết định vị trí tuần tự.",
-    "exp": "Trong <b>LinearLayout</b>, <code>layout_gravity</code> chỉ có tác dụng theo trục vuông góc với hướng sắp xếp (ví dụ <code>LinearLayout</code> dọc thì chỉ căn trái/giữa/phải)."
-  },
-  {
     "id": "it4785_old_102",
     "chapter": 7,
     "topic": "Đề GK 20211 · Activity bị che bởi Activity khác",
@@ -1864,22 +1857,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "ans": 3,
     "hint": "Activity mất focus sẽ gọi onPause() đầu tiên (sau đó nếu bị che hoàn toàn mới gọi onStop()).",
     "exp": "Khi một Activity khác xuất hiện che lên, Activity hiện tại lập tức mất focus và gọi <b>onPause()</b> (nếu bị che kín hoàn toàn thì hệ thống gọi tiếp <code>onStop()</code>)."
-  },
-  {
-    "id": "it4785_old_103",
-    "chapter": 4,
-    "topic": "Đề GK 20211 · Ràng buộc trong ConstraintLayout",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 18",
-    "type": "mc",
-    "q": "Khi sử dụng <code>ConstraintLayout</code>, để thiết lập ràng buộc vị trí hoặc kích thước của đối tượng B so với đối tượng A thì cần biết thông tin gì của A?",
-    "opts": [
-      "Kích thước của đối tượng A",
-      "Vị trí của đối tượng A",
-      "Định danh của đối tượng A"
-    ],
-    "ans": 2,
-    "hint": "Ví dụ: app:layout_constraintStart_toEndOf=\"@id/viewA\".",
-    "exp": "Mọi ràng buộc tương đối trong <code>ConstraintLayout</code> đều tham chiếu tới đối tượng đích thông qua <b>định danh (<code>android:id</code>)</b> của đối tượng đó."
   },
   {
     "id": "it4785_old_104",
@@ -1899,57 +1876,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "<b>Activity</b> đại diện cho một màn hình duy nhất có giao diện để người dùng tương tác."
   },
   {
-    "id": "it4785_old_105",
-    "chapter": 4,
-    "topic": "Đề GK 20211 · Đổi nội dung văn bản của View",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 21",
-    "type": "mc",
-    "q": "Phương thức nào được sử dụng để thay đổi nội dung văn bản của các đối tượng <code>TextView</code>, <code>EditText</code> và <code>Button</code>?",
-    "opts": [
-      "setTitle()",
-      "setText()",
-      "setContent()",
-      "setName()"
-    ],
-    "ans": 1,
-    "hint": "EditText và Button đều kế thừa từ TextView.",
-    "exp": "Cả ba lớp đều kế thừa <code>TextView</code> nên dùng chung phương thức <b>setText()</b> (Kotlin: thuộc tính <code>.text</code>)."
-  },
-  {
-    "id": "it4785_old_106",
-    "chapter": 5,
-    "topic": "Đề GK 20211 · Cập nhật dữ liệu Adapter",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 22",
-    "type": "mc",
-    "q": "Phương thức nào của Adapter được gọi khi muốn thông báo cập nhật lại danh sách sau khi dữ liệu thay đổi?",
-    "opts": [
-      "notifyItemChanged()",
-      "notifyDatasetChanged()",
-      "notifyDatasetUpdated()",
-      "notifyDatabaseChanged()"
-    ],
-    "ans": 1,
-    "hint": "Phân biệt cập nhật một phần tử đơn lẻ với cập nhật toàn bộ tập dữ liệu.",
-    "exp": "Dùng <b>notifyDataSetChanged()</b> (trong đề ghi <code>notifyDatasetChanged()</code>) để báo Adapter vẽ lại toàn bộ danh sách sau khi dữ liệu thay đổi."
-  },
-  {
-    "id": "it4785_old_107",
-    "chapter": 4,
-    "topic": "Đề GK 20211 · Lớp layout không tồn tại",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 24",
-    "type": "mc",
-    "q": "Lớp nào KHÔNG phải là layout được định nghĩa sẵn trong thư viện Android?",
-    "opts": [
-      "RelativeLayout",
-      "FrameLayout",
-      "LinearLayout",
-      "RectangleLayout"
-    ],
-    "ans": 3,
-    "hint": "Android có LinearLayout, RelativeLayout, FrameLayout, ConstraintLayout, TableLayout...",
-    "exp": "<b>RectangleLayout</b> không tồn tại trong thư viện Android."
-  },
-  {
     "id": "it4785_old_108",
     "chapter": 7,
     "topic": "Đề GK 20211 · Callback khi bấm Back thoát app",
@@ -1965,39 +1891,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "ans": 1,
     "hint": "Mất focus → Không còn hiển thị → Giải phóng hoàn toàn.",
     "exp": "Trình tự hủy Activity chuẩn là: <b>onPause() → onStop() → onDestroy()</b>."
-  },
-  {
-    "id": "it4785_old_109",
-    "chapter": 4,
-    "topic": "Đề GK 20211 · Callback khi nhấn view",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 26",
-    "type": "mc",
-    "q": "Hàm callback nào được gọi khi người dùng nhấn vào nút bấm, ảnh hoặc nhãn văn bản?",
-    "opts": [
-      "onLongClick()",
-      "onClick()",
-      "onTap()",
-      "onTextClick()"
-    ],
-    "ans": 1,
-    "hint": "Thuộc interface View.OnClickListener.",
-    "exp": "Phương thức <b>onClick(v: View)</b> trong <code>View.OnClickListener</code> xử lý sự kiện nhấn đơn."
-  },
-  {
-    "id": "it4785_old_110",
-    "chapter": 6,
-    "topic": "Đề GK 20211 · Khởi tạo Popup Menu",
-    "source": "Đề GK 20211 · Lớp 128730 · Câu 27",
-    "type": "mc",
-    "q": "Kiểu menu nào có cách khởi tạo khác với các kiểu menu còn lại?",
-    "opts": [
-      "Option Menu",
-      "Context Menu",
-      "Popup Menu"
-    ],
-    "ans": 2,
-    "hint": "Option Menu và Context Menu dùng callback onCreate*Menu của Activity.",
-    "exp": "<b>Popup Menu</b> được tạo trực tiếp bằng constructor <code>PopupMenu(context, anchorView)</code>, inflate menu và gọi <code>show()</code>; khác với Option Menu và Context Menu vốn được hệ thống khởi tạo qua callback."
   },
   {
     "id": "it4785_old_111",
@@ -2017,40 +1910,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "<b>AVD</b> là viết tắt của <b>Android Virtual Device</b>."
   },
   {
-    "id": "it4785_old_112",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · Layout Editor & ConstraintLayout",
-    "source": "Đề GK 20241 · 154043 · Câu 3 · Đề GK 20241 · Test A · Câu 6 · Đề GK 20241 · Test A · Câu 15 (11/12)",
-    "type": "mc",
-    "q": "Công cụ Layout Editor trong Android Studio phù hợp nhất với kiểu layout nào (đồng thời tối ưu cho màn hình phức tạp)?",
-    "opts": [
-      "FrameLayout",
-      "ConstraintLayout",
-      "LinearLayout",
-      "RelativeLayout"
-    ],
-    "ans": 1,
-    "hint": "Hỗ trợ kéo thả trực quan bằng các ràng buộc và giữ cây layout phẳng.",
-    "exp": "<b>ConstraintLayout</b> được thiết kế tối ưu cho công cụ kéo thả Layout Editor và xây dựng giao diện phức tạp với cấu trúc phẳng (giảm lồng nhau)."
-  },
-  {
-    "id": "it4785_old_113",
-    "chapter": 3,
-    "topic": "Đề GK 20241 · Ý nghĩa chữ R",
-    "source": "Đề GK 20241 · 154043 · Câu 4",
-    "type": "mc",
-    "q": "Ký tự <code>R</code> trong <code>\"R.layout.activity_main\"</code> tham chiếu đến thành phần nào trong Android?",
-    "opts": [
-      "Resource",
-      "Room",
-      "Receiver",
-      "Runnable"
-    ],
-    "ans": 0,
-    "hint": "Lớp tự sinh chứa ID của mọi tài nguyên trong thư mục res/.",
-    "exp": "<b>R</b> viết tắt của <b>Resource</b> (tài nguyên) của ứng dụng Android."
-  },
-  {
     "id": "it4785_old_114",
     "chapter": 2,
     "topic": "Đề GK 20241 · Từ khóa open trong Kotlin",
@@ -2066,46 +1925,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "ans": 1,
     "hint": "Mặc định trong Kotlin mọi lớp và hàm đều là final (đóng).",
     "exp": "Từ khóa <b>open</b> đánh dấu lớp, hàm hoặc thuộc tính là <b>có thể được kế thừa hoặc viết chồng</b>. Từ khóa <code>override</code> chỉ dùng ở lớp con khi thực hiện việc viết chồng."
-  },
-  {
-    "id": "it4785_old_115",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · Lỗi setText(Int) trong TextView",
-    "source": "Đề GK 20241 · 154043 · Câu 6 · Đề GK 20241 · 151903 · Câu 8",
-    "type": "mc",
-    "q": "Cho đoạn mã Kotlin khởi tạo sau. Lệnh nào dưới đây có thể gây lỗi khi chạy chương trình?",
-    "visual": {
-      "kind": "code",
-      "lang": "kotlin",
-      "title": "TextViewSetText.kt",
-      "code": "val textView = findViewById<TextView>(R.id.textView)\nval count = 123"
-    },
-    "opts": [
-      "textView.text = \"\" + count",
-      "textView.text = \"&#36;count\"",
-      "textView.setText(count)",
-      "textView.text = count.toString()"
-    ],
-    "ans": 2,
-    "hint": "Hàm setText(resId: Int) hiểu tham số kiểu Int là mã tài nguyên R.string.*",
-    "exp": "<b>textView.setText(count)</b> gọi overload nhận <code>resId: Int</code> nên hệ thống đi tìm resource có ID bằng 123 và ném ngoại lệ <code>Resources.NotFoundException</code> lúc chạy."
-  },
-  {
-    "id": "it4785_old_116",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · Widget hiển thị ảnh",
-    "source": "Đề GK 20241 · 154043 · Câu 7",
-    "type": "mc",
-    "q": "Đối tượng nào sau đây KHÔNG được thiết kế để hiển thị nội dung hình ảnh?",
-    "opts": [
-      "ImageView",
-      "TextView",
-      "Button",
-      "ImageButton"
-    ],
-    "ans": 1,
-    "hint": "Đối chiếu câu 16488 của ngân hàng IT4785 (Button, ImageButton, ImageView đều dùng được làm nút có ảnh).",
-    "exp": "Trong bốn lựa chọn, <b>TextView</b> chủ yếu dùng để hiển thị văn bản. Lưu ý kỹ thuật: cả <code>TextView</code> lẫn <code>Button</code> (kế thừa <code>TextView</code>) đều không có thuộc tính <code>android:src</code> nhưng vẫn gắn được ảnh phụ qua <code>drawableLeft</code>/<code>background</code>."
   },
   {
     "id": "it4785_old_117",
@@ -2182,40 +2001,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "<b>val</b> (value) khai báo biến chỉ đọc (<b>không thể gán lại giá trị</b> sau khi khởi tạo)."
   },
   {
-    "id": "it4785_old_121",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · Thuộc tính layout_weight",
-    "source": "Đề GK 20241 · 154043 · Câu 12 · Đề GK 20241 · Test A · Câu 13 (11/12) · Đề GK 20241 · 151903 · Câu 14",
-    "type": "mc",
-    "q": "Thuộc tính <code>layout_weight</code> chỉ được sử dụng cho kiểu layout nào?",
-    "opts": [
-      "FrameLayout",
-      "ConstraintLayout",
-      "LinearLayout",
-      "RelativeLayout"
-    ],
-    "ans": 2,
-    "hint": "Dùng chia tỷ lệ không gian còn lại giữa các view con theo chiều orientation.",
-    "exp": "<code>android:layout_weight</code> là thuộc tính của <b>LinearLayout.LayoutParams</b> để phân bổ không gian dư theo tỷ lệ cho các view con."
-  },
-  {
-    "id": "it4785_old_122",
-    "chapter": 3,
-    "topic": "Đề GK 20241 · Đặt custom font trong XML",
-    "source": "Đề GK 20241 · 154043 · Câu 13 · Đề GK 20241 · Test A · Câu 11 (11/12)",
-    "type": "mc",
-    "q": "Giả sử file <code>my_font.ttf</code> đã được chép vào thư mục <code>res/font</code>. Thuộc tính nào cần khai báo trên <code>TextView</code> trong XML để dùng font này?",
-    "opts": [
-      "android:textFont=\"@font/my_font\"",
-      "android:fontFamily=\"@font/my_font\"",
-      "android:font=\"@font/my_font\"",
-      "android:typeface=\"@font/my_font\""
-    ],
-    "ans": 1,
-    "hint": "Trong XML dùng android:fontFamily (khác thuộc tính typeface trong mã Kotlin).",
-    "exp": "Sử dụng <b>android:fontFamily=\"@font/my_font\"</b> để áp dụng font tùy chỉnh từ thư mục <code>res/font/</code> cho <code>TextView</code>."
-  },
-  {
     "id": "it4785_old_123",
     "chapter": 3,
     "topic": "Đề GK 20241 · Tập tin build.gradle",
@@ -2231,97 +2016,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "ans": 2,
     "hint": "Nơi khai báo versionCode, versionName, compileSdk và khối dependencies.",
     "exp": "<b>build.gradle</b> (hoặc <code>build.gradle.kts</code>) lưu thông tin SDK, phiên bản ứng dụng và danh sách thư viện phụ thuộc."
-  },
-  {
-    "id": "it4785_old_124",
-    "chapter": 3,
-    "topic": "Đề GK 20241 · File thiết kế giao diện XML",
-    "source": "Đề GK 20241 · 154043 · Câu 16",
-    "type": "mc",
-    "q": "File nào sau đây được dùng để thiết kế giao diện (XML View) trong Android?",
-    "opts": [
-      "MainActivity.kt",
-      "AndroidManifest.xml",
-      "activity_main.xml",
-      "build.gradle"
-    ],
-    "ans": 2,
-    "hint": "Nằm trong thư mục res/layout/.",
-    "exp": "File bố cục giao diện XML của màn hình chính thường là <b>activity_main.xml</b> (trong <code>res/layout/</code>)."
-  },
-  {
-    "id": "it4785_old_125",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · TextView append()",
-    "source": "Đề GK 20241 · 154043 · Câu 17",
-    "type": "mc",
-    "q": "Phương thức nào dùng để thêm văn bản vào cuối nội dung hiện có trong <code>TextView</code>?",
-    "opts": [
-      "append()",
-      "insertText()",
-      "addText()",
-      "appendText()"
-    ],
-    "ans": 0,
-    "hint": "Phương thức nối thêm chuỗi có sẵn trên lớp TextView.",
-    "exp": "Gọi <b>append(text)</b> để nối thêm văn bản vào cuối nội dung hiện tại của <code>TextView</code>."
-  },
-  {
-    "id": "it4785_old_126",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · layout_alignParentLeft",
-    "source": "Đề GK 20241 · 154043 · Câu 18",
-    "type": "mc",
-    "q": "Thuộc tính <code>layout_alignParentLeft</code> chỉ được sử dụng cho kiểu layout nào?",
-    "opts": [
-      "RelativeLayout",
-      "LinearLayout",
-      "FrameLayout",
-      "ConstraintLayout"
-    ],
-    "ans": 0,
-    "hint": "Thuộc nhóm thuộc tính neo vị trí theo parent của RelativeLayout.",
-    "exp": "<code>android:layout_alignParentLeft</code> thuộc về <b>RelativeLayout.LayoutParams</b>."
-  },
-  {
-    "id": "it4785_old_127",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · Chiều rộng TextView trong RelativeLayout",
-    "source": "Đề GK 20241 · 154043 · Câu 19 · Đề GK 20241 · Test A · Câu 7 · Đề GK 20241 · Test A · Câu 18 (11/12)",
-    "type": "mc",
-    "q": "Giả sử bên trong <code>RelativeLayout</code> có định nghĩa <code>TextView</code> như sau. Chiều rộng thực tế của <code>TextView</code> là bao nhiêu?",
-    "visual": {
-      "kind": "code",
-      "lang": "xml",
-      "title": "relative_width.xml",
-      "code": "<TextView\n    android:layout_width=\"wrap_content\"\n    android:layout_height=\"wrap_content\"\n    android:layout_alignParentRight=\"true\"\n    android:layout_alignParentLeft=\"true\"\n    android:text=\"Hello\" />"
-    },
-    "opts": [
-      "Bằng với chiều rộng RelativeLayout",
-      "Bằng 0dp",
-      "Vừa đủ để chứa chuỗi \"Hello\"",
-      "Các đáp án đều không đúng"
-    ],
-    "ans": 0,
-    "hint": "View bị neo đồng thời cả cạnh trái lẫn cạnh phải vào mép cha.",
-    "exp": "Khi một view trong <code>RelativeLayout</code> vừa có <code>layout_alignParentLeft=\"true\"</code> vừa có <code>layout_alignParentRight=\"true\"</code>, hai ràng buộc này kéo giãn view ngang <b>bằng toàn bộ chiều rộng của RelativeLayout</b> (ghi đè <code>wrap_content</code>)."
-  },
-  {
-    "id": "it4785_old_128",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · FrameLayout chứa 1 đối tượng",
-    "source": "Đề GK 20241 · 154043 · Câu 20 · Đề GK 20241 · Test A · Câu 8 · Đề GK 20241 · 151903 · Câu 18",
-    "type": "mc",
-    "q": "Kiểu layout nào thường được sử dụng chủ yếu để chứa 1 đối tượng duy nhất (ví dụ container cho Fragment)?",
-    "opts": [
-      "LinearLayout",
-      "FrameLayout",
-      "RelativeLayout",
-      "ConstraintLayout"
-    ],
-    "ans": 1,
-    "hint": "Layout đơn giản nhất để chặn/bao vùng hiển thị cho một view hoặc Fragment.",
-    "exp": "<b>FrameLayout</b> được thiết kế đơn giản, nhẹ nhất để khoanh vùng chứa 1 phần tử con (như container giữ <code>Fragment</code>) hoặc xếp chồng các view lên nhau."
   },
   {
     "id": "it4785_old_129",
@@ -2360,7 +2054,7 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
       "res/values"
     ],
     "ans": 3,
-    "hint": "Cùng thư mục với colors.xml và themes.xml.",
+    "hint": "Thư mục tài nguyên giá trị nằm trong res/values/.",
     "exp": "Tất cả file giá trị tài nguyên (strings, colors, dimens, styles) nằm trong <b>res/values</b>."
   },
   {
@@ -2438,63 +2132,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "<b>SDK Manager</b> quản lý các phiên bản Android SDK, build tools và image hệ thống máy ảo."
   },
   {
-    "id": "it4785_old_135",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · setText(R.string.app_name)",
-    "source": "Đề GK 20241 · Test B/C (p.8) · Câu 19",
-    "type": "mc",
-    "q": "Cho đoạn mã Kotlin sau. Lệnh nào thiết lập đúng nội dung của <code>textView</code> là chuỗi <code>app_name</code> khai báo trong <code>strings.xml</code>?",
-    "visual": {
-      "kind": "code",
-      "lang": "kotlin",
-      "title": "SetStringRes.kt",
-      "code": "val textView = findViewById<TextView>(R.id.textView)\nval stringId = R.string.app_name"
-    },
-    "opts": [
-      "textView.text = stringId.toString()",
-      "textView.setText(stringId)",
-      "textView.setText(stringId.toString())",
-      "textView.text = \"&#36;stringId\""
-    ],
-    "ans": 1,
-    "hint": "Cần dùng overload nhận mã tài nguyên kiểu Int, không chuyển ID sang chuỗi số.",
-    "exp": "<b>textView.setText(stringId)</b> tra cứu chuỗi trong <code>strings.xml</code> theo resource ID. Ba cách còn lại đều in ra con số nguyên ID (ví dụ <code>2131689500</code>)."
-  },
-  {
-    "id": "it4785_old_136",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · Kiểu của EditText.text",
-    "source": "Đề GK 20241 · Test A · Câu 1 (11/12) · Đề GK 20241 · p.7 · Câu 18",
-    "type": "mc",
-    "q": "Thuộc tính <code>text</code> trong <code>EditText</code> là đối tượng thuộc lớp/giao diện nào?",
-    "opts": [
-      "TextView",
-      "CharSequence",
-      "String",
-      "Editable"
-    ],
-    "ans": 3,
-    "hint": "Khác TextView trả về CharSequence, EditText trả về một kiểu cho phép chỉnh sửa trực tiếp.",
-    "exp": "<code>editText.text</code> (<code>getText()</code>) trả về đối tượng kiểu <b>Editable</b> (giao diện con của <code>CharSequence</code>), vì thế khi cần kiểu <code>String</code> ta phải gọi <code>.toString()</code>."
-  },
-  {
-    "id": "it4785_old_137",
-    "chapter": 3,
-    "topic": "Đề GK 20241 · Thuộc tính gán ID trong XML",
-    "source": "Đề GK 20241 · Test A · Câu 3 (11/12)",
-    "type": "mc",
-    "q": "Thuộc tính nào trong file XML được sử dụng để gán ID cho một đối tượng giao diện?",
-    "opts": [
-      "android:id",
-      "android:ID",
-      "layout:id",
-      "app:id"
-    ],
-    "ans": 0,
-    "hint": "XML phân biệt chữ hoa chữ thường và dùng namespace android.",
-    "exp": "Thuộc tính chuẩn là <b>android:id</b> (ví dụ <code>android:id=\"@+id/btnOk\"</code>)."
-  },
-  {
     "id": "it4785_old_138",
     "chapter": 2,
     "topic": "Đề GK 20241 · Higher-order function & Lambda",
@@ -2535,40 +2172,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "<b>Có thể dễ dàng tiếp cận với người dùng</b> không phải ưu điểm riêng của Android so với iOS (cả hai đều có kho ứng dụng lớn). Ba lựa chọn kia đều là lợi thế phát triển riêng của Android."
   },
   {
-    "id": "it4785_old_140",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · layout_gravity trong RelativeLayout",
-    "source": "Đề GK 20241 · Test A · Câu 7 (11/12) · Đề GK 20241 · 151903 · Câu 9",
-    "type": "mc",
-    "q": "Thuộc tính <code>layout_gravity</code> của đối tượng view không có tác dụng căn chỉnh theo cả 2 hướng khi đặt bên trong loại layout nào?",
-    "opts": [
-      "LinearLayout",
-      "GridLayout",
-      "RelativeLayout",
-      "FrameLayout"
-    ],
-    "ans": 2,
-    "hint": "RelativeLayout căn vị trí bằng layout_alignParent*, layout_centerInParent, không dùng layout_gravity.",
-    "exp": "<b>RelativeLayout</b> không hỗ trợ <code>android:layout_gravity</code> cho view con (mà dùng các thuộc tính căn theo cha/view khác như <code>centerInParent</code>, <code>alignParentStart</code>)."
-  },
-  {
-    "id": "it4785_old_141",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · ConstraintLayout Chain",
-    "source": "Đề GK 20241 · Test A · Câu 9 (11/12) · Đề GK 20241 · p.6 · Câu 14",
-    "type": "mc",
-    "q": "Trong <code>ConstraintLayout</code>, để thiết lập 2 đối tượng <code>Button</code> có chiều rộng đều bằng một nửa chiều rộng của layout thì tính năng nào được dùng?",
-    "opts": [
-      "vertical chain",
-      "horizontal chain",
-      "horizontal bias",
-      "layout weight"
-    ],
-    "ans": 1,
-    "hint": "Liên kết hai chiều Start/End giữa hai nút theo phương ngang kết hợp width 0dp.",
-    "exp": "Tạo một <b>horizontal chain</b> (chuỗi ngang) nối hai <code>Button</code> và đặt <code>layout_width=\"0dp\"</code> (match constraint) để chúng chia đều chiều rộng."
-  },
-  {
     "id": "it4785_old_142",
     "chapter": 3,
     "topic": "Đề GK 20241 · Phát biểu sai về Logcat",
@@ -2603,57 +2206,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "exp": "<b>JavaScript</b> không phải ngôn ngữ phát triển Android native (thường dùng cho web hoặc framework cross-platform như React Native)."
   },
   {
-    "id": "it4785_old_144",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · Thuộc tính typeface trong Kotlin",
-    "source": "Đề GK 20241 · Test A · Câu 20 (11/12)",
-    "type": "mc",
-    "q": "Trong mã nguồn Kotlin, thuộc tính nào của <code>TextView</code> dùng để thay đổi phông chữ của văn bản?",
-    "opts": [
-      "textStyle",
-      "typeface",
-      "textFont",
-      "fontFamily"
-    ],
-    "ans": 1,
-    "hint": "Nhận đối tượng kiểu android.graphics.Typeface.",
-    "exp": "Trong mã Kotlin/Java, dùng thuộc tính <b>typeface</b> (Java: <code>setTypeface()</code>) để thay đổi font chữ của <code>TextView</code>."
-  },
-  {
-    "id": "it4785_old_145",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · Kế thừa trực tiếp của các Layout",
-    "source": "Đề GK 20241 · 151903 · Câu 2",
-    "type": "mc",
-    "q": "Các lớp layout <code>LinearLayout</code>, <code>RelativeLayout</code>, <code>ConstraintLayout</code> kế thừa trực tiếp từ lớp nào?",
-    "opts": [
-      "android.widget.FrameLayout",
-      "android.view.ViewGroup",
-      "android.view.View",
-      "android.view.Layout"
-    ],
-    "ans": 1,
-    "hint": "Lớp cơ sở cho mọi container chứa các View con.",
-    "exp": "Mọi layout trong Android đều kế thừa từ lớp <b>android.view.ViewGroup</b>."
-  },
-  {
-    "id": "it4785_old_146",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · So sánh scaleType với ảnh vuông",
-    "source": "Đề GK 20241 · 151903 · Câu 3",
-    "type": "mc",
-    "q": "Giả sử ảnh gốc kích thước 200px × 200px đặt trong <code>ImageView</code> 100px × 100px. Thiết lập <code>scaleType</code> nào cho kết quả hiển thị KHÁC với các cách còn lại?",
-    "opts": [
-      "scaleType=\"centerCrop\"",
-      "scaleType=\"center\"",
-      "scaleType=\"centerInside\"",
-      "scaleType=\"fitXY\""
-    ],
-    "ans": 1,
-    "hint": "Ảnh và khung đều là hình vuông (cùng tỷ lệ 1:1); chế độ nào KHÔNG co giãn ảnh?",
-    "exp": "Vì cả ảnh lẫn khung đều vuông (tỷ lệ 1:1), <code>centerCrop</code>, <code>centerInside</code> và <code>fitXY</code> đều thu nhỏ ảnh khít khung 100×100. Riêng <b>center</b> KHÔNG co giãn ảnh mà giữ nguyên 200×200 và cắt lấy vùng giữa."
-  },
-  {
     "id": "it4785_old_147",
     "chapter": 1,
     "topic": "Đề GK 20241 · Khai báo Float trong Kotlin",
@@ -2669,40 +2221,6 @@ window.STUDY_HUB_IT4785_DATA.oldExams = [
     "ans": 3,
     "hint": "Mặc định hằng số thập phân trong Kotlin có kiểu Double.",
     "exp": "Thêm hậu tố <b>f</b> (hoặc <code>F</code>) để tạo literal kiểu <code>Float</code>: <b>val x = 3.14f</b>. Không có hậu tố thì Kotlin suy luận thành <code>Double</code>."
-  },
-  {
-    "id": "it4785_old_148",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · Kế thừa thuộc tính id",
-    "source": "Đề GK 20241 · 151903 · Câu 12 · Đề GK 20241 · p.5 · Câu 9",
-    "type": "mc",
-    "q": "Các lớp widget (<code>Button</code>, <code>TextView</code>, <code>EditText</code>...) kế thừa thuộc tính <code>id</code> từ lớp nào?",
-    "opts": [
-      "android.widget.TextView",
-      "java.lang.Object",
-      "android.view.ViewGroup",
-      "android.view.View"
-    ],
-    "ans": 3,
-    "hint": "Lớp tổ tiên gốc của mọi widget và layout trong Android.",
-    "exp": "Thuộc tính <code>id</code> (và phương thức <code>getId()</code>/<code>setId()</code>) được định nghĩa tại lớp gốc <b>android.view.View</b>."
-  },
-  {
-    "id": "it4785_old_149",
-    "chapter": 4,
-    "topic": "Đề GK 20241 · Layout dùng start_toStartOf",
-    "source": "Đề GK 20241 · 151903 · Câu 13",
-    "type": "mc",
-    "q": "Đối tượng layout nào sắp xếp view con bằng các ràng buộc như <code>start_toStartOf</code> và <code>end_toEndOf</code>?",
-    "opts": [
-      "LinearLayout",
-      "ConstraintLayout",
-      "FrameLayout",
-      "RelativeLayout"
-    ],
-    "ans": 1,
-    "hint": "Namespace app:layout_constraint*.",
-    "exp": "Các thuộc tính ràng buộc dạng <code>app:layout_constraintStart_toStartOf</code> đặc trưng cho <b>ConstraintLayout</b>."
   },
   {
     "id": "it4785_old_150",

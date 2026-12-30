@@ -1,9 +1,9 @@
 # Study Hub — Proof of Audit & Answer Verification
 
-> **Content SHA-256:** `5cf245657422dae4`
-> **Generated At:** `2026-12-30T17:27:30.283Z`
+> **Content SHA-256:** `e621d45892bf6508`
+> **Generated At:** `2026-12-30T18:09:29.623Z`
 > **Automated Audit Status:** **PASS (0 errors)**
-> **Static Questions Verified:** **2340** · **Dynamic Generators:** **30** (900 test runs) · **Theory Sections:** **200** · **Full Lecture Sections:** **289** · **KaTeX Expressions:** **20461** · **Visuals/SVGs:** **363**
+> **Static Questions Verified:** **2216** · **Dynamic Generators:** **30** (900 test runs) · **Theory Sections:** **204** · **Full Lecture Sections:** **295** · **KaTeX Expressions:** **20413** · **Visuals/SVGs:** **397**
 
 Tệp này là **bằng chứng bắt buộc (proof)** trước mỗi lần `git push`. Git hook `.git/hooks/pre-push` tự động chạy:
 
@@ -39,8 +39,11 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 | IT4172 Chapters `ch01`–`ch05`, Old Exams & 10 Gens (2026-12-27) | 72 Qs + 91 old + 10 gens | 0 | 7 (`ch03_003` poles, `gen_02` `r4`, `gen_05` `$`, `ch04` `\\;`, `dbbe7a`, 4 spoilers, `ck211_b1`) | 6 (`gen_07/08/09`, `e5e136/298e35`, `ck211_c4`, `ck221_c3`, `ch01_009`) | PASS |
 | EM1180 VHKD `qa_only` `ch01`–`ch06` (LMS PDF, 2026-12-28) | 145 (151 refs − 6 dups) | 2 (`ch04_008`, `ch04_013` PDF key errors) | 1 (`ch03_003` Moodle-shuffled `Cả A và C`) | 5 (12 `trên→còn lại`, 6 errata notes, 20 `.</b>.`) | PASS |
 | IT3120 Full Slide Notes `ln01`–`ln11` (L01–L11, 1,029 slides, 2026-12-30) | 11 ch / 87 secs / 62 tables | 0 | 0 | 10 (minor polish: UML 1990/1994, counts, Slide 21/42–43/78/80, Step 5 note) | PASS |
+| IT4785 Đề GK 20261 (40 câu) & Non-XML Banks (2026-12-31) | 119 old + 218 ch + 50 TQ + 32 FC | 0 (40/40 GK261 blind-verified; C15=`C. HI!`) | 6 (purged `ch04_053`, `ch09_018`, `ch08_011/012`, `ch06_018/019`, `old_009/010/091`; fixed `ch09_006/023`) | 26 (C11/C36 verbatim, 23 hints/topics, `old_130`) | PASS |
+| IT4785 Compose Slide Notes `ln01`–`ln05` (2026-12-31) | 5 ch / 47 secs (337 slides) | 0 | 1 (`ln01` 4 escaped `\\n`) | 9 (`examTraps[2]`, 8 styled tables) | PASS |
+| IT4785 Compose Slide Notes `ln06`–`ln09` (2026-12-31) | 4 ch / 27 secs (333 slides) | 0 | 1 (`ln07` `acitivity` OCR typo) | 3 (`ln08` `companition`, `ln07` quote & M3 dp) | PASS |
 | **Core / Renderer Fixes** | — | — | `grader.js` relative tolerance floor (`<1e-6`); `svg-renderer.js` `showNearest: false`; `it4785/renderer.js` `isHl`; `it3180/renderer.js` AON edges; `theory-view.js` `hasLectureNotes` & cross-chapter jump fix + runtime smoke test (2026-12-31) | — | PASS |
-| **Total** | **2,305 Qs/gens + 36 short + 39 full LN ch + 116 FC** | **23 fixed → 0 remaining** | **118 fixed → 0 remaining** | **195 fixed → 0 remaining** | **ALL PASS** |
+| **Total** | **2,246 Qs/gens + 46 short + 37 full LN ch + 176 FC** | **23 fixed → 0 remaining** | **126 fixed → 0 remaining** | **233 fixed → 0 remaining** | **ALL PASS** |
 
 ---
 
@@ -66,16 +69,16 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 
 | Chương | Câu ôn | MC | MS | SA | Theory Quiz | Flashcard | Công thức | Lý thuyết |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Ch.1 | 23 | 22 | 1 | 0 | 4 | 5 | 4 | 1 |
-| Ch.2 | 10 | 8 | 2 | 0 | 4 | 4 | 4 | 1 |
-| Ch.3 | 33 | 30 | 3 | 0 | 4 | 4 | 5 | 1 |
-| Ch.4 | 71 | 54 | 17 | 0 | 4 | 4 | 4 | 1 |
-| Ch.5 | 32 | 20 | 12 | 0 | 4 | 2 | 4 | 1 |
-| Ch.6 | 61 | 54 | 7 | 0 | 4 | 3 | 4 | 1 |
-| Ch.7 | 17 | 17 | 0 | 0 | 4 | 3 | 4 | 1 |
-| Ch.8 | 22 | 21 | 1 | 0 | 4 | 2 | 4 | 1 |
-| Ch.9 | 23 | 22 | 1 | 0 | 4 | 3 | 4 | 1 |
-| Ch.10 | 29 | 28 | 1 | 0 | 4 | 2 | 4 | 1 |
+| Ch.1 | 30 | 29 | 1 | 0 | 4 | 3 | 5 | 1 |
+| Ch.2 | 22 | 20 | 2 | 0 | 4 | 3 | 5 | 1 |
+| Ch.3 | 32 | 29 | 3 | 0 | 4 | 3 | 5 | 1 |
+| Ch.4 | 32 | 21 | 11 | 0 | 4 | 3 | 5 | 1 |
+| Ch.5 | 12 | 9 | 3 | 0 | 4 | 3 | 5 | 1 |
+| Ch.6 | 25 | 24 | 1 | 0 | 6 | 3 | 5 | 1 |
+| Ch.7 | 17 | 17 | 0 | 0 | 6 | 3 | 4 | 1 |
+| Ch.8 | 9 | 8 | 1 | 0 | 6 | 3 | 5 | 1 |
+| Ch.9 | 15 | 14 | 1 | 0 | 6 | 4 | 5 | 1 |
+| Ch.10 | 24 | 23 | 1 | 0 | 6 | 4 | 5 | 1 |
 
 ### IT3180 — Nhập môn Công nghệ Phần mềm (`katex: false`)
 
@@ -130,13 +133,13 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 
 ## 3. Automated Checks Verified (0 Errors)
 
-- [x] `node --check` syntax check across all 184 core, shared & enabled subject scripts
+- [x] `node --check` syntax check across all 182 core, shared & enabled subject scripts
 - [x] Zero `??` nullish coalescing operators (safe for older mobile WebViews)
 - [x] Unique question / generator / flashcard IDs across every subject
-- [x] `Grader.grade()` tested on all **2340** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
+- [x] `Grader.grade()` tested on all **2216** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
 - [x] All **30** dynamic generators executed **30×** each (**900/900** valid)
-- [x] All **20461** KaTeX expressions parsed strictly with zero errors
-- [x] All **363** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
+- [x] All **20413** KaTeX expressions parsed strictly with zero errors
+- [x] All **397** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
 - [x] Zero duplicate `mc` options, zero `exp` vs `opts[ans]` mismatches
 - [x] Zero leaked PDF headers/URLs, zero combining-dot OCR artifacts (`U+0323`), zero raw Markdown backticks/bold in HTML fields
 
@@ -144,9 +147,9 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 
 | Bundle | Size | External Links | External Scripts | KaTeX Included |
 |---|---:|---:|---:|---|
-| `dist/Study_Hub_All.html` | 4907.6 KB | 0 | 0 | true |
+| `dist/Study_Hub_All.html` | 4790.4 KB | 0 | 0 | true |
 | `dist/Study_Hub_IT4593.html` | 2147.8 KB | 0 | 0 | true |
-| `dist/Study_Hub_IT4785.html` | 1006.2 KB | 0 | 0 | false |
+| `dist/Study_Hub_IT4785.html` | 889.0 KB | 0 | 0 | false |
 | `dist/Study_Hub_IT3180.html` | 827.6 KB | 0 | 0 | false |
 | `dist/Study_Hub_IT3120.html` | 1105.9 KB | 0 | 0 | false |
 | `dist/Study_Hub_IT4172.html` | 1361.5 KB | 0 | 0 | true |

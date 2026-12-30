@@ -5,40 +5,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
   {
     "chapter": 9,
     "topic": "Đa luồng & UI Thread",
-    "source": "Ngân hàng IT4785 · Câu 1915",
-    "type": "mc",
-    "q": "Broadcast receivers chạy ở thread nào trong Android?",
-    "opts": [
-      "Worker Thread",
-      "Main Thread",
-      "Background Thread",
-      "System Thread"
-    ],
-    "ans": 1,
-    "hint": "Ôn lại mục \"Đa luồng & UI Thread\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>Main Thread</b>.",
-    "id": "it4785_ch09_001"
-  },
-  {
-    "chapter": 9,
-    "topic": "Kotlin Coroutines",
-    "source": "Ngân hàng IT4785 · Câu 1932",
-    "type": "mc",
-    "q": "Phương thức nào bắt buộc phải viết chồng (override) khi sử dụng lớp AsyncTask?",
-    "opts": [
-      "doInBackground()",
-      "onPostExecute()",
-      "onPreExecute()",
-      "onProgressUpdate()"
-    ],
-    "ans": 0,
-    "hint": "Ôn lại mục \"Kotlin Coroutines\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>doInBackground()</b>.",
-    "id": "it4785_ch09_002"
-  },
-  {
-    "chapter": 9,
-    "topic": "Đa luồng & UI Thread",
     "source": "Ngân hàng IT4785 · Câu 1966 · Đề GK 20201 · Đề 1 · Câu 22",
     "type": "mc",
     "q": "Tác vụ quản lý việc phản hồi các tương tác với người dùng chạy ở thread nào?",
@@ -72,54 +38,20 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
   },
   {
     "chapter": 9,
-    "topic": "Kotlin Coroutines",
-    "source": "Ngân hàng IT4785 · Câu 1971",
-    "type": "mc",
-    "q": "Bản chất của AsyncTask trong Android là?",
-    "opts": [
-      "Giống như một thread bình thường của java, nhưng được Android đóng gói lại để dễ cho người lập trình hơn, người dùng sẽ quản lý việc thread được chạy.",
-      "Tạo ra một task chạy ngầm, người lập trình sẽ quản lý khi nào task này được chạy",
-      "Tạo ra một task chạy ngầm, hệ điều hành sẽ quản lý khi nào task này được chạy",
-      "Giống như process trong linux"
-    ],
-    "ans": 2,
-    "hint": "Ôn lại mục \"Kotlin Coroutines\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>Tạo ra một task chạy ngầm, hệ điều hành sẽ quản lý khi nào task này được chạy</b>.",
-    "id": "it4785_ch09_005"
-  },
-  {
-    "chapter": 9,
     "topic": "Kết nối Internet & Quyền",
     "source": "Ngân hàng IT4785 · Câu 1977",
     "type": "mc",
     "q": "Quyền nào sau đây cần xin để truy cập GPS?",
     "opts": [
-      "&lt;uses-permission android:name=\"android.permission.ACCESS_MOCK_LOCATION\"/&gt",
-      "&lt;uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" /&gt",
+      "&lt;uses-permission android:name=\"android.permission.ACCESS_MOCK_LOCATION\"/&gt;",
+      "&lt;uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" /&gt;",
       "&lt;uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" /&gt;",
       "&lt;uses-permission android:name=\"android.permission.ACCESS_GPS_STATE\" /&gt;"
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Kết nối Internet & Quyền\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>&lt;uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" /&gt</b>.",
+    "exp": "Đáp án chính xác là: <b>&lt;uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" /&gt;</b>.",
     "id": "it4785_ch09_006"
-  },
-  {
-    "chapter": 9,
-    "topic": "Kotlin Coroutines",
-    "source": "Ngân hàng IT4785 · Câu 15374",
-    "type": "mc",
-    "q": "Khi sử dụng lớp AsyncTask, phương thức nào không được sử dụng để cập nhật giao diện?",
-    "opts": [
-      "onPostExecute()",
-      "onProgressUpdate()",
-      "doInBackground()",
-      "onPreExecute()"
-    ],
-    "ans": 2,
-    "hint": "Ôn lại mục \"Kotlin Coroutines\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>doInBackground()</b>.",
-    "id": "it4785_ch09_007"
   },
   {
     "chapter": 9,
@@ -157,23 +89,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
   },
   {
     "chapter": 9,
-    "topic": "Kotlin Coroutines",
-    "source": "Ngân hàng IT4785 · Câu 15377",
-    "type": "mc",
-    "q": "Phương thức nào bắt buộc phải viết chồng khi sử dụng lớp AsyncTask?",
-    "opts": [
-      "doInBackground()",
-      "onPreExecute()",
-      "onPostExecute()",
-      "onProgressUpdate()"
-    ],
-    "ans": 0,
-    "hint": "Ôn lại mục \"Kotlin Coroutines\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>doInBackground()</b>.",
-    "id": "it4785_ch09_010"
-  },
-  {
-    "chapter": 9,
     "topic": "Kết nối Internet & Quyền",
     "source": "Ngân hàng IT4785 · Câu 15379",
     "type": "mc",
@@ -203,23 +118,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     "hint": "Ôn lại mục \"Đa luồng & UI Thread\" ở tab Học lý thuyết (Chương 9).",
     "exp": "Đáp án chính xác là: <b>Không</b>.",
     "id": "it4785_ch09_012"
-  },
-  {
-    "chapter": 9,
-    "topic": "Kết nối Internet & Quyền",
-    "source": "Ngân hàng IT4785 · Câu 15370",
-    "type": "mc",
-    "q": "Để truyền tham số kiểu String cho phương thức doInBackground() thì cách nào sau đây được sử dụng? Giả sử lớp mới được tạo ra có tên là SlowTask.",
-    "opts": [
-      "new SlowTask().execute(\"param1\", \"param2\");",
-      "new SlowTask(\"param1\", \"param2\").execute();",
-      "new SlowTask().run(\"param1\", \"param2\");",
-      "new SlowTask(\"param1\", \"param2\").run();"
-    ],
-    "ans": 0,
-    "hint": "Ôn lại mục \"Kết nối Internet & Quyền\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>new SlowTask().execute(\"param1\", \"param2\");</b>.",
-    "id": "it4785_ch09_013"
   },
   {
     "chapter": 9,
@@ -271,40 +169,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     "hint": "Liên hệ kiến thức mục \"Retrofit, JSON & Coil\" (Chương 9).",
     "exp": "Đáp án chính xác là: <b>Để phân tích cú pháp phản hồi JSON qua một dịch vụ web thành các đối tượng dữ liệu Kotlin.</b>.",
     "id": "it4785_ch09_016"
-  },
-  {
-    "chapter": 9,
-    "topic": "Kết nối Internet & Quyền",
-    "source": "Google Android Quiz · Bài 11: Kết nối Internet",
-    "type": "mc",
-    "q": "Bạn sử dụng phương thức Glide nào để cho biết ImageView chứa hình ảnh đã tải?",
-    "opts": [
-      "into()",
-      "with()",
-      "imageview()",
-      "apply()"
-    ],
-    "ans": 0,
-    "hint": "Liên hệ kiến thức mục \"Kết nối Internet & Quyền\" (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>into()</b>.",
-    "id": "it4785_ch09_017"
-  },
-  {
-    "chapter": 9,
-    "topic": "Kết nối Internet & Quyền",
-    "source": "Google Android Quiz · Bài 11: Kết nối Internet",
-    "type": "mc",
-    "q": "Bạn chỉ định hình ảnh của phần giữ chỗ cần hiển thị khi Glide đang tải theo cách nào?",
-    "opts": [
-      "Sử dụng phương thức into() với một đối tượng có thể vẽ.",
-      "Sử dụng RequestOptions() rồi gọi phương thức placeholder() bằng một đối tượng có thể vẽ.",
-      "Chỉ định thuộc tính Glide.placeholder cho một đối tượng có thể vẽ.",
-      "Sử dụng RequestOptions() rồi gọi phương thức loadingImage() bằng một đối tượng có thể vẽ."
-    ],
-    "ans": 1,
-    "hint": "Liên hệ kiến thức mục \"Kết nối Internet & Quyền\" (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>Sử dụng RequestOptions() rồi gọi phương thức placeholder() bằng một đối tượng có thể vẽ.</b>.",
-    "id": "it4785_ch09_018"
   },
   {
     "chapter": 9,
@@ -382,7 +246,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     "q": "Chọn TẤT CẢ các thư viện chuẩn thường được giảng dạy cùng nhau ở Unit 5 (Compose) để gọi REST API, giải mã JSON và tải ảnh bất đồng bộ:",
     "opts": [
       "Retrofit",
-      "Kotlinx Serialization / Gson",
+      "Moshi / Kotlinx Serialization",
       "Coil (AsyncImage)",
       "RoomDAO"
     ],
@@ -392,7 +256,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
       2
     ],
     "hint": "Room dùng cho cơ sở dữ liệu cục bộ, không phải tải dữ liệu mạng.",
-    "exp": "Bộ ba kết nối mạng trong Android hiện đại (Unit 5): <b>Retrofit</b> (HTTP client), <b>Kotlinx Serialization/Gson</b> (parse JSON → Kotlin objects), và <b>Coil</b> (tải &amp; cache ảnh bằng <code>AsyncImage</code>).",
+    "exp": "Bộ ba kết nối mạng trong Android hiện đại (Unit 5): <b>Retrofit</b> (HTTP client), <b>Moshi (slide HUST 2026.1 dùng Moshi + KSP; codelab Google dùng Kotlinx Serialization)</b> (parse JSON → Kotlin objects), và <b>Coil</b> (tải &amp; cache ảnh bằng <code>AsyncImage</code>).",
     "id": "it4785_ch09_023"
   }
 ];

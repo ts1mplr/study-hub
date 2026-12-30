@@ -72,23 +72,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
   },
   {
     "chapter": 10,
-    "topic": "SharedPreferences & DataStore",
-    "source": "Ngân hàng IT4785 · Câu 1964",
-    "type": "mc",
-    "q": "Ta nên sử dụng SharedPreferences khi nào?",
-    "opts": [
-      "Lưu dữ liệu nhỏ dạng key/value trong cùng phiên làm việc của người dùng",
-      "Lưu dữ liệu nhỏ dạng key/value trong các phiên làm việc khác nhau của người dùng",
-      "Lưu dữ liệu lớn dạng key/value trong cùng phiên làm việc của người dùng",
-      "Lưu dữ liệu lớn dạng key/value trong các phiên làm việc khác nhau của người dùng"
-    ],
-    "ans": 1,
-    "hint": "Ôn lại mục \"SharedPreferences & DataStore\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Lưu dữ liệu nhỏ dạng key/value trong các phiên làm việc khác nhau của người dùng</b>.",
-    "id": "it4785_ch10_005"
-  },
-  {
-    "chapter": 10,
     "topic": "SQLite & Lưu trữ dữ liệu",
     "source": "Ngân hàng IT4785 · Câu 15354",
     "type": "mc",
@@ -103,38 +86,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
     "exp": "Đáp án chính xác là: <b>Có thể lưu trữ vào file ở thư mục cài đặt của ứng dụng hoặc thư mục dùng chung</b>.",
     "id": "it4785_ch10_006"
-  },
-  {
-    "chapter": 10,
-    "topic": "SQLite & Lưu trữ dữ liệu",
-    "source": "Ngân hàng IT4785 · Câu 15355",
-    "type": "mc",
-    "q": "Câu lệnh db.execSQL(\"insert into tblAMIGO(name, phone) values ('AAA', '555-1111');\"); trả về thông tin gì?",
-    "opts": [
-      "Số bản ghi bị ảnh hưởng",
-      "ID của bản ghi vừa được thêm",
-      "Phương thức execSQL() không có giá trị trả về"
-    ],
-    "ans": 2,
-    "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Phương thức execSQL() không có giá trị trả về</b>.",
-    "id": "it4785_ch10_007"
-  },
-  {
-    "chapter": 10,
-    "topic": "SQLite & Lưu trữ dữ liệu",
-    "source": "Ngân hàng IT4785 · Câu 15356",
-    "type": "mc",
-    "q": "Giả sử db là một đối tượng thuộc lớp SQLiteDatabase đã được khởi tạo trước đó, dòng lệnh sau sẽ trả về kết quả như thế nào? long res = db.insert(\"tblUsers\", null, new ContentValues());",
-    "opts": [
-      "Lệnh insert thực hiện thành công, trả về id của bản ghi mới",
-      "Lệnh insert thực hiện không thành công, trả về giá trị -1",
-      "Dòng lệnh bị lỗi, không thực hiện được"
-    ],
-    "ans": 1,
-    "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Lệnh insert thực hiện không thành công, trả về giá trị -1</b>.",
-    "id": "it4785_ch10_008"
   },
   {
     "chapter": 10,
@@ -220,23 +171,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
     "exp": "Đáp án chính xác là: <b>External Storage</b>.",
     "id": "it4785_ch10_013"
-  },
-  {
-    "chapter": 10,
-    "topic": "SQLite & Lưu trữ dữ liệu",
-    "source": "Ngân hàng IT4785 · Câu 15364",
-    "type": "mc",
-    "q": "Phương án nào thích hợp nhất cho việc lưu trữ các cài đặt của ứng dụng?",
-    "opts": [
-      "External Storage",
-      "Shared Preferences",
-      "Internal Storage",
-      "SQLite Databases"
-    ],
-    "ans": 1,
-    "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Shared Preferences</b>.",
-    "id": "it4785_ch10_014"
   },
   {
     "chapter": 10,
@@ -356,23 +290,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     "hint": "Liên hệ kiến thức mục \"Lưu trữ File (Internal/External)\" (Chương 10).",
     "exp": "Đáp án chính xác là: <b>Room</b>.",
     "id": "it4785_ch10_021"
-  },
-  {
-    "chapter": 10,
-    "topic": "SQLite & Lưu trữ dữ liệu",
-    "source": "Google Android Quiz · Bài 12: Mẫu kho lưu trữ và WorkManager",
-    "type": "mc",
-    "q": "Transformations.map chuyển đổi một LiveData thành một ___ khác.",
-    "opts": [
-      "ViewModel",
-      "LiveData",
-      "Kho lưu trữ",
-      "Đối tượng DAO"
-    ],
-    "ans": 1,
-    "hint": "Liên hệ kiến thức mục \"SQLite & Lưu trữ dữ liệu\" (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>LiveData</b>.",
-    "id": "it4785_ch10_022"
   },
   {
     "chapter": 10,

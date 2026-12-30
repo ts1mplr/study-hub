@@ -223,22 +223,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
   },
   {
     "chapter": 3,
-    "topic": "AndroidManifest.xml",
-    "source": "Ngân hàng IT4785 · Câu 17507",
-    "type": "mc",
-    "q": "Khi dùng các đối tượng nào sau đây, ta không nhất thiết phải khai báo trong file AndroidManifest.xml?",
-    "opts": [
-      "Service",
-      "Broadcast Receiver",
-      "Activity"
-    ],
-    "ans": 1,
-    "hint": "Ôn lại mục \"AndroidManifest.xml\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Broadcast Receiver</b>.",
-    "id": "it4785_ch03_014"
-  },
-  {
-    "chapter": 3,
     "topic": "Cấu trúc Project & Tài nguyên",
     "source": "Ngân hàng IT4785 · Câu 15416",
     "type": "mc",
@@ -253,24 +237,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     "hint": "Ôn lại mục \"Cấu trúc Project & Tài nguyên\" ở tab Học lý thuyết (Chương 3).",
     "exp": "Đáp án chính xác là: <b>Thiết lập trong file AndroidManifest.xml</b>.",
     "id": "it4785_ch03_015"
-  },
-  {
-    "chapter": 3,
-    "topic": "Cấu trúc Project & Tài nguyên",
-    "source": "Ngân hàng IT4785 · Câu 15430",
-    "type": "mc",
-    "q": "Công cụ chỉnh sửa giao diện trực quan trong Android Studio phù hợp với việc sử dụng kiểu layout nào nhất?",
-    "opts": [
-      "ConstraintLayout",
-      "RelativeLayout",
-      "LinearLayout",
-      "TableLayout",
-      "FrameLayout"
-    ],
-    "ans": 0,
-    "hint": "Ôn lại mục \"Cấu trúc Project & Tài nguyên\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>ConstraintLayout</b>.",
-    "id": "it4785_ch03_016"
   },
   {
     "chapter": 3,
@@ -424,57 +390,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     "topic": "Cấu trúc Project & Tài nguyên",
     "source": "Google Android Quiz · Bài 4: Xây dựng ứng dụng Android đầu tiên",
     "type": "mc",
-    "q": "Phương thức nào trên Activity làm tăng cường (inflate) bố cục của ứng dụng và làm xuất hiện các thành phần hiển thị dưới dạng đối tượng?",
-    "opts": [
-      "onCreate()",
-      "setClickListener()",
-      "setContentView()",
-      "show()"
-    ],
-    "ans": 2,
-    "hint": "Liên hệ kiến thức mục \"Cấu trúc Project & Tài nguyên\" (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>setContentView()</b>.",
-    "id": "it4785_ch03_025"
-  },
-  {
-    "chapter": 3,
-    "topic": "Cấu trúc Project & Tài nguyên",
-    "source": "Google Android Quiz · Bài 4: Xây dựng ứng dụng Android đầu tiên",
-    "type": "mc",
-    "q": "Bạn sử dụng thuộc tính thành phần hiển thị nào để thiết lập chiều rộng của một View sao cho vừa với nội dung bên trong?",
-    "opts": [
-      "android:view_width=\"wrap\"",
-      "android:layout_width=\"wrap_content\"",
-      "android:layout_height=\"wrap_content\"",
-      "android:layout_width=\"match_parent\""
-    ],
-    "ans": 1,
-    "hint": "Liên hệ kiến thức mục \"Cấu trúc Project & Tài nguyên\" (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>android:layout_width=\"wrap_content\"</b>.",
-    "id": "it4785_ch03_026"
-  },
-  {
-    "chapter": 3,
-    "topic": "Cấu trúc Project & Tài nguyên",
-    "source": "Google Android Quiz · Bài 4: Xây dựng ứng dụng Android đầu tiên",
-    "type": "mc",
-    "q": "Phương thức nào làm thay đổi tài nguyên hình ảnh của ImageView trong mã Kotlin?",
-    "opts": [
-      "setImageResource()",
-      "setImageURI()",
-      "setImage()",
-      "setImageRes()"
-    ],
-    "ans": 0,
-    "hint": "Liên hệ kiến thức mục \"Cấu trúc Project & Tài nguyên\" (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>setImageResource()</b>.",
-    "id": "it4785_ch03_027"
-  },
-  {
-    "chapter": 3,
-    "topic": "Cấu trúc Project & Tài nguyên",
-    "source": "Google Android Quiz · Bài 4: Xây dựng ứng dụng Android đầu tiên",
-    "type": "mc",
     "q": "Từ khoá lateinit trong khai báo biến thể hiện điều gì trong mã Kotlin?",
     "opts": [
       "Biến này không bao giờ được khởi tạo.",
@@ -574,5 +489,77 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     "hint": "Composable không trả về View và chỉ gọi được từ bên trong một Composable khác.",
     "exp": "Hàm <code>@Composable</code> không trả về kiểu <code>View</code> (thường trả về <code>Unit</code>), viết PascalCase, và chỉ có thể gọi từ một ngữ cảnh Composable khác.",
     "id": "it4785_ch03_033"
+  },
+  {
+    "id": "it4785_ch03_gk261_22",
+    "chapter": 3,
+    "topic": "Jetpack Compose · remember",
+    "source": "Đề GK 20261 · Mã đề A · Câu 22",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Trong <code>var result by remember { mutableStateOf(1) }</code>, hàm <code>remember</code> có vai trò gì?",
+    "opts": [
+      "Tạo state quan sát được",
+      "Cho phép đọc/ghi trực tiếp như một biến",
+      "Cập nhật cây UI",
+      "Lưu object qua các lần recomposition"
+    ],
+    "ans": 3,
+    "hint": "Phân biệt vai trò của remember, mutableStateOf và từ khóa by.",
+    "exp": "Đáp án đúng: <b>Lưu object qua các lần recomposition</b>. <code>mutableStateOf(1)</code> tạo state quan sát được, từ khóa <code>by</code> ủy quyền để đọc/ghi trực tiếp như biến, còn <code>remember</code> lưu giữ đối tượng state đó qua các lần recomposition để không bị khởi tạo lại."
+  },
+  {
+    "id": "it4785_ch03_gk261_23",
+    "chapter": 3,
+    "topic": "Jetpack Compose · Layout cơ bản",
+    "source": "Đề GK 20261 · Mã đề A · Câu 23",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Layout composable nào sắp xếp các phần tử con theo chiều ngang?",
+    "opts": [
+      "Box",
+      "Column",
+      "Row",
+      "Nest"
+    ],
+    "ans": 2,
+    "hint": "Nhớ 3 layout composable cơ bản trong Compose.",
+    "exp": "Đáp án đúng: <b>Row</b>. Trong Jetpack Compose: <code>Row</code> xếp con theo chiều ngang, <code>Column</code> xếp con theo chiều dọc, và <code>Box</code> xếp chồng các con lên nhau."
+  },
+  {
+    "id": "it4785_ch03_gk261_24",
+    "chapter": 3,
+    "topic": "Tài nguyên Android · strings.xml",
+    "source": "Đề GK 20261 · Mã đề A · Câu 24",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Tài nguyên chuỗi <code>app_name</code> trong <code>res/values/strings.xml</code> được tham chiếu trong mã như thế nào?",
+    "opts": [
+      "R.drawable.app_name",
+      "res.values.app_name",
+      "R.string.app_name",
+      "strings.app_name"
+    ],
+    "ans": 2,
+    "hint": "Cú pháp truy cập tài nguyên chuỗi qua lớp R.",
+    "exp": "Đáp án đúng: <b>R.string.app_name</b>. Các tài nguyên chuỗi trong <code>res/values/strings.xml</code> được truy cập thông qua lớp <code>R</code> theo cú pháp <code>R.string.&lt;tên_chuỗi&gt;</code>, tức là <code>R.string.app_name</code>."
+  },
+  {
+    "id": "it4785_ch03_gk261_37",
+    "chapter": 3,
+    "topic": "Jetpack Compose · Annotation",
+    "source": "Đề GK 20261 · Mã đề A · Câu 37",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Trong Jetpack Compose, hàm mô tả giao diện người dùng được đánh dấu bằng chú thích nào?",
+    "opts": [
+      "@Preview",
+      "@Composable",
+      "@Compose",
+      "@UIElement"
+    ],
+    "ans": 1,
+    "hint": "Phân biệt annotation đánh dấu hàm UI và annotation xem trước trong Android Studio.",
+    "exp": "Đáp án đúng: <b>@Composable</b>. Annotation <code>@Composable</code> báo cho Compose compiler rằng hàm đó mô tả một phần giao diện người dùng."
   }
 ];

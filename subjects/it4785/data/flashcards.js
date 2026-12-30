@@ -1,206 +1,215 @@
 window.STUDY_HUB_IT4785_DATA = window.STUDY_HUB_IT4785_DATA || {};
 
 window.STUDY_HUB_IT4785_DATA.flashcards = [
-  // Ch 1
+  // Ch 1 (3)
   {
     id: "it4785_fc_01", chapter: 1, category: "Kiến trúc OS",
     frontTitle: "Kiến trúc 5 tầng của Android Stack",
-    frontBody: "Kể tên từ tầng cao nhất xuống tầng thấp nhất của hệ điều hành Android.",
-    backHtml: "<ol><li><b>System Apps</b> (tầng cao nhất)</li><li><b>Java/Kotlin API Framework</b></li><li><b>Android Runtime (ART) &amp; Native C/C++ Libraries</b> (SQLite, WebKit, OpenGL ES)</li><li><b>Hardware Abstraction Layer (HAL)</b></li><li><b>Linux Kernel</b> (nhân hệ điều hành, drivers, bảo mật)</li></ol>"
+    frontBody: "Kể tên 5 tầng của hệ điều hành Android từ trên xuống dưới.",
+    backHtml: "<ol><li><b>System and User Apps</b> (ứng dụng hệ thống &amp; người dùng)</li><li><b>Java/Kotlin API Framework</b> (Activity Manager, Notification, Resource...)</li><li><b>Android Runtime (ART) &amp; Native C/C++ Libraries</b> (mỗi app chạy trong tiến trình &amp; ART riêng)</li><li><b>Hardware Abstraction Layer (HAL)</b> (giao diện chuẩn cho Camera, Bluetooth, Audio)</li><li><b>Linux Kernel</b> (quản lý tiến trình, bộ nhớ, bảo mật, drivers)</li></ol>"
   },
   {
-    id: "it4785_fc_02", chapter: 1, category: "So sánh",
-    frontTitle: "Android vs iOS (Đề thi hay hỏi)",
-    frontBody: "Ưu điểm nổi bật của phát triển ứng dụng Android so với iOS là gì?",
-    backHtml: "<ul><li>Đa nền tảng máy phát triển (Windows, Linux, macOS).</li><li>Nhiều IDE/công cụ hỗ trợ (Android Studio, VS Code...).</li><li>Thử nghiệm dễ dàng trên thiết bị vật lý, dễ kết nối ngoại vi.</li><li><i>Thách thức thực sự:</i> Phân mảnh thiết bị (kích thước màn hình, phiên bản OS).</li></ul>"
+    id: "it4785_fc_02", chapter: 1, category: "Kotlin Cơ bản",
+    frontTitle: "val vs var &amp; Chuyển đổi kiểu",
+    frontBody: "Phân biệt <code>val</code>/<code>var</code> và vì sao <code>val b: Byte = 6.toInt()</code> bị lỗi?",
+    backHtml: "<ul><li><b>val</b>: biến bất biến (chỉ đọc, gán 1 lần duy nhất).</li><li><b>var</b>: biến khả biến (có thể gán lại giá trị cùng kiểu).</li><li>Kotlin không tự ép kiểu ngầm giữa các kiểu số — phải gọi tường minh <code>i.toByte()</code>, <code>x.toDouble()</code>...</li></ul>"
   },
   {
-    id: "it4785_fc_03", chapter: 1, category: "Kotlin",
-    frontTitle: "val vs var",
-    frontBody: "Phân biệt từ khóa khai báo biến <code>val</code> và <code>var</code> trong Kotlin.",
-    backHtml: "<ul><li><b>val</b> (value): Bất biến / chỉ đọc (read-only), chỉ gán 1 lần duy nhất.</li><li><b>var</b> (variable): Khả biến (mutable), có thể gán lại giá trị mới.</li></ul>"
+    id: "it4785_fc_03", chapter: 1, category: "Null Safety",
+    frontTitle: "4 toán tử Null Safety trong Kotlin",
+    frontBody: "Ý nghĩa của <code>T?</code>, <code>?.</code>, <code>?:</code> và <code>!!</code> là gì?",
+    backHtml: "<ul><li><b>T?</b>: cho phép biến chứa giá trị <code>null</code>.</li><li><b>?.</b> (Safe call): gọi hàm/thuộc tính nếu khác null, ngược lại trả <code>null</code>.</li><li><b>?:</b> (Elvis): trả giá trị mặc định bên phải nếu vế trái là <code>null</code>.</li><li><b>!!</b>: ép kiểu non-null; ném <code>NullPointerException</code> nếu biến null.</li></ul>"
+  },
+
+  // Ch 2 (3)
+  {
+    id: "it4785_fc_04", chapter: 2, category: "Kotlin Functions",
+    frontTitle: "Unit, Lambda &amp; Trailing Lambda",
+    frontBody: "Kiểu trả về mặc định của hàm Kotlin là gì? Khi nào dùng trailing lambda?",
+    backHtml: "<ul><li>Kiểu trả về mặc định là <b>Unit</b> (singleton chỉ có 1 giá trị <code>Unit</code>).</li><li>Khi tham số cuối cùng là hàm/lambda, có thể tách khối <code>{ ... }</code> ra ngoài dấu ngoặc tròn (VD: <code>repeat(3) { println(\"Hi\") }</code>).</li><li>Toán tử <code>::</code> dùng để truyền tham chiếu hàm có tên.</li></ul>"
   },
   {
-    id: "it4785_fc_04", chapter: 1, category: "Kotlin Null Safety",
-    frontTitle: "4 toán tử Null Safety",
-    frontBody: "Giải thích ý nghĩa của <code>?</code>, <code>?.</code>, <code>?:</code>, và <code>!!</code>.",
-    backHtml: "<ul><li><b>T?</b>: Cho phép biến nhận giá trị <code>null</code>.</li><li><b>?.</b> (Safe call): Gọi thuộc tính/hàm nếu khác null, ngược lại trả về <code>null</code>.</li><li><b>?:</b> (Elvis): Trả về giá trị mặc định bên phải nếu vế trái là <code>null</code>.</li><li><b>!!</b> (Not-null assertion): Ép non-null; ném <code>NullPointerException</code> nếu null.</li></ul>"
-  },
-  {
-    id: "it4785_fc_05", chapter: 1, category: "Kotlin",
-    frontTitle: "Câu lệnh when vs switch",
-    frontBody: "Biểu thức <code>when</code> trong Kotlin có thể làm gì hơn <code>switch</code> của Java?",
-    backHtml: "Hỗ trợ kiểm tra giá trị đơn, nhiều giá trị <code>1, 2 -></code>, khoảng <code>in 1..10 -></code>, kiểm tra kiểu <code>is String -></code>, và có thể dùng như một biểu thức trả về giá trị."
-  },
-  // Ch 2
-  {
-    id: "it4785_fc_06", chapter: 2, category: "Kotlin Functions",
-    frontTitle: "Kiểu trả về mặc định trong Kotlin",
-    frontBody: "Nếu không khai báo kiểu trả về cho hàm Kotlin, hàm trả về kiểu gì?",
-    backHtml: "<b>Unit</b> (tương đương <code>void</code> trong Java/C, nhưng <code>Unit</code> là một kiểu đối tượng singleton thực sự)."
-  },
-  {
-    id: "it4785_fc_07", chapter: 2, category: "Kotlin Collections",
-    frontTitle: "Eager vs Lazy Filter",
+    id: "it4785_fc_05", chapter: 2, category: "Collections",
+    frontTitle: "Bộ lọc Eager vs Lazy (Sequence)",
     frontBody: "So sánh <code>list.filter { ... }</code> và <code>list.asSequence().filter { ... }</code>.",
-    backHtml: "<ul><li><b>Eager</b> (<code>filter</code> thường): Đánh giá ngay toàn bộ và tạo List trung gian mới ở mỗi bước.</li><li><b>Lazy</b> (<code>asSequence()</code>): Chỉ tính toán khi có thao tác kết thúc (<code>toList()</code>, <code>first()</code>) — tiết kiệm bộ nhớ với tập dữ liệu lớn.</li></ul>"
+    backHtml: "<ul><li><b>Eager</b> (mặc định): tính toán ngay và tạo một danh sách trung gian mới mỗi bước.</li><li><b>Lazy</b> (<code>asSequence()</code>): trì hoãn việc tính toán đến khi gọi hàm kết thúc (như <code>toList()</code>), tiết kiệm bộ nhớ với tập dữ liệu lớn.</li></ul>"
   },
   {
-    id: "it4785_fc_08", chapter: 2, category: "Kotlin OOP",
-    frontTitle: "Lớp đặc biệt trong Kotlin",
-    frontBody: "Phân biệt <code>data class</code>, <code>enum class</code>, <code>sealed class</code> và <code>object</code>.",
-    backHtml: "<ul><li><b>data class</b>: Chuyên lưu dữ liệu (tự sinh <code>equals, hashCode, toString, copy</code>).</li><li><b>enum class</b>: Tập hữu hạn hằng số cùng kiểu.</li><li><b>sealed class</b>: Phân cấp lớp đóng (biết hết lớp con tại thời điểm biên dịch, hợp với <code>when</code>).</li><li><b>object</b>: Khai báo Singleton duy nhất một thể hiện.</li></ul>"
+    id: "it4785_fc_06", chapter: 2, category: "Kotlin OOP",
+    frontTitle: "open, interface, data class &amp; object",
+    frontBody: "Tóm tắt quy tắc kế thừa mặc định và các lớp đặc biệt trong Kotlin.",
+    backHtml: "<ul><li>Mọi lớp/hàm mặc định là <b>final</b> → phải thêm <code>open</code> hoặc <code>abstract</code> để kế thừa.</li><li>Một lớp kế thừa tối đa <b>1 lớp cha</b> nhưng triển khai nhiều <code>interface</code>.</li><li><b>data class</b> tự sinh <code>equals, hashCode, toString, copy</code>; <b>object</b> là Singleton; <b>companion object</b> dùng chung cho mọi instance của lớp.</li></ul>"
   },
+
+  // Ch 3 (3)
   {
-    id: "it4785_fc_09", chapter: 2, category: "Kotlin OOP",
-    frontTitle: "Quy tắc kế thừa mặc định",
-    frontBody: "Vì sao không thể kế thừa một lớp Kotlin thông thường bằng <code>class B : A()</code>?",
-    backHtml: "Trong Kotlin, mọi lớp và phương thức mặc định đều là <b>final</b> (đóng). Phải thêm từ khóa <b>open</b> (hoặc <code>abstract</code>) trước lớp/hàm mới cho phép kế thừa và <code>override</code>."
-  },
-  // Ch 3
-  {
-    id: "it4785_fc_10", chapter: 3, category: "Cấu trúc Project",
-    frontTitle: "APK gồm 3 thành phần chính nào?",
-    frontBody: "APK viết tắt là gì và bên trong chứa những thành phần cốt lõi nào?",
-    backHtml: "<b>APK = Android Package</b>. 3 thành phần chính: (1) Mã thực thi Dalvik/ART (<code>classes.dex</code>), (2) Tài nguyên đã biên dịch (<code>res/</code>, <code>resources.arsc</code>), (3) Tệp cấu hình <code>AndroidManifest.xml</code>."
-  },
-  {
-    id: "it4785_fc_11", chapter: 3, category: "Cấu trúc Project",
-    frontTitle: "Vai trò của lớp R &amp; thư mục res/",
-    frontBody: "Lớp <code>R</code> do ai sinh ra? Thư mục <code>res/</code> KHÔNG chứa file gì?",
-    backHtml: "<ul><li>Lớp <b>R</b> được công cụ build tự động sinh ra để ánh xạ tài nguyên XML/ảnh thành ID số nguyên (VD: <code>R.string.app_name</code>, <code>R.id.btnOk</code>).</li><li>Thư mục <b>res/</b> KHÔNG chứa file khai báo thư viện phụ thuộc (đó là <code>build.gradle</code>) và không chứa mã nguồn Kotlin/Java.</li></ul>"
-  },
-  {
-    id: "it4785_fc_12", chapter: 3, category: "Cấu hình",
+    id: "it4785_fc_07", chapter: 3, category: "Gradle &amp; SDK",
     frontTitle: "minSdk vs targetSdk vs compileSdk",
-    frontBody: "Phân biệt 3 chỉ số API Level trong tệp Gradle.",
-    backHtml: "<ul><li><b>minSdk</b>: Phiên bản Android thấp nhất cho phép cài đặt app.</li><li><b>targetSdk</b>: Phiên bản app được kiểm thử và tối ưu hành vi.</li><li><b>compileSdk</b>: Phiên bản SDK dùng để biên dịch mã nguồn (luôn ≥ targetSdk ≥ minSdk).</li></ul>"
+    frontBody: "Quan hệ thứ tự giữa 3 chỉ số API Level trong <code>build.gradle.kts</code>?",
+    backHtml: "Luôn thỏa <b>minSdk &lt;= targetSdk &lt;= compileSdk</b>:<ul><li><b>minSdk</b>: cấp độ API tối thiểu để thiết bị cài đặt được ứng dụng.</li><li><b>targetSdk</b>: phiên bản Android cao nhất ứng dụng đã được kiểm thử hành vi.</li><li><b>compileSdk</b>: phiên bản thư viện Android SDK dùng để biên dịch mã nguồn.</li></ul>"
   },
   {
-    id: "it4785_fc_13", chapter: 3, category: "Đơn vị & Mật độ",
-    frontTitle: "dp vs sp vs px",
-    frontBody: "Khi nào dùng <code>dp</code>, khi nào dùng <code>sp</code>?",
-    backHtml: "<ul><li><b>dp</b> (density-independent pixel): Dùng cho kích thước View, margin, padding. <code>px = dp × (dpi / 160)</code>.</li><li><b>sp</b> (scale-independent pixel): CHỈ dùng cho kích thước chữ (<code>textSize</code>), tự scale theo cỡ chữ người dùng.</li><li><b>px</b>: Tránh dùng cứng vì kích thước vật lý lệch giữa các màn hình.</li></ul>"
-  },
-  // Ch 4
-  {
-    id: "it4785_fc_14", chapter: 4, category: "So sánh Layout",
-    frontTitle: "XML Layout ↔ Jetpack Compose",
-    frontBody: "Ánh xạ các Layout XML kinh điển sang Composable tương đương.",
-    backHtml: "<ul><li><code>LinearLayout (vertical)</code> → <b>Column</b></li><li><code>LinearLayout (horizontal)</code> → <b>Row</b></li><li><code>FrameLayout</code> → <b>Box</b></li><li><code>RecyclerView</code> → <b>LazyColumn / LazyRow / LazyVerticalGrid</b></li><li><code>TextView / EditText</code> → <b>Text / TextField</b></li></ul>"
+    id: "it4785_fc_08", chapter: 3, category: "Compose Basics",
+    frontTitle: "@Composable, @Preview &amp; Layout cơ bản",
+    frontBody: "Điểm khởi chạy Compose trong <code>MainActivity</code> và 3 Layout Composable nền tảng?",
+    backHtml: "<ul><li><code>MainActivity</code> kế thừa <code>ComponentActivity</code>, gọi <code>enableEdgeToEdge()</code> và <code>setContent { ... }</code>.</li><li><b>@Preview</b> giúp xem trước UI trực tiếp trong Android Studio không cần chạy emulator.</li><li><b>Column</b> (xếp dọc) · <b>Row</b> (xếp ngang) · <b>Box</b> (xếp chồng).</li></ul>"
   },
   {
-    id: "it4785_fc_15", chapter: 4, category: "UI Widgets",
-    frontTitle: "CheckBox vs RadioButton",
-    frontBody: "Khảo sát sở thích (chọn nhiều) vs chọn giới tính (chọn 1) dùng điều khiển nào?",
-    backHtml: "<ul><li><b>Chọn nhiều</b> (sở thích): <code>CheckBox</code></li><li><b>Chọn đúng 1</b> (giới tính, đáp án mc): <code>RadioButton</code> đặt bên trong <code>RadioGroup</code> (<code>RadioGroup</code> kế thừa trực tiếp từ <code>LinearLayout</code>).</li></ul>"
+    id: "it4785_fc_09", chapter: 3, category: "Tài nguyên &amp; Trợ năng",
+    frontTitle: "Lớp R, dp/sp &amp; Accessibility",
+    frontBody: "Quy tắc đặt tên resource, chọn đơn vị dp/sp và tiêu chuẩn trợ năng tối thiểu?",
+    backHtml: "<ul><li>Tài nguyên đặt chữ thường + gạch dưới trong <code>res/</code>; truy cập qua <code>R.&lt;type&gt;.&lt;name&gt;</code>.</li><li>Dùng <b>dp</b> cho kích thước/khoảng cách, <b>sp</b> cho cỡ chữ.</li><li>Vùng chạm tối thiểu <b>48dp × 48dp</b>; tương phản <b>4.5:1</b> (chữ nhỏ), <b>3.0:1</b> (chữ lớn); ảnh trang trí đặt <code>contentDescription = null</code>.</li></ul>"
+  },
+
+  // Ch 4 (3)
+  {
+    id: "it4785_fc_10", chapter: 4, category: "Compose State",
+    frontTitle: "Recomposition &amp; remember",
+    frontBody: "Vì sao biến cục bộ <code>var count = 0</code> không dùng được để giữ trạng thái UI trong Compose?",
+    backHtml: "Khi State thay đổi, Compose đánh dấu các recomposition scope đã đọc nó chạy lại (<b>Recomposition</b>). Biến cục bộ sẽ bị khởi tạo lại về giá trị ban đầu.<br>Dùng <code>var count by remember { mutableStateOf(0) }</code> để lưu giá trị qua các lần recomposition và kích hoạt cập nhật UI."
   },
   {
-    id: "it4785_fc_16", chapter: 4, category: "Compose State",
-    frontTitle: "remember vs rememberSaveable",
-    frontBody: "Khác biệt giữa <code>remember</code> và <code>rememberSaveable</code> khi xoay màn hình?",
-    backHtml: "<ul><li><b>remember</b>: Giữ state qua các lần Recomposition, nhưng BỊ MẤT khi xoay màn hình.</li><li><b>rememberSaveable</b>: Lưu state vào <code>Bundle</code>, sống sót qua cả Recomposition LẪN Configuration Change (xoay màn hình).</li></ul>"
+    id: "it4785_fc_11", chapter: 4, category: "State Hoisting",
+    frontTitle: "State Hoisting (Stateful vs Stateless)",
+    frontBody: "Nguyên tắc thiết kế của kỹ thuật State Hoisting trong Compose là gì?",
+    backHtml: "Chuyển state từ composable con lên composable cha để đạt <b>Single Source of Truth</b> và <b>UDF</b>:<ul><li>Truyền trạng thái hiện tại xuống (<code>value: T</code>).</li><li>Phát sự kiện ngược lên (<code>onValueChange: (T) -&gt; Unit</code>).</li><li>Composable con trở thành <b>stateless</b> → dễ tái sử dụng, preview và kiểm thử.</li></ul>"
   },
   {
-    id: "it4785_fc_17", chapter: 4, category: "Compose Modifier",
-    frontTitle: "Thứ tự gọi Modifier",
-    frontBody: "So sánh <code>.padding(16.dp).background(Yellow)</code> và <code>.background(Yellow).padding(16.dp)</code>.",
-    backHtml: "Modifier chạy tuần tự <b>từ ngoài vào trong</b>:<br>• <code>padding</code> trước → chừa khoảng trống ngoài vùng vàng.<br>• <code>background</code> trước → tô vàng cả vùng padding 16dp bên trong."
+    id: "it4785_fc_12", chapter: 4, category: "Testing Compose",
+    frontTitle: "Local Test vs Instrumented Test (AAA)",
+    frontBody: "So sánh thư mục, nơi chạy và mục đích của 2 loại kiểm thử tự động trên Android.",
+    backHtml: "<ul><li><b>Local test</b> (<code>src/test/</code>): chạy trên JVM máy tính, rất nhanh, kiểm thử logic thuần / ViewModel.</li><li><b>Instrumented test</b> (<code>src/androidTest/</code>): chạy trên thiết bị thật/emulator, dùng <code>createComposeRule()</code> kiểm thử UI Compose, Navigation, Room.</li><li>Cấu trúc chuẩn: <b>Arrange – Act – Assert (AAA)</b>.</li></ul>"
   },
-  // Ch 5
+
+  // Ch 5 (3)
   {
-    id: "it4785_fc_18", chapter: 5, category: "RecyclerView",
-    frontTitle: "3 phương thức cốt lõi của Adapter",
-    frontBody: "Khi kế thừa <code>RecyclerView.Adapter</code>, phải ghi đè 3 hàm nào?",
-    backHtml: "<ol><li><code>onCreateViewHolder()</code>: Tạo mới ViewHolder &amp; inflate layout item.</li><li><code>onBindViewHolder()</code>: Gán dữ liệu tại vị trí <code>position</code> vào ViewHolder.</li><li><code>getItemCount()</code>: Trả về tổng số phần tử trong danh sách.</li></ol>"
-  },
-  {
-    id: "it4785_fc_19", chapter: 5, category: "Material 3",
-    frontTitle: "3 trụ cột MaterialTheme",
-    frontBody: "MaterialTheme trong Jetpack Compose (Material 3) gồm 3 hệ thống chính nào?",
-    backHtml: "1. <b>colorScheme</b> (màu chính/phụ/nền Light &amp; Dark)<br>2. <b>typography</b> (cỡ chữ, weight, line-height)<br>3. <b>shapes</b> (độ bo góc small/medium/large)."
-  },
-  // Ch 6
-  {
-    id: "it4785_fc_20", chapter: 6, category: "Intent",
-    frontTitle: "Explicit vs Implicit Intent",
-    frontBody: "Phân biệt hai loại Intent trong Android.",
-    backHtml: "<ul><li><b>Explicit Intent</b>: Chỉ rõ tên class đích (<code>Intent(this, B::class.java)</code>). Dùng chuyển màn hình nội bộ app.</li><li><b>Implicit Intent</b>: Chỉ mô tả action &amp; data (<code>ACTION_VIEW</code>, <code>ACTION_SENDTO</code>). Hệ thống tìm app phù hợp để xử lý.</li></ul>"
+    id: "it4785_fc_13", chapter: 5, category: "Lazy List &amp; Grid",
+    frontTitle: "Column vs LazyColumn vs LazyVerticalGrid",
+    frontBody: "Khi nào chọn mỗi container trong Jetpack Compose?",
+    backHtml: "<ul><li><b>Column</b>: nội dung nhỏ, cố định (compose toàn bộ con ngay lập tức).</li><li><b>LazyColumn + items()</b>: danh sách dài/chưa biết trước (chỉ compose phần tử trong viewport).</li><li><b>LazyVerticalGrid</b>: dạng lưới với <code>GridCells.Fixed(n)</code> hoặc <code>GridCells.Adaptive(minSize)</code>.</li></ul>"
   },
   {
-    id: "it4785_fc_21", chapter: 6, category: "Menu",
-    frontTitle: "Options vs Context vs Popup Menu",
-    frontBody: "Phân biệt 3 loại menu truyền thống trong Android.",
-    backHtml: "<ul><li><b>Options Menu</b>: Trên ActionBar/Toolbar → <code>onCreateOptionsMenu()</code>.</li><li><b>Context Menu</b>: Hiện khi <b>nhấn giữ</b> View → <code>onCreateContextMenu()</code>.</li><li><b>Popup Menu</b>: Neo cạnh 1 View cụ thể, khởi tạo trực tiếp bằng <code>PopupMenu(context, anchorView)</code>.</li></ul>"
+    id: "it4785_fc_14", chapter: 5, category: "Material 3",
+    frontTitle: "3 trụ cột MaterialTheme &amp; Paired Color Roles",
+    frontBody: "MaterialTheme trong Material 3 gồm những gì? Vì sao có cặp <code>primary</code> / <code>onPrimary</code>?",
+    backHtml: "<ul><li>3 trụ cột: <b>colorScheme</b>, <b>typography</b> (Display/Headline/Title/Body/Label), <b>shapes</b> (Small/Medium/Large).</li><li>Cặp màu ngữ nghĩa đảm bảo độ tương phản đọc được trên cả Light Theme lẫn Dark Theme: <code>primary</code> là màu nền/nút, <code>onPrimary</code> là màu chữ/icon đặt trên nó.</li></ul>"
   },
   {
-    id: "it4785_fc_22", chapter: 6, category: "Navigation",
-    frontTitle: "Nút Back vs Nút Up (Descendant Navigation)",
-    frontBody: "Descendant navigation là gì? Ghi đè hàm nào để nút Up hoạt động với Fragment?",
-    backHtml: "<b>Descendant navigation</b>: Điều hướng từ màn hình cha xuống màn hình con.<br>Nút Up quay về màn hình cha trong cây ứng dụng (ghi đè <code>onSupportNavigateUp()</code> ở Host Activity). Nút Back quay theo lịch sử Back Stack."
+    id: "it4785_fc_15", chapter: 5, category: "Icon &amp; Animation",
+    frontTitle: "Adaptive Icon &amp; 4 Animation API",
+    frontBody: "Kích thước vùng an toàn của Adaptive Icon và cách chọn Animation API theo tình huống?",
+    backHtml: "<ul><li>Adaptive Icon: canvas <b>108×108dp</b>, vùng an toàn <b>66×66dp</b>, lưu ở <code>res/mipmap/</code>.</li><li>1 thuộc tính → <code>animate*AsState</code> · Ẩn/hiện → <code>AnimatedVisibility</code> · Đổi kích thước nội dung → <code>Modifier.animateContentSize()</code> · Nhiều thuộc tính phối hợp → <code>updateTransition</code>.</li></ul>"
   },
-  // Ch 7
+
+  // Ch 6 (3)
   {
-    id: "it4785_fc_23", chapter: 7, category: "Lifecycle",
-    frontTitle: "Tình huống vàng Vòng đời Activity",
-    frontBody: "Callback được gọi khi: (1) Mở app, (2) Hiện Dialog, (3) Nhấn Home, (4) Xoay màn hình?",
-    backHtml: "<ul><li><b>Mở app</b>: <code>onCreate → onStart → onResume</code></li><li><b>Dialog che 1 phần</b>: <code>onPause()</code> (KHÔNG gọi onStop)</li><li><b>Nhấn Home</b>: <code>onPause → onStop</code></li><li><b>Quay lại từ Home</b>: <code>onRestart → onStart → onResume</code></li><li><b>Xoay màn hình</b>: <code>onPause → onStop → onDestroy → onCreate → onStart → onResume</code></li></ul>"
-  },
-  {
-    id: "it4785_fc_24", chapter: 7, category: "4 Components",
-    frontTitle: "4 thành phần ứng dụng Android",
-    frontBody: "Kể tên 4 Application Components cốt lõi của Android.",
-    backHtml: "<ol><li><b>Activity</b> (màn hình UI)</li><li><b>Service</b> (tác vụ nền dài hạn, không có UI; chạy trên Main Thread mặc định!)</li><li><b>BroadcastReceiver</b> (nhận thông điệp hệ thống/app; chạy trên Main Thread!)</li><li><b>ContentProvider</b> (chia sẻ dữ liệu chuẩn hóa giữa các app)</li></ol>"
+    id: "it4785_fc_16", chapter: 6, category: "Navigation Compose",
+    frontTitle: "NavController, NavHost &amp; Callback",
+    frontBody: "Vì sao KHÔNG nên truyền trực tiếp <code>navController</code> vào các hàm màn hình con?",
+    backHtml: "Giữ logic điều hướng tập trung trong <code>NavHost</code> và truyền lambda callback (<code>onNext</code>, <code>onCancel</code>) xuống màn hình giúp:<ul><li>Màn hình độc lập, dễ tái sử dụng và dễ kiểm thử.</li><li>Tránh phân tán logic điều hướng.</li><li>Dễ thích ứng nhiều kích thước màn hình (adaptive UI).</li></ul>"
   },
   {
-    id: "it4785_fc_25", chapter: 7, category: "Fragment",
-    frontTitle: "onCreateView() vs onViewCreated()",
-    frontBody: "Trong Fragment, việc nào đặt ở <code>onCreateView()</code> và việc nào đặt ở <code>onViewCreated()</code>?",
-    backHtml: "<ul><li><b>onCreateView()</b>: CHỈ inflate layout XML và trả về root View. Có thể bị gọi nhiều lần khi quay lại từ Back Stack!</li><li><b>onViewCreated()</b>: Binding View, gán click listener, cấu hình RecyclerView/Adapter.</li></ul>"
-  },
-  // Ch 8
-  {
-    id: "it4785_fc_26", chapter: 8, category: "Architecture",
-    frontTitle: "ViewModel vs onSaveInstanceState()",
-    frontBody: "So sánh khả năng sống sót dữ liệu của <code>ViewModel</code> và <code>onSaveInstanceState</code>.",
-    backHtml: "<ul><li><b>ViewModel</b>: Lưu dữ liệu lớn/phức tạp trong RAM. Sống sót qua <b>xoay màn hình</b>, MẤT khi tiến trình bị hệ điều hành kill (process death).</li><li><b>onSaveInstanceState (Bundle)</b>: Chỉ lưu dữ liệu nhỏ/đơn giản (ID, từ khóa tìm kiếm). Sống sót qua cả <b>xoay màn hình lẫn process death</b>.</li></ul>"
+    id: "it4785_fc_17", chapter: 6, category: "Navigation Back Stack",
+    frontTitle: "popBackStack &amp; Trả kết quả qua savedStateHandle",
+    frontBody: "Phân biệt tham số <code>inclusive</code> trong <code>popBackStack</code> và cách gửi kết quả về màn hình trước?",
+    backHtml: "<ul><li><code>popBackStack(route, inclusive, saveState)</code>: quay về <code>route</code>; nếu <code>inclusive = true</code> thì xóa luôn cả destination <code>route</code> khỏi stack.</li><li>Gửi kết quả về: <code>navController.previousBackStackEntry?.savedStateHandle?.set(key, value)</code> và đọc bằng <code>getStateFlow(...)</code> ở màn trước.</li></ul>"
   },
   {
-    id: "it4785_fc_27", chapter: 8, category: "State Management",
-    frontTitle: "LiveData vs StateFlow",
-    frontBody: "So sánh ngắn gọn giữa LiveData và StateFlow.",
-    backHtml: "<ul><li><b>LiveData</b>: Thuộc Android Lifecycle, tự biết vòng đời Activity/Fragment (<code>observe</code>), không bắt buộc giá trị khởi tạo.</li><li><b>StateFlow</b>: Thuộc Kotlin Coroutines (dùng tốt cả ngoài Android UI), luôn có giá trị khởi tạo, trong Compose dùng <code>collectAsState()</code>.</li></ul>"
+    id: "it4785_fc_18", chapter: 6, category: "Adaptive &amp; Intent",
+    frontTitle: "WindowSizeClass &amp; Implicit Intent",
+    frontBody: "Ánh xạ 3 mức <code>WindowWidthSizeClass</code> sang kiểu điều hướng Material 3?",
+    backHtml: "<ul><li><b>Compact</b> (điện thoại dọc): 1 pane + <code>NavigationBar</code> ở dưới.</li><li><b>Medium</b> (điện thoại ngang/tablet nhỏ): <code>NavigationRail</code> bên cạnh.</li><li><b>Expanded</b> (màn hình rộng): Permanent Drawer + bố cục List–Detail.</li><li>Mở app ngoài dùng <b>Implicit Intent</b> qua <code>LocalContext.current</code> (<code>ACTION_DIAL</code>, <code>ACTION_SENDTO</code>, <code>ACTION_VIEW</code>).</li></ul>"
   },
-  // Ch 9
+
+  // Ch 7 (3)
   {
-    id: "it4785_fc_28", chapter: 9, category: "Đa luồng",
-    frontTitle: "Quy tắc 16ms &amp; Lỗi ANR",
-    frontBody: "Vì sao không được gọi mạng/DB trên Main Thread (UI Thread)?",
-    backHtml: "Ở 60 fps, Main Thread chỉ có <b>16.67 ms</b> để vẽ 1 khung hình (8.33 ms ở 120 fps). Chặn Main Thread quá lâu (thường ~5s khi người dùng tương tác) sẽ gây lỗi <b>ANR (Application Not Responding)</b> và <code>NetworkOnMainThreadException</code>."
-  },
-  {
-    id: "it4785_fc_29", chapter: 9, category: "Coroutines",
-    frontTitle: "launch vs async &amp; 3 Dispatchers",
-    frontBody: "Phân biệt <code>launch</code> / <code>async</code> và <code>Main</code> / <code>IO</code> / <code>Default</code>.",
-    backHtml: "<ul><li><b>launch</b> → trả về <code>Job</code> (không giá trị trả về).</li><li><b>async</b> → trả về <code>Deferred&lt;T&gt;</code>, lấy kết quả qua <code>await()</code>.</li><li><b>Main</b>: cập nhật UI · <b>IO</b>: mạng, file, DB · <b>Default</b>: tính toán nặng CPU.</li></ul>"
+    id: "it4785_fc_19", chapter: 7, category: "Activity Lifecycle",
+    frontTitle: "7 callback vòng đời Activity",
+    frontBody: "Nêu thứ tự các callback khi: (1) mở app, (2) nhấn Home, (3) quay lại app, (4) hiện Dialog.",
+    backHtml: "<ul><li><b>Mở app</b>: <code>onCreate → onStart → onResume</code>.</li><li><b>Hiện Dialog che 1 phần</b>: chỉ <code>onPause()</code> (vẫn nhìn thấy nhưng mất focus).</li><li><b>Nhấn Home</b>: <code>onPause → onStop</code>.</li><li><b>Quay lại từ Home</b>: <code>onRestart → onStart → onResume</code>.</li></ul>"
   },
   {
-    id: "it4785_fc_30", chapter: 9, category: "Permissions",
-    frontTitle: "Normal vs Dangerous Permissions",
-    frontBody: "Quyền nào phải xin người dùng lúc chạy (Runtime)? Từ phiên bản Android nào?",
-    backHtml: "Từ <b>Android 6.0 (API 23)</b>, các quyền <b>Dangerous</b> (vị trí GPS, Camera, Danh bạ, Bộ nhớ ngoài, Thông báo từ Android 13) phải vừa khai báo trong <code>AndroidManifest.xml</code> vừa xin runtime.<br>Quyền <b>Normal</b> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>) tự cấp khi cài đặt."
-  },
-  // Ch 10
-  {
-    id: "it4785_fc_31", chapter: 10, category: "Storage",
-    frontTitle: "4 cơ chế lưu trữ bền vững trên Android",
-    frontBody: "Phân biệt SharedPreferences/DataStore, Internal, External và SQLite/Room.",
-    backHtml: "<ul><li><b>SharedPreferences / DataStore</b>: Cài đặt nhỏ dạng key-value.</li><li><b>Internal Storage</b>: File riêng tư của app, không cần quyền, xóa khi gỡ app (<code>openFileInput/Output</code>).</li><li><b>External Storage</b>: File dùng chung, tồn tại khi gỡ app, cần quyền runtime từ Android 6.0.</li><li><b>SQLite / Room</b>: CSDL quan hệ tích hợp sẵn cho dữ liệu có cấu trúc lớn.</li></ul>"
+    id: "it4785_fc_20", chapter: 7, category: "Lifecycle Scenarios",
+    frontTitle: "Nhấn Back vs Xoay màn hình",
+    frontBody: "So sánh chuỗi callback khi nhấn Back thoát app và khi xoay ngang màn hình.",
+    backHtml: "<ul><li><b>Nhấn Back</b>: <code>onPause → onStop → onDestroy</code> (instance bị giải phóng hoàn toàn).</li><li><b>Xoay màn hình</b> (Configuration change): instance cũ <code>Pause → Stop → Destroy</code> rồi hệ thống tạo instance mới <code>Create → Start → Resume</code>.</li><li>Không đặt tác vụ nặng trong <code>onPause()</code> vì làm nghẽn chuyển đổi UI.</li></ul>"
   },
   {
-    id: "it4785_fc_32", chapter: 10, category: "Room",
-    frontTitle: "3 Annotation cốt lõi của Room",
-    frontBody: "Vai trò của <code>@Entity</code>, <code>@Dao</code>, và <code>@Database</code>?",
-    backHtml: "<ul><li><b>@Entity</b>: Ánh xạ Kotlin data class thành một bảng SQLite.</li><li><b>@Dao</b>: Interface định nghĩa <code>@Insert</code>, <code>@Query</code>, <code>@Update</code>, <code>@Delete</code> (trả về <code>Flow</code> tự cập nhật UI).</li><li><b>@Database</b>: Lớp trừu tượng kế thừa <code>RoomDatabase</code>, giữ danh sách entities và cung cấp DAO.</li></ul>"
+    id: "it4785_fc_21", chapter: 7, category: "Saving State",
+    frontTitle: "remember vs rememberSaveable vs ViewModel",
+    frontBody: "Phân biệt phạm vi tồn tại của 3 cơ chế giữ trạng thái trong Compose.",
+    backHtml: "<ul><li><b>remember</b>: sống qua Recomposition; mất khi xoay màn hình hoặc rời Composition.</li><li><b>rememberSaveable</b>: lưu vào <code>Bundle</code>; sống qua cả xoay màn hình (hợp UI element state nhỏ).</li><li><b>ViewModel</b>: giữ screen UI state/dữ liệu nghiệp vụ lớn trong RAM xuyên suốt configuration change.</li></ul>"
+  },
+
+  // Ch 8 (3)
+  {
+    id: "it4785_fc_22", chapter: 8, category: "App Architecture",
+    frontTitle: "5 nguyên tắc kiến trúc khuyến nghị",
+    frontBody: "Kể tên các nguyên tắc cốt lõi của kiến trúc ứng dụng Android hiện đại.",
+    backHtml: "<ol><li><b>Separation of concerns</b> (tách rõ UI, ViewModel, Repository, Data source)</li><li><b>Adaptive layouts</b> (thích ứng đa kích thước cửa sổ)</li><li><b>Drive UI from data models</b> (UI phản ánh dữ liệu hiện tại)</li><li><b>Single Source of Truth (SSOT)</b> (một nơi duy nhất sở hữu dữ liệu)</li><li><b>Unidirectional Data Flow (UDF)</b> (State ↓, Event ↑)</li></ol>"
+  },
+  {
+    id: "it4785_fc_23", chapter: 8, category: "StateFlow",
+    frontTitle: "mutableStateOf() vs StateFlow",
+    frontBody: "Khi nào nên dùng <code>StateFlow</code> trong <code>ViewModel</code> thay vì <code>mutableStateOf()</code>?",
+    backHtml: "<ul><li><b>mutableStateOf()</b>: gắn trực tiếp với Compose, hợp trạng thái UI đơn giản, khó kết hợp nhiều nguồn bất đồng bộ.</li><li><b>StateFlow</b>: không phụ thuộc Compose, hợp dữ liệu bất đồng bộ (Room/API), luôn có giá trị hiện tại, dễ kết hợp (<code>map/filter/combine</code>). Quan sát qua <code>collectAsState()</code> / <code>collectAsStateWithLifecycle()</code>.</li></ul>"
+  },
+  {
+    id: "it4785_fc_24", chapter: 8, category: "UiState Pattern",
+    frontTitle: "Backing Property &amp; _uiState.update { it.copy(...) }",
+    frontBody: "Vì sao phải giữ <code>_uiState</code> là <code>private MutableStateFlow</code> và cập nhật qua <code>update { it.copy(...) }</code>?",
+    backHtml: "<ul><li>Expose <code>val uiState: StateFlow&lt;UiState&gt; = _uiState.asStateFlow()</code> ngăn tầng UI tự ý sửa đổi trạng thái (đảm bảo UDF).</li><li><code>UiState</code> là <code>data class</code> bất biến; <code>_uiState.update { it.copy(...) }</code> cập nhật nguyên tử (atomic), tránh xung đột đa luồng.</li></ul>"
+  },
+
+  // Ch 9 (4)
+  {
+    id: "it4785_fc_25", chapter: 9, category: "Coroutines",
+    frontTitle: "Blocking vs Suspend Function",
+    frontBody: "Sự khác biệt cốt lõi giữa hàm blocking thông thường và hàm <code>suspend</code> trong Kotlin?",
+    backHtml: "<ul><li><b>Blocking</b>: giữ chặt và khóa luôn luồng (thread) cho tới khi hoàn tất, làm các tác vụ khác phải chờ (nếu là Main Thread sẽ treo UI).</li><li><b>Suspend</b>: tạm dừng coroutine khi chưa có kết quả nhưng <b>giải phóng thread</b> để các coroutine khác tiếp tục chạy; chỉ gọi được trong coroutine hoặc hàm <code>suspend</code> khác.</li></ul>"
+  },
+  {
+    id: "it4785_fc_26", chapter: 9, category: "Coroutines Builders",
+    frontTitle: "launch vs async vs runBlocking",
+    frontBody: "Phân biệt kiểu trả về và mục đích của 3 coroutine builders.",
+    backHtml: "<ul><li><b>launch</b> → trả về <code>Job</code> (quản lý qua <code>join()</code>, <code>cancel()</code>), không trả về giá trị.</li><li><b>async</b> → trả về <code>Deferred&lt;T&gt;</code>, lấy kết quả tương lai bằng <code>await()</code>.</li><li><b>runBlocking</b> → chặn thread hiện tại đến khi xong; chủ yếu dùng trong <code>main()</code> hoặc viết unit test.</li></ul>"
+  },
+  {
+    id: "it4785_fc_27", chapter: 9, category: "Dispatchers &amp; Compose",
+    frontTitle: "Dispatchers &amp; Coroutine trong Compose",
+    frontBody: "Phân biệt <code>Main/IO/Default</code> và <code>rememberCoroutineScope</code> vs <code>LaunchedEffect</code>?",
+    backHtml: "<ul><li><b>Main</b>: cập nhật UI · <b>IO</b>: mạng, file, DB · <b>Default</b>: tính toán nặng CPU. Chuyển ngữ cảnh bằng <code>withContext(...)</code>.</li><li><b>rememberCoroutineScope()</b>: chạy coroutine khi có <b>sự kiện</b> (VD: nhấn nút).</li><li><b>LaunchedEffect(key)</b>: <b>tự chạy</b> khi Composable vào Composition hoặc khi <code>key</code> thay đổi.</li></ul>"
+  },
+  {
+    id: "it4785_fc_28", chapter: 9, category: "Retrofit, DI &amp; Coil",
+    frontTitle: "Retrofit + Moshi + Repository DI + Coil",
+    frontBody: "Vai trò của 4 thành phần khi tải dữ liệu và ảnh từ REST API?",
+    backHtml: "<ul><li><b>Retrofit</b>: biến HTTP REST API (<code>@GET/@POST/@PUT/@DELETE</code>) thành interface Kotlin với hàm <code>suspend</code>.</li><li><b>Moshi / Kotlinx Serialization</b>: ánh xạ JSON sang <code>data class</code> an toàn kiểu.</li><li><b>Repository + AppContainer</b>: che giấu nguồn dữ liệu và truyền phụ thuộc qua constructor (DI + <code>ViewModelProvider.Factory</code>).</li><li><b>Coil (<code>AsyncImage</code>)</b>: tải và hiển thị ảnh từ URL với <code>placeholder</code>, <code>error</code>, <code>crossfade</code>.</li></ul>"
+  },
+
+  // Ch 10 (4)
+  {
+    id: "it4785_fc_29", chapter: 10, category: "Kotlin Flow",
+    frontTitle: "Cold Stream &amp; Các toán tử Flow",
+    frontBody: "Vì sao nói Kotlin <code>Flow</code> là cold stream? Phân biệt <code>combine</code>, <code>zip</code> và <code>flatMapLatest</code>.",
+    backHtml: "Code trong <code>flow { }</code> chỉ bắt đầu chạy khi có lời gọi <code>collect()</code> (mỗi collector một luồng riêng):<ul><li><b>combine</b>: phát mỗi khi bất kỳ flow nào đổi (lấy giá trị mới nhất mỗi bên).</li><li><b>zip</b>: ghép cặp lần lượt 1-1 theo thứ tự phát.</li><li><b>flatMapLatest</b>: nhận giá trị mới sẽ hủy flow cũ đang chạy (hợp tìm kiếm real-time).</li></ul>"
+  },
+  {
+    id: "it4785_fc_30", chapter: 10, category: "Room Database",
+    frontTitle: "3 thành phần Room &amp; Singleton @Volatile",
+    frontBody: "Vai trò của <code>@Entity</code>, <code>@Dao</code>, <code>@Database</code> và lý do dùng <code>@Volatile</code> + <code>synchronized</code>?",
+    backHtml: "<ul><li><b>@Entity</b>: <code>data class</code> biểu diễn bảng (khóa chính <code>@PrimaryKey(autoGenerate = true)</code>).</li><li><b>@Dao</b>: interface định nghĩa <code>@Insert</code>, <code>@Update</code>, <code>@Delete</code>, <code>@Query</code> (kiểm tra SQL lúc biên dịch).</li><li><b>@Database</b>: abstract class kế thừa <code>RoomDatabase</code>; dùng <code>@Volatile</code> và <code>synchronized(this)</code> đảm bảo chỉ tạo duy nhất 1 instance an toàn đa luồng.</li></ul>"
+  },
+  {
+    id: "it4785_fc_31", chapter: 10, category: "Room + ViewModel",
+    frontTitle: "Chuyển Flow sang StateFlow với stateIn",
+    frontBody: "Ý nghĩa các tham số của <code>flow.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())</code>?",
+    backHtml: "<ul><li><b>scope</b> (<code>viewModelScope</code>): vòng đời thu thập Flow từ Room.</li><li><b>started</b> (<code>WhileSubscribed(5_000)</code>): giữ stream sống thêm 5 giây sau khi UI ngừng quan sát (tránh khởi tạo lại khi xoay màn hình).</li><li><b>initialValue</b> (<code>emptyList()</code>): giá trị khởi tạo ban đầu bắt buộc của <code>StateFlow</code>.</li></ul>"
+  },
+  {
+    id: "it4785_fc_32", chapter: 10, category: "DataStore",
+    frontTitle: "Preferences DataStore &amp; Quy trình đọc/ghi",
+    frontBody: "DataStore phù hợp với dữ liệu nào và đọc/ghi như thế nào? (So sánh nhanh với SharedPreferences)",
+    backHtml: "<ul><li>Phù hợp lưu dữ liệu nhỏ dạng key-value (theme, ngôn ngữ, trạng thái đăng nhập).</li><li><b>Ghi</b>: gọi hàm <code>suspend</code> với <code>dataStore.edit { it[KEY] = val }</code>.</li><li><b>Đọc</b>: expose <code>Flow&lt;T&gt;</code> qua <code>dataStore.data.map { it[KEY] ?: default }</code>.</li><li>Được thiết kế thay thế dần SharedPreferences vì hoạt động bất đồng bộ trên Coroutines &amp; Flow.</li></ul>"
   }
 ];

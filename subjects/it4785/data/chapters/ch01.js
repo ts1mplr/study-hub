@@ -55,23 +55,6 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
   {
     "chapter": 1,
     "topic": "Tổng quan nền tảng Android",
-    "source": "Ngân hàng IT4785 · Câu 15409",
-    "type": "mc",
-    "q": "Lớp nào không phải là một trong các thành phần ứng dụng của Android?",
-    "opts": [
-      "Fragment",
-      "Activity",
-      "Service",
-      "Broadcast Receiver"
-    ],
-    "ans": 0,
-    "hint": "Ôn lại mục \"Tổng quan nền tảng Android\" ở tab Học lý thuyết (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Fragment</b>.",
-    "id": "it4785_ch01_004"
-  },
-  {
-    "chapter": 1,
-    "topic": "Tổng quan nền tảng Android",
     "source": "Ngân hàng IT4785 · Câu 15429",
     "type": "mc",
     "q": "Android được phát triển dựa trên hệ điều hành nào?",
@@ -410,5 +393,164 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
     "exp": "Đáp án chính xác là: <b>val list = arrayListOf(1, 2, 3)</b>.",
     "id": "it4785_ch01_023"
+  },
+  {
+    "id": "it4785_ch01_gk261_01",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · Biến",
+    "source": "Đề GK 20261 · Mã đề A · Câu 1",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Trong Kotlin, từ khóa nào dùng để khai báo biến không thể gán lại giá trị?",
+    "opts": [
+      "var",
+      "val",
+      "const",
+      "let"
+    ],
+    "ans": 1,
+    "hint": "Phân biệt từ khóa khai báo biến chỉ đọc và biến có thể thay đổi trong Kotlin.",
+    "exp": "Đáp án đúng: <b>val</b>. Trong Kotlin, <code>val</code> khai báo biến chỉ đọc (read-only), không thể gán lại giá trị sau khi khởi tạo; <code>var</code> cho phép gán lại."
+  },
+  {
+    "id": "it4785_ch01_gk261_03",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · Kiểu trả về",
+    "source": "Đề GK 20261 · Mã đề A · Câu 3",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Nếu một hàm không trả về giá trị hữu ích nào, kiểu dữ liệu trả về của hàm là gì?",
+    "opts": [
+      "Int",
+      "Boolean",
+      "Null",
+      "Unit"
+    ],
+    "ans": 3,
+    "hint": "Kiểu tương đương với void trong Java/C.",
+    "exp": "Đáp án đúng: <b>Unit</b>. Trong Kotlin, kiểu trả về mặc định của hàm không trả về giá trị là <code>Unit</code> (tương đương <code>void</code> trong Java/C)."
+  },
+  {
+    "id": "it4785_ch01_gk261_09",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · Phép chia số nguyên",
+    "source": "Đề GK 20261 · Mã đề A · Câu 9",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Biến <code>val r = 7 / 2</code> có kiểu và giá trị nào?",
+    "opts": [
+      "kotlin.Double = 3.5",
+      "kotlin.Int = 3",
+      "kotlin.Int = 4",
+      "kotlin.Double = 3.0"
+    ],
+    "ans": 1,
+    "hint": "Chú ý kiểu dữ liệu của hai toán hạng 7 và 2.",
+    "exp": "Đáp án đúng: <b>kotlin.Int = 3</b>. Cả <code>7</code> và <code>2</code> đều là literal kiểu <code>Int</code> nên phép chia <code>7 / 2</code> là phép chia nguyên, trả về <code>kotlin.Int</code> có giá trị <code>3</code>."
+  },
+  {
+    "id": "it4785_ch01_gk261_10",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · String template",
+    "source": "Đề GK 20261 · Mã đề A · Câu 10",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Đoạn mã sau in ra gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "val a = 4\nval b = 6\nprintln(\"Sum: ${a + b}, a=$a\")"
+    },
+    "opts": [
+      "Sum: 4 + 6, a=4",
+      "Sum: 46, a=4",
+      "Sum: 10, a=4",
+      "Sum: a + b, a=4"
+    ],
+    "ans": 2,
+    "hint": "Phân biệt $biến và ${biểu_thức} trong chuỗi Kotlin.",
+    "exp": "Đáp án đúng: <b>Sum: 10, a=4</b>. Trong string template của Kotlin, <code>${a + b}</code> tính biểu thức <code>4 + 6 = 10</code>, còn <code>$a</code> chèn giá trị <code>4</code> nên kết quả là <code>Sum: 10, a=4</code>."
+  },
+  {
+    "id": "it4785_ch01_gk261_11",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · Biểu thức when",
+    "source": "Đề GK 20261 · Mã đề A · Câu 11",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Với <code>val results = 39</code>, biểu thức <code>when</code> sau in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "when (results) {\n    0 -> println(\"No Results\")\n    in 1..39 -> println(\"Got results!\")\n    else -> println(\"That's lots of results!\")\n}"
+    },
+    "opts": [
+      "Got results!",
+      "No results",
+      "That's lots of results!",
+      "Không in gì"
+    ],
+    "ans": 0,
+    "hint": "Kiểm tra xem toán tử .. có bao gồm cận trên 39 hay không.",
+    "exp": "Đáp án đúng: <b>Got results!</b>. Trong Kotlin, dải <code>1..39</code> bao gồm cả hai đầu mút (inclusive), nên <code>39 in 1..39</code> là đúng và in ra <code>Got results!</code>."
+  },
+  {
+    "id": "it4785_ch01_gk261_16",
+    "chapter": 1,
+    "topic": "Kiến trúc Android",
+    "source": "Đề GK 20261 · Mã đề A · Câu 16",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Ứng dụng của bạn cần gửi tin nhắn SMS mà không tự xây dựng chức năng này. Theo kiến trúc nền tảng Android, bạn tận dụng thành phần nào?",
+    "opts": [
+      "Linux Kernel",
+      "Ứng dụng hệ thống",
+      "Hardware Abstraction Layer",
+      "Native C/C++ Libraries"
+    ],
+    "ans": 1,
+    "hint": "Xem lại 5 tầng trong kiến trúc phần mềm Android.",
+    "exp": "Đáp án đúng: <b>Ứng dụng hệ thống</b>. Các ứng dụng hệ thống (System Apps) như Nhắn tin (SMS), Danh bạ, Trình duyệt, Điện thoại được cài sẵn ở tầng trên cùng và ứng dụng bên thứ ba có thể tận dụng chúng thay vì tự xây lại."
+  },
+  {
+    "id": "it4785_ch01_gk261_17",
+    "chapter": 1,
+    "topic": "Tổng quan Android · Thách thức",
+    "source": "Đề GK 20261 · Mã đề A · Câu 17",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Nhóm phát triển muốn ứng dụng chạy ổn định cả trên Android 5.0 Lollipop lẫn Android 9.0 Pie. Đây là thách thức nào trong phát triển ứng dụng Android?",
+    "opts": [
+      "Khả năng tương thích",
+      "Hiệu năng",
+      "Bảo mật",
+      "Tiếp thị"
+    ],
+    "ans": 0,
+    "hint": "Từ khóa: chạy ổn định trên nhiều phiên bản Android khác nhau.",
+    "exp": "Đáp án đúng: <b>Khả năng tương thích</b>. Sự phân mảnh nhiều phiên bản hệ điều hành Android trên các thiết bị khiến việc đảm bảo ứng dụng chạy ổn định trên nhiều API level là thách thức về <b>khả năng tương thích</b> (compatibility)."
+  },
+  {
+    "id": "it4785_ch01_gk261_19",
+    "chapter": 1,
+    "topic": "Kotlin cơ bản · Vòng lặp while & do-while",
+    "source": "Đề GK 20261 · Mã đề A · Câu 19",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Sau khi chạy đoạn mã sau, dòng cuối in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "var bicycles = 0\nwhile (bicycles < 50) {\n    bicycles++\n}\ndo {\n    bicycles--\n} while (bicycles > 50)\nprintln(bicycles)"
+    },
+    "opts": [
+      "50",
+      "51",
+      "49",
+      "0"
+    ],
+    "ans": 2,
+    "hint": "Nhớ sự khác nhau giữa while và do-while ở lần lặp đầu tiên.",
+    "exp": "Đáp án đúng: <b>49</b>. Sau vòng <code>while (bicycles &lt; 50)</code>, <code>bicycles</code> có giá trị <code>50</code>. Vòng <code>do-while</code> luôn chạy ít nhất 1 lần nên giảm <code>bicycles</code> xuống <code>49</code>; điều kiện <code>49 &gt; 50</code> sai nên vòng dừng và in <code>49</code>."
   }
 ];

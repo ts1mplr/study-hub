@@ -3,271 +3,362 @@ window.STUDY_HUB_IT4785_DATA.lectureNotes = window.STUDY_HUB_IT4785_DATA.lecture
 
 window.STUDY_HUB_IT4785_DATA.lectureNotes.push({
   chapter: 4,
-  title: "Xây dựng ứng dụng Android đầu tiên",
-  slide: "Giáo trình · Ch.4",
-  pages: "tr. 58–75",
+  title: "Ứng dụng Jetpack Compose đầu tiên",
+  slide: "Slide Lesson 4 · Đầy đủ",
+  pages: "64 slides",
   shortChapter: 3,
   quizChapter: 3,
-  summary: "Tạo dự án Android đầu tiên trong Android Studio, nắm cấu trúc project (Activity, Resources, Gradle), thiết kế giao diện với View/ViewGroup và truy cập tài nguyên qua lớp R, hiểu vòng đời khởi tạo Activity (onCreate, setContentView / Layout inflation), xử lý sự kiện người dùng (OnClickListener, SAM, lateinit), và cấu hình build.gradle.",
+  summary: "Xây dựng ứng dụng Android đầu tiên bằng Jetpack Compose trong Android Studio: yêu cầu hệ thống, chọn cấp độ API (minSdkVersion &lt;= targetSdkVersion &lt;= compileSdkVersion), cấu trúc dự án Compose, hàm @Composable và @Preview, bố cục Box/Column/Row và kích thước Modifier, tài nguyên res/ và lớp R, MainActivity (ComponentActivity, onCreate, enableEdgeToEdge, setContent, Scaffold), tương tác người dùng với remember/mutableStateOf và onClick lambda, cấu hình Gradle (plugin kotlin-compose, Compose BOM), và khả năng tiếp cận (Accessibility: độ tương phản 4.5:1 / 3.0:1, vùng chạm 48dp × 48dp, contentDescription, TalkBack, Switch Access).",
   sections: [
     {
-      heading: "4.1. Ứng dụng đầu tiên của bạn",
-      bodyHtml: `<p>Đây là Android Studio - môi trường phát triển tích hợp (IDE) chính thức dành cho phát triển Android. Công cụ này được xây dựng trên IntelliJ IDEA và có nhiều tính năng giúp việc phát triển ứng dụng Android nhanh hơn và dễ dàng hơn. Hướng dẫn cài đặt chi tiết sẽ có trong bài thực hành. Bài giảng này sẽ tập trung nhiều hơn vào các khái niệm tổng quan.</p>
-<p>Khi bạn mở Android Studio, hộp thoại &quot;Welcome to Android Studio&quot; sẽ hiển thị.</p>
-<p>Tạo ứng dụng Android (Project Android) mới: có rất nhiều mẫu ở đây chứa các dự án khởi động giúp bạn xây dựng nhiều loại ứng dụng khác nhau. Chúng ta sẽ chọn mẫu &quot;Empty Activity&quot; để tạo một ứng dụng đơn giản.</p>
-<p><b>Các thông tin Project:</b></p>
-<ul>
-  <li><b>Name</b> - Tên ứng dụng.</li>
-  <li><b>Package name</b> - Package chứa ứng dụng, sử dụng khi đưa lên các kho ứng dụng như Google Play.</li>
-  <li><b>Save location</b> - vị trí lưu project trong máy tính của bạn.</li>
-  <li><b>Language</b> - Hiện tại cả ngôn ngữ Kotlin và Java đều được hỗ trợ. Trong khóa học này chúng ta sẽ dùng ngôn ngữ Kotlin.</li>
-  <li><b>Minimum SDK</b> - Cấu hình thiết bị tối thiểu để chạy ứng dụng. Cho Project đầu tiên này, chọn API 19: Android 4.4 (KitKat).</li>
-</ul>
-<p>Khi bạn tạo một Project Android mới, bạn cần chọn 3 loại:</p>
-<ul>
-  <li><b>Minimum SDK</b>: Cấu hình thiết bị tối thiểu để chạy ứng dụng.</li>
-  <li><b>Target SDK</b>: Phiên bản cao nhất để thử nghiệm ứng dụng.</li>
-  <li><b>Compile SDK</b>: Phiên bản Android sử dụng để biên dịch ứng dụng.</li>
-</ul>
-<div class="th-def"><code>minSdkVersion &lt;= targetSdkVersion &lt;= compileSdkVersion</code></div>
-<p><b>Hướng dẫn sử dụng Android Studio:</b> trong giao diện chính của Android Studio có hai thành phần cơ bản là Project window và Layout Editor. Layout Editor bao gồm Palette, Component Tree, a Design Editor, và cửa sổ Attributes.</p>
-<ul>
-  <li><b>Project window</b>: hiển thị cấu trúc file và thư mục của project.</li>
-  <li><b>Palette</b>: các components và layouts, bạn có thể kéo thả vào giao diện của ứng dụng như TextViews, ImageViews, và Buttons.</li>
-  <li><b>Component Tree</b>: cấu trúc phân cấp các thành phần trong giao diện của ứng dụng.</li>
-  <li><b>Design Editor</b>: hiển thị khung thiết kế giao diện của ứng dụng.</li>
-  <li><b>Attributes window</b>: danh sách các thuộc tính của từng thành phần giao diện.</li>
-</ul>
-<p><b>Có hai kỹ thuật thử nghiệm ứng dụng:</b></p>
-<ul>
-  <li>Trên các thiết bị Android như smartphone, tablet.</li>
-  <li>Trình mô phỏng trên máy tính.</li>
-</ul>
-<p><b>Android Virtual Device (AVD) Manager</b>: quản lý các thiết bị ảo.</p>`
+      heading: "4.1. Tổng quan và yêu cầu hệ thống Android Studio",
+      bodyHtml: `<p><b>Android Studio</b> là môi trường phát triển tích hợp (IDE) chính thức để xây dựng ứng dụng Android. Bài học đầu tiên của khóa Lập trình di động (IT4785) trình bày quy trình từ thiết lập dự án, tổ chức mã nguồn Compose, quản lý tài nguyên, cấu hình Gradle cho đến khả năng tiếp cận (Accessibility).</p>
+<div class="visual-table-wrap"><table class="cmp-table">
+  <thead>
+    <tr>
+      <th>Thành phần</th>
+      <th>Windows</th>
+      <th>macOS</th>
+      <th>Linux</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Hệ điều hành</b></td>
+      <td>Windows 8/10/11 64-bit</td>
+      <td>macOS 10.14 trở lên</td>
+      <td>Bản phân phối Linux 64-bit bất kỳ</td>
+    </tr>
+    <tr>
+      <td><b>CPU</b></td>
+      <td>Intel Core thế hệ 2+ hoặc AMD hỗ trợ Windows Hypervisor</td>
+      <td>Chip kiến trúc ARM hoặc Intel Core thế hệ 2+ hỗ trợ Hypervisor Framework</td>
+      <td>Intel Core thế hệ 2+ hoặc AMD hỗ trợ ảo hóa AMD và SSSE3</td>
+    </tr>
+    <tr>
+      <td><b>RAM</b></td>
+      <td>8 GB trở lên</td>
+      <td>8 GB trở lên</td>
+      <td>8 GB trở lên</td>
+    </tr>
+    <tr>
+      <td><b>Ổ đĩa trống</b></td>
+      <td>Tối thiểu 8 GB (IDE + Android SDK + Emulator)</td>
+      <td>Tối thiểu 8 GB (IDE + Android SDK + Emulator)</td>
+      <td>Tối thiểu 8 GB (IDE + Android SDK + Emulator)</td>
+    </tr>
+    <tr>
+      <td><b>Độ phân giải</b></td>
+      <td>1280 × 800 trở lên</td>
+      <td>1280 × 800 trở lên</td>
+      <td>1280 × 800 trở lên</td>
+    </tr>
+  </tbody>
+</table></div>`
     },
     {
-      heading: "4.2. Cấu trúc của một ứng dụng Android",
-      bodyHtml: `<p>Trong một Project Android, thành phần cơ bản bao gồm Activity, các tài nguyên (resources) và các file gradle.</p>
+      heading: "4.2. Tạo dự án đầu tiên và chọn cấp độ API (SDK)",
+      bodyHtml: `<p>Quy trình tạo dự án Compose đầu tiên trong Android Studio: mở Android Studio → chọn tạo dự án mới (mẫu <b>Empty Activity</b> cho Jetpack Compose) → nhập thông tin chi tiết dự án (tên ứng dụng, package name, đường dẫn lưu, ngôn ngữ Kotlin và cấp độ SDK tối thiểu).</p>
+<p>Cấp độ API (API level) xác định phiên bản API của khung phần mềm Android SDK mà ứng dụng tương tác. Khi cấu hình dự án, cần phân biệt rõ 3 thông số SDK:</p>
 <ul>
-  <li><b>Activity</b>: tạo giao diện hiển thị và tương tác với người dùng.</li>
-  <li><b>Resources</b>: các file tài nguyên bao gồm các file layour, ảnh, âm thanh, ...</li>
-  <li><b>Các file Gradle</b>: là các file cấu hình mô tả các thành phần cần cài đặt bổ sung vào project.</li>
+  <li><b>Minimum SDK (<code>minSdkVersion</code> / <code>minSdk</code>)</b>: cấp độ API tối thiểu thiết bị cần có để cài đặt và chạy ứng dụng.</li>
+  <li><b>Target SDK (<code>targetSdkVersion</code> / <code>targetSdk</code>)</b>: phiên bản API và Android cao nhất đã được kiểm thử hành vi ứng dụng.</li>
+  <li><b>Compile SDK (<code>compileSdkVersion</code> / <code>compileSdk</code>)</b>: phiên bản thư viện hệ điều hành Android được dùng để biên dịch mã nguồn.</li>
 </ul>
-<p>Khi bạn tạo một project Android mới thì cấu trúc project sẽ như sau:</p>
-<p><b>Các thư mục cơ bản trong project:</b></p>
+<div class="th-def"><b>Ràng buộc bắt buộc:</b> <code>minSdkVersion &lt;= targetSdkVersion &lt;= compileSdkVersion</code></div>
+<p><b>Chạy và kiểm thử ứng dụng</b> có hai cách chính:</p>
 <ul>
-  <li><code>app</code> - lưu trữ mã nguồn và các file tài nguyên</li>
-  <li><code>libs</code> - lưu trữ các thư viện</li>
-  <li><code>androidTest</code> - test code</li>
-  <li><code>main</code> - các file mã Java, Kotlin</li>
-  <li><code>test</code> - local unit tests</li>
-  <li><code>AndroidManifest.xml</code> - khai báo các thông tin cần thiết</li>
-  <li><code>build.gradle</code> - điều khiển quá trình biên dịch, thử nghiệm và triển khai ứng dụng</li>
-  <li><code>gradlew</code> - file thực thi gradle</li>
+  <li><b>Thiết bị Android thật</b>: điện thoại hoặc máy tính bảng kết nối với máy phát triển.</li>
+  <li><b>Trình giả lập (Emulator)</b>: quản lý thiết bị ảo bằng <b>Android Virtual Device (AVD) Manager</b> ngay trong Android Studio.</li>
 </ul>`
     },
     {
-      heading: "4.3. Layout và resources trong ứng dụng Android",
-      bodyHtml: `<p>Bộ công cụ phát triển ứng dụng Android đã cung cấp rất nhiều các thành phần giao diện - view (thường gọi là widget) như TextView, ImageView, Button, ... Có các thuộc tính chung của các view như width, height. Ngoài ra mỗi widget còn có các thuộc tính riêng, ví dụ như với TextView có thêm các thuộc tính như font size, font family, text.</p>
-<p>Mỗi view sẽ chiếm một vùng hình chữ nhật trên màn hình, có thể bắt sự kiện người dùng tương tác với ứng dụng (event handling). Ngoài ra có thể nhóm các view trong các nhóm biểu diễn bởi layout.</p>
-<p>Bạn có thể bổ sung thêm view vào ứng dụng bằng cách kéo thả view từ Palette (1) vào Design view (2). Sau đó chỉnh sửa các thuộc tính ở Attributes window (3) phía bên phải màn hình.</p>
-<p>Ngoài ra bạn thường thao tác trực tiếp các thuộc tính này trong file XML mô tả giao diện, các file này nằm trong thư mục layout.</p>
-<p>Đây là đoạn mã XML biểu diễn một TextView trong layout. Có 3 thuộc tính của TextView: width, height, và text.</p>
-<div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>&lt;TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:text="Hello World!"/&gt;</code></pre></div>
-<p>Để xác định chiều rộng và chiều cao của một view, sử dụng hai thuộc tính <code>layout_width</code> và <code>layout_height</code>.</p>
+      heading: "4.3. Cấu trúc dự án Android Compose",
+      bodyHtml: `<p>Một dự án Android Jetpack Compose cơ bản gồm 4 nhóm thành phần chính:</p>
 <ul>
-  <li><code>wrap_content</code>: kích thước view vừa đủ với nội dung của view.
-    <div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>android:layout_width="wrap_content"</code></pre></div>
-  </li>
-  <li><code>match_parent</code>: lấy kích thước của parent chứa view. Ví dụ như nếu bạn muốn ImageView chiếm toàn màn hình thì thiết lập như sau:
-    <div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>android:layout_width="match_parent"</code></pre></div>
-  </li>
-  <li>Muốn thiết lập kích thước cố định cho view thì dùng đơn vị <code>dp</code> (density-independent pixels).
-    <div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>android:layout_width="48dp"</code></pre></div>
-  </li>
+  <li><b>Activity</b>: điểm vào hiển thị màn hình và tương tác với người dùng (ví dụ <code>MainActivity.kt</code> kế thừa <code>ComponentActivity</code>).</li>
+  <li><b>Compose UI</b>: các hàm <code>@Composable</code> mô tả giao diện người dùng bằng mã Kotlin.</li>
+  <li><b>Resources</b>: hình ảnh, âm thanh, chuỗi văn bản, biểu tượng, theme và màu sắc trong thư mục <code>res/</code>.</li>
+  <li><b>Gradle files</b>: các tệp cấu hình quá trình biên dịch, plugin, dependency và repository.</li>
 </ul>
-<p>Để hiển thị nhiều view trên màn hình, sử dụng <b>ViewGroup</b>. ViewGroup còn hỗ trợ sắp đặt vị trí các view. Các loại ViewGroups phổ biến bao gồm:</p>
-<ul>
-  <li><b>FrameLayout</b>: nếu chỉ có một view.</li>
-  <li><b>LinearLayout</b>: hiển thị các view theo hàng hoặc theo cột.</li>
-  <li><b>ConstraintLayout</b>: cho các layout phức tạp hơn.</li>
-</ul>
-<p>Ví dụ với FrameLayout chỉ chứa một TextView. Nếu có nhiều view thì các view này sẽ bị chồng lên nhau, tuy nhiên đấy có thể là hiệu ứng mà ta mong muốn trong một số trường hợp cụ thể.</p>
-<div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>&lt;FrameLayout
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"&gt;
-    &lt;TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="Hello World!"/&gt;
-&lt;/FrameLayout&gt;</code></pre></div>
-<p>Đây là ví dụ sử dụng LinearLayout ViewGroup. LinearLayout này chứa 3 views: 2 TextViews và một Button.</p>
-<p>LinearLayout đặt các view theo hàng hoặc theo cột, dựa vào thuộc tính <code>orientation</code> được thiết lập và “vertical” hay “horizontal”.</p>
-<div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>&lt;LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"&gt;
-    &lt;TextView ... /&gt;
-    &lt;TextView ... /&gt;
-    &lt;Button ... /&gt;
-&lt;/LinearLayout&gt;</code></pre></div>
-<p>Để thiết kế các giao diện phức tạp hơn, sử dụng <b>View hierarchy</b> (phân cấp view). Nghĩa là ViewGroup này lại có thể nằm trong ViewGroups khác.</p>
-<p><b>App resources (các tài nguyên của ứng dụng):</b> ngoài layout, ứng dụng còn cần các file tài nguyên khác như ảnh, âm thanh, icon, ... Android cung cấp sự hỗ trợ mạnh mẽ cho phép truy cập các tài nguyên này từ mọi nơi trong ứng dụng. Các thành phần tài nguyên cơ bản mà ứng dụng thường sử dụng: Layout files, Images, Audio files, User interface strings, App icon. Cần đưa các file tài nguyên vào các thư mục cụ thể trong thư mục <code>res</code>.</p>
-<ul>
-  <li><b>Thư mục drawable</b>: các tài nguyên ảnh.</li>
-  <li><b>Thư mục layout</b>: chứa các file layout XML files.</li>
-  <li><b>Thư mục mipmap directory</b>: chứa các icon với các độ phân giải màn hình khác nhau.</li>
-  <li><b>Thư mục values</b>: chứa các file mô tả các xâu ký tự, các mã màu, styles, ...</li>
-</ul>
-<p><b>Resource IDs:</b></p>
-<ul>
-  <li>Mỗi tài nguyên sẽ được gắn một ID cụ thể. ID này sẽ được sử dụng trong mã nguồn để truy cập tới tài nguyên.</li>
-  <li>Khi đặt tên các tài nguyên trong file XML thì về quy ước sử dụng các chữ cái thường và dấu gạch dưới giữa các từ.</li>
-  <li>Android tự động tạo lớp có tên <code>R.java</code> chứa tham chiếu đến tất cả các tài nguyên trong project.</li>
-  <li>Cách truy cập tài nguyên trong mã nguồn: <code>R.&lt;resource_type&gt;.&lt;resource_name&gt;</code></li>
-  <li>Ví dụ: <code>R.drawable.ic_launcher</code> (<code>res/drawable/ic_launcher.xml</code>)<br><code>R.layout.activity_main</code> (<code>res/layout/activity_main.xml</code>)</li>
-</ul>
-<p>Ví dụ: với TextView có resource ID name “helloTextView” thì bạn có thể truy cập như sau: <code>R.id.helloTextView</code>. Khi đặt ID cho view, cần đảm bảo tính duy nhất cho từng view.</p>
-<p>Để đặt ID cho view, sử dụng thuộc tính <code>android:id</code> attribute của View trong file XML với cú pháp <code>@+id/name</code>.</p>
-<div class="code-block"><div class="code-head"><span>XML</span></div><pre><code>&lt;TextView
-    android:id="@+id/helloTextView"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:text="Hello World!"/&gt;</code></pre></div>
-<p>Khi đó trong ứng dụng, bạn có thể truy cập đến TextView sử dụng <code>R.id.helloTextView</code>.</p>`
+<div class="code-block"><div class="code-head"><span>Cấu trúc thư mục</span></div><pre><code>app/
+└── src/
+    ├── main/
+    │   ├── java/              // Mã nguồn Kotlin (Activity, Composable, Theme)
+    │   ├── res/
+    │   │   ├── drawable/      // Hình ảnh, vector icon dùng trong ứng dụng
+    │   │   ├── mipmap/        // Biểu tượng ứng dụng (launcher icon) theo mật độ
+    │   │   └── values/        // Chuỗi (strings.xml), màu sắc, style/theme
+    │   └── AndroidManifest.xml
+    ├── test/                  // Local unit tests (chạy trên JVM)
+    └── androidTest/           // Instrumented / Compose UI tests</code></pre></div>`
     },
     {
-      heading: "4.4. Activities",
-      bodyHtml: `<p>Activity là màn hình giao diện tương tác với người sử dụng. Một ứng dụng Android có thể có nhiều Activity.</p>
-<p>Ví dụ về Activity:</p>
+      heading: "4.4. Giao diện Jetpack Compose: Composable, Preview và Layout",
+      bodyHtml: `<p>Trong <b>Jetpack Compose</b>, giao diện người dùng được xây dựng theo hướng khai báo bằng các <b>hàm Composable</b> thay vì các tệp bố cục tĩnh tách rời.</p>
 <ul>
-  <li>Hiển thị danh sách các email.</li>
-  <li>Hiển thị một danh bạ cụ thể.</li>
-  <li>Chụp ảnh sử dụng camera.</li>
+  <li>Được đánh dấu bằng chú thích <code>@Composable</code>.</li>
+  <li>Mô tả giao diện tại thời điểm hiện tại, ví dụ: <code>Text()</code>, <code>Image()</code>, <code>Button()</code>.</li>
+  <li>Có thể lồng ghép và kết hợp (compose) nhiều hàm nhỏ để tạo giao diện phức tạp.</li>
 </ul>
-<p>Mã nguồn của Activity được đặt trong các file Kotlin. Ví dụ file <code>MainActivity.kt</code>. File này sẽ được tạo ra tự động khi bạn chọn Empty Activity template khi tạo Project mới.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class MainActivity : AppCompatActivity() {
+<p><b>Chú thích <code>@Preview</code></b> cho phép xem trước một hàm Composable trực tiếp trong bảng Design/Preview của Android Studio mà không cần chạy ứng dụng trên thiết bị thật hay trình giả lập. Thông thường, ta viết hàm UI có chú thích <code>@Composable</code>, sau đó tạo một hàm riêng có cả <code>@Composable</code> và <code>@Preview</code> để gọi hàm đó.</p>
+<p><b>Hàm <code>Text</code> composable</b> hiển thị văn bản trên màn hình và cho phép tùy chỉnh qua các tham số như <code>fontSize</code> (đơn vị <code>sp</code>), <code>color</code>, <code>fontWeight</code> và <code>modifier</code>:</p>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>@Composable
+fun Greeting(name: String, modifier: Modifier = Modifier) {
+    Text(
+        text = "Hello \${name}!",
+        fontSize = 20.sp,
+        color = Color.Red,
+        fontWeight = FontWeight.Bold,
+        modifier = modifier
+    )
+}</code></pre></div>
+<p><b>Kích thước thành phần giao diện với <code>Modifier</code>:</b></p>
+<ul>
+  <li><code>Modifier.wrapContentSize()</code>: co giãn vừa đủ theo nội dung bên trong.</li>
+  <li><code>Modifier.fillMaxSize()</code>: chiếm toàn bộ không gian khả dụng do phần tử cha cấp.</li>
+  <li><code>Modifier.size(80.dp)</code>: kích thước cố định, sử dụng đơn vị <code>dp</code> (density-independent pixels).</li>
+</ul>
+<p><b>Các Layout Composable cơ bản:</b> Layout Composable là phần tử cha xác định cách sắp xếp các composable con bên trong nó:</p>
+<div class="visual-table-wrap"><table class="cmp-table">
+  <thead>
+    <tr>
+      <th>Layout Composable</th>
+      <th>Cách sắp xếp phần tử con</th>
+      <th>Tình huống điển hình</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Box</code></td>
+      <td>Xếp chồng các phần tử con lên nhau (có thể căn vị trí bằng <code>Modifier.align(...)</code>)</td>
+      <td>Chèn chữ lên trên ảnh, huy hiệu đè góc icon</td>
+    </tr>
+    <tr>
+      <td><code>Column</code></td>
+      <td>Sắp xếp các phần tử con theo chiều dọc (từ trên xuống)</td>
+      <td>Danh sách dọc ngắn, biểu mẫu nhập liệu, nội dung Card</td>
+    </tr>
+    <tr>
+      <td><code>Row</code></td>
+      <td>Sắp xếp các phần tử con theo chiều ngang (từ trái sang phải)</td>
+      <td>Hàng nút bấm, icon đi kèm nhãn văn bản</td>
+    </tr>
+  </tbody>
+</table></div>
+<div class="th-note"><b>Lưu ý slide 25:</b> Slide có nhắc tên “Nest” cho bố cục phức tạp; trong Jetpack Compose chuẩn không có composable tích hợp sẵn tên <code>Nest</code>, mà ta <b>lồng ghép</b> (nest) các <code>Column</code>, <code>Row</code>, <code>Box</code> lại với nhau.</div>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>// Box: xếp chồng Text lên góc dưới trái của Image
+Box {
+    Image(...)
+    Text(..., modifier = Modifier.align(Alignment.BottomStart))
+}
+
+// Column và Row kết hợp lồng nhau
+Column(modifier = Modifier.fillMaxSize()) {
+    Image(...)
+    Text(...)
+    Row {
+        Button(...)
+        Button(...)
+    }
+}</code></pre></div>`
+    },
+    {
+      heading: "4.5. Tài nguyên ứng dụng và Resource ID",
+      bodyHtml: `<p><b>App resources</b> là các nội dung tĩnh hoặc tệp bổ sung được ứng dụng sử dụng: hình ảnh, tệp âm thanh, chuỗi giao diện người dùng (UI strings) và biểu tượng ứng dụng.</p>
+<p>Các tài nguyên được đặt trong thư mục con thích hợp bên trong <code>app/src/main/res/</code>:</p>
+<ul>
+  <li><code>res/drawable/</code>: hình ảnh và vector drawable sử dụng trong giao diện.</li>
+  <li><code>res/mipmap/</code>: biểu tượng ứng dụng (launcher icon) ở các mật độ màn hình khác nhau.</li>
+  <li><code>res/values/</code>: các giá trị định nghĩa bằng XML như <code>strings.xml</code>, màu sắc và theme.</li>
+</ul>
+<p><b>Resource ID và lớp <code>R</code>:</b></p>
+<ul>
+  <li>Mỗi tài nguyên có một mã định danh (Resource ID) duy nhất để truy cập trong mã nguồn.</li>
+  <li><b>Quy ước đặt tên</b>: chỉ dùng chữ cái viết thường và dấu gạch dưới (ví dụ: <code>ic_launcher.xml</code>).</li>
+  <li>Công cụ build tự động sinh tham chiếu cho mọi tài nguyên trong ứng dụng dưới lớp <code>R</code> (slide gốc gọi là <code>R.java</code>; trong dự án Gradle/Kotlin hiện đại, <code>R</code> được biên dịch trực tiếp thành lớp bytecode trong gói ứng dụng).</li>
+  <li>Cú pháp truy cập: <code>R.&lt;resource_type&gt;.&lt;resource_name&gt;</code></li>
+</ul>
+<div class="th-def">
+  <b>Ví dụ truy cập tài nguyên:</b><br>
+  <code>R.drawable.ic_launcher</code> → <code>res/drawable/ic_launcher.xml</code><br>
+  <code>R.string.app_name</code> → <code>res/values/strings.xml</code>
+</div>`
+    },
+    {
+      heading: "4.6. Activity và vòng đời khởi tạo với Compose",
+      bodyHtml: `<p><b>Activity</b> là màn hình/phương tiện để người dùng hoàn thành một mục tiêu chính. Một ứng dụng Android bao gồm một hoặc nhiều Activity.</p>
+<p>Luồng thực thi cơ bản của Activity: <b>Activity launched</b> → gọi <code>onCreate()</code> → <b>App is running</b> → <b>Activity shut down</b>.</p>
+<p>Trong dự án Jetpack Compose, <code>MainActivity</code> kế thừa từ <code>ComponentActivity</code>. Hàm <code>onCreate()</code> được hệ thống gọi khi tạo Activity:</p>
+<ul>
+  <li><code>super.onCreate(savedInstanceState)</code>: thực hiện các thiết lập nền tảng của lớp cha.</li>
+  <li><code>enableEdgeToEdge()</code>: bật hiển thị tràn viền (edge-to-edge) tới sát thanh trạng thái và thanh điều hướng.</li>
+  <li><code>setContent { ... }</code>: thiết lập gốc cây giao diện Jetpack Compose cho Activity.</li>
+  <li><code>Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding -&gt; ... }</code>: cung cấp khung màn hình Material 3 và truyền <code>innerPadding</code> để nội dung không bị che bởi thanh hệ thống.</li>
+</ul>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-    }
-}</code></pre></div>
-<p>Một Activity cụ thể được thừa kế từ lớp <code>AppCompatActivity</code>. AppCompat đảm bảo tương thích giữa các phiên bản Android. Trong lớp này có viết chồng hàm <code>onCreate</code>. Khi bắt đầu chạy chương trình thì Activity này được nạp lên, khi đó hàm <code>onCreate</code> này sẽ được gọi.</p>
-<p>Trong hàm <code>onCreate</code> sẽ gọi đến hàm <code>onCreate</code> của lớp cha để cung cấp các thiết lập cơ bản cho Activity. Sau đó hàm <code>setContentView()</code> được gọi để nạp các thành phần giao diện trong file layout <code>activity_main.xml</code> để hiển thị lên Activity. Quá trình này được gọi là <b>Layout inflation</b>.</p>`
-    },
-    {
-      heading: "4.5. Tạo tính tương tác cho ứng dụng",
-      bodyHtml: `<p>Chúng ta vừa mô tả cách thức ứng dụng hiển thị giao diện thiết kế trong file layout. Bây giờ chúng ta sẽ tìm hiểu cách thức ứng dụng tương tác với người dùng.</p>
-<p>Ví dụ: khi ấn nút &quot;TAP ME!&quot;, ứng dụng cập nhật nội dung của TextView. Đầu tiên, tìm tham chiếu đến TextView:</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>val resultTextView: TextView = findViewById(R.id.textView)</code></pre></div>
-<p>Thay đổi thuộc tính của TextView:</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>resultTextView.text = "Goodbye!"</code></pre></div>
-<p>Để bắt một sự kiện người dùng cụ thể như khi người dùng ấn nút Button, cần thiết lập đối tượng listeners để lắng nghe sự kiện. Mỗi đối tượng View có một tập các sự kiện người dùng, khi đó đối tượng listener sẽ khai báo các hàm callbacks. Các hàm này sẽ được gọi khi sự kiện xảy ra.</p>
-<p><b>View.OnClickListener:</b> bắt sự kiện OnClickListener trên một View. Trong ví dụ này ta sử dụng lớp <code>MainActivity</code> thực hiện giao diện <code>OnClickListener</code>, và viết chồng hàm <code>onClick()</code> method. Sau đó thiết lập đối tượng listener để lắng nghe sự kiện trên button.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class MainActivity : AppCompatActivity(), View.OnClickListener {
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        ...
-        val button: Button = findViewById(R.id.button)
-        button.setOnClickListener(this)
-    }
-
-    override fun onClick(v: View?) {
-        TODO("not implemented")
-    }
-}</code></pre></div>
-<p>Một cách khác để định nghĩa lớp hỗ trợ <code>OnClickListener</code> là tạo lớp thực hiện giao diện này. Vì interface <code>View.OnClickListener</code> chỉ có một hàm trừu tượng duy nhất, hàm <code>onClick</code> - <b>Single Abstract Method (SAM)</b>, Kotlin có thể tự động chuyển đổi thành dạng thực hiện cho giao diện này:</p>
-<div class="th-def">Format: <code>InterfaceName lambda body</code></div>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>val runnable = Runnable { println("Hi there") }</code></pre></div>
-<p>tương đương với:</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>val runnable = (object: Runnable {
-    override fun run() {
-        println("Hi there")
-    }
-})</code></pre></div>
-<p>Với việc ứng dụng SAM thì <code>View.OnClickListener</code> sẽ được khai báo như sau:</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class MainActivity : AppCompatActivity() {
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        ...
-        val button: Button = findViewById(R.id.button)
-        button.setOnClickListener({ view -&gt; /* do something*/ })
-    }
-}</code></pre></div>
-<p><b>Late initialization:</b> Hãy cùng tìm hiểu thêm một khái niệm Kotlin mà chúng ta có thể tận dụng. Trong bài học trước, chúng ta đã biết rằng Kotlin rất chú trọng đến null safety. Một lựa chọn là thiết lập kiểu dữ liệu có thể chấp nhận giá trị null và đặt giá trị ban đầu thành null. Điều này có nghĩa là mỗi lần sử dụng sẽ cần phải kiểm tra null. Bạn có thể tránh phải làm điều này bằng cách sử dụng <code>lateinit</code>, hàm này chỉ báo cho trình biên dịch Kotlin biết rằng bạn chịu trách nhiệm khởi tạo. Nếu bạn cố gắng sử dụng trường hoặc thuộc tính <code>lateinit</code> trước khi khởi tạo, một ngoại lệ sẽ được đưa ra.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class Student(val id: String) {
-
-    lateinit var records: HashSet&lt;Any&gt;
-
-    init {
-        // retrieve records given an id
-    }
-}</code></pre></div>
-<p>Ví dụ về sử dụng kỹ thuật <code>lateinit</code> trong Activity: trong lớp <code>MainActivity</code>, chúng ta không thể khởi tạo TextView <code>result</code> cho đến khi layout được inflate. Vì vậy, hãy đợi phương thức <code>onCreate()</code> lấy tham chiếu đến TextView trong layout để khởi tạo TextView <code>result</code>. Sau đó, bạn có thể sử dụng thuộc tính <code>result</code> và chắc chắn rằng nó sẽ không bị null. Nếu bạn sử dụng thuộc tính này trước khi được khởi tạo, một ngoại lệ sẽ được ném ra.</p>
-<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>class MainActivity : AppCompatActivity() {
-
-    lateinit var result: TextView
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        ...
-        result = findViewById(R.id.result_text_view)
+        enableEdgeToEdge()
+        setContent {
+            MyApplicationEmptyViewTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding -&gt;
+                    Greeting(
+                        name = "Android",
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
+        }
     }
 }</code></pre></div>`
     },
     {
-      heading: "4.6. Gradle: Xây dựng ứng dụng Android",
-      bodyHtml: `<p>Chúng ta hãy chuyển sang phần cuối cùng của chương này. Nếu bạn còn nhớ, cấu trúc cơ bản của một ứng dụng bao gồm Activity, các tài nguyên và layout, cùng các tệp Gradle. Hãy cùng thảo luận về Gradle.</p>
-<p>Các phần của tệp build Gradle: Khai báo plugin, Định nghĩa thuộc tính Android, Xử lý các dependency, Kết nối với kho lưu trữ (repositories).</p>
-<p>Tệp <code>build.gradle</code> thường bao gồm phần plugin trong đó phần build script sẽ khai báo plugin nào được áp dụng, khai báo các thư viện cần thiết bởi ứng dụng.</p>
-<div class="code-block"><div class="code-head"><span>Gradle</span></div><pre><code>apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'</code></pre></div>
-<p><b>Android configuration:</b> trong khối này, bạn cần thiết lập các thông tin cơ bản về ứng dụng như phiên bản SDK, build targets...</p>
-<div class="code-block"><div class="code-head"><span>Gradle</span></div><pre><code>android {
-    compileSdkVersion 30
-    buildToolsVersion "30.0.2"
+      heading: "4.7. Biến ứng dụng thành ứng dụng tương tác và khởi tạo State",
+      bodyHtml: `<p>Để giao diện Compose phản hồi lại thao tác người dùng (ví dụ chạm vào nút), ta cần hai cơ chế phối hợp: <b>State quan sát được</b> và <b>callback sự kiện</b> (như lambda <code>onClick</code>).</p>
+<p><b>Cập nhật trạng thái UI linh hoạt:</b></p>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>// 1. Khai báo và khởi tạo state được nhớ qua các lần recomposition
+var text by remember { mutableStateOf("Hello") }
+
+// 2. Hiển thị giá trị state trong Composable
+Text(text = text)
+
+// 3. Khi cập nhật state, Compose tự động chạy lại UI phụ thuộc
+text = "Goodbye!"</code></pre></div>
+<p><b>Luồng xử lý sự kiện người dùng:</b> Người dùng tương tác với Composable → sự kiện được phát sinh → Compose kiểm tra nhà phát triển có cung cấp <code>onClick</code> lambda hay không → nếu <b>Có</b> thì thực thi callback, nếu <b>Không</b> thì bỏ qua sự kiện.</p>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>@Composable
+fun Greeting(name: String, modifier: Modifier = Modifier) {
+    Column(modifier = modifier.wrapContentSize()) {
+        Text(text = "Hello World!")
+        Button(onClick = {
+            // Xử lý sự kiện khi người dùng nhấn nút
+        }) {
+            Text("Click me")
+        }
+    }
+}</code></pre></div>
+<div class="th-note"><b>Lưu ý slide 42:</b> Trong slide gốc, hàm <code>Greeting</code> được viết lồng bên trong <code>MainActivity</code>, thiếu một dấu <code>}</code> đóng lớp và chưa truyền tham số <code>modifier</code> vào <code>Column</code>. Thực hành chuẩn là đặt <code>@Composable</code> ở cấp top-level và nối <code>modifier.wrapContentSize()</code> để không làm mất modifier từ phần tử cha.</div>
+<p><b>Khởi tạo state kiểu tập hợp (Collection):</b> Trong Kotlin, biến cần có giá trị khởi tạo rõ ràng. Thay vì để thuộc tính chờ khởi tạo sau, trong Compose ta khai báo và khởi tạo đồng thời bằng <code>remember</code> kết hợp <code>mutableStateOf&lt;T&gt;(...)</code>:</p>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>@Composable
+fun RecordsScreen(id: String) {
+    var records by remember {
+        mutableStateOf&lt;Set&lt;Any&gt;&gt;(emptySet())
+    }
+    // Tải dữ liệu cho id, sau đó cập nhật state records
+}</code></pre></div>`
+    },
+    {
+      heading: "4.8. Gradle: Cấu hình và xây dựng ứng dụng Compose",
+      bodyHtml: `<p><b>Gradle</b> là hệ thống tự động hóa quá trình build cho Android: quản lý chu trình qua chuỗi tác vụ (biên dịch Kotlin, chạy kiểm thử, cài đặt APK lên thiết bị), xác định đúng thứ tự thực thi tác vụ, và quản lý quan hệ phụ thuộc (dependencies) giữa module và thư viện bên thứ ba.</p>
+<p>Một tệp build Gradle gồm 4 phần chính: <b>Plugins</b>, <b>Cấu hình Android</b>, <b>Dependencies</b> và <b>Repositories</b>.</p>
+<ul>
+  <li><b>Plugins</b>: cung cấp công cụ và cơ sở hạ tầng cần thiết: <code>com.android.application</code>, <code>kotlin-android</code> và <code>kotlin-compose</code> (slide 47 minh họa cú pháp Groovy <code>apply plugin</code>; với dự án mới dùng Kotlin DSL <code>build.gradle.kts</code> nên viết trong khối <code>plugins { ... }</code>).</li>
+  <li><b>Cấu hình Android</b> (<code>android { ... }</code>): thiết lập <code>namespace</code>, <code>compileSdk</code>, <code>defaultConfig</code> (<code>applicationId</code>, <code>minSdk</code>, <code>targetSdk</code>, <code>versionCode</code>, <code>versionName</code>, <code>testInstrumentationRunner</code>) và bật Compose qua <code>buildFeatures { compose = true }</code>.</li>
+  <li><b>Dependencies</b>: khai báo các thư viện Compose qua <b>BOM</b> (<code>platform(libs.androidx.compose.bom)</code>) để đồng bộ phiên bản tự động giữa <code>ui</code>, <code>ui-graphics</code>, <code>ui-tooling-preview</code> và <code>material3</code>.</li>
+  <li><b>Repositories</b>: nơi tải thư viện, thường gồm <code>google()</code> (giới hạn group <code>com.android.*</code>, <code>com.google.*</code>, <code>androidx.*</code>), <code>mavenCentral()</code> và <code>gradlePluginPortal()</code>.</li>
+</ul>
+<div class="code-block"><div class="code-head"><span>Kotlin DSL (build.gradle.kts)</span></div><pre><code>android {
+    namespace = "com.example.myapplication"
+    compileSdk = 36
 
     defaultConfig {
-        applicationId "com.example.sample"
-        minSdkVersion 19
-        targetSdkVersion 30
+        applicationId = "com.example.myapplication"
+        minSdk = 24
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0"
+        testInstrumentationRunner =
+            "androidx.test.runner.AndroidJUnitRunner"
     }
-}</code></pre></div>
-<p><b>Dependencies:</b> mô tả các thư viện bạn cần sử dụng.</p>
-<div class="code-block"><div class="code-head"><span>Gradle</span></div><pre><code>dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-    implementation 'androidx.core:core-ktx:1.3.2'
-    implementation 'androidx.appcompat:appcompat:1.2.0'
-    implementation 'com.google.android.material:material:1.2.1'
-    ...
-}</code></pre></div>
-<p><b>Repositories:</b> khai báo các kho chứa các thư viện.</p>
-<div class="code-block"><div class="code-head"><span>Gradle</span></div><pre><code>repositories {
-    google()
+
+    buildFeatures {
+        compose = true
+    }
+}
+
+dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.ui.graphics)
+    implementation(libs.androidx.ui.tooling.preview)
+    implementation(libs.androidx.material3)
+}
+
+repositories {
+    google {
+        content {
+            includeGroupByRegex("com\\\\.android.*")
+            includeGroupByRegex("com\\\\.google.*")
+            includeGroupByRegex("androidx.*")
+        }
+    }
     mavenCentral()
-}</code></pre></div>`
+    gradlePluginPortal()
+}</code></pre></div>
+<p><b>Các tác vụ Gradle phổ biến</b> (trình bày ở slide 51): Clean (dọn dẹp sản phẩm build cũ), Tasks (quản lý/chạy các tác vụ Gradle) và Install Debug (cài đặt bản gỡ lỗi lên thiết bị/emulator).</p>`
     },
     {
-      heading: "4.7. Tổng kết chương",
-      bodyHtml: `<p>Trong chương 4, bạn đã học:</p>
+      heading: "4.9. Khả năng tiếp cận (Accessibility)",
+      bodyHtml: `<p><b>Accessibility</b> (hỗ trợ tiếp cận) là việc cải thiện thiết kế và chức năng ứng dụng để nhiều người dùng hơn — bao gồm người khuyết tật — đều sử dụng dễ dàng, đồng thời nâng cao trải nghiệm chung cho mọi người.</p>
+<p><b>Ba nguyên tắc cốt lõi để ứng dụng dễ tiếp cận hơn:</b></p>
 <ul>
-  <li>Sử dụng Views và ViewGroups để xây dựng giao diện cho ứng dụng</li>
-  <li>Truy cập đến các tài nguyên trong ứng dụng: <code>R.&lt;resource_type&gt;.&lt;resource_name&gt;</code></li>
-  <li>Xử lý sự kiện người dùng trong Activity (ví dụ, đăng ký OnClickListener với đối tượng giao diện)</li>
-  <li>Sử dụng Gradle để biên dịch ứng dụng</li>
+  <li><b>Tăng độ tương phản màu chữ và nền</b> (slide 54 bị dịch nhầm thành “tỷ lệ khung hình” — đúng phải là <b>tỷ lệ tương phản / contrast ratio</b>):
+    <ul>
+      <li>Tối thiểu <b>4.5:1</b> đối với văn bản nhỏ.</li>
+      <li>Tối thiểu <b>3.0:1</b> đối với văn bản lớn.</li>
+    </ul>
+  </li>
+  <li><b>Kích thước vùng chạm (touch target)</b>: các nút điều khiển cần lớn và đơn giản, tối thiểu <b>48dp × 48dp</b>.</li>
+  <li><b>Mô tả thành phần giao diện</b>: đặt nhãn nội dung (<code>contentDescription</code>) cho hình ảnh và điều khiển có ý nghĩa.</li>
 </ul>
-<div class="th-note"><b>Bài thực hành:</b> Build your first Android app.</div>`
+<p><b>Công cụ Accessibility Scanner</b> quét màn hình và đề xuất cải tiến theo 4 tiêu chí: nhãn nội dung (content labels), kích thước mục tiêu cảm ứng (touch target size), phần tử có thể nhấn (clickable items) và độ tương phản văn bản/hình ảnh.</p>
+<p><b>Sử dụng <code>contentDescription</code> trong Compose:</b></p>
+<div class="code-block"><div class="code-head"><span>Kotlin</span></div><pre><code>// Hình ảnh mang ý nghĩa thông tin: đặt mô tả để trình đọc màn hình đọc to
+Image(
+    painter = painterResource(R.drawable.stop_sign),
+    contentDescription = "Stop sign"
+)
+
+// Hình ảnh chỉ mang tính trang trí phụ trợ: đặt null để tránh đọc thừa
+Image(
+    painter = painterResource(R.drawable.decorative_bg),
+    contentDescription = null
+)
+
+// Hoặc loại bỏ ngữ nghĩa mặc định và tùy chỉnh lại nếu cần
+Modifier.clearAndSetSemantics { }</code></pre></div>
+<p>Lưu ý: nội dung của composable <code>Text</code> (slide 57 ghi nhầm thuật ngữ cũ) đã tự động được cung cấp cho dịch vụ trợ năng nên không cần gắn thêm nhãn mô tả.</p>
+<p><b>Bộ công cụ trợ năng Android (Android Accessibility Suite):</b></p>
+<ul>
+  <li><b>TalkBack</b> (slide 59 ghi tiêu đề “Phản hồi”): trình đọc màn hình tích hợp sẵn của Google, đọc to nội dung, điều hướng bằng cử chỉ và hỗ trợ bàn phím chữ nổi (Braille).</li>
+  <li><b>Switch Access</b> (slide 61 dịch sát chữ thành “Chuyển đổi quyền truy cập”): cho phép điều khiển thiết bị bằng công tắc ngoài, bàn phím ngoài hoặc phím cứng (như nút âm lượng), lần lượt quét và làm nổi bật các mục trên màn hình.</li>
+  <li><b>Menu Trợ năng</b> và <b>Chọn để nói (Select to Speak)</b>.</li>
+</ul>`
+    },
+    {
+      heading: "4.10. Tổng kết chương",
+      bodyHtml: `<p>Trong Chương 4 (Bài 1 Jetpack Compose), các kiến thức trọng tâm gồm:</p>
+<ul>
+  <li>Chọn đúng cấp độ SDK: <code>minSdkVersion &lt;= targetSdkVersion &lt;= compileSdkVersion</code> và chạy ứng dụng trên thiết bị thật hoặc AVD emulator.</li>
+  <li>Xây dựng UI khai báo bằng <code>@Composable</code>, xem trước nhanh bằng <code>@Preview</code>, bố cục với <code>Box</code>, <code>Column</code>, <code>Row</code> và điều chỉnh kích thước bằng <code>Modifier</code>.</li>
+  <li>Quản lý tài nguyên trong <code>res/drawable</code>, <code>res/mipmap</code>, <code>res/values</code> và truy cập qua <code>R.&lt;resource_type&gt;.&lt;resource_name&gt;</code>.</li>
+  <li>Khởi tạo giao diện trong <code>MainActivity : ComponentActivity()</code> với <code>enableEdgeToEdge()</code>, <code>setContent { ... }</code> và <code>Scaffold</code> áp dụng <code>innerPadding</code>.</li>
+  <li>Phản hồi tương tác qua lambda <code>onClick</code> và giữ trạng thái bằng <code>remember { mutableStateOf(...) }</code>.</li>
+  <li>Cấu hình Gradle (<code>kotlin-compose</code>, <code>compose = true</code>, Compose BOM) và đảm bảo Accessibility (tương phản 4.5:1 / 3.0:1, vùng chạm 48dp × 48dp, <code>contentDescription</code>, TalkBack, Switch Access).</li>
+</ul>`
     }
   ],
   examTraps: [
-    "Thứ tự bắt buộc của 3 phiên bản SDK: minSdkVersion &lt;= targetSdkVersion &lt;= compileSdkVersion.",
-    "Quy ước đặt tên tài nguyên trong thư mục res/ dùng chữ cái thường và dấu gạch dưới; truy cập bằng R.&lt;resource_type&gt;.&lt;resource_name&gt;.",
-    "Khai báo ID cho View trong XML dùng cú pháp @+id/name và phải đảm bảo duy nhất cho từng View.",
-    "FrameLayout chồng các View con lên nhau nếu có nhiều hơn 1 View; LinearLayout xếp theo hàng/cột dựa trên orientation (vertical hoặc horizontal).",
-    "Phải gọi setContentView() trong onCreate() (Layout inflation) trước khi gọi findViewById(); nếu dùng thuộc tính lateinit var trước khi khởi tạo sẽ ném ngoại lệ.",
-    "SAM (Single Abstract Method) trong Kotlin chỉ áp dụng cho interface có đúng 1 hàm trừu tượng như View.OnClickListener (hàm onClick)."
+    "Thứ tự bắt buộc của 3 cấp độ API trong cấu hình Android Gradle: minSdkVersion &lt;= targetSdkVersion &lt;= compileSdkVersion.",
+    "Hàm @Preview phải đi kèm @Composable và chỉ xem trước được trực tiếp trong Android Studio khi không yêu cầu tham số bắt buộc chưa có giá trị mặc định.",
+    "Phân biệt 3 layout cơ bản trong Compose: Box xếp chồng phần tử con, Column xếp theo chiều dọc, Row xếp theo chiều ngang (không có composable tích hợp tên Nest).",
+    "Đơn vị kích thước bố cục (padding, size, width/height) dùng dp; đơn vị cỡ chữ (fontSize) dùng sp để tôn trọng thiết lập cỡ chữ hệ thống.",
+    "Tên tệp tài nguyên trong res/ bắt buộc viết thường và ngăn cách bằng dấu gạch dưới; truy cập qua R.&lt;resource_type&gt;.&lt;resource_name&gt;.",
+    "Trong Activity Compose, dùng ComponentActivity + setContent { ... } (kèm enableEdgeToEdge() và Scaffold truyền innerPadding); bật Compose trong build.gradle.kts bằng buildFeatures { compose = true } và plugin kotlin-compose.",
+    "Tiêu chuẩn Accessibility tối thiểu: tỷ lệ tương phản 4.5:1 cho chữ nhỏ, 3.0:1 cho chữ lớn (không phải tỷ lệ khung hình), và vùng chạm tối thiểu 48dp × 48dp.",
+    "Đặt contentDescription mô tả rõ cho ảnh/điều khiển có ý nghĩa; đặt contentDescription = null cho ảnh trang trí thuần túy để TalkBack không đọc thông báo thừa. Text composable tự động cung cấp ngữ nghĩa nên không cần thêm nhãn."
   ]
 });

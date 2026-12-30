@@ -4,225 +4,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions = window.STUDY_HUB_IT4785_DATA.cha
 window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
   {
     "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 1944",
-    "type": "mc",
-    "q": "Bạn cần implement interface nào để lắng nghe và phản hồi các user clicks trong RecyclerView?",
-    "opts": [
-      "RecyclerView.OnClickListener",
-      "ViewHolder.OnClickListener",
-      "View.OnClickListener",
-      "View.OnKeyListener"
-    ],
-    "ans": 2,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>View.OnClickListener</b>.",
-    "id": "it4785_ch05_001"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 1951",
-    "type": "mc",
-    "q": "Đối tượng ScrollView cho phép khai báo nhiều view con bên trong, và khi cuộn thì tất cả các view con sẽ cuộn cùng với nhau?",
-    "opts": [
-      "Đúng",
-      "Sai"
-    ],
-    "ans": 1,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>Sai</b>.",
-    "id": "it4785_ch05_002"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 1980",
-    "type": "mc",
-    "q": "ViewHolder trong Adapter khi sử dụng RecyclerView có vai trò gì?",
-    "opts": [
-      "Lưu trữ id của từng view trong danh sách",
-      "Có tác dụng render view lên danh sách",
-      "Làm cầu nối giữa data và view"
-    ],
-    "ans": 0,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>Lưu trữ id của từng view trong danh sách</b>.",
-    "id": "it4785_ch05_003"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 15388",
-    "type": "mc",
-    "q": "Trong trường hợp activity có nhiều đối tượng nhập dữ liệu dẫn đến chiều cao của layout vượt quá chiều cao của màn hình điện thoại, đối tượng nào có thể được sử dụng để cho phép người dùng vẫn xem được toàn bộ nội dung của activity?",
-    "opts": [
-      "ScrollView",
-      "HorizontalScrollView",
-      "VerticalScrollView",
-      "LinearLayout"
-    ],
-    "ans": 0,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>ScrollView</b>.",
-    "id": "it4785_ch05_004"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 15393",
-    "type": "mc",
-    "q": "Adapter không được sử dụng để thiết lập dữ liệu cho đối tượng nào?",
-    "opts": [
-      "Spinner",
-      "ListView",
-      "GridView",
-      "ScrollView"
-    ],
-    "ans": 3,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>ScrollView</b>.",
-    "id": "it4785_ch05_005"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 15395",
-    "type": "mc",
-    "q": "Interface nào được sử dụng để lắng nghe và phản hồi các user clicks trong RecyclerView?",
-    "opts": [
-      "RecyclerView.OnClickListener",
-      "ViewHolder.OnClickListener",
-      "View.OnClickListener",
-      "View.OnKeyListener"
-    ],
-    "ans": 2,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>View.OnClickListener</b>.",
-    "id": "it4785_ch05_006"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 15396",
-    "type": "mc",
-    "q": "Khi khai báo 1 lớp mới kế thừa từ lớp BaseAdapter, phương thức nào không bắt buộc phải viết chồng?",
-    "opts": [
-      "getCount()",
-      "getItemId()",
-      "getItemViewType()",
-      "getView()"
-    ],
-    "ans": 2,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>getItemViewType()</b>.",
-    "id": "it4785_ch05_007"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 16455",
-    "type": "mc",
-    "q": "Lớp nào có thể được sử dụng để cung cấp dữ liệu khi khai báo một lớp con kế thừa lớp BaseAdapter?",
-    "opts": [
-      "List",
-      "Cursor",
-      "JSONArray",
-      "Các đáp án đều chính xác"
-    ],
-    "ans": 3,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>Các đáp án đều chính xác</b>.",
-    "id": "it4785_ch05_008"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 16440",
-    "type": "mc",
-    "q": "Lớp nào có thể được sử dụng để tạo một danh sách của danh sách, trong đó danh sách bên ngoài cuộn dọc và các danh sách con cuộn ngang (giống ứng dụng Google Play)?",
-    "opts": [
-      "RecyclerView",
-      "ListView",
-      "GridView",
-      "ScrollView"
-    ],
-    "ans": 0,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>RecyclerView</b>.",
-    "id": "it4785_ch05_009"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 15397",
-    "type": "mc",
-    "q": "Lớp nào được kế thừa để tạo adapter có thể hiển thị các kiểu dữ liệu tùy ý?",
-    "opts": [
-      "BaseAdapter",
-      "ArrayAdapter",
-      "CustomAdapter",
-      "ListAdapter"
-    ],
-    "ans": 0,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>BaseAdapter</b>.",
-    "id": "it4785_ch05_010"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 16452",
-    "type": "mc",
-    "q": "Đâu là phát biểu không chính xác về kỹ thuật ViewHolder sử dụng cho các đối tượng thuộc kiểu danh sách?",
-    "opts": [
-      "Giảm số lần sử dụng phương thức findViewById",
-      "Giảm số lần tạo view từ file XML",
-      "Không bắt buộc sử dụng với danh sách kiểu ListView",
-      "Bắt buộc sử dụng với danh sách thuộc kiểu RecyclerView"
-    ],
-    "ans": 1,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>Giảm số lần tạo view từ file XML</b>.",
-    "id": "it4785_ch05_011"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 15394",
-    "type": "mc",
-    "q": "Đối tượng Spinner có thể được sử dụng thay thế cho đối tượng nào?",
-    "opts": [
-      "CheckBox",
-      "EditText",
-      "RadioButton",
-      "AutoCompleteTextView"
-    ],
-    "ans": 2,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>RadioButton</b>.",
-    "id": "it4785_ch05_012"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Ngân hàng IT4785 · Câu 16489",
-    "type": "mc",
-    "q": "Phát biểu nào sau đây về lớp ScrollView là không chính xác?",
-    "opts": [
-      "Cho phép cuộn cả theo chiều dọc và chiều ngang",
-      "Cho phép cuộn khi nội dung lớn hơn kích thước màn hình hiển thị",
-      "Chỉ có 1 đối tượng con trực tiếp",
-      "Các đáp án đều chính xác"
-    ],
-    "ans": 0,
-    "hint": "Ôn lại mục \"RecyclerView & Adapter\" ở tab Học lý thuyết (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>Cho phép cuộn cả theo chiều dọc và chiều ngang</b>.",
-    "id": "it4785_ch05_013"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
+    "topic": "Kotlin Collections & Package",
     "source": "Google Android Quiz · Trình bày một danh sách có thể cuộn",
     "type": "mc",
     "q": "Trước khi chạy mã dưới đây, bạn nên khởi chạy simpleList dưới dạng một danh sách ___.",
@@ -233,7 +15,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
       "mutable"
     ],
     "ans": 3,
-    "hint": "Liên hệ kiến thức mục \"RecyclerView & Adapter\" (Chương 5).",
+    "hint": "Liên hệ kiến thức mục \"Danh sách cuộn, Lưới & Material Design 3\" (Chương 5).",
     "exp": "Đáp án chính xác là: <b>mutable</b>.",
     "visual": {
       "kind": "code",
@@ -244,7 +26,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
   },
   {
     "chapter": 5,
-    "topic": "RecyclerView & Adapter",
+    "topic": "Kotlin Collections & Package",
     "source": "Google Android Quiz · Trình bày một danh sách có thể cuộn",
     "type": "ms",
     "q": "Câu lệnh nào sau đây là hợp lệ? Chọn số lượng đáp án tuỳ ý.",
@@ -266,46 +48,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
   },
   {
     "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Trình bày một danh sách có thể cuộn",
-    "type": "mc",
-    "q": "Tại sao RecyclerView cần có Trình chuyển đổi?",
-    "opts": [
-      "Để điều chỉnh dữ liệu hiển thị trên một loại thiết bị cụ thể",
-      "Cách tạo một ViewGroup mới",
-      "Để điều chỉnh dữ liệu từ một nguồn dữ liệu thành JSON",
-      "Để tạo ViewHolders mới và liên kết dữ liệu"
-    ],
-    "ans": 3,
-    "hint": "Liên hệ kiến thức mục \"RecyclerView & Adapter\" (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>Để tạo ViewHolders mới và liên kết dữ liệu</b>.",
-    "id": "it4785_ch05_016"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Trình bày một danh sách có thể cuộn",
-    "type": "ms",
-    "q": "Đâu là lợi ích của việc sử dụng RecyclerView ? Chọn số lượng đáp án tuỳ ý.",
-    "opts": [
-      "RecyclerView đi kèm với trình quản lý bố cục tích hợp sẵn.",
-      "RecyclerView cho phép bạn sử dụng các gói để sắp xếp mã.",
-      "RecyclerView giúp giảm thời gian xử lý, nhờ đó việc cuộn qua danh sách trở nên mượt mà hơn.",
-      "RecyclerView được thiết kế để hiệu quả cho danh sách bằng cách sử dụng lại các thành phần hiển thị đã cuộn khỏi màn hình.",
-      "RecyclerView tự động kết hợp các thành phần Material Design."
-    ],
-    "ans": [
-      0,
-      2,
-      3
-    ],
-    "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>RecyclerView đi kèm với trình quản lý bố cục tích hợp sẵn.</b>; <b>RecyclerView giúp giảm thời gian xử lý, nhờ đó việc cuộn qua danh sách trở nên mượt mà hơn.</b>; <b>RecyclerView được thiết kế để hiệu quả cho danh sách bằng cách sử dụng lại các thành phần hiển thị đã cuộn khỏi màn hình.</b>.",
-    "id": "it4785_ch05_017"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
+    "topic": "Kotlin Collections & Package",
     "source": "Google Android Quiz · Trình bày một danh sách có thể cuộn",
     "type": "ms",
     "q": "Câu nào sau đây là đúng về gói (package)? Chọn số lượng đáp án tuỳ ý.",
@@ -326,7 +69,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
   },
   {
     "chapter": 5,
-    "topic": "RecyclerView & Adapter",
+    "topic": "Resource Annotations",
     "source": "Google Android Quiz · Trình bày một danh sách có thể cuộn",
     "type": "mc",
     "q": "Bạn nên làm gì để đảm bảo truyền đúng loại mã nhận dạng tài nguyên cho một hàm khởi tạo?",
@@ -338,210 +81,9 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
       "Không phương án nào ở trên"
     ],
     "ans": 2,
-    "hint": "Liên hệ kiến thức mục \"RecyclerView & Adapter\" (Chương 5).",
+    "hint": "Liên hệ kiến thức mục \"Danh sách cuộn, Lưới & Material Design 3\" (Chương 5).",
     "exp": "Đáp án chính xác là: <b>Sử dụng chú giải về tài nguyên.</b>.",
     "id": "it4785_ch05_019"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
-    "type": "ms",
-    "q": "RecyclerView hiển thị các mục như thế nào? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
-    "opts": [
-      "Hiển thị các mục trong một danh sách hoặc một lưới.",
-      "Cuộn theo chiều dọc hoặc chiều ngang.",
-      "Cuộn theo đường chéo trên các thiết bị lớn hơn, chẳng hạn như máy tính bảng.",
-      "Cho phép bố cục tuỳ chỉnh khi một danh sách hoặc một lưới không đủ cho trường hợp sử dụng."
-    ],
-    "ans": [
-      0,
-      1,
-      3
-    ],
-    "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Hiển thị các mục trong một danh sách hoặc một lưới.</b>; <b>Cuộn theo chiều dọc hoặc chiều ngang.</b>; <b>Cho phép bố cục tuỳ chỉnh khi một danh sách hoặc một lưới không đủ cho trường hợp sử dụng.</b>.",
-    "id": "it4785_ch05_020"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
-    "type": "ms",
-    "q": "Lợi ích của việc dùng RecyclerView là gì? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
-    "opts": [
-      "Hiển thị danh sách có nhiều mục một cách hiệu quả.",
-      "Tự động cập nhật dữ liệu.",
-      "Giảm thiểu nhu cầu làm mới khi cập nhật, xoá hoặc thêm một mục vào danh sách.",
-      "Dùng lại chế độ xem khi cuộn để mục tiếp theo tự động hiển thị trên màn hình."
-    ],
-    "ans": [
-      0,
-      2,
-      3
-    ],
-    "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Hiển thị danh sách có nhiều mục một cách hiệu quả.</b>; <b>Giảm thiểu nhu cầu làm mới khi cập nhật, xoá hoặc thêm một mục vào danh sách.</b>; <b>Dùng lại chế độ xem khi cuộn để mục tiếp theo tự động hiển thị trên màn hình.</b>.",
-    "id": "it4785_ch05_021"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
-    "type": "ms",
-    "q": "Một số lý do để dùng bộ chuyển đổi là gì? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
-    "opts": [
-      "Việc tách riêng các vấn đề giúp thay đổi và kiểm thử mã dễ dàng hơn.",
-      "RecyclerView độc lập với dữ liệu đang hiển thị.",
-      "Các tầng xử lý dữ liệu không cần quan tâm đến cách hiển thị dữ liệu.",
-      "Ứng dụng sẽ chạy nhanh hơn."
-    ],
-    "ans": [
-      0,
-      1,
-      2
-    ],
-    "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Việc tách riêng các vấn đề giúp thay đổi và kiểm thử mã dễ dàng hơn.</b>; <b>RecyclerView độc lập với dữ liệu đang hiển thị.</b>; <b>Các tầng xử lý dữ liệu không cần quan tâm đến cách hiển thị dữ liệu.</b>.",
-    "id": "it4785_ch05_022"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
-    "type": "ms",
-    "q": "Câu nào sau đây đúng về ViewHolder ? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
-    "opts": [
-      "Bố cục ViewHolder được xác định trong các tệp bố cục XML.",
-      "Có một ViewHolder cho mỗi đơn vị dữ liệu trong tập dữ liệu.",
-      "Bạn có thể có nhiều ViewHolder trong một RecyclerView .",
-      "Adapter liên kết dữ liệu với ViewHolder ."
-    ],
-    "ans": [
-      0,
-      2,
-      3
-    ],
-    "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Bố cục ViewHolder được xác định trong các tệp bố cục XML.</b>; <b>Bạn có thể có nhiều ViewHolder trong một RecyclerView .</b>; <b>Adapter liên kết dữ liệu với ViewHolder .</b>.",
-    "id": "it4785_ch05_023"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
-    "type": "ms",
-    "q": "Điều nào sau đây là cần thiết để sử dụng DiffUtil ? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
-    "opts": [
-      "Mở rộng lớp ItemCallback .",
-      "Ghi đè areItemsTheSame() .",
-      "Ghi đè areContentsTheSame() .",
-      "Sử dụng liên kết dữ liệu để theo dõi những khác biệt giữa các mục."
-    ],
-    "ans": [
-      0,
-      1,
-      2
-    ],
-    "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Mở rộng lớp ItemCallback .</b>; <b>Ghi đè areItemsTheSame() .</b>; <b>Ghi đè areContentsTheSame() .</b>.",
-    "id": "it4785_ch05_024"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
-    "type": "ms",
-    "q": "Câu nào sau đây đúng về bộ chuyển đổi liên kết? Chọn số lượng đáp án tuỳ ý.",
-    "opts": [
-      "Adapter liên kết là một hàm được chú giải bằng @BindingAdapter .",
-      "Khi dùng Adapter liên kết, bạn có thể tách riêng định dạng dữ liệu với chế độ xem chủ sở hữu.",
-      "Bạn phải sử dụng RecyclerViewAdapter nếu muốn dùng các bộ chuyển đổi liên kết.",
-      "Bộ chuyển đổi liên kết là một giải pháp hiệu quả khi bạn cần chuyển đổi dữ liệu phức tạp."
-    ],
-    "ans": [
-      0,
-      1,
-      3
-    ],
-    "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Adapter liên kết là một hàm được chú giải bằng @BindingAdapter .</b>; <b>Khi dùng Adapter liên kết, bạn có thể tách riêng định dạng dữ liệu với chế độ xem chủ sở hữu.</b>; <b>Bộ chuyển đổi liên kết là một giải pháp hiệu quả khi bạn cần chuyển đổi dữ liệu phức tạp.</b>.",
-    "id": "it4785_ch05_025"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
-    "type": "ms",
-    "q": "Trình quản lý bố cục nào sau đây do Android cung cấp? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
-    "opts": [
-      "LinearLayoutManager",
-      "GridLayoutManager",
-      "CircularLayoutManager",
-      "StaggeredGridLayoutManager"
-    ],
-    "ans": [
-      0,
-      1,
-      3
-    ],
-    "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>LinearLayoutManager</b>; <b>GridLayoutManager</b>; <b>StaggeredGridLayoutManager</b>.",
-    "id": "it4785_ch05_026"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
-    "type": "mc",
-    "q": "Span (khoảng cách/số cột) trong GridLayoutManager là gì?",
-    "opts": [
-      "Kích thước của lưới sẽ do GridLayoutManager tạo.",
-      "Chiều rộng của cột trong lưới.",
-      "Kích thước của mục trong lưới.",
-      "Số cột trong một lưới có hướng dọc."
-    ],
-    "ans": 3,
-    "hint": "Liên hệ kiến thức mục \"RecyclerView & Adapter\" (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>Số cột trong một lưới có hướng dọc.</b>.",
-    "id": "it4785_ch05_027"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
-    "type": "ms",
-    "q": "Bạn thêm thuộc tính android:onClick ở đâu để các mục trong RecyclerView phản hồi với lượt nhấp? Hãy chọn mọi câu trả lời phù hợp. Chọn số lượng đáp án tuỳ ý.",
-    "opts": [
-      "Trong tệp bố cục hiển thị RecyclerView , hãy thêm tệp đó vào &lt;androidx.recyclerview.widget.RecyclerView&gt;",
-      "Thêm vào tệp bố cục cho một mục trong hàng. Nếu bạn muốn toàn bộ mục có thể nhấp vào được, hãy thêm mục đó vào chế độ xem gốc chứa các mục trong hàng.",
-      "Thêm vào tệp bố cục cho một mục trong hàng. Nếu bạn muốn nhấp được một TextView trong mục, hãy thêm vào &lt;TextView&gt; .",
-      "Luôn thêm vào tệp bố cục cho MainActivity ."
-    ],
-    "ans": [
-      1,
-      2
-    ],
-    "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Thêm vào tệp bố cục cho một mục trong hàng. Nếu bạn muốn toàn bộ mục có thể nhấp vào được, hãy thêm mục đó vào chế độ xem gốc chứa các mục trong hàng.</b>; <b>Thêm vào tệp bố cục cho một mục trong hàng. Nếu bạn muốn nhấp được một TextView trong mục, hãy thêm vào &lt;TextView&gt; .</b>.",
-    "id": "it4785_ch05_028"
-  },
-  {
-    "chapter": 5,
-    "topic": "RecyclerView & Adapter",
-    "source": "Google Android Quiz · Bài học 10: Trường hợp sử dụng nâng cao của RecyclerView",
-    "type": "mc",
-    "q": "Câu nào sau đây đúng về ViewHolder ?",
-    "opts": [
-      "Một Adapter có thể sử dụng nhiều lớp ViewHolder để lưu giữ tiêu đề và nhiều loại dữ liệu.",
-      "Bạn chỉ được có một chế độ xem chủ sở hữu đối với dữ liệu và một chế độ xem chủ sở hữu đối với tiêu đề.",
-      "RecyclerView hỗ trợ nhiều loại tiêu đề, nhưng dữ liệu phải thống nhất.",
-      "Khi thêm tiêu đề, bạn tạo lớp con RecyclerView để chèn tiêu đề vào đúng vị trí."
-    ],
-    "ans": 0,
-    "hint": "Liên hệ kiến thức mục \"RecyclerView & Adapter\" (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>Một Adapter có thể sử dụng nhiều lớp ViewHolder để lưu giữ tiêu đề và nhiều loại dữ liệu.</b>.",
-    "id": "it4785_ch05_029"
   },
   {
     "chapter": 5,
@@ -597,5 +139,105 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
     "hint": "MaterialTheme định nghĩa hệ thống màu sắc, kiểu chữ và hình dáng bo góc.",
     "exp": "<code>MaterialTheme</code> gồm 3 trụ cột chính: <b>colorScheme</b> (màu sắc Light/Dark), <b>typography</b> (kiểu chữ), và <b>shapes</b> (độ bo góc các thành phần).",
     "id": "it4785_ch05_032"
+  },
+  {
+    "id": "it4785_ch05_gk261_27",
+    "chapter": 5,
+    "topic": "Material Design 3 · MaterialTheme",
+    "source": "Đề GK 20261 · Mã đề A · Câu 27",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Cách đọc màu primary từ theme trong Compose là gì?",
+    "opts": [
+      "MaterialTheme.typography.primary",
+      "Color.primary",
+      "MaterialTheme.shapes.primary",
+      "MaterialTheme.colorScheme.primary"
+    ],
+    "ans": 3,
+    "hint": "Xem lại 3 thuộc tính chính của MaterialTheme: colorScheme, typography, shapes.",
+    "exp": "Đáp án đúng: <b>MaterialTheme.colorScheme.primary</b>. Trong Material 3 cho Compose, bảng màu được truy cập qua <code>MaterialTheme.colorScheme</code> (ví dụ <code>MaterialTheme.colorScheme.primary</code>)."
+  },
+  {
+    "id": "it4785_ch05_gk261_32",
+    "chapter": 5,
+    "topic": "Compose Lists · LazyColumn padding",
+    "source": "Đề GK 20261 · Mã đề A · Câu 32",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Đoạn mã sau có vấn đề gì nếu mục tiêu là mỗi thẻ cách nhau và cách mép?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "LazyColumn(modifier = Modifier.padding(8.dp)) {\n    items(affirmationList) { affirmation ->\n        AffirmationCard(affirmation = affirmation)\n    }\n}"
+    },
+    "opts": [
+      "Padding áp lên toàn bộ danh sách nên các thẻ vẫn sát nhau",
+      "Mỗi thẻ tự cách nhau 8dp",
+      "Lỗi biên dịch vì LazyColumn không nhận modifier",
+      "Padding bị bỏ qua hoàn toàn"
+    ],
+    "ans": 0,
+    "hint": "Phân biệt padding lên container danh sách và khoảng cách giữa từng item.",
+    "exp": "Đáp án đúng: <b>Padding áp lên toàn bộ danh sách nên các thẻ vẫn sát nhau</b>. <code>Modifier.padding(8.dp)</code> đặt trực tiếp trên <code>LazyColumn</code> chỉ tạo khoảng đệm ở viền ngoài toàn bộ danh sách; muốn các thẻ cách nhau cần thêm <code>verticalArrangement = Arrangement.spacedBy(...)</code> hoặc đặt padding trên từng item."
+  },
+  {
+    "id": "it4785_ch05_gk261_33",
+    "chapter": 5,
+    "topic": "Compose Lists · GridCells.Fixed",
+    "source": "Đề GK 20261 · Mã đề A · Câu 33",
+    "type": "mc",
+    "kind": "calc",
+    "q": "<code>LazyVerticalGrid(columns = GridCells.Fixed(2))</code> hiển thị 7 mục. Lưới có bao nhiêu hàng?",
+    "opts": [
+      "3",
+      "3,5",
+      "7",
+      "4"
+    ],
+    "ans": 3,
+    "hint": "Số hàng phải là số nguyên chứa đủ cả 7 mục.",
+    "exp": "Đáp án đúng: <b>4</b>. Với 2 cột cố định và 7 phần tử: 3 hàng đầu chứa 6 phần tử, phần tử thứ 7 nằm ở hàng thứ 4 (<code>ceil(7 / 2) = 4</code> hàng)."
+  },
+  {
+    "id": "it4785_ch05_gk261_34",
+    "chapter": 5,
+    "topic": "Compose Lists · GridCells.Adaptive",
+    "source": "Đề GK 20261 · Mã đề A · Câu 34",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Một lưới dùng <code>GridCells.Adaptive(minSize = 128.dp)</code> trên màn hình rộng 400dp (bỏ qua padding). Lưới có bao nhiêu cột?",
+    "opts": [
+      "3",
+      "4",
+      "2",
+      "1"
+    ],
+    "ans": 0,
+    "hint": "Mỗi cột phải đạt độ rộng tối thiểu 128dp.",
+    "exp": "Đáp án đúng: <b>3</b>. <code>GridCells.Adaptive</code> bố trí tối đa số cột sao cho mỗi cột rộng ít nhất <code>minSize</code>: <code>floor(400 / 128) = floor(3.125) = 3</code> cột (nếu 4 cột thì mỗi cột chỉ rộng 100dp &lt; 128dp)."
+  },
+  {
+    "id": "it4785_ch05_gk261_35",
+    "chapter": 5,
+    "topic": "Compose UI · Image ContentScale",
+    "source": "Đề GK 20261 · Mã đề A · Câu 35",
+    "type": "mc",
+    "kind": "theory",
+    "q": "<code>Image</code> sau được hiển thị như thế nào trong <code>Card</code>?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "Image(\n    painter = painterResource(affirmation.imageResourceId),\n    contentDescription = null,\n    modifier = Modifier.fillMaxWidth().height(194.dp),\n    contentScale = ContentScale.Crop\n)"
+    },
+    "opts": [
+      "Ảnh giữ kích thước gốc, rộng 194dp",
+      "Ảnh cao 194dp, rộng bằng ảnh gốc, hai bên có khoảng trống",
+      "Ảnh lấp đầy toàn bộ màn hình",
+      "Ảnh rộng hết chiều ngang, cao 194dp, phần thừa bị cắt để lấp đầy khung"
+    ],
+    "ans": 3,
+    "hint": "Nhớ cách hoạt động của ContentScale.Crop so với Fit.",
+    "exp": "Đáp án đúng: <b>Ảnh rộng hết chiều ngang, cao 194dp, phần thừa bị cắt để lấp đầy khung</b>. <code>fillMaxWidth().height(194.dp)</code> định khung ảnh rộng hết chiều ngang Card và cao 194dp; <code>ContentScale.Crop</code> giữ nguyên tỷ lệ ảnh, phóng/thu để lấp đầy khung và cắt phần dư bên ngoài."
   }
 ];

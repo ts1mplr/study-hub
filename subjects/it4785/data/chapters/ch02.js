@@ -177,5 +177,251 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
     "hint": "Liên hệ kiến thức mục \"Lớp, Đối tượng & Kế thừa Kotlin\" (Chương 2).",
     "exp": "Đáp án chính xác là: <b>open</b>.",
     "id": "it4785_ch02_010"
+  },
+  {
+    "id": "it4785_ch02_gk261_02",
+    "chapter": 2,
+    "topic": "Kotlin · Hàm",
+    "source": "Đề GK 20261 · Mã đề A · Câu 2",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Hàm trong Kotlin được khai báo bằng từ khóa nào?",
+    "opts": [
+      "function",
+      "def",
+      "fun",
+      "void"
+    ],
+    "ans": 2,
+    "hint": "Nhớ cú pháp khai báo hàm cơ bản của Kotlin.",
+    "exp": "Đáp án đúng: <b>fun</b>. Kotlin sử dụng từ khóa <code>fun</code> để khai báo hàm."
+  },
+  {
+    "id": "it4785_ch02_gk261_04",
+    "chapter": 2,
+    "topic": "Kotlin · Sequence & Bộ lọc",
+    "source": "Đề GK 20261 · Mã đề A · Câu 4",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Cho <code>val filtered = instruments.asSequence().filter { it[0] == 'v' }</code>. Nhận định nào đúng?",
+    "opts": [
+      "filtered là một List mới chứa các phần tử bắt đầu bằng 'v'",
+      "Bộ lọc chạy ngay lập tức trên toàn bộ danh sách (eager)",
+      "Bộ lọc chỉ chạy khi cần và muốn có danh sách kết quả phải gọi filtered.toList()",
+      "Không thể chuyển filtered trở lại thành List"
+    ],
+    "ans": 2,
+    "hint": "Phân biệt Collection (eager) và Sequence (lazy) trong Kotlin.",
+    "exp": "Đáp án đúng: <b>Bộ lọc chỉ chạy khi cần và muốn có danh sách kết quả phải gọi filtered.toList()</b>. <code>asSequence()</code> tạo ra một <code>Sequence</code> đánh giá lười (lazy): các phép biến đổi trung gian như <code>filter</code> chỉ thực thi khi có thao tác kết thúc như <code>toList()</code>."
+  },
+  {
+    "id": "it4785_ch02_gk261_05",
+    "chapter": 2,
+    "topic": "Kotlin OOP · Singleton",
+    "source": "Đề GK 20261 · Mã đề A · Câu 5",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Khi chỉ muốn một thực thể duy nhất của lớp tồn tại (singleton), ta dùng từ khóa nào thay cho class?",
+    "opts": [
+      "object",
+      "static",
+      "companion",
+      "single"
+    ],
+    "ans": 0,
+    "hint": "Kotlin không có từ khóa static như Java.",
+    "exp": "Đáp án đúng: <b>object</b>. Từ khóa <code>object</code> trong Kotlin dùng để khai báo một singleton — chỉ có duy nhất một thực thể tồn tại."
+  },
+  {
+    "id": "it4785_ch02_gk261_06",
+    "chapter": 2,
+    "topic": "Kotlin OOP · Visibility modifier",
+    "source": "Đề GK 20261 · Mã đề A · Câu 6",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Mức hiển thị mặc định của các biến và phương thức của lớp trong Kotlin là gì?",
+    "opts": [
+      "private",
+      "protected",
+      "public",
+      "internal"
+    ],
+    "ans": 2,
+    "hint": "Khác với Java (mặc định package-private), Kotlin chọn phạm vi rộng nhất.",
+    "exp": "Đáp án đúng: <b>public</b>. Mặc định mọi khai báo lớp, thuộc tính và phương thức trong Kotlin đều có phạm vi truy cập <code>public</code>."
+  },
+  {
+    "id": "it4785_ch02_gk261_08",
+    "chapter": 2,
+    "topic": "Kotlin · Function reference",
+    "source": "Đề GK 20261 · Mã đề A · Câu 8",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Trong lệnh <code>encodeMsg(\"abc\", ::enc2)</code>, toán tử <code>::</code> có vai trò gì?",
+    "opts": [
+      "Chuyển tham chiếu đến hàm enc2 làm đối số, không gọi hàm",
+      "Gọi hàm enc2 và truyền kết quả vào encodeMsg",
+      "Khai báo enc2 là hàm lambda",
+      "Truy cập hàm tĩnh của lớp enc2"
+    ],
+    "ans": 0,
+    "hint": "Xem cách truyền một hàm có sẵn vào hàm bậc cao trong Kotlin.",
+    "exp": "Đáp án đúng: <b>Chuyển tham chiếu đến hàm enc2 làm đối số, không gọi hàm</b>. Toán tử <code>::</code> (function reference) tạo tham chiếu đến hàm <code>enc2</code> để truyền làm đối số cho higher-order function mà không thực thi hàm ngay."
+  },
+  {
+    "id": "it4785_ch02_gk261_12",
+    "chapter": 2,
+    "topic": "Kotlin · Tham số mặc định & đặt tên",
+    "source": "Đề GK 20261 · Mã đề A · Câu 12",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Cho hàm sau. Lời gọi nào <b>không</b> hợp lệ?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "fun reformat(str: String,\n    divideByCamelHumps: Boolean,\n    wordSeparator: Char,\n    normalizeCase: Boolean = true) { ... }"
+    },
+    "opts": [
+      "reformat(\"x\", false, '_')",
+      "reformat(\"x\", false, '_', false)",
+      "reformat(\"x\", divideByCamelHumps = false, wordSeparator = '_')",
+      "reformat(\"x\", false)"
+    ],
+    "ans": 3,
+    "hint": "Xác định các tham số không có giá trị mặc định trong chữ ký hàm.",
+    "exp": "Đáp án đúng: <b>reformat(\"x\", false)</b>. Tham số <code>wordSeparator: Char</code> không có giá trị mặc định nên bắt buộc phải truyền. Lời gọi <code>reformat(\"x\", false)</code> bị thiếu đối số cho <code>wordSeparator</code>."
+  },
+  {
+    "id": "it4785_ch02_gk261_13",
+    "chapter": 2,
+    "topic": "Kotlin · Lambda",
+    "source": "Đề GK 20261 · Mã đề A · Câu 13",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Đoạn mã sau in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "val f: (Int) -> Int = { it * 3 }\nprintln(f(f(2)))"
+    },
+    "opts": [
+      "6",
+      "18",
+      "12",
+      "36"
+    ],
+    "ans": 1,
+    "hint": "Tính lần lượt từ lời gọi hàm bên trong ra bên ngoài.",
+    "exp": "Đáp án đúng: <b>18</b>. Ta có <code>f(2) = 2 * 3 = 6</code>, sau đó <code>f(f(2)) = f(6) = 6 * 3 = 18</code>."
+  },
+  {
+    "id": "it4785_ch02_gk261_14",
+    "chapter": 2,
+    "topic": "Kotlin OOP · Kế thừa & Interface",
+    "source": "Đề GK 20261 · Mã đề A · Câu 14",
+    "type": "mc",
+    "kind": "theory",
+    "q": "Cho <code>open class Animal</code>, <code>open class Bird</code>, <code>interface Swimmer</code>, <code>interface Flyer</code>. Khai báo nào hợp lệ?",
+    "opts": [
+      "class Duck : Animal(), Swimmer, Flyer",
+      "class Duck : Animal(), Bird()",
+      "class Duck : Swimmer(), Flyer()",
+      "class Duck : Animal(), Bird(), Swimmer"
+    ],
+    "ans": 0,
+    "hint": "Kiểm tra số lớp cha tối đa và cách viết constructor khi kế thừa/triển khai interface.",
+    "exp": "Đáp án đúng: <b>class Duck : Animal(), Swimmer, Flyer</b>. Kotlin chỉ hỗ trợ đơn kế thừa lớp (có gọi constructor <code>()</code>) và đa triển khai interface (không có dấu <code>()</code>). Vì vậy chỉ <code>class Duck : Animal(), Swimmer, Flyer</code> hợp lệ."
+  },
+  {
+    "id": "it4785_ch02_gk261_15",
+    "chapter": 2,
+    "topic": "Kotlin OOP · Extension function",
+    "source": "Đề GK 20261 · Mã đề A · Câu 15",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Đoạn mã sau in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "fun String.shout(): String = this.toUpperCase() + \"!\"\nprintln(\"hi\".shout())"
+    },
+    "opts": [
+      "hi!",
+      "Hi!",
+      "HI!",
+      "Lỗi biên dịch vì String không phải lớp open"
+    ],
+    "ans": 2,
+    "hint": "Extension function có thể thêm vào lớp final; theo dõi kỹ kết quả của toUpperCase().",
+    "exp": "Đáp án đúng: <b>HI!</b>. Extension function không yêu cầu lớp đích phải là <code>open</code>. Gọi <code>\"hi\".shout()</code> thực thi <code>\"hi\".toUpperCase() + \"!\"</code>, trả về <code>HI!</code> (lưu ý: đáp án gốc trên bảng khóa ghi nhầm B — kết quả thực thi chuẩn Kotlin là C: <code>HI!</code>)."
+  },
+  {
+    "id": "it4785_ch02_gk261_18",
+    "chapter": 2,
+    "topic": "Kotlin · Higher-order function",
+    "source": "Đề GK 20261 · Mã đề A · Câu 18",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Đoạn mã sau in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "fun encodeMsg(msg: String, encode: (String) -> String): String {\n    return encode(msg)\n}\nfun enc2(input: String): String = input.reversed()\nprintln(encodeMsg(encodeMsg(\"abc\", ::enc2)) { it.toUpperCase() })"
+    },
+    "opts": [
+      "ABC",
+      "cba",
+      "abc",
+      "CBA"
+    ],
+    "ans": 3,
+    "hint": "Thực hiện bước đảo chuỗi bên trong trước rồi mới chuyển chữ hoa.",
+    "exp": "Đáp án đúng: <b>CBA</b>. Lời gọi bên trong <code>encodeMsg(\"abc\", ::enc2)</code> đảo ngược chuỗi thành <code>\"cba\"</code>. Sau đó lời gọi bên ngoài áp dụng trailing lambda <code>{ it.toUpperCase() }</code> thành <code>\"CBA\"</code>."
+  },
+  {
+    "id": "it4785_ch02_gk261_20",
+    "chapter": 2,
+    "topic": "Kotlin · Collections & Transformations",
+    "source": "Đề GK 20261 · Mã đề A · Câu 20",
+    "type": "mc",
+    "kind": "calc",
+    "q": "Đoạn mã sau in ra nội dung gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "val sets = listOf(setOf(1, 2, 3), setOf(4, 5), setOf(1, 2))\nprintln(sets.flatten().filter { it > 1 }.map { it * 2 })"
+    },
+    "opts": [
+      "[4, 6, 8, 10]",
+      "[4, 6, 8, 10, 4]",
+      "[2, 3, 4, 5, 2]",
+      "[6, 8, 10]"
+    ],
+    "ans": 1,
+    "hint": "Lưu ý flatten() trả về List (không tự loại bỏ phần tử trùng lặp).",
+    "exp": "Đáp án đúng: <b>[4, 6, 8, 10, 4]</b>. <code>flatten()</code> gộp thành <code>List</code> giữ nguyên phần tử trùng: <code>[1, 2, 3, 4, 5, 1, 2]</code>. <code>filter { it &gt; 1 }</code> còn <code>[2, 3, 4, 5, 2]</code>. <code>map { it * 2 }</code> cho ra <code>[4, 6, 8, 10, 4]</code>."
+  },
+  {
+    "id": "it4785_ch02_gk261_21",
+    "chapter": 2,
+    "topic": "Kotlin OOP · Khối init",
+    "source": "Đề GK 20261 · Mã đề A · Câu 21",
+    "type": "mc",
+    "kind": "calc",
+    "q": "<code>Square(3)</code> in ra gì?",
+    "visual": {
+      "kind": "code",
+      "lang": "kotlin",
+      "code": "class Square(val side: Int) {\n    init { print(\"A$side\") }\n    init { print(\"B${side * 2}\") }\n}"
+    },
+    "opts": [
+      "B6A3",
+      "A3B6",
+      "A3",
+      "Lỗi biên dịch vì có nhiều khối init"
+    ],
+    "ans": 1,
+    "hint": "Kiểm tra thứ tự thực thi của các khối init trong lớp Kotlin.",
+    "exp": "Đáp án đúng: <b>A3B6</b>. Một lớp Kotlin có thể có nhiều khối <code>init</code> và chúng được thực thi tuần tự từ trên xuống dưới theo thứ tự xuất hiện: khối 1 in <code>A3</code>, khối 2 in <code>B6</code> → <code>A3B6</code>."
   }
 ];
