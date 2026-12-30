@@ -718,8 +718,9 @@ Nếu dữ liệu câu hỏi, \`grader.js\`, \`svg-renderer.js\` hoặc \`manife
 | IT4172 Verbatim LN \`ln01\`–\`ln05\`, Theory Notes, TQ & FC (2026-12-27) | 5 full LN ch + 5 ch + 30 TQ + 32 FC | 0 | 0 | 5 (\`ln03\` \`&\`, \`ln04/05\` traps, Cheb II & pole note, table \`$$\`) | PASS |
 | IT4172 Chapters \`ch01\`–\`ch05\`, Old Exams & 10 Gens (2026-12-27) | 72 Qs + 91 old + 10 gens | 0 | 7 (\`ch03_003\` poles, \`gen_02\` \`r4\`, \`gen_05\` \`$\`, \`ch04\` \`\\\\;\`, \`dbbe7a\`, 4 spoilers, \`ck211_b1\`) | 6 (\`gen_07/08/09\`, \`e5e136/298e35\`, \`ck211_c4\`, \`ck221_c3\`, \`ch01_009\`) | PASS |
 | EM1180 VHKD \`qa_only\` \`ch01\`–\`ch06\` (LMS PDF, 2026-12-28) | 145 (151 refs − 6 dups) | 2 (\`ch04_008\`, \`ch04_013\` PDF key errors) | 1 (\`ch03_003\` Moodle-shuffled \`Cả A và C\`) | 5 (12 \`trên→còn lại\`, 6 errata notes, 20 \`.</b>.\`) | PASS |
+| IT3120 Full Slide Notes \`ln01\`–\`ln11\` (L01–L11, 1,029 slides, 2026-12-30) | 11 ch / 87 secs / 62 tables | 0 | 0 | 10 (minor polish: UML 1990/1994, counts, Slide 21/42–43/78/80, Step 5 note) | PASS |
 | **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\`; \`it3180/renderer.js\` AON edges | — | PASS |
-| **Total** | **2,305 Qs/gens + 36 short + 28 full LN ch + 116 FC** | **23 fixed → 0 remaining** | **118 fixed → 0 remaining** | **185 fixed → 0 remaining** | **ALL PASS** |
+| **Total** | **2,305 Qs/gens + 36 short + 39 full LN ch + 116 FC** | **23 fixed → 0 remaining** | **118 fixed → 0 remaining** | **195 fixed → 0 remaining** | **ALL PASS** |
 
 ---
 

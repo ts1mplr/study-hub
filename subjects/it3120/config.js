@@ -9,7 +9,8 @@ window.STUDY_HUB_IT3120_CONFIG = {
   accent: "#0284c7",
   accentDark: "#38bdf8",
   chapterLabel: "Chương",
-  sourceNote: "Slides L01–L11 & Đề thi IT3120 20181–20252",
+  sourceNote: "Slides L01–L11 (1.029 trang) & Đề thi IT3120 20181–20252",
+  lectureSearchPlaceholder: "Tìm trong toàn bộ Slide L01–L11 (VD: Use Case, CRC, SOLID, 3NF, REST, UI)...",
   chapters: [
     { num: 1, title: "Tổng quan về PTTK Hệ thống", slide: "L01", short: "Tổng quan & SDLC" },
     { num: 2, title: "Phân tích môi trường & Khả thi", slide: "L02", short: "Môi trường & Khả thi" },

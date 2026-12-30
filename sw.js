@@ -1,7 +1,7 @@
 // Study Hub Service Worker (network-first for app files, cache-first for vendor/icons)
 // Only registered on https:// or localhost — never affects file:// single-file HTML bundles.
 // PRECACHE:START
-const CACHE_NAME = "study-hub-18cbfadc";
+const CACHE_NAME = "study-hub-b9f13a04";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -145,6 +145,17 @@ const PRECACHE_URLS = [
   "./subjects/it3120/data/flashcards.js",
   "./subjects/it3120/data/theory-notes.js",
   "./subjects/it3120/data/lecture-notes.js",
+  "./subjects/it3120/data/lecture/ln01.js",
+  "./subjects/it3120/data/lecture/ln02.js",
+  "./subjects/it3120/data/lecture/ln03.js",
+  "./subjects/it3120/data/lecture/ln04.js",
+  "./subjects/it3120/data/lecture/ln05.js",
+  "./subjects/it3120/data/lecture/ln06.js",
+  "./subjects/it3120/data/lecture/ln07.js",
+  "./subjects/it3120/data/lecture/ln08.js",
+  "./subjects/it3120/data/lecture/ln09.js",
+  "./subjects/it3120/data/lecture/ln10.js",
+  "./subjects/it3120/data/lecture/ln11.js",
   "./subjects/it3120/data/theory-quiz.js",
   "./subjects/it3120/data/register.js",
   "./subjects/it4172/config.js",
