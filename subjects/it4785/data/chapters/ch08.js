@@ -16,7 +16,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"ViewModel & UI State\" ở tab Học lý thuyết (Chương 8).",
-    "exp": "Đáp án chính xác là: <b>ViewModel vẫn được active ngay cả khi Activity đang ở trong Back Stack</b>.",
+    "exp": "Đáp án chính xác là: <b>ViewModel vẫn được active ngay cả khi Activity đang ở trong Back Stack</b>. <code>ViewModel</code> tồn tại theo phạm vi của <code>ViewModelStoreOwner</code> (Activity, Fragment hoặc NavBackStackEntry), nên vẫn active và giữ nguyên dữ liệu ngay cả khi Activity đang nằm trong Back Stack hoặc được tạo lại do xoay màn hình. Khi UI quay lại, giao diện có thể đọc và cập nhật lại theo trạng thái mới nhất.",
     "id": "it4785_ch08_001"
   },
   {
@@ -51,7 +51,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"ViewModel & UI State\" (Chương 8).",
-    "exp": "Đáp án chính xác là: <b>sau onDestroy , nếu đây không phải là sự thay đổi về cấu hình</b>.",
+    "exp": "Đáp án chính xác là: <b>sau onDestroy , nếu đây không phải là sự thay đổi về cấu hình</b>. <code>ViewModel</code> sống sót qua các lần hủy/tạo lại do thay đổi cấu hình (như xoay màn hình) và chỉ thực sự bị dọn dẹp (gọi <code>onCleared()</code>) sau <code>onDestroy()</code> khi Activity/Fragment kết thúc hẳn. Vì vậy nó không bị hủy ở <code>onStop()</code> hay sau mọi lần <code>onDestroy()</code>.",
     "id": "it4785_ch08_004"
   },
   {
@@ -66,7 +66,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Kiến trúc MVVM / App Architecture\" (Chương 8).",
-    "exp": "Đáp án chính xác là: <b>Sai</b>.",
+    "exp": "Đáp án chính xác là: <b>Sai</b>. Activity/Fragment chỉ nên hiển thị UI và chuyển tiếp sự kiện người dùng, không nên chạy các tác vụ nặng hoặc I/O trực tiếp vì dễ chặn Main thread gây giật lag hoặc lỗi ANR. Các tác vụ đó cần tách sang tầng Repository/DataSource và chạy bất đồng bộ bằng Coroutines (<code>Dispatchers.IO</code>).",
     "id": "it4785_ch08_005"
   },
   {
@@ -81,7 +81,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"ViewModel & UI State\" (Chương 8).",
-    "exp": "Đáp án chính xác là: <b>Sai</b>.",
+    "exp": "Đáp án chính xác là: <b>Sai</b>. <code>ViewModel</code> không được giữ tham chiếu trực tiếp đến <code>View</code>, <code>Context</code> của Activity hay <code>LifecycleOwner</code> vì vòng đời của <code>ViewModel</code> dài hơn UI. Tham chiếu trực tiếp sẽ ngăn bộ thu gom rác giải phóng UI đã hủy và gây rò rỉ bộ nhớ (memory leak).",
     "id": "it4785_ch08_008"
   },
   {
@@ -98,7 +98,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Kiến trúc MVVM / App Architecture\" (Chương 8).",
-    "exp": "Đáp án chính xác là: <b>ViewModel</b>.",
+    "exp": "Đáp án chính xác là: <b>ViewModel</b>. <code>ViewModel</code> được thiết kế riêng để lưu giữ và quản lý trạng thái UI tách khỏi vòng đời ngắn hạn của Activity/Fragment, giúp dữ liệu không bị mất khi xoay màn hình hay thay đổi cấu hình. Ngược lại, Activity và Fragment sẽ bị hủy và tạo lại khi cấu hình thay đổi.",
     "id": "it4785_ch08_009"
   },
   {
@@ -113,7 +113,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"ViewModel & UI State\" (Chương 8).",
-    "exp": "Đáp án chính xác là: <b>Đúng, tệp này không nên chứa bất kỳ tệp tham chiếu nào.</b>.",
+    "exp": "Đáp án chính xác là: <b>Đúng, tệp này không nên chứa bất kỳ tệp tham chiếu nào.</b>. Vì <code>ViewModel</code> có tuổi thọ dài hơn Activity/Fragment (sống sót qua thay đổi cấu hình), việc giữ tham chiếu đến Activity, Fragment hay View bên trong nó sẽ ngăn Garbage Collector giải phóng giao diện cũ và gây memory leak. <code>ViewModel</code> chỉ nên phát trạng thái thuần (như <code>StateFlow&lt;UiState&gt;</code>) để UI quan sát.",
     "id": "it4785_ch08_010"
   },
   {

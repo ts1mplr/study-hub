@@ -68,6 +68,7 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
 - **Tuyệt đối không dùng toán tử ` ?? `** trong các script lõi/môn (đảm bảo tương thích WebView cũ; `audit_and_proof.mjs` chặn tự động).
 - Không dùng Markdown thô (`` `...` ``, `**...**`) trong trường HTML; dùng `<code>...</code>` và `<b>...</b>`.
 - Với câu `mc`, nếu `exp` có `Đáp án ...: <b>...</b>` thì nội dung trong `<b>` phải khớp chính xác `opts[ans]`.
+- **Chuẩn giải thích ngắn gọn (`exp`) cho môn `profile: "full"`:** mọi câu hỏi (`chapters/`, `old-exams.js`, `theory-quiz.js`, `generators.js`) **bắt buộc** có `exp` gồm đáp án chuẩn + **1–2 câu giải thích ngắn gọn lý do đúng** (nêu bản chất, công thức hoặc phân biệt phương án nhiễu). **CẤM** để câu mẫu cụt `"Đáp án chính xác là: <b>...</b>."` hoặc chỉ lặp lại nguyên văn đáp án mà không giải thích (`audit_and_proof.mjs` tự cảnh báo stub-only `exp`). Riêng môn **`profile: "qa_only"`** (học thuộc Q&A) được miễn giải thích dài — chỉ cần đáp án chuẩn (kèm đính chính ngắn nếu PDF gốc sai).
 
 ### 2.6. Chuẩn Thi thử GK/CK (Tab 4), Tách Tự luận & Giữ câu khi lọc (Tab 2)
 - **Tab 4 · Thi thử (`Giữa kỳ` & `Cuối kỳ`):**
@@ -146,7 +147,7 @@ Rút kinh nghiệm từ hai môn mẫu `IT4593` (toán/kỹ thuật, `katex: tru
 6. [ ] Không tự vẽ/thêm ảnh hoặc SVG khi đề gốc không có hình; hình gốc (nếu có) không chứa nhãn lộ đáp án.
 7. [ ] Bài tự luận gốc dùng đúng `type: "essay"` (không gán số, không tạo đáp án giả, tự tách nhánh ở Tab 2 & loại khỏi Thi thử).
 8. [ ] Mọi câu hỏi đều có `source` theo mã học kỳ 5 chữ số HUST (`20211`–`20251`), cấu hình đủ `mock_exam` (`midtermChapters`, `midtermCount`, `midtermMinutes`).
-9. [ ] Đã kiểm tra đáp án **2 lớp độc lập**: script Python + rà soát **Gemini Neon (High)** trực tiếp với PDF gốc.
+9. [ ] Đã kiểm tra đáp án **2 lớp độc lập**: script Python + rà soát **Gemini Neon (High)** trực tiếp với PDF gốc; môn `profile: "full"` có **100% câu hỏi kèm giải thích ngắn gọn 1–2 câu** (`0` câu stub-only `exp`; `qa_only` được miễn).
 10. [ ] Đã chạy `python build.py`, `node scripts/audit_and_proof.mjs --write-proof` & `--check-proof` (`ERRORS: 0`, `PROOF CHECK PASSED`) và cập nhật `graphify-out/`.
 
 ---

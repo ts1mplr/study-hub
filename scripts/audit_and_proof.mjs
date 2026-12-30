@@ -310,6 +310,8 @@ let totalVisualsAll = 0;
 for (const subj of Registry.getSubjects()) {
   const sMeta = enabledSubjects.find(x => x.id === subj.id) || {};
   const useKatex = subj.features.katex !== false;
+  const isQaOnly = subj.profile === "qa_only"
+    || (subj.features && subj.features.tabs && subj.features.tabs.theory && subj.features.tabs.theory.enabled === false);
   const allStatic = [
     ...subj.data.chapterQuestionsFlat,
     ...subj.data.oldExams,
@@ -487,6 +489,12 @@ for (const subj of Registry.getSubjects()) {
     checkText(q.q, `${q.id}.q`);
     checkText(q.hint, `${q.id}.hint`);
     checkText(q.exp, `${q.id}.exp`);
+    const qExpRaw = String(q.exp || "").trim();
+    if (!qExpRaw) {
+      fail(`${subj.code} ${q.id}: missing exp`);
+    } else if (!isQaOnly && et !== "essay" && /^Đáp án (?:chính xác|đúng)(?: là)?:\s*<b>[\s\S]*?<\/b>\.?\s*$/i.test(qExpRaw)) {
+      warn(`${subj.code} ${q.id}: stub-only exp (needs 1-2 sentence explanation)`);
+    }
     (q.opts || []).forEach((o, i) => checkText(o, `${q.id}.opts[${i}]`));
 
     // Enforce non-empty, non-circular source provenance on every static question
@@ -531,8 +539,6 @@ for (const subj of Registry.getSubjects()) {
   }
 
   // Chapter coverage
-  const isQaOnly = subj.profile === "qa_only"
-    || (subj.features && subj.features.tabs && subj.features.tabs.theory && subj.features.tabs.theory.enabled === false);
   for (const chObj of subj.chapters) {
     const ch = chObj.num;
     const cq = subj.data.chapterQuestionsMap[ch] || [];
@@ -790,6 +796,7 @@ Nếu dữ liệu câu hỏi, \`grader.js\`, \`svg-renderer.js\` hoặc \`manife
 | IT4785 Đề GK 20261 (40 câu) & Non-XML Banks (2026-12-31) | 119 old + 218 ch + 50 TQ + 32 FC | 0 (40/40 GK261 blind-verified; C15=\`C. HI!\`) | 6 (purged \`ch04_053\`, \`ch09_018\`, \`ch08_011/012\`, \`ch06_018/019\`, \`old_009/010/091\`; fixed \`ch09_006/023\`) | 26 (C11/C36 verbatim, 23 hints/topics, \`old_130\`) | PASS |
 | IT4785 Compose Slide Notes \`ln01\`–\`ln05\` (2026-12-31) | 5 ch / 47 secs (337 slides) | 0 | 1 (\`ln01\` 4 escaped \`\\\\n\`) | 9 (\`examTraps[2]\`, 8 styled tables) | PASS |
 | IT4785 Compose Slide Notes \`ln06\`–\`ln09\` (2026-12-31) | 4 ch / 27 secs (333 slides) | 0 | 1 (\`ln07\` \`acitivity\` OCR typo) | 3 (\`ln08\` \`companition\`, \`ln07\` quote & M3 dp) | PASS |
+| IT4785 Ch.1–Ch.10 Short Explanations (\`exp\`, 2026-12-31) | 135 stub Qs → 387/387 full \`exp\` | 0 | 0 | 135 (1–2 sentence concise explanations added; 0 stubs) | PASS |
 | **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\`; \`it3180/renderer.js\` AON edges; \`theory-view.js\` \`hasLectureNotes\` & cross-chapter jump fix + runtime smoke test (2026-12-31) | — | PASS |
 | **Total** | **2,246 Qs/gens + 46 short + 37 full LN ch + 176 FC** | **23 fixed → 0 remaining** | **126 fixed → 0 remaining** | **233 fixed → 0 remaining** | **ALL PASS** |
 

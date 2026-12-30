@@ -16,7 +16,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 3,
     "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>SQLite</b>.",
+    "exp": "Đáp án chính xác là: <b>SQLite</b>. <b>SQLite</b> là hệ quản trị cơ sở dữ liệu quan hệ gọn nhẹ dạng nhúng (embedded) được tích hợp sẵn trong Android, không cần máy chủ riêng. Oracle, MySQL và DB2 đều là các hệ quản trị client-server không tích hợp sẵn trong hệ điều hành Android.",
     "id": "it4785_ch10_001"
   },
   {
@@ -34,7 +34,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 4,
     "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Lưu trữ trong đối tượng shared data</b>.",
+    "exp": "Đáp án chính xác là: <b>Lưu trữ trong đối tượng shared data</b>. Shared Preferences/DataStore, bộ nhớ file (Internal/External), SQLite/Room và máy chủ mạng đều lưu dữ liệu bền vững qua các lần đóng ứng dụng. Ngược lại, một đối tượng dữ liệu dùng chung trong RAM sẽ mất sạch khi tiến trình ứng dụng bị tắt nên không phải persistent data.",
     "id": "it4785_ch10_002"
   },
   {
@@ -51,7 +51,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 3,
     "hint": "Ôn lại mục \"Room Database\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Sử dụng mô hình DAO, cung cấp cơ chế cho phép ánh xạ các phương thức Java với các câu truy vấn database.</b>.",
+    "exp": "Đáp án chính xác là: <b>Sử dụng mô hình DAO, cung cấp cơ chế cho phép ánh xạ các phương thức Java với các câu truy vấn database.</b>. Một lợi ích cốt lõi của <b>Room</b> là mô hình <code>DAO</code> (Data Access Object), cho phép ánh xạ trực tiếp các phương thức Java/Kotlin (có kiểm tra cú pháp SQL lúc biên dịch) sang các câu truy vấn SQLite và giảm đáng kể mã lặp so với Cursor thuần. Room không quản lý nhiều backend mạng hay tự chữa crash.",
     "id": "it4785_ch10_003"
   },
   {
@@ -67,7 +67,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Room Database\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>RoomDatabase sẽ tự tạo các bảng cơ sở dữ liệu và quản lý cơ sở dữ liệu (người lập trình không cần kết nối, đóng, mở database nữa)</b>.",
+    "exp": "Đáp án chính xác là: <b>RoomDatabase sẽ tự tạo các bảng cơ sở dữ liệu và quản lý cơ sở dữ liệu (người lập trình không cần kết nối, đóng, mở database nữa)</b>. Từ các annotation <code>@Entity</code>, <code>@Dao</code> và <code>@Database</code>, <code>RoomDatabase</code> tự động sinh mã tạo bảng và quản lý vòng đời kết nối SQLite, giúp lập trình viên không phải tự mở/đóng kết nối thủ công như với <code>SQLiteOpenHelper</code>. Room là lớp trừu tượng hiện đại thay thế cho <code>SQLiteOpenHelper</code> chứ không phải bản cũ hơn.",
     "id": "it4785_ch10_004"
   },
   {
@@ -84,7 +84,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Có thể lưu trữ vào file ở thư mục cài đặt của ứng dụng hoặc thư mục dùng chung</b>.",
+    "exp": "Đáp án chính xác là: <b>Có thể lưu trữ vào file ở thư mục cài đặt của ứng dụng hoặc thư mục dùng chung</b>. Mặc định, Room và <code>SQLiteOpenHelper</code> lưu file CSDL trong thư mục nội bộ riêng tư của ứng dụng để đảm bảo an toàn. Tuy nhiên ở API thấp hơn (như <code>openOrCreateDatabase</code>), SQLite vẫn hỗ trợ mở file tại thư mục dùng chung khi có đường dẫn và quyền phù hợp (dù bị hạn chế bởi Scoped Storage trên Android mới).",
     "id": "it4785_ch10_006"
   },
   {
@@ -101,7 +101,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Cần phải kết nối đến server</b>.",
+    "exp": "Đáp án chính xác là: <b>Cần phải kết nối đến server</b>. SQLite là cơ sở dữ liệu nhúng (serverless) lưu trực tiếp trong file cục bộ nên không cần kết nối đến máy chủ database qua mạng. Ngoài ra, vì được tích hợp sẵn trong Android nên sử dụng API SQLite nền không bắt buộc khai báo thêm thư viện trong Gradle.",
     "id": "it4785_ch10_009"
   },
   {
@@ -119,7 +119,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 3,
     "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>SQLite</b>.",
+    "exp": "Đáp án chính xác là: <b>SQLite</b>. Android tích hợp sẵn thư viện <b>SQLite</b> để ứng dụng có thể lưu trữ dữ liệu có cấu trúc cục bộ mà không phải nhúng thêm engine CSDL nặng. Oracle, MySQL, DB2 và SQL Server đều không được tích hợp sẵn trong hệ điều hành Android.",
     "id": "it4785_ch10_010"
   },
   {
@@ -136,7 +136,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Room Database\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>SQLite</b>.",
+    "exp": "Đáp án chính xác là: <b>SQLite</b>. <b>Room</b> là thư viện thuộc Android Jetpack đóng vai trò lớp trừu tượng (abstraction layer) xây dựng trực tiếp trên <b>SQLite</b>, mang lại kiểm tra biên dịch, hỗ trợ Coroutines và Flow. Room không dùng để kết nối trực tiếp tới SQL Server, MySQL hay MariaDB.",
     "id": "it4785_ch10_011"
   },
   {
@@ -153,7 +153,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>External Storage</b>.",
+    "exp": "Đáp án chính xác là: <b>External Storage</b>. Dữ liệu lưu trên <b>External Storage</b> (bộ nhớ dùng chung) có thể bị người dùng hoặc các ứng dụng khác có quyền truy cập đọc và chỉnh sửa, nên không phù hợp cho thông tin bảo mật hay riêng tư. Dữ liệu nhạy cảm nên đặt trong Internal Storage (hoặc mã hóa kết hợp Android Keystore/DataStore).",
     "id": "it4785_ch10_012"
   },
   {
@@ -169,7 +169,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"SQLite & Lưu trữ dữ liệu\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>External Storage</b>.",
+    "exp": "Đáp án chính xác là: <b>External Storage</b>. Dữ liệu trong Internal Storage và Shared Preferences/DataStore thuộc vùng sandbox riêng của ứng dụng nên sẽ bị xóa sạch khi người dùng gỡ app. Chỉ dữ liệu lưu trong vùng <b>External Storage</b> dùng chung (như MediaStore hoặc thư mục công cộng) mới còn lại sau khi gỡ cài đặt.",
     "id": "it4785_ch10_013"
   },
   {
@@ -186,7 +186,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Lưu trữ File (Internal/External)\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Mở file trong thư mục cài đặt của ứng dụng để đọc</b>.",
+    "exp": "Đáp án chính xác là: <b>Mở file trong thư mục cài đặt của ứng dụng để đọc</b>. Phương thức <code>openFileInput(name)</code> của <code>Context</code> mở một file riêng tư trong thư mục cài đặt nội bộ (internal storage) của ứng dụng để <b>đọc</b> dữ liệu (trả về <code>FileInputStream</code>). Để ghi file nội bộ ta dùng <code>openFileOutput()</code>, không dùng cho thư mục dùng chung.",
     "id": "it4785_ch10_015"
   },
   {
@@ -203,7 +203,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Lưu trữ File (Internal/External)\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Truy nhập file từ bộ nhớ dùng chung giữa các ứng dụng</b>.",
+    "exp": "Đáp án chính xác là: <b>Truy nhập file từ bộ nhớ dùng chung giữa các ứng dụng</b>. File nằm trong thư mục nội bộ, <code>res</code> và <code>assets</code> đều thuộc riêng sandbox của ứng dụng nên không cần xin quyền người dùng. Riêng truy cập file từ bộ nhớ dùng chung giữa các ứng dụng (shared/external storage) ảnh hưởng quyền riêng tư nên cần cấp quyền từ người dùng.",
     "id": "it4785_ch10_016"
   },
   {
@@ -220,7 +220,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Lưu trữ File (Internal/External)\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Android 6.0</b>.",
+    "exp": "Đáp án chính xác là: <b>Android 6.0</b>. Kể từ <b>Android 6.0 (Marshmallow, API 23)</b>, Google áp dụng cơ chế runtime permissions cho các quyền nguy hiểm như truy cập bộ nhớ ngoài, buộc ứng dụng phải xin phép người dùng lúc chạy thay vì chỉ khai báo và cấp tự động khi cài đặt.",
     "id": "it4785_ch10_017"
   },
   {
@@ -237,7 +237,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Lưu trữ File (Internal/External)\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>OutputStream</b>.",
+    "exp": "Đáp án chính xác là: <b>OutputStream</b>. <code>OutputStream</code> (như <code>FileOutputStream</code>) là lớp luồng dữ liệu đầu ra dùng để <b>ghi</b> các byte vào file hoặc đích lưu trữ khác. Ngược lại, <code>InputStream</code> dùng để đọc; <code>ReadStream</code> và <code>WriteStream</code> không phải lớp chuẩn trong Java/Android.",
     "id": "it4785_ch10_018"
   },
   {
@@ -254,7 +254,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Lưu trữ File (Internal/External)\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>InputStream</b>.",
+    "exp": "Đáp án chính xác là: <b>InputStream</b>. <code>InputStream</code> (như <code>FileInputStream</code>) là lớp luồng dữ liệu đầu vào dùng để <b>đọc</b> các byte từ file. Ngược lại, <code>OutputStream</code> dùng để ghi dữ liệu ra file; <code>ReadStream</code> và <code>WriteStream</code> không tồn tại trong thư viện chuẩn.",
     "id": "it4785_ch10_019"
   },
   {
@@ -271,7 +271,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Lưu trữ File (Internal/External)\" (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Kho lưu trữ</b>.",
+    "exp": "Đáp án chính xác là: <b>Kho lưu trữ</b>. Theo kiến trúc Android khuyến nghị, <b>Kho lưu trữ (Repository)</b> làm trung gian kết nối nguồn dữ liệu từ xa (network) và bộ nhớ đệm cục bộ (cache/Room), giúp đồng bộ dữ liệu ngoại tuyến và cung cấp nguồn dữ liệu nhất quán cho <code>ViewModel</code>. Activity và <code>ViewModel</code> không nên trực tiếp quản lý chiến lược cache.",
     "id": "it4785_ch10_020"
   },
   {
@@ -288,7 +288,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Lưu trữ File (Internal/External)\" (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Room</b>.",
+    "exp": "Đáp án chính xác là: <b>Room</b>. <b>Room</b> được thiết kế tối ưu để lưu trữ dữ liệu có cấu trúc dạng bảng bền vững, hỗ trợ caching ngoại tuyến và tự phát cập nhật qua <code>Flow</code>. Shared Preferences/DataStore chỉ hợp với dữ liệu khóa - giá trị nhỏ, còn Retrofit cache không phù hợp làm CSDL có cấu trúc.",
     "id": "it4785_ch10_021"
   },
   {
@@ -305,7 +305,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Lưu trữ File (Internal/External)\" (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>Tạo từng lớp riêng để đại diện cho đối tượng mạng, đối tượng miền và đối tượng cơ sở dữ liệu.</b>.",
+    "exp": "Đáp án chính xác là: <b>Tạo từng lớp riêng để đại diện cho đối tượng mạng, đối tượng miền và đối tượng cơ sở dữ liệu.</b>. Tách riêng ba lớp đại diện cho network object (giải mã JSON), domain object (nghiệp vụ/UI) và database object (<code>@Entity</code> của Room) thể hiện nguyên tắc tách biệt vấn đề (separation of concerns). Nhờ vậy thay đổi API mạng hay schema CSDL không làm xáo trộn lẫn nhau hoặc ảnh hưởng trực tiếp đến tầng UI.",
     "id": "it4785_ch10_023"
   },
   {
@@ -322,7 +322,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"WorkManager & Tác vụ nền\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>OneTimeWorkRequest và PeriodicWorkRequest</b>.",
+    "exp": "Đáp án chính xác là: <b>OneTimeWorkRequest và PeriodicWorkRequest</b>. Lớp trừu tượng <code>WorkRequest</code> trong <code>WorkManager</code> có hai lớp con cụ thể là <code>OneTimeWorkRequest</code> (chạy một lần) và <code>PeriodicWorkRequest</code> (chạy định kỳ tối thiểu mỗi 15 phút). <code>RecurringWorkRequest</code> và <code>OneTimeOffWorkRequest</code> không tồn tại trong API WorkManager.",
     "id": "it4785_ch10_024"
   },
   {
@@ -339,7 +339,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[10] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"WorkManager & Tác vụ nền\" ở tab Học lý thuyết (Chương 10).",
-    "exp": "Đáp án chính xác là: <b>setConstraints()</b>.",
+    "exp": "Đáp án chính xác là: <b>setConstraints()</b>. Trên <code>WorkRequest.Builder</code>, phương thức <code>setConstraints(constraints)</code> gắn các điều kiện ràng buộc (như chỉ chạy khi có Wi-Fi, đang sạc pin hoặc đủ dung lượng) trước khi <code>WorkManager</code> thực thi tác vụ nền. Các hàm <code>addConstraints()</code>, <code>setConstraint()</code> và <code>addConstraintsToWorkRequest()</code> không tồn tại.",
     "id": "it4785_ch10_025"
   },
   {

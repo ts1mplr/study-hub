@@ -16,7 +16,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Vòng đời Activity & Lifecycle\" ở tab Học lý thuyết (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>onCreate(), onStart(), onResume(), onPause(), onStop(), onRestart(), onDestroy()</b>.",
+    "exp": "Đáp án chính xác là: <b>onCreate(), onStart(), onResume(), onPause(), onStop(), onRestart(), onDestroy()</b>. Bộ 7 callback chuẩn của vòng đời <code>Activity</code> gồm <code>onCreate()</code>, <code>onStart()</code>, <code>onResume()</code>, <code>onPause()</code>, <code>onStop()</code>, <code>onRestart()</code> và <code>onDestroy()</code>. Các phương án còn lại chứa tên không tồn tại trong Android SDK như <code>onActivityStarted()</code>, <code>onInit()</code> hay <code>onFinish()</code>.",
     "id": "it4785_ch07_001"
   },
   {
@@ -33,7 +33,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Vòng đời Activity & Lifecycle\" ở tab Học lý thuyết (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>True</b>.",
+    "exp": "Đáp án chính xác là: <b>True</b>. Theo mô hình vòng đời Android truyền thống (một màn hình/task đơn), tại một thời điểm chỉ có duy nhất một Activity ở trạng thái running (resumed) đang nhận tiêu điểm tương tác của người dùng. Các Activity khác trong back stack ở trạng thái paused, stopped hoặc destroyed.",
     "id": "it4785_ch07_002"
   },
   {
@@ -50,7 +50,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Vòng đời Activity & Lifecycle\" ở tab Học lý thuyết (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>Người dùng xoay màn hình hoặc đổi ngôn ngữ</b>.",
+    "exp": "Đáp án chính xác là: <b>Người dùng xoay màn hình hoặc đổi ngôn ngữ</b>. Thay đổi cấu hình (configuration change) xảy ra khi các thông số môi trường ảnh hưởng tài nguyên và giao diện bị đổi, điển hình là xoay màn hình, đổi ngôn ngữ hoặc cỡ cửa sổ, khiến hệ thống hủy và tạo lại Activity. Thu nhỏ app, pin yếu hay đổi mạng không phải configuration change.",
     "id": "it4785_ch07_003"
   },
   {
@@ -67,7 +67,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Vòng đời Activity & Lifecycle\" ở tab Học lý thuyết (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>onPause</b>.",
+    "exp": "Đáp án chính xác là: <b>onPause</b>. Khi người dùng nhấn nút Home rời khỏi Activity đang chạy, callback đầu tiên luôn là <code>onPause()</code> (báo Activity mất focus), sau đó mới tới <code>onStop()</code> khi Activity không còn hiển thị. <code>onDestroy()</code> không chắc được gọi ngay, còn <code>onRestart()</code> chỉ chạy khi quay lại từ trạng thái stopped.",
     "id": "it4785_ch07_004"
   },
   {
@@ -84,7 +84,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Vòng đời Activity & Lifecycle\" ở tab Học lý thuyết (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>onCreate, onStart, onResume</b>.",
+    "exp": "Đáp án chính xác là: <b>onCreate, onStart, onResume</b>. Khi khởi chạy Activity từ đầu, hệ thống gọi lần lượt <code>onCreate()</code> (khởi tạo UI và dữ liệu), <code>onStart()</code> (làm Activity hiển thị với người dùng) và <code>onResume()</code> (Activity có focus để tương tác). <code>onStart()</code> hoặc <code>onResume()</code> không thể chạy trước <code>onCreate()</code>.",
     "id": "it4785_ch07_005"
   },
   {
@@ -101,7 +101,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Vòng đời Activity & Lifecycle\" ở tab Học lý thuyết (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>Paused state</b>.",
+    "exp": "Đáp án chính xác là: <b>Paused state</b>. Ở trạng thái <b>Paused</b>, Activity vẫn còn nhìn thấy trên màn hình nhưng mất tiêu điểm tương tác (ví dụ bị hộp thoại trong suốt che phía trên). Ở trạng thái Stopped, Activity đã bị che kín hoàn toàn; còn Destroyed là Activity đã bị hủy.",
     "id": "it4785_ch07_006"
   },
   {
@@ -118,7 +118,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Vòng đời Activity & Lifecycle\" ở tab Học lý thuyết (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>onCreate được gọi khi ứng dụng khởi chạy từ đầu, onStart được gọi khi ứng dụng visible với người dùng, onResume được gọi khi người dùng bắt đầu tương tác được với ứng dụng.</b>.",
+    "exp": "Đáp án chính xác là: <b>onCreate được gọi khi ứng dụng khởi chạy từ đầu, onStart được gọi khi ứng dụng visible với người dùng, onResume được gọi khi người dùng bắt đầu tương tác được với ứng dụng.</b>. Ba callback đảm nhận ba pha nối tiếp nhau: <code>onCreate()</code> chạy khi tạo mới Activity, <code>onStart()</code> chạy khi Activity trở nên visible với người dùng, và <code>onResume()</code> chạy khi Activity lên foreground để người dùng tương tác trực tiếp. Các phương án còn lại tráo đổi vai trò giữa ba hàm này.",
     "id": "it4785_ch07_007"
   },
   {
@@ -134,7 +134,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Vòng đời Activity & Lifecycle\" ở tab Học lý thuyết (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>Lưu dữ liệu của Activity vào thẻ nhớ trong thiết bị để truy cập lâu dài về sau</b>.",
+    "exp": "Đáp án chính xác là: <b>Lưu dữ liệu của Activity vào thẻ nhớ trong thiết bị để truy cập lâu dài về sau</b>. <code>onSaveInstanceState()</code> chỉ dành cho dữ liệu trạng thái UI nhỏ, tạm thời khi hệ thống hủy Activity do thay đổi cấu hình (xoay màn hình, đổi ngôn ngữ) hoặc thu hồi bộ nhớ. Dữ liệu cần lưu bền vững lâu dài phải ghi vào file, DataStore hoặc Room Database.",
     "id": "it4785_ch07_008"
   },
   {
@@ -150,7 +150,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Service (Dịch vụ nền)\" ở tab Học lý thuyết (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>Main thread hoặc UI thread</b>.",
+    "exp": "Đáp án chính xác là: <b>Main thread hoặc UI thread</b>. Mặc định, mọi thành phần cơ bản của Android kể cả các callback vòng đời của <code>Service</code> như <code>onCreate()</code> và <code>onStartCommand()</code> đều chạy trên <b>Main thread (UI thread)</b>. Nếu thực hiện tác vụ nặng hoặc I/O trong Service, lập trình viên phải tự chuyển sang luồng nền hoặc coroutine (<code>Dispatchers.IO</code>).",
     "id": "it4785_ch07_009"
   },
   {
@@ -165,7 +165,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Service (Dịch vụ nền)\" ở tab Học lý thuyết (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>Không</b>.",
+    "exp": "Đáp án chính xác là: <b>Không</b>. Phương thức <code>onCreate()</code> của <code>Service</code> chỉ được gọi một lần duy nhất khi Service được khởi tạo lần đầu. Nếu Service đã đang chạy mà bạn gọi lại <code>startService()</code>, hệ thống bỏ qua <code>onCreate()</code> và gọi trực tiếp <code>onStartCommand()</code>.",
     "id": "it4785_ch07_010"
   },
   {
@@ -182,7 +182,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Vòng đời Activity & Lifecycle\" ở tab Học lý thuyết (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>Người dùng xoay màn hình hoặc đổi ngôn ngữ của hệ thống.</b>.",
+    "exp": "Đáp án chính xác là: <b>Người dùng xoay màn hình hoặc đổi ngôn ngữ của hệ thống.</b>. Khi người dùng xoay màn hình hoặc đổi ngôn ngữ hệ thống, Android xem đó là configuration change nên hủy Activity cũ và gọi lại <code>onCreate()</code> để nạp đúng tài nguyên (layout, chuỗi) mới. Nhấn Home chỉ đưa Activity vào trạng thái stopped chứ không tạo lại.",
     "id": "it4785_ch07_011"
   },
   {
@@ -197,7 +197,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Vòng đời Activity & Lifecycle\" (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>Trong cuộc gọi điện thoại, bạn nên ngừng tính toán vị trí của các vật thể trong hoạt động mô phỏng thực tế.</b>.",
+    "exp": "Đáp án chính xác là: <b>Trong cuộc gọi điện thoại, bạn nên ngừng tính toán vị trí của các vật thể trong hoạt động mô phỏng thực tế.</b>. Khi có cuộc gọi đến, Activity mô phỏng không còn ở foreground để người dùng xem hay tương tác; tiếp tục chạy phép tính nặng sẽ lãng phí CPU và pin không cần thiết. Tạm dừng tính toán giúp nhường tài nguyên hệ thống cho cuộc gọi và giữ hiệu năng ổn định.",
     "id": "it4785_ch07_012"
   },
   {
@@ -214,7 +214,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Vòng đời Activity & Lifecycle\" (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>onStop()</b>.",
+    "exp": "Đáp án chính xác là: <b>onStop()</b>. <code>onStop()</code> được gọi khi Activity không còn hiển thị trên màn hình, nên đây là vị trí chuẩn để tạm dừng các phép tính mô phỏng, animation hoặc cảm biến nặng. Nếu dừng trong <code>onPause()</code>, mô phỏng sẽ ngưng cả khi Activity vẫn còn hiển thị phía sau một hộp thoại nhỏ.",
     "id": "it4785_ch07_013"
   },
   {
@@ -231,7 +231,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 3,
     "hint": "Liên hệ kiến thức mục \"Vòng đời Activity & Lifecycle\" (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>LifecycleObserver</b>.",
+    "exp": "Đáp án chính xác là: <b>LifecycleObserver</b>. Giao diện <code>LifecycleObserver</code> (hoặc <code>DefaultLifecycleObserver</code> trong AndroidX hiện đại) cho phép một lớp độc lập lắng nghe các sự kiện vòng đời từ <code>LifecycleOwner</code>. <code>LifecycleOwner</code> là đối tượng phát sự kiện, còn <code>Lifecycle</code> là lớp giữ trạng thái vòng đời hiện tại.",
     "id": "it4785_ch07_014"
   },
   {
@@ -248,7 +248,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Vòng đời Activity & Lifecycle\" (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>Hoạt động sẽ khởi động lại sau khi xoay thiết bị.</b>.",
+    "exp": "Đáp án chính xác là: <b>Hoạt động sẽ khởi động lại sau khi xoay thiết bị.</b>. Tham số <code>savedInstanceState: Bundle?</code> trong <code>onCreate()</code> chỉ khác <code>null</code> khi Activity được tạo lại từ trạng thái đã lưu trước đó, chẳng hạn sau khi xoay thiết bị hoặc bị hệ thống thu hồi bộ nhớ. Khi ứng dụng khởi chạy mới từ đầu, <code>Bundle</code> này luôn là <code>null</code>.",
     "id": "it4785_ch07_015"
   },
   {
@@ -265,7 +265,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Vòng đời Activity & Lifecycle\" (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>onStart()</b>.",
+    "exp": "Đáp án chính xác là: <b>onStart()</b>. Phương thức <code>onStart()</code> đánh dấu thời điểm Activity trở nên hiển thị (visible) với người dùng trên màn hình, dù chưa chắc nhận được tương tác. <code>onResume()</code> mới đưa Activity vào tiêu điểm (focus), còn <code>onVisible()</code> không tồn tại trong Android SDK.",
     "id": "it4785_ch07_016"
   },
   {
@@ -282,7 +282,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[7] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Vòng đời Activity & Lifecycle\" (Chương 7).",
-    "exp": "Đáp án chính xác là: <b>onResume()</b>.",
+    "exp": "Đáp án chính xác là: <b>onResume()</b>. <code>onResume()</code> được gọi ngay trước khi Activity giữ trọng tâm (focus) trên foreground và sẵn sàng nhận tương tác người dùng. <code>onStart()</code> chỉ mới giúp Activity hiển thị, còn <code>onVisible()</code> và <code>onFocus()</code> không phải callback chuẩn của vòng đời Activity.",
     "id": "it4785_ch07_017"
   }
 ];

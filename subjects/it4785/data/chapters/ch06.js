@@ -15,7 +15,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Navigation & Back Stack\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Điều hướng từ màn hình cha sang màn hình con</b>.",
+    "exp": "Đáp án chính xác là: <b>Điều hướng từ màn hình cha sang màn hình con</b>. Descendant navigation là điều hướng đi xuống trong cây phân cấp màn hình (từ màn hình cha sang màn hình con, ví dụ từ danh sách vào trang chi tiết). Ngược lại, đi từ con về cha là ancestral/up navigation, còn giữa các màn hình ngang cấp là lateral navigation.",
     "id": "it4785_ch06_001"
   },
   {
@@ -32,7 +32,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Navigation Compose & Adaptive Layout\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Toast class</b>.",
+    "exp": "Đáp án chính xác là: <b>Toast class</b>. <code>Toast</code> hiển thị một thông báo ngắn nổi trên màn hình rồi tự biến mất sau <code>LENGTH_SHORT</code> hoặc <code>LENGTH_LONG</code> mà không chặn thao tác người dùng. <code>Log</code> chỉ ghi thông tin gỡ lỗi ra Logcat, còn <code>Maketest</code> và <code>MessageBox</code> không phải lớp chuẩn của Android.",
     "id": "it4785_ch06_003"
   },
   {
@@ -49,7 +49,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Navigation Compose & Adaptive Layout\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Trong file AndroidManifest.xml</b>.",
+    "exp": "Đáp án chính xác là: <b>Trong file AndroidManifest.xml</b>. Quan hệ cha - con giữa hai <code>Activity</code> được khai báo trong <code>AndroidManifest.xml</code> bằng thuộc tính <code>android:parentActivityName</code> để hệ thống xác định đích đến khi nhấn nút Up. Việc đặt tên lớp hay sửa file layout không tự thiết lập quan hệ điều hướng này.",
     "id": "it4785_ch06_006"
   },
   {
@@ -66,7 +66,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Intent (Explicit & Implicit)\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Intent.ACTION_VIEW</b>.",
+    "exp": "Đáp án chính xác là: <b>Intent.ACTION_VIEW</b>. <code>Intent.ACTION_VIEW</code> kết hợp với một <code>Uri</code> dạng <code>http://</code> hoặc <code>https://</code> cho phép Android tìm và mở trình duyệt (hoặc ứng dụng phù hợp) để hiển thị trang web. <code>ACTION_MAIN</code> dùng đánh dấu điểm khởi chạy app, còn <code>ACTION_GET_CONTENT</code> dùng để chọn nội dung.",
     "id": "it4785_ch06_007"
   },
   {
@@ -83,7 +83,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Intent (Explicit & Implicit)\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Để gọi được implicit intent cần biết class name của intent đích</b>.",
+    "exp": "Đáp án chính xác là: <b>Để gọi được implicit intent cần biết class name của intent đích</b>. Chỉ <b>explicit intent</b> mới cần chỉ định rõ class name đích; ngược lại, <b>implicit intent</b> chỉ mô tả action và dữ liệu để Android runtime tự tìm ứng dụng khớp với <code>intent-filter</code>. Nếu có nhiều ứng dụng phù hợp, hệ thống sẽ cho người dùng chọn.",
     "id": "it4785_ch06_008"
   },
   {
@@ -100,7 +100,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Navigation Compose & Adaptive Layout\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Navigation Drawer</b>.",
+    "exp": "Đáp án chính xác là: <b>Navigation Drawer</b>. <code>Navigation Drawer</code> ẩn gọn nhiều mục chức năng thứ cấp trong ngăn kéo trượt từ cạnh màn hình, giữ cho giao diện chính thoáng khi các mục đó ít được truy cập. Tab layout hoặc dãy nút bấm phù hợp hơn với số ít mục điều hướng chính thường xuyên dùng.",
     "id": "it4785_ch06_009"
   },
   {
@@ -117,7 +117,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Navigation Compose & Adaptive Layout\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Hệ điều hành Android sẽ quản lý các ứng dụng trong back stack và xử lý khi người dùng nhấn vào nút Back.</b>.",
+    "exp": "Đáp án chính xác là: <b>Hệ điều hành Android sẽ quản lý các ứng dụng trong back stack và xử lý khi người dùng nhấn vào nút Back.</b>. Hệ điều hành Android duy trì <b>back stack</b> để lưu thứ tự các màn hình và mặc định pop màn hình trên cùng khi người dùng nhấn Back (kể cả quay về ứng dụng trước). Lập trình viên vẫn có thể tùy biến sự kiện Back khi cần (ví dụ bằng <code>OnBackPressedDispatcher</code> thay vì <code>onBackPressed()</code> cũ).",
     "id": "it4785_ch06_010"
   },
   {
@@ -133,7 +133,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Navigation Compose & Adaptive Layout\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Kiểu dữ liệu Bundle cho phép đóng gói nhiều kiểu dữ liệu khác nhau để truyền vào hàm</b>.",
+    "exp": "Đáp án chính xác là: <b>Kiểu dữ liệu Bundle cho phép đóng gói nhiều kiểu dữ liệu khác nhau để truyền vào hàm</b>. <code>Bundle</code> là cấu trúc đóng gói dạng khóa - giá trị chứa được nhiều kiểu dữ liệu khác nhau (<code>Int</code>, <code>String</code>, <code>Parcelable</code>, mảng...), phù hợp truyền toàn bộ trạng thái Activity vào <code>onRestoreInstanceState()</code>. Một kiểu nguyên thủy đơn lẻ không đủ biểu diễn nhiều trường trạng thái UI.",
     "id": "it4785_ch06_012"
   },
   {
@@ -150,7 +150,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Dialog, Toast & Notification\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Logcat chỉ hiển thị các thông tin debug do lập trình viên chủ động xuất ra</b>.",
+    "exp": "Đáp án chính xác là: <b>Logcat chỉ hiển thị các thông tin debug do lập trình viên chủ động xuất ra</b>. Logcat không chỉ in thông tin debug do lập trình viên chủ động gọi (như <code>Log.d()</code>) mà còn ghi cả thông báo hệ thống, cảnh báo runtime, ngoại lệ và stack trace khi ứng dụng gặp lỗi. Khác với Toast hiện trên thiết bị, Logcat được xem trên máy phát triển qua kết nối ADB.",
     "id": "it4785_ch06_015"
   },
   {
@@ -166,7 +166,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Intent (Explicit & Implicit)\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Mở một activity của ứng dụng khác</b>.",
+    "exp": "Đáp án chính xác là: <b>Mở một activity của ứng dụng khác</b>. Implicit intent mô tả một hành động chung (như xem web, gửi SMS, chia sẻ văn bản) để hệ thống tìm và khởi chạy thành phần phù hợp của ứng dụng khác mà không cần biết tên lớp đích. Để mở đích danh Activity hay Service trong cùng ứng dụng hiện tại, ta dùng explicit intent.",
     "id": "it4785_ch06_026"
   },
   {
@@ -183,7 +183,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Intent (Explicit & Implicit)\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Intent.ACTION_VIEW</b>.",
+    "exp": "Đáp án chính xác là: <b>Intent.ACTION_VIEW</b>. Để mở một URL trang web bằng implicit intent, ta dùng action chuẩn <code>Intent.ACTION_VIEW</code> kèm <code>Uri</code> của trang web. <code>ACTION_ACCESS_INTERNET</code> không tồn tại trong Android SDK, <code>ACTION_MAIN</code> dùng cho launcher, còn <code>ACTION_GET_CONTENT</code> dùng để chọn dữ liệu.",
     "id": "it4785_ch06_027"
   },
   {
@@ -200,7 +200,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Navigation Compose & Adaptive Layout\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>startActivity()</b>.",
+    "exp": "Đáp án chính xác là: <b>startActivity()</b>. <code>startActivity(intent)</code> là phương thức của <code>Context</code>/<code>Activity</code> dùng để khởi chạy một Activity mới từ đối tượng <code>Intent</code> (explicit hoặc implicit). Các tên <code>newActivity()</code>, <code>openActivity()</code> và <code>beginActivity()</code> không tồn tại trong Android API.",
     "id": "it4785_ch06_029"
   },
   {
@@ -217,7 +217,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Navigation Compose & Adaptive Layout\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>finish()</b>.",
+    "exp": "Đáp án chính xác là: <b>finish()</b>. Gọi <code>finish()</code> sẽ đóng Activity hiện tại và loại nó khỏi back stack, đưa người dùng quay về màn hình trước đó. <code>finishActivity()</code> dùng để kết thúc Activity con mở theo mã yêu cầu, còn <code>Dispose()</code> và <code>Destroy()</code> không phải phương thức đóng Activity trong Android.",
     "id": "it4785_ch06_031"
   },
   {
@@ -234,7 +234,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Intent (Explicit & Implicit)\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Intent.ACTION_SENDTO</b>.",
+    "exp": "Đáp án chính xác là: <b>Intent.ACTION_SENDTO</b>. Với lược đồ <code>sms:</code> để mở ứng dụng nhắn tin kèm số điện thoại và nội dung <code>sms_body</code>, action chuẩn là <code>Intent.ACTION_SENDTO</code>. <code>ACTION_SEND</code> dùng chia sẻ dữ liệu tổng quát, <code>ACTION_SEND_MULTIPLE</code> cho nhiều tệp, còn <code>ACTION_SEND_SMS</code> không phải hằng số chuẩn của <code>Intent</code>.",
     "id": "it4785_ch06_032"
   },
   {
@@ -251,7 +251,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Intent (Explicit & Implicit)\" ở tab Học lý thuyết (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Uri</b>.",
+    "exp": "Đáp án chính xác là: <b>Uri</b>. Phương thức tĩnh <code>Uri.parse()</code> (thuộc lớp <code>android.net.Uri</code>) chuyển chuỗi URL thành đối tượng <code>Uri</code> để truyền làm dữ liệu cho <code>Intent(Intent.ACTION_VIEW, address)</code>. <code>String</code> không có hàm <code>parse()</code> và <code>HttpAddress</code> không phải lớp chuẩn của Android.",
     "id": "it4785_ch06_033"
   },
   {
@@ -268,7 +268,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Navigation Compose & Adaptive Layout\" (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Danh sách không có thứ tự, trong khi bản đồ và tập hợp là loại dữ liệu được sắp xếp theo thứ tự.</b>.",
+    "exp": "Đáp án chính xác là: <b>Danh sách không có thứ tự, trong khi bản đồ và tập hợp là loại dữ liệu được sắp xếp theo thứ tự.</b>. Trong Kotlin, <code>List</code> là tập hợp có thứ tự (truy cập theo chỉ số), trong khi <code>Set</code> và <code>Map</code> không dựa trên thứ tự chỉ số mà tập trung vào tính duy nhất của phần tử hoặc khóa (dù triển khai mặc định có giữ thứ tự chèn). Hai phát biểu còn lại về hàm bậc cao và khóa duy nhất của <code>Map</code> đều đúng.",
     "id": "it4785_ch06_034"
   },
   {
@@ -285,7 +285,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Navigation Compose & Adaptive Layout\" (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Jeddah</b>.",
+    "exp": "Đáp án chính xác là: <b>Jeddah</b>. <code>toSet().toList()</code> loại bỏ phần tử trùng lặp, <code>filter { !it.contains(\" \") }</code> giữ lại các thành phố một từ (loại <code>Abu Dhabi</code> và <code>Mountain View</code>), rồi <code>sorted()</code> sắp theo bảng chữ cái thành <code>[Bengaluru, Jeddah, Lima, Mandalay, Shenzhen, Tripoli]</code>. Do chỉ số bắt đầu từ 0, phần tử tại <code>oneWordCities[1]</code> là <code>Jeddah</code>.",
     "visual": {
       "kind": "code",
       "lang": "kotlin",
@@ -307,7 +307,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Navigation Compose & Adaptive Layout\" (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>onCreate(), onStart(), onStop(), onDestroy()</b>.",
+    "exp": "Đáp án chính xác là: <b>onCreate(), onStart(), onStop(), onDestroy()</b>. Khi mở Activity, hệ thống lần lượt gọi <code>onCreate()</code> để khởi tạo và <code>onStart()</code> để hiển thị giao diện; khi nhấn Back để thoát hẳn, hệ thống gọi <code>onStop()</code> khi không còn hiển thị rồi <code>onDestroy()</code> để giải phóng Activity. Các trình tự còn lại đảo sai thứ tự tạo/hiển thị hoặc dừng/hủy.",
     "id": "it4785_ch06_036"
   },
   {
@@ -324,7 +324,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Navigation Compose & Adaptive Layout\" (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>onPause() vì hoạt động vẫn xuất hiện nhưng không có tâm điểm nữa.</b>.",
+    "exp": "Đáp án chính xác là: <b>onPause() vì hoạt động vẫn xuất hiện nhưng không có tâm điểm nữa.</b>. Khi một hộp thoại che khuất một phần Activity, Activity vẫn nhìn thấy ở phía sau nhưng mất tiêu điểm tương tác (focus), nên hệ thống gọi <code>onPause()</code>. <code>onStop()</code> chỉ được gọi khi Activity bị che khuất hoàn toàn và không còn xuất hiện trên màn hình.",
     "id": "it4785_ch06_037"
   },
   {
@@ -361,7 +361,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 3,
     "hint": "Liên hệ kiến thức mục \"Navigation Compose & Adaptive Layout\" (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Ý định ngầm ẩn luôn dẫn đến việc hệ thống hỏi người dùng mở ứng dụng nào.</b>.",
+    "exp": "Đáp án chính xác là: <b>Ý định ngầm ẩn luôn dẫn đến việc hệ thống hỏi người dùng mở ứng dụng nào.</b>. Implicit intent không phải lúc nào cũng bật hộp thoại chọn ứng dụng; nếu chỉ có một ứng dụng đáp ứng hoặc người dùng đã đặt ứng dụng mặc định, hệ thống sẽ mở thẳng ứng dụng đó. Bộ chọn (chooser) chỉ xuất hiện khi có nhiều ứng dụng phù hợp và chưa có lựa chọn mặc định.",
     "id": "it4785_ch06_039"
   },
   {
@@ -378,7 +378,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Intent (Explicit & Implicit)\" (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Ứng dụng sẽ gặp sự cố do cố gắng truy cập vào thuộc tính bổ sung trên một đối tượng rỗng.</b>.",
+    "exp": "Đáp án chính xác là: <b>Ứng dụng sẽ gặp sự cố do cố gắng truy cập vào thuộc tính bổ sung trên một đối tượng rỗng.</b>. Trong biểu thức <code>intent.extras?.getString(\"message\").toString()</code>, toán tử an toàn <code>?.</code> chỉ đặt sau <code>extras</code> chứ không đặt sau <code>intent</code>. Do đó nếu bản thân <code>intent</code> là <code>null</code>, việc truy cập thuộc tính <code>extras</code> sẽ gây lỗi <code>NullPointerException</code> ngay lập tức.",
     "visual": {
       "kind": "code",
       "lang": "kotlin",
@@ -400,7 +400,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Navigation Compose & Adaptive Layout\" (Chương 6).",
-    "exp": "Đáp án chính xác là: <b>Có thể áp dụng một tập hợp yêu cầu gán vào đối tượng.</b>.",
+    "exp": "Đáp án chính xác là: <b>Có thể áp dụng một tập hợp yêu cầu gán vào đối tượng.</b>. Hàm scope <code>apply</code> trong Kotlin nhận một lambda với receiver là chính đối tượng (<code>this</code>), cho phép gom các câu lệnh gán thuộc tính và cấu hình đối tượng trong một khối rồi trả về chính đối tượng đó. Vì vậy nó rất tiện khi khởi tạo và cấu hình các đối tượng như <code>Intent</code> hoặc <code>Bundle</code>.",
     "id": "it4785_ch06_050"
   },
   {

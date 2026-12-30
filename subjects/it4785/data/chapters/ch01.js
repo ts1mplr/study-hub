@@ -16,7 +16,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 3,
     "hint": "Ôn lại mục \"Tổng quan nền tảng Android\" ở tab Học lý thuyết (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Linux</b>.",
+    "exp": "Đáp án chính xác là: <b>Linux</b>. Kiến trúc Android Stack xây dựng trên nhân <b>Linux Kernel</b> để quản lý bộ nhớ, tiến trình, bảo mật, mạng và trình điều khiển phần cứng. Các phương án còn lại không phải hệ điều hành lõi của Android (XML là ngôn ngữ đánh dấu, Java là ngôn ngữ lập trình, Windows là hệ điều hành khác).",
     "id": "it4785_ch01_001"
   },
   {
@@ -33,7 +33,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Tổng quan nền tảng Android\" ở tab Học lý thuyết (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Applications</b>.",
+    "exp": "Đáp án chính xác là: <b>Applications</b>. Tầng <b>Applications</b> (System Apps &amp; User Apps) nằm ở trên cùng, nơi người dùng tương tác trực tiếp thông qua các ứng dụng. Bên dưới lần lượt là Application Framework, System Libraries/ART, HAL và thấp nhất là Linux Kernel.",
     "id": "it4785_ch01_002"
   },
   {
@@ -49,7 +49,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Tổng quan nền tảng Android\" ở tab Học lý thuyết (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>HAL xác định một giao diện tiêu chuẩn để các nhà cung cấp phần cứng triển khai trên thiết bị Android</b>.",
+    "exp": "Đáp án chính xác là: <b>HAL xác định một giao diện tiêu chuẩn để các nhà cung cấp phần cứng triển khai trên thiết bị Android</b>. HAL (Hardware Abstraction Layer) định nghĩa các giao diện chuẩn để nhà sản xuất thiết bị triển khai driver phần cứng (camera, audio, Bluetooth...), giúp tầng Framework giao tiếp với phần cứng mà không phụ thuộc chi tiết triển khai cấp thấp.",
     "id": "it4785_ch01_003"
   },
   {
@@ -66,7 +66,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Tổng quan nền tảng Android\" ở tab Học lý thuyết (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Linux</b>.",
+    "exp": "Đáp án chính xác là: <b>Linux</b>. Android được xây dựng trên nhân <b>Linux</b> mã nguồn mở, kế thừa cơ chế quản lý tài nguyên, phân quyền và driver thiết bị từ Linux. Ubuntu chỉ là một bản phân phối Linux, không phải nền tảng gốc của Android.",
     "id": "it4785_ch01_005"
   },
   {
@@ -83,7 +83,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Tổng quan nền tảng Android\" ở tab Học lý thuyết (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>10</b>.",
+    "exp": "Đáp án chính xác là: <b>10</b>. Bắt đầu từ Android 10 (năm 2019), Google bỏ cách đặt tên thương mại theo món tráng miệng (Cupcake đến Pie ở Android 9) và chuyển sang dùng số phiên bản để dễ nhận biết trên toàn cầu.",
     "id": "it4785_ch01_006"
   },
   {
@@ -100,7 +100,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Tổng quan nền tảng Android\" ở tab Học lý thuyết (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>1,2,3</b>.",
+    "exp": "Đáp án chính xác là: <b>1,2,3</b>. WebKit (hiển thị web), OpenGL (đồ họa) và SQLite (CSDL nhúng) là các thư viện native C/C++ của Android. Dalvik thuộc máy ảo/runtime đời cũ (đã thay bằng ART), còn OpenUI không phải thư viện native chuẩn của Android.",
     "id": "it4785_ch01_007"
   },
   {
@@ -117,7 +117,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Tổng quan nền tảng Android\" ở tab Học lý thuyết (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Sử dụng công cụ phát triển ứng dụng trên các hệ điều hành khác nhau.</b>.",
+    "exp": "Đáp án chính xác là: <b>Sử dụng công cụ phát triển ứng dụng trên các hệ điều hành khác nhau.</b>. Khả năng dùng Android Studio trên nhiều hệ điều hành (Windows, macOS, Linux) là <b>lợi thế</b> khi phát triển Android, không phải thách thức. Các khó khăn thực tế gồm phân mảnh kích thước màn hình, đa phiên bản hệ điều hành và bảo mật dữ liệu người dùng.",
     "id": "it4785_ch01_008"
   },
   {
@@ -134,7 +134,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Tổng quan nền tảng Android\" ở tab Học lý thuyết (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Có thể cài đặt các phần mềm không phải từ chợ ứng dụng.</b>.",
+    "exp": "Đáp án chính xác là: <b>Có thể cài đặt các phần mềm không phải từ chợ ứng dụng.</b>. Khác với cơ chế đóng của iOS truyền thống, Android cho phép người dùng cài đặt trực tiếp tệp ứng dụng (<code>.apk</code>) từ nguồn ngoài Google Play khi cấp quyền phù hợp. Tính mở này giúp linh hoạt hơn trong phân phối và thử nghiệm phần mềm.",
     "id": "it4785_ch01_009"
   },
   {
@@ -151,7 +151,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 3,
     "hint": "Ôn lại mục \"Tổng quan nền tảng Android\" ở tab Học lý thuyết (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Tất cả các đáp án đều chính xác</b>.",
+    "exp": "Đáp án chính xác là: <b>Tất cả các đáp án đều chính xác</b>. Android hỗ trợ phát triển native bằng <b>Kotlin</b> (ngôn ngữ ưu tiên của Google), <b>Java</b> (ngôn ngữ truyền thống) và <b>C/C++</b> thông qua Android NDK cho các tác vụ hiệu năng cao.",
     "id": "it4785_ch01_010"
   },
   {
@@ -168,7 +168,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 3,
     "hint": "Ôn lại mục \"Tổng quan nền tảng Android\" ở tab Học lý thuyết (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Tất cả các đáp án đều đúng</b>.",
+    "exp": "Đáp án chính xác là: <b>Tất cả các đáp án đều đúng</b>. So với iOS vốn yêu cầu macOS và Xcode để biên dịch chuẩn, Android cho phép lập trình trên nhiều hệ điều hành, thử nghiệm trực tiếp dễ dàng trên đa dạng thiết bị vật lý và linh hoạt lựa chọn công cụ hỗ trợ.",
     "id": "it4785_ch01_011"
   },
   {
@@ -185,7 +185,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Một loạt hướng dẫn mà một hệ thống máy tính thực thi để hoàn thành một số thao tác</b>.",
+    "exp": "Đáp án chính xác là: <b>Một loạt hướng dẫn mà một hệ thống máy tính thực thi để hoàn thành một số thao tác</b>. Về bản chất, chương trình (program) là một tập hợp các chỉ thị được máy tính thực thi theo trình tự để hoàn thành công việc nào đó. In câu \"Happy Birthday!\" chỉ là một ví dụ cụ thể, không phải định nghĩa tổng quát.",
     "id": "it4785_ch01_012"
   },
   {
@@ -203,7 +203,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>fun</b>.",
+    "exp": "Đáp án chính xác là: <b>fun</b>. Kotlin dùng từ khoá <code>fun</code> (viết tắt của function) để khai báo hàm, còn <code>main</code> chỉ là tên hàm điểm bắt đầu chương trình. Các từ khoá <code>func</code> và <code>function</code> thuộc những ngôn ngữ khác như Swift hoặc JavaScript.",
     "id": "it4785_ch01_013"
   },
   {
@@ -242,7 +242,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>In 2 dòng văn bản</b>.",
+    "exp": "Đáp án chính xác là: <b>In 2 dòng văn bản</b>. Trong đoạn mã, hàm <code>main()</code> gọi hai lệnh <code>println()</code> liên tiếp nên sẽ xuất ra đúng 2 dòng văn bản kế nhau. Vì không có lời gọi <code>println()</code> rỗng ở giữa nên không tạo dòng trống phân tách.",
     "visual": {
       "kind": "code",
       "lang": "kotlin",
@@ -264,7 +264,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Đặt val age thành 4, đặt val layers thành 6</b>.",
+    "exp": "Đáp án chính xác là: <b>Đặt val age thành 4, đặt val layers thành 6</b>. Biến <code>age</code> là số tuổi (4) và <code>layers</code> là số lớp bánh (6), cả hai đều cần truyền kiểu số nguyên <code>Int</code> cho <code>printCakeCandles()</code>, <code>printCakeTop()</code> và <code>printCakeBottom()</code>. Đặt trong dấu ngoặc kép sẽ thành chuỗi <code>String</code> và gây lỗi kiểu dữ liệu.",
     "visual": {
       "kind": "code",
       "lang": "kotlin",
@@ -286,7 +286,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>createMessage(\"Amy\", \"Australia\", 20)</b>.",
+    "exp": "Đáp án chính xác là: <b>createMessage(\"Amy\", \"Australia\", 20)</b>. Chữ ký hàm là <code>createMessage(name: String, location: String, age: Int)</code> nên hai đối số đầu phải là chuỗi đặt trong ngoặc kép và đối số thứ ba là số nguyên. Các cách gọi khác sai do thiếu ngoặc kép cho chuỗi, sai chữ hoa/thường tên hàm hoặc truyền <code>\"40\"</code> dạng <code>String</code>.",
     "visual": {
       "kind": "code",
       "lang": "kotlin",
@@ -308,7 +308,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>.kt hoặc .kts</b>.",
+    "exp": "Đáp án chính xác là: <b>.kt hoặc .kts</b>. Mã nguồn Kotlin chuẩn lưu với phần mở rộng <code>.kt</code>, còn Kotlin Script (ví dụ tệp cấu hình Gradle DSL <code>build.gradle.kts</code>) lưu với đuôi <code>.kts</code>.",
     "id": "it4785_ch01_018"
   },
   {
@@ -325,7 +325,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>val</b>.",
+    "exp": "Đáp án chính xác là: <b>val</b>. Từ khoá <code>val</code> khai báo biến chỉ đọc (read-only), không thể gán lại giá trị sau khi đã khởi tạo. Ngược lại, <code>var</code> dùng cho biến có thể thay đổi giá trị; <code>immutvar</code> và <code>immutableVar</code> không tồn tại trong Kotlin.",
     "id": "it4785_ch01_019"
   },
   {
@@ -340,7 +340,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Có, ngôn ngữ này có khả năng tương tác</b>.",
+    "exp": "Đáp án chính xác là: <b>Có, ngôn ngữ này có khả năng tương tác</b>. Kotlin tương tác hai chiều 100% với Java vì cùng biên dịch ra bytecode chạy trên JVM (hoặc ART trên Android). Nhờ đó dự án có thể gọi qua lại giữa lớp Kotlin và Java mà không cần viết lại toàn bộ mã nguồn.",
     "id": "it4785_ch01_020"
   },
   {
@@ -357,7 +357,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>str.length</b>.",
+    "exp": "Đáp án chính xác là: <b>str.length</b>. Trong Kotlin, độ dài của chuỗi được truy cập trực tiếp qua thuộc tính <code>str.length</code> (không phải hàm có cặp ngoặc tròn). Các cách viết <code>length(str)</code>, <code>str.lengthOf</code> hay <code>str.getLength()</code> đều không hợp lệ trong Kotlin.",
     "id": "it4785_ch01_021"
   },
   {
@@ -374,7 +374,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"An toàn Null (Null Safety)\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>Toán tử Elvis</b>.",
+    "exp": "Đáp án chính xác là: <b>Toán tử Elvis</b>. Toán tử Elvis (<code>?:</code>) là công cụ null-safety đặc trưng của Kotlin, cho phép trả về giá trị mặc định khi biểu thức bên trái mang giá trị <code>null</code>. Mảng, lớp kín (sealed class) và lambda không phải tính năng chuyên dùng để xử lý <code>null</code>.",
     "id": "it4785_ch01_022"
   },
   {
@@ -391,7 +391,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
     ],
     "ans": 3,
     "hint": "Liên hệ kiến thức mục \"Cơ bản ngôn ngữ Kotlin\" (Chương 1).",
-    "exp": "Đáp án chính xác là: <b>val list = arrayListOf(1, 2, 3)</b>.",
+    "exp": "Đáp án chính xác là: <b>val list = arrayListOf(1, 2, 3)</b>. Hàm tiện ích <code>arrayListOf(1, 2, 3)</code> khởi tạo một đối tượng <code>ArrayList</code> chứa các phần tử truyền vào. Các dòng còn lại lần lượt tạo <code>HashMap</code>, khai báo <code>enum class</code> và tạo <code>HashSet</code>.",
     "id": "it4785_ch01_023"
   },
   {

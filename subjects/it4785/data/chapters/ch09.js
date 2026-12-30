@@ -16,7 +16,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Đa luồng & UI Thread\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>Main thread hay UI thread</b>.",
+    "exp": "Đáp án chính xác là: <b>Main thread hay UI thread</b>. Mọi tác vụ vẽ giao diện và phản hồi tương tác người dùng (chạm, nhấn nút, cuộn) trong Android đều chạy trên <b>Main thread (UI thread)</b>. Worker/Background thread chỉ dùng để xử lý tác vụ nền rồi trả kết quả về cập nhật trên UI thread.",
     "id": "it4785_ch09_003"
   },
   {
@@ -33,7 +33,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Đa luồng & UI Thread\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>16 ms</b>.",
+    "exp": "Đáp án chính xác là: <b>16 ms</b>. Để duy trì tốc độ hiển thị mượt mà 60 khung hình/giây (60 fps), UI thread chỉ có khoảng <code>1000 / 60 ≈ 16 ms</code> cho mỗi khung hình. Nếu một tác vụ chiếm vượt ngưỡng này liên tục, giao diện sẽ bị rớt khung hình (jank) hoặc đóng băng.",
     "id": "it4785_ch09_004"
   },
   {
@@ -50,7 +50,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Kết nối Internet & Quyền\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>&lt;uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" /&gt;</b>.",
+    "exp": "Đáp án chính xác là: <b>&lt;uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" /&gt;</b>. Để truy cập tọa độ GPS chính xác, ứng dụng phải khai báo quyền <code>android.permission.ACCESS_FINE_LOCATION</code> trong <code>AndroidManifest.xml</code> (và xin quyền runtime từ Android 6.0+). <code>ACCESS_NETWORK_STATE</code> chỉ kiểm tra trạng thái mạng, còn <code>ACCESS_GPS_STATE</code> không tồn tại.",
     "id": "it4785_ch09_006"
   },
   {
@@ -67,7 +67,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Kết nối Internet & Quyền\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>File AndroidManifest.xml</b>.",
+    "exp": "Đáp án chính xác là: <b>File AndroidManifest.xml</b>. Mọi quyền hệ thống mà ứng dụng cần — bao gồm <code>android.permission.INTERNET</code> — đều phải khai báo bằng thẻ <code>&lt;uses-permission&gt;</code> trong <code>AndroidManifest.xml</code>. Quyền <code>INTERNET</code> là quyền thường (normal permission) nên hệ thống tự cấp sau khi khai báo mà không hỏi runtime.",
     "id": "it4785_ch09_008"
   },
   {
@@ -84,7 +84,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Kết nối Internet & Quyền\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>Socket</b>.",
+    "exp": "Đáp án chính xác là: <b>Socket</b>. Lớp <code>Socket</code> cho phép mở kết nối TCP/IP mức thấp để tự thiết kế giao thức truyền nhận riêng không phụ thuộc HTTP. Ngược lại, <code>HttpURLConnection</code>, <code>URL</code> và <code>Volley</code> đều phục vụ giao tiếp theo giao thức web chuẩn HTTP/HTTPS.",
     "id": "it4785_ch09_009"
   },
   {
@@ -101,7 +101,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Kết nối Internet & Quyền\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>getContentLength()</b>.",
+    "exp": "Đáp án chính xác là: <b>getContentLength()</b>. Trong lớp <code>HttpURLConnection</code>, phương thức <code>getContentLength()</code> đọc header <code>Content-Length</code> từ phản hồi HTTP để xác định kích thước tệp (tính theo byte), thường dùng khi tính tiến độ tải về. Ba tên hàm còn lại không tồn tại trong API của <code>HttpURLConnection</code>.",
     "id": "it4785_ch09_011"
   },
   {
@@ -116,7 +116,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Đa luồng & UI Thread\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>Không</b>.",
+    "exp": "Đáp án chính xác là: <b>Không</b>. Từ Android 3.0 trở lên, thực hiện thao tác mạng trực tiếp trên UI thread sẽ bị chặn và ném ngoại lệ <code>NetworkOnMainThreadException</code> vì độ trễ mạng dễ gây treo giao diện (ANR). Mọi yêu cầu mạng phải chạy ở luồng nền, ví dụ qua Kotlin Coroutines với <code>Dispatchers.IO</code> hoặc Retrofit suspend.",
     "id": "it4785_ch09_012"
   },
   {
@@ -133,7 +133,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Kết nối Internet & Quyền\" ở tab Học lý thuyết (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>InputStream</b>.",
+    "exp": "Đáp án chính xác là: <b>InputStream</b>. <code>InputStream</code> đại diện cho luồng dữ liệu đầu vào dùng để đọc byte dữ liệu tải về từ kết nối mạng (ví dụ <code>connection.inputStream</code>). Ngược lại, <code>OutputStream</code> dùng để ghi/gửi dữ liệu đi; <code>UploadStream</code> và <code>DownloadStream</code> không phải lớp chuẩn của Java/Android.",
     "id": "it4785_ch09_014"
   },
   {
@@ -150,7 +150,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Kết nối Internet & Quyền\" (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>URI cơ sở dành cho dịch vụ web và nhà máy chuyển đổi.</b>.",
+    "exp": "Đáp án chính xác là: <b>URI cơ sở dành cho dịch vụ web và nhà máy chuyển đổi.</b>. Khi cấu hình <code>Retrofit.Builder()</code>, hai thành phần thiết yếu nhất là <code>baseUrl(...)</code> (URI cơ sở của dịch vụ web) và <code>addConverterFactory(...)</code> (nhà máy chuyển đổi dữ liệu thô như Moshi hoặc Kotlinx Serialization sang đối tượng Kotlin). Token ủy quyền chỉ là tùy chọn tùy từng API.",
     "id": "it4785_ch09_015"
   },
   {
@@ -167,7 +167,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Retrofit, JSON & Coil\" (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>Để phân tích cú pháp phản hồi JSON qua một dịch vụ web thành các đối tượng dữ liệu Kotlin.</b>.",
+    "exp": "Đáp án chính xác là: <b>Để phân tích cú pháp phản hồi JSON qua một dịch vụ web thành các đối tượng dữ liệu Kotlin.</b>. Moshi là thư viện phân tích và tuần tự hóa JSON (slide IT4785 2026.1 dùng Moshi kết hợp KSP) giúp chuyển đổi phản hồi JSON từ dịch vụ web thành các data class Kotlin và ngược lại. Nhiệm vụ thực hiện yêu cầu HTTP thuộc về Retrofit/OkHttp chứ không phải của Moshi.",
     "id": "it4785_ch09_016"
   },
   {
@@ -184,7 +184,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[9] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Kết nối Internet & Quyền\" (Chương 9).",
-    "exp": "Đáp án chính xác là: <b>Thêm một tham số cho truy vấn vào hàm tạo yêu cầu và chú giải tham số đó bằng @Query .</b>.",
+    "exp": "Đáp án chính xác là: <b>Thêm một tham số cho truy vấn vào hàm tạo yêu cầu và chú giải tham số đó bằng @Query .</b>. Trong Retrofit, gắn chú giải <code>@Query(\"key\")</code> lên tham số hàm trong API interface sẽ tự động thêm cặp <code>?key=value</code> (kèm mã hóa URL) vào yêu cầu REST. Cách này an toàn và dễ bảo trì hơn ghép chuỗi thủ công, còn phương thức <code>addQuery()</code> không tồn tại trên Retrofit builder.",
     "id": "it4785_ch09_019"
   },
   {

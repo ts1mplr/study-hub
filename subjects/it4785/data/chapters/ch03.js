@@ -16,7 +16,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"APK & Gradle Build\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Android Package</b>.",
+    "exp": "Đáp án chính xác là: <b>Android Package</b>. APK là viết tắt của <b>Android Package</b>, định dạng tệp đóng gói dùng để phân phối và cài đặt ứng dụng trên hệ điều hành Android (chứa mã DEX, tài nguyên, manifest và thư viện native).",
     "id": "it4785_ch03_001"
   },
   {
@@ -33,7 +33,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Gỡ lỗi & Logcat\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Ngắt các lệnh đang thực thi (Breaks the execution)</b>.",
+    "exp": "Đáp án chính xác là: <b>Ngắt các lệnh đang thực thi (Breaks the execution)</b>. Breakpoint (điểm dừng) cho phép tạm dừng quá trình thực thi tại một dòng mã cụ thể khi gỡ lỗi, giúp lập trình viên kiểm tra giá trị biến và luồng chạy từng bước mà không làm hỏng mã nguồn.",
     "id": "it4785_ch03_002"
   },
   {
@@ -50,7 +50,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Cấu trúc Project & Tài nguyên\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>AndroidManifest</b>.",
+    "exp": "Đáp án chính xác là: <b>AndroidManifest</b>. <code>AndroidManifest.xml</code> là tệp khai báo thông tin cốt lõi của ứng dụng với hệ thống Android: tên gói, quyền (permissions), các thành phần <code>Activity</code>, <code>Service</code>, <code>BroadcastReceiver</code>, <code>ContentProvider</code> và intent filter.",
     "id": "it4785_ch03_003"
   },
   {
@@ -65,7 +65,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"AndroidManifest.xml\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Đúng</b>.",
+    "exp": "Đáp án chính xác là: <b>Đúng</b>. Google không khuyến khích đặt <code>android:maxSdkVersion</code> vì khi người dùng nâng cấp lên phiên bản Android cao hơn giá trị này, hệ thống có thể tự động gỡ ứng dụng hoặc ẩn ứng dụng trên Google Play. Ngoại lệ phổ biến chỉ áp dụng cho một số quyền cũ bằng <code>android:maxSdkVersion</code> trên thẻ <code>&lt;uses-permission&gt;</code>.",
     "id": "it4785_ch03_004"
   },
   {
@@ -82,7 +82,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"AndroidManifest.xml\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Permission that the application requires</b>.",
+    "exp": "Đáp án chính xác là: <b>Permission that the application requires</b>. <code>AndroidManifest.xml</code> khai báo các quyền mà ứng dụng yêu cầu thông qua thẻ <code>&lt;uses-permission&gt;</code>. Mã nguồn nằm trong thư mục <code>java</code>/<code>kotlin</code>, còn chuỗi văn bản được quản lý ở <code>res/values/strings.xml</code>.",
     "id": "it4785_ch03_005"
   },
   {
@@ -99,7 +99,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"APK & Gradle Build\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Webkit</b>.",
+    "exp": "Đáp án chính xác là: <b>Webkit</b>. Ba thành phần chính của tệp APK gồm mã bytecode thực thi (<code>.dex</code> / Dalvik Executable), tài nguyên đã biên dịch (Resources) và thư viện native (<code>lib/</code>). WebKit là engine trình duyệt của hệ thống, không được đóng gói làm thành phần chính trong mỗi APK.",
     "id": "it4785_ch03_006"
   },
   {
@@ -116,7 +116,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Cấu trúc Project & Tài nguyên\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Thư mục config</b>.",
+    "exp": "Đáp án chính xác là: <b>Thư mục config</b>. Template dự án mặc định chứa <code>AndroidManifest.xml</code>, thư mục mã nguồn (<code>java</code> hoặc <code>kotlin</code>) và thư mục tài nguyên <code>res</code>. Thư mục <code>config</code> không tồn tại trong cấu trúc chuẩn của Empty Activity.",
     "id": "it4785_ch03_007"
   },
   {
@@ -133,7 +133,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Cấu trúc Project & Tài nguyên\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>strings.xml</b>.",
+    "exp": "Đáp án chính xác là: <b>strings.xml</b>. Theo chuẩn Android, mọi chuỗi văn bản hiển thị nên được đặt trong tệp <code>res/values/strings.xml</code> để dễ tái sử dụng và bản địa hóa đa ngôn ngữ. Lưu ý đúng tên tệp ở dạng số nhiều là <code>strings.xml</code>.",
     "id": "it4785_ch03_008"
   },
   {
@@ -150,7 +150,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Cấu trúc Project & Tài nguyên\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>R là lớp được Android tạo ra để quản lý cho tất cả các tài nguyên của một ứng dụng cụ thể. Người lập trình có thể truy cập vào các thành phần trong tài nguyên của ứng dụng thông qua lớp R.</b>.",
+    "exp": "Đáp án chính xác là: <b>R là lớp được Android tạo ra để quản lý cho tất cả các tài nguyên của một ứng dụng cụ thể. Người lập trình có thể truy cập vào các thành phần trong tài nguyên của ứng dụng thông qua lớp R.</b>. Lớp <code>R</code> do công cụ build Android tự động sinh ra để ánh xạ toàn bộ tài nguyên trong <code>res/</code> sang các mã ID số nguyên duy nhất (như <code>R.string.app_name</code>, <code>R.drawable.ic_launcher</code>). Lập trình viên không tự viết hay xóa lớp này.",
     "id": "it4785_ch03_009"
   },
   {
@@ -167,7 +167,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 1,
     "hint": "Ôn lại mục \"Cấu trúc Project & Tài nguyên\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Trong file AndroidManifest.xml</b>.",
+    "exp": "Đáp án chính xác là: <b>Trong file AndroidManifest.xml</b>. Activity khởi chạy đầu tiên được xác định trong <code>AndroidManifest.xml</code> bằng cách gắn <code>&lt;intent-filter&gt;</code> chứa action <code>MAIN</code> và category <code>LAUNCHER</code>. Tên lớp <code>MainActivity</code> chỉ là quy ước đặt tên, không quyết định màn hình mở đầu.",
     "id": "it4785_ch03_010"
   },
   {
@@ -184,7 +184,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Gỡ lỗi & Logcat\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Debug hoặc Verbose</b>.",
+    "exp": "Đáp án chính xác là: <b>Debug hoặc Verbose</b>. Lệnh <code>Log.d()</code> ghi log ở mức <b>Debug</b> nên bộ lọc Logcat phải đặt từ mức Debug trở xuống (Debug hoặc Verbose). Các mức Info, Warning và Error có độ ưu tiên cao hơn nên sẽ ẩn log Debug.",
     "id": "it4785_ch03_011"
   },
   {
@@ -201,7 +201,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"Gỡ lỗi & Logcat\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>5555</b>.",
+    "exp": "Đáp án chính xác là: <b>5555</b>. Khi kết nối ADB qua mạng TCP/IP với thiết bị Android chưa đổi cấu hình, cổng mặc định luôn là <code>5555</code>. Các cổng 80, 443 và 8080 thường dùng cho dịch vụ HTTP/HTTPS.",
     "id": "it4785_ch03_012"
   },
   {
@@ -235,7 +235,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Cấu trúc Project & Tài nguyên\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Thiết lập trong file AndroidManifest.xml</b>.",
+    "exp": "Đáp án chính xác là: <b>Thiết lập trong file AndroidManifest.xml</b>. Điểm vào (launcher Activity) khi người dùng chạm biểu tượng ứng dụng luôn được cấu hình trong <code>AndroidManifest.xml</code> thông qua <code>intent-filter</code> với <code>android.intent.action.MAIN</code> và <code>android.intent.category.LAUNCHER</code>.",
     "id": "it4785_ch03_015"
   },
   {
@@ -252,7 +252,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Cấu trúc Project & Tài nguyên\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>File cấu hình các thư viện sử dụng trong project.</b>.",
+    "exp": "Đáp án chính xác là: <b>File cấu hình các thư viện sử dụng trong project.</b>. Thư mục <code>res/</code> chỉ chứa tài nguyên giao diện và dữ liệu như layout, drawable, menu (<code>res/menu</code>), chuỗi (<code>strings.xml</code>) và giá trị dùng chung (<code>values/</code>). Khai báo thư viện phụ thuộc nằm trong các tệp Gradle (<code>build.gradle.kts</code> / <code>libs.versions.toml</code>).",
     "id": "it4785_ch03_017"
   },
   {
@@ -269,7 +269,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 0,
     "hint": "Ôn lại mục \"Cấu trúc Project & Tài nguyên\" ở tab Học lý thuyết (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Android Studio</b>.",
+    "exp": "Đáp án chính xác là: <b>Android Studio</b>. <b>Android Studio</b> (dựa trên IntelliJ IDEA) là IDE chính thức do Google phát triển và duy trì cho lập trình Android. Eclipse từng dùng trước đây nhưng đã ngừng hỗ trợ chính thức plugin ADT từ lâu.",
     "id": "it4785_ch03_018"
   },
   {
@@ -286,7 +286,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Cấu trúc Project & Tài nguyên\" (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Integrated Development Environment (Môi trường phát triển tích hợp)</b>.",
+    "exp": "Đáp án chính xác là: <b>Integrated Development Environment (Môi trường phát triển tích hợp)</b>. IDE (Integrated Development Environment) tích hợp trình soạn thảo mã, trình biên dịch, công cụ gỡ lỗi, quản lý build Gradle và trình mô phỏng thiết bị trong một ứng dụng duy nhất như Android Studio.",
     "id": "it4785_ch03_019"
   },
   {
@@ -324,7 +324,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 3,
     "hint": "Liên hệ kiến thức mục \"Cấu trúc Project & Tài nguyên\" (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Phiên bản Android tối thiểu mà ứng dụng của bạn có thể chạy trên đó</b>.",
+    "exp": "Đáp án chính xác là: <b>Phiên bản Android tối thiểu mà ứng dụng của bạn có thể chạy trên đó</b>. <code>minSdk</code> (Minimum SDK) xác định cấp API/phiên bản Android thấp nhất mà ứng dụng hỗ trợ cài đặt và chạy. Thiết bị có phiên bản Android thấp hơn mức này sẽ không thể tải hoặc cài ứng dụng từ Google Play.",
     "id": "it4785_ch03_021"
   },
   {
@@ -341,7 +341,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Cấu trúc Project & Tài nguyên\" (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Thử nghiệm ứng dụng của bạn trên một thiết bị mà không cần có thiết bị thực tế đó</b>.",
+    "exp": "Đáp án chính xác là: <b>Thử nghiệm ứng dụng của bạn trên một thiết bị mà không cần có thiết bị thực tế đó</b>. Android Emulator (AVD) mô phỏng phần cứng và hệ điều hành của nhiều dòng điện thoại, máy tính bảng ngay trên máy tính, giúp kiểm thử giao diện và hành vi ứng dụng trên nhiều kích thước màn hình và phiên bản API mà không cần thiết bị thật.",
     "id": "it4785_ch03_022"
   },
   {
@@ -382,7 +382,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 4,
     "hint": "Liên hệ kiến thức mục \"Cấu trúc Project & Tài nguyên\" (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Cả B và C đều là cách tạo dự án mới trong Android Studio.</b>.",
+    "exp": "Đáp án chính xác là: <b>Cả B và C đều là cách tạo dự án mới trong Android Studio.</b>. Android Studio hỗ trợ hai lối tạo dự án chuẩn: từ màn hình Welcome chọn tạo dự án mới (Start a new Android Studio project / New Project), hoặc khi đang mở sẵn dự án thì vào trình đơn <code>File &gt; New &gt; New Project</code>.",
     "id": "it4785_ch03_024"
   },
   {
@@ -399,7 +399,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 3,
     "hint": "Liên hệ kiến thức mục \"Cấu trúc Project & Tài nguyên\" (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>Biến này sẽ được khởi tạo sau. Tôi hứa!</b>.",
+    "exp": "Đáp án chính xác là: <b>Biến này sẽ được khởi tạo sau. Tôi hứa!</b>. <code>lateinit</code> (chỉ dùng với <code>var</code> kiểu không null và không nguyên thủy) báo cho trình biên dịch Kotlin biết biến sẽ được gán giá trị sau trước khi sử dụng lần đầu, ví dụ trong hàm khởi tạo vòng đời thay vì ngay lúc khai báo.",
     "id": "it4785_ch03_028"
   },
   {
@@ -416,7 +416,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"APK & Gradle Build\" (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>targetSdkVersion</b>.",
+    "exp": "Đáp án chính xác là: <b>targetSdkVersion</b>. <code>targetSdkVersion</code> (nay thường viết <code>targetSdk</code>) khai báo cấp API cao nhất mà ứng dụng đã được kiểm thử tương thích để hệ thống áp dụng các thay đổi hành vi phù hợp. Khác với <code>minSdkVersion</code> (tối thiểu để chạy) và <code>compileSdkVersion</code> (phiên bản API dùng lúc biên dịch).",
     "id": "it4785_ch03_029"
   },
   {
@@ -433,7 +433,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Cấu trúc Project & Tài nguyên\" (Chương 3).",
-    "exp": "Đáp án chính xác là: <b>TalkBack</b>.",
+    "exp": "Đáp án chính xác là: <b>TalkBack</b>. <b>TalkBack</b> là trình đọc màn hình tích hợp sẵn trên hầu hết thiết bị Android, đọc to nội dung và hỗ trợ cử chỉ cho người khiếm thị. Accessibility Scanner và Lint là công cụ kiểm tra khi phát triển, còn RTL là tính năng bố cục từ phải sang trái.",
     "id": "it4785_ch03_030"
   },
   {

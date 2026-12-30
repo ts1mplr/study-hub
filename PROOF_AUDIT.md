@@ -1,9 +1,9 @@
 # Study Hub — Proof of Audit & Answer Verification
 
-> **Content SHA-256:** `e621d45892bf6508`
-> **Generated At:** `2026-12-30T18:09:29.623Z`
+> **Content SHA-256:** `30d47010f07009c9`
+> **Generated At:** `2026-12-30T18:47:58.720Z`
 > **Automated Audit Status:** **PASS (0 errors)**
-> **Static Questions Verified:** **2216** · **Dynamic Generators:** **30** (900 test runs) · **Theory Sections:** **204** · **Full Lecture Sections:** **295** · **KaTeX Expressions:** **20413** · **Visuals/SVGs:** **397**
+> **Static Questions Verified:** **2216** · **Dynamic Generators:** **30** (900 test runs) · **Theory Sections:** **204** · **Full Lecture Sections:** **295** · **KaTeX Expressions:** **20471** · **Visuals/SVGs:** **397**
 
 Tệp này là **bằng chứng bắt buộc (proof)** trước mỗi lần `git push`. Git hook `.git/hooks/pre-push` tự động chạy:
 
@@ -42,6 +42,7 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 | IT4785 Đề GK 20261 (40 câu) & Non-XML Banks (2026-12-31) | 119 old + 218 ch + 50 TQ + 32 FC | 0 (40/40 GK261 blind-verified; C15=`C. HI!`) | 6 (purged `ch04_053`, `ch09_018`, `ch08_011/012`, `ch06_018/019`, `old_009/010/091`; fixed `ch09_006/023`) | 26 (C11/C36 verbatim, 23 hints/topics, `old_130`) | PASS |
 | IT4785 Compose Slide Notes `ln01`–`ln05` (2026-12-31) | 5 ch / 47 secs (337 slides) | 0 | 1 (`ln01` 4 escaped `\\n`) | 9 (`examTraps[2]`, 8 styled tables) | PASS |
 | IT4785 Compose Slide Notes `ln06`–`ln09` (2026-12-31) | 4 ch / 27 secs (333 slides) | 0 | 1 (`ln07` `acitivity` OCR typo) | 3 (`ln08` `companition`, `ln07` quote & M3 dp) | PASS |
+| IT4785 Ch.1–Ch.10 Short Explanations (`exp`, 2026-12-31) | 135 stub Qs → 387/387 full `exp` | 0 | 0 | 135 (1–2 sentence concise explanations added; 0 stubs) | PASS |
 | **Core / Renderer Fixes** | — | — | `grader.js` relative tolerance floor (`<1e-6`); `svg-renderer.js` `showNearest: false`; `it4785/renderer.js` `isHl`; `it3180/renderer.js` AON edges; `theory-view.js` `hasLectureNotes` & cross-chapter jump fix + runtime smoke test (2026-12-31) | — | PASS |
 | **Total** | **2,246 Qs/gens + 46 short + 37 full LN ch + 176 FC** | **23 fixed → 0 remaining** | **126 fixed → 0 remaining** | **233 fixed → 0 remaining** | **ALL PASS** |
 
@@ -138,7 +139,7 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 - [x] Unique question / generator / flashcard IDs across every subject
 - [x] `Grader.grade()` tested on all **2216** static questions (correct passes, wrong fails, incomplete `ms` fails, tiny nonzero `sa` rejects `0`)
 - [x] All **30** dynamic generators executed **30×** each (**900/900** valid)
-- [x] All **20413** KaTeX expressions parsed strictly with zero errors
+- [x] All **20471** KaTeX expressions parsed strictly with zero errors
 - [x] All **397** diagrams, SVGs, tables & code blocks rendered cleanly with balanced `<svg>` tags
 - [x] Zero duplicate `mc` options, zero `exp` vs `opts[ans]` mismatches
 - [x] Zero leaked PDF headers/URLs, zero combining-dot OCR artifacts (`U+0323`), zero raw Markdown backticks/bold in HTML fields
@@ -147,9 +148,9 @@ Nếu dữ liệu câu hỏi, `grader.js`, `svg-renderer.js` hoặc `manifest.js
 
 | Bundle | Size | External Links | External Scripts | KaTeX Included |
 |---|---:|---:|---:|---|
-| `dist/Study_Hub_All.html` | 4790.4 KB | 0 | 0 | true |
+| `dist/Study_Hub_All.html` | 4826.7 KB | 0 | 0 | true |
 | `dist/Study_Hub_IT4593.html` | 2147.8 KB | 0 | 0 | true |
-| `dist/Study_Hub_IT4785.html` | 889.0 KB | 0 | 0 | false |
+| `dist/Study_Hub_IT4785.html` | 925.2 KB | 0 | 0 | false |
 | `dist/Study_Hub_IT3180.html` | 827.6 KB | 0 | 0 | false |
 | `dist/Study_Hub_IT3120.html` | 1105.9 KB | 0 | 0 | false |
 | `dist/Study_Hub_IT4172.html` | 1361.5 KB | 0 | 0 | true |

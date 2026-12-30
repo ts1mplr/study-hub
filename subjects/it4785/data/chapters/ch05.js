@@ -16,7 +16,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
     ],
     "ans": 3,
     "hint": "Liên hệ kiến thức mục \"Danh sách cuộn, Lưới & Material Design 3\" (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>mutable</b>.",
+    "exp": "Đáp án chính xác là: <b>mutable</b>. Đoạn mã gọi trực tiếp <code>simpleList.add(-5)</code> và <code>simpleList.remove(4)</code> để thêm và xoá phần tử nên <code>simpleList</code> bắt buộc là danh sách có thể thay đổi (<code>MutableList</code>, tạo bằng <code>mutableListOf(...)</code>). Danh sách chỉ đọc (<code>List</code>) không có hai phương thức này.",
     "visual": {
       "kind": "code",
       "lang": "kotlin",
@@ -82,7 +82,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Danh sách cuộn, Lưới & Material Design 3\" (Chương 5).",
-    "exp": "Đáp án chính xác là: <b>Sử dụng chú giải về tài nguyên.</b>.",
+    "exp": "Đáp án chính xác là: <b>Sử dụng chú giải về tài nguyên.</b>. Các chú giải tài nguyên (như <code>@StringRes</code>, <code>@DrawableRes</code>) giúp công cụ kiểm tra tĩnh (Android Lint) phát hiện ngay khi truyền nhầm loại ID tài nguyên (vì mọi ID <code>R.*</code> đều có kiểu <code>Int</code>), tránh lỗi logic khi chạy ứng dụng.",
     "id": "it4785_ch05_019"
   },
   {

@@ -16,7 +16,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Hàm, Lambda & Bộ lọc\" (Chương 2).",
-    "exp": "Đáp án chính xác là: <b>fun</b>.",
+    "exp": "Đáp án chính xác là: <b>fun</b>. Trong Kotlin, mọi hàm đều được định nghĩa bằng từ khoá <code>fun</code> trước tên hàm. <code>void</code> là kiểu trả về trong Java/C, <code>def</code> dùng trong Python và <code>function</code> dùng trong JavaScript.",
     "id": "it4785_ch02_001"
   },
   {
@@ -33,7 +33,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
     ],
     "ans": 3,
     "hint": "Liên hệ kiến thức mục \"Lớp, Đối tượng & Kế thừa Kotlin\" (Chương 2).",
-    "exp": "Đáp án chính xác là: <b>Unit</b>.",
+    "exp": "Đáp án chính xác là: <b>Unit</b>. Nếu hàm trong Kotlin không khai báo kiểu trả về tường minh, kiểu mặc định là <code>Unit</code> (tương đương khái niệm không trả về giá trị hữu ích). Khác với <code>void</code> của Java, <code>Unit</code> vẫn là một kiểu đối tượng thực sự trong hệ thống kiểu Kotlin.",
     "id": "it4785_ch02_002"
   },
   {
@@ -50,7 +50,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
     ],
     "ans": 0,
     "hint": "Liên hệ kiến thức mục \"Lớp, Đối tượng & Kế thừa Kotlin\" (Chương 2).",
-    "exp": "Đáp án chính xác là: <b>println()</b>.",
+    "exp": "Đáp án chính xác là: <b>println()</b>. <code>println()</code> là hàm chuẩn của Kotlin để in nội dung kèm ký tự xuống dòng ở cuối (khác với <code>print()</code> không xuống dòng). Các tên như <code>printLine()</code>, <code>linePrint()</code> hay <code>line()</code> không có sẵn trong thư viện chuẩn.",
     "id": "it4785_ch02_003"
   },
   {
@@ -67,7 +67,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Lớp, Đối tượng & Kế thừa Kotlin\" (Chương 2).",
-    "exp": "Đáp án chính xác là: <b>switch</b>.",
+    "exp": "Đáp án chính xác là: <b>switch</b>. Cấu trúc <code>when</code> trong Kotlin kiểm tra giá trị theo nhiều nhánh điều kiện tương tự <code>switch</code> trong Java/C, nhưng gọn hơn, không cần <code>break</code> và có thể dùng như một biểu thức trả về giá trị.",
     "id": "it4785_ch02_004"
   },
   {
@@ -84,7 +84,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
     ],
     "ans": 3,
     "hint": "Liên hệ kiến thức mục \"Hàm, Lambda & Bộ lọc\" (Chương 2).",
-    "exp": "Đáp án chính xác là: <b>Lambda là một biểu thức mô tả hàm. Nhưng thay vì khai báo một hàm có tên, bạn sẽ khai báo hàm chưa có tên.</b>.",
+    "exp": "Đáp án chính xác là: <b>Lambda là một biểu thức mô tả hàm. Nhưng thay vì khai báo một hàm có tên, bạn sẽ khai báo hàm chưa có tên.</b>. Lambda là hàm ẩn danh (không tên) viết gọn trong cặp ngoặc nhọn <code>{ ... }</code>, thường truyền trực tiếp làm tham số cho các hàm bậc cao như <code>filter</code>, <code>map</code> hoặc xử lý sự kiện. Bản thân nó là biểu thức hàm, không phải lớp hay giao diện.",
     "id": "it4785_ch02_005"
   },
   {
@@ -101,7 +101,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"Lớp, Đối tượng & Kế thừa Kotlin\" (Chương 2).",
-    "exp": "Đáp án chính xác là: <b>Tất cả các lớp đều là cuối cùng (final)</b>.",
+    "exp": "Đáp án chính xác là: <b>Tất cả các lớp đều là cuối cùng (final)</b>. Theo mặc định trong Kotlin, mọi lớp đều là <code>final</code> (không thể kế thừa) để tránh thiết kế kế thừa ngoài ý muốn và tăng độ an toàn. Muốn cho phép lớp khác kế thừa, bạn phải đánh dấu tường minh bằng từ khoá <code>open</code> hoặc <code>abstract</code>.",
     "id": "it4785_ch02_006"
   },
   {
@@ -118,7 +118,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"Lớp, Đối tượng & Kế thừa Kotlin\" (Chương 2).",
-    "exp": "Đáp án chính xác là: <b>val b1 = Book()</b>.",
+    "exp": "Đáp án chính xác là: <b>val b1 = Book()</b>. Kotlin không sử dụng từ khoá <code>new</code> khi khởi tạo đối tượng, chỉ cần gọi trực tiếp tên lớp kèm cặp ngoặc tròn như <code>val b1 = Book()</code>. Các cú pháp có <code>new</code> đều gây lỗi biên dịch.",
     "id": "it4785_ch02_007"
   },
   {
@@ -175,7 +175,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
     ],
     "ans": 3,
     "hint": "Liên hệ kiến thức mục \"Lớp, Đối tượng & Kế thừa Kotlin\" (Chương 2).",
-    "exp": "Đáp án chính xác là: <b>open</b>.",
+    "exp": "Đáp án chính xác là: <b>open</b>. Vì lớp trong Kotlin mặc định là <code>final</code>, từ khoá <code>open</code> được đặt trước <code>class</code> để cho phép các lớp con kế thừa nó. Các từ khoá <code>public</code>, <code>protected</code> và <code>internal</code> chỉ quy định phạm vi truy cập.",
     "id": "it4785_ch02_010"
   },
   {

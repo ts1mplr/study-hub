@@ -16,7 +16,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     ],
     "ans": 2,
     "hint": "Ôn lại mục \"UI tương tác, State & Testing (Compose)\" ở tab Học lý thuyết (Chương 4).",
-    "exp": "Đáp án chính xác là: <b>sp</b>.",
+    "exp": "Đáp án chính xác là: <b>sp</b>. <code>sp</code> (scale-independent pixels) tự động co giãn theo cả mật độ điểm ảnh lẫn tùy chọn cỡ chữ hệ thống của người dùng, giúp đảm bảo khả năng đọc và tiếp cận cho văn bản. Với kích thước khung/khoảng cách nên dùng <code>dp</code>, không dùng <code>px</code>.",
     "id": "it4785_ch04_006"
   },
   {
@@ -33,7 +33,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     ],
     "ans": 3,
     "hint": "Ôn lại mục \"UI tương tác, State & Testing (Compose)\" ở tab Học lý thuyết (Chương 4).",
-    "exp": "Đáp án chính xác là: <b>dp</b>.",
+    "exp": "Đáp án chính xác là: <b>dp</b>. <code>dp</code> (density-independent pixels) giữ kích thước vật lý của thành phần giao diện tương đối đồng nhất trên các màn hình có mật độ điểm ảnh (dpi) khác nhau. Trong khi đó <code>sp</code> dành riêng cho cỡ chữ, còn <code>px</code> làm giao diện to/nhỏ thất thường.",
     "id": "it4785_ch04_007"
   },
   {
@@ -114,7 +114,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     ],
     "ans": 1,
     "hint": "Liên hệ kiến thức mục \"UI tương tác, State & Testing (Compose)\" (Chương 4).",
-    "exp": "Đáp án chính xác là: <b>Sai</b>.",
+    "exp": "Đáp án chính xác là: <b>Sai</b>. Ứng dụng Android không khởi chạy từ hàm <code>main()</code> trong <code>MainActivity</code> như chương trình Kotlin console. Hệ thống Android tự tạo thực thể Activity dựa trên khai báo trong <code>AndroidManifest.xml</code> và gọi các hàm vòng đời như <code>onCreate()</code>.",
     "id": "it4785_ch04_040"
   },
   {
@@ -173,7 +173,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     ],
     "ans": 4,
     "hint": "Liên hệ kiến thức mục \"UI tương tác, State & Testing (Compose)\" (Chương 4).",
-    "exp": "Đáp án chính xác là: <b>Tất cả các câu trên</b>.",
+    "exp": "Đáp án chính xác là: <b>Tất cả các câu trên</b>. Nhận xét (comment) giúp giải thích lý do của đoạn mã phức tạp, đánh dấu cấu trúc/phần quan trọng và hướng dẫn lập trình viên khác cách sử dụng API, từ đó giảm chi phí đọc hiểu và bảo trì về lâu dài.",
     "id": "it4785_ch04_043"
   },
   {
@@ -232,7 +232,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     ],
     "ans": 4,
     "hint": "Liên hệ kiến thức mục \"UI tương tác, State & Testing (Compose)\" (Chương 4).",
-    "exp": "Đáp án chính xác là: <b>Tất cả các câu trên</b>.",
+    "exp": "Đáp án chính xác là: <b>Tất cả các câu trên</b>. Tính kế thừa cho phép lớp con tái sử dụng thuộc tính và phương thức của lớp cha, bổ sung hành vi riêng cũng như ghi đè (<code>override</code>) các thành phần được phép mở rộng. Nhờ đó mã nguồn gọn gàng, nhất quán và dễ bảo trì hơn.",
     "id": "it4785_ch04_046"
   },
   {
@@ -273,7 +273,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
     ],
     "ans": 2,
     "hint": "Liên hệ kiến thức mục \"UI tương tác, State & Testing (Compose)\" (Chương 4).",
-    "exp": "Đáp án chính xác là: <b>Sử dụng từ khoá private .</b>.",
+    "exp": "Đáp án chính xác là: <b>Sử dụng từ khoá private .</b>. Từ khoá phạm vi truy cập <code>private</code> giới hạn thuộc tính chỉ nhìn thấy và sử dụng bên trong chính lớp khai báo nó (tính đóng gói). <code>val</code> chỉ ngăn gán lại, <code>override</code> dùng khi ghi đè lớp cha, còn <code>closed</code> không phải từ khoá Kotlin.",
     "id": "it4785_ch04_048"
   },
   {
