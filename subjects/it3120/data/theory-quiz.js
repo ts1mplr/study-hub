@@ -188,7 +188,7 @@ window.STUDY_HUB_IT3120_DATA.theoryQuiz = [
     ],
     ans: 2,
     hint: "TO-BE phải giải quyết nguyên nhân gốc rễ, không chỉ gắn máy tính vào quy trình cũ.",
-    exp: "Đáp án chính xác là: <b>Để tránh việc chỉ số hóa lại quy trình cũ kém hiệu quả</b>."
+    exp: "Đáp án chính xác là: <b>Để tránh việc chỉ số hóa lại quy trình cũ kém hiệu quả</b>. Việc phân tích Pain Points và Gaps trên mô hình hiện trạng (AS-IS) giúp phát hiện nút thắt, thao tác trùng lặp và nguyên nhân gốc rễ trước khi thiết kế mô hình tương lai (TO-BE), đảm bảo hệ thống mới thực sự cải tiến quy trình chứ không chỉ tự động hóa các sai sót cũ."
   },
   {
     id: "it3120_tq04_002", chapter: 4, topic: "Quan hệ Use Case",
@@ -420,7 +420,7 @@ window.STUDY_HUB_IT3120_DATA.theoryQuiz = [
     ],
     ans: 1,
     hint: "Ví dụ giao kiểm tra lịch trống cho lớp DoctorSchedule vì lớp này giữ lịch và các hẹn hiện có.",
-    exp: "Nguyên tắc này là <b>Information Expert</b>."
+    exp: "Nguyên tắc này là <b>Information Expert</b>. Mẫu này giúp giữ trách nhiệm gần với dữ liệu liên quan nhất, từ đó giảm sự phụ thuộc (low coupling) và tăng tính gắn kết (high cohesion). Khác với <code>Pure Fabrication</code> (lớp tự tạo không đại diện khái niệm nghiệp vụ), <code>Indirection</code> (lớp trung gian) hay <code>Protected Variations</code> (bao bọc điểm dễ thay đổi)."
   },
   {
     id: "it3120_tq08_002", chapter: 8, topic: "BCE",
@@ -506,7 +506,7 @@ window.STUDY_HUB_IT3120_DATA.theoryQuiz = [
     ],
     ans: 1,
     hint: "Service chỉ làm việc với Repository Interface thay vì viết trực tiếp SQL.",
-    exp: "Repository <b>Đóng vai trò lớp trừu tượng tách logic nghiệp vụ khỏi chi tiết truy cập dữ liệu</b>."
+    exp: "Đáp án chính xác là: <b>Đóng vai trò lớp trừu tượng tách logic nghiệp vụ khỏi chi tiết truy cập dữ liệu</b>. Nhờ tầng nghiệp vụ chỉ phụ thuộc vào giao diện trừu tượng (Repository Interface) thay vì câu lệnh SQL cụ thể, hệ thống dễ thay đổi cơ sở dữ liệu và thuận tiện kiểm thử. Repository không thay thế DBMS vật lý, không bỏ qua ràng buộc khóa ngoại và không trực tiếp hiển thị lên giao diện."
   },
   {
     id: "it3120_tq09_004", chapter: 9, topic: "Data Governance",
@@ -564,7 +564,7 @@ window.STUDY_HUB_IT3120_DATA.theoryQuiz = [
     ],
     ans: 0,
     hint: "Nhớ cặp câu hỏi What is offered và How it is exposed.",
-    exp: "<b>Service là năng lực nghiệp vụ được cung cấp, còn API là cách thức truy cập năng lực đó</b>."
+    exp: "<b>Service là năng lực nghiệp vụ được cung cấp, còn API là cách thức truy cập năng lực đó</b>. Cặp khái niệm này trả lời lần lượt câu hỏi <i>What is offered</i> (cung cấp chức năng nghiệp vụ gì) và <i>How it is exposed</i> (giao tiếp qua hợp đồng/endpoint nào). Một Service có thể bao gồm nhiều lớp/mô-đun bên trong và không đồng nghĩa với địa chỉ URL hay một bảng dữ liệu."
   },
   {
     id: "it3120_tq10_004", chapter: 10, topic: "Agentic AI &amp; MCP",

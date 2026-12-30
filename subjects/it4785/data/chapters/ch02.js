@@ -138,7 +138,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
       1
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Cho phép bạn viết các hàm mới cho một lớp mà bạn không thể sửa đổi</b>; <b>Dùng ký hiệu dấu chấm để gọi trên các biến thuộc loại bạn đang mở rộng</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Cho phép bạn viết các hàm mới cho một lớp mà bạn không thể sửa đổi</b>; <b>Dùng ký hiệu dấu chấm để gọi trên các biến thuộc loại bạn đang mở rộng</b>. Hàm mở rộng được khai báo theo cú pháp <code>fun ClassName.tenHam()</code> nên có thể nằm ở tệp khác (miễn là <code>import</code> khi khác package) và không hề dùng từ khoá <code>extend</code>.",
     "id": "it4785_ch02_008"
   },
   {
@@ -158,7 +158,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[2] = [
       3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Dùng cho các lớp lưu trữ dữ liệu</b>; <b>Hệ thống sẽ tự động tạo phương thức getter giúp bạn (và phương thức setter cho các biến có thể thay đổi)</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Dùng cho các lớp lưu trữ dữ liệu</b>; <b>Hệ thống sẽ tự động tạo phương thức getter giúp bạn (và phương thức setter cho các biến có thể thay đổi)</b>. Ngoài getter/setter cho thuộc tính <code>val</code>/<code>var</code>, trình biên dịch Kotlin còn tự sinh <code>toString()</code>, <code>equals()</code>, <code>hashCode()</code> và <code>copy()</code>, đồng thời yêu cầu hàm dựng chính của <code>data class</code> có ít nhất một tham số.",
     "id": "it4785_ch02_009"
   },
   {

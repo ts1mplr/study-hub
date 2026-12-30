@@ -3790,7 +3790,7 @@ window.STUDY_HUB_IT3120_DATA.oldExams = [
       1
     ],
     "hint": "Ưu điểm cốt lõi của ứng dụng Web: truy cập qua trình duyệt và triển khai/cập nhật tập trung.",
-    "exp": "Các đáp án đúng: <b>Sử dụng trình duyệt Web để truy cập hệ thống từ phía khách.</b> và <b>Các cập nhật hệ thống được thực hiện tập trung ở phía máy chủ.</b>"
+    "exp": "Các đáp án đúng: <b>Sử dụng trình duyệt Web để truy cập hệ thống từ phía khách.</b> và <b>Các cập nhật hệ thống được thực hiện tập trung ở phía máy chủ.</b> Nhờ đó người dùng không phải cài đặt phần mềm khách riêng lẻ cho từng máy và việc bảo trì/nâng cấp được thực hiện thống nhất trên máy chủ, còn dữ liệu nghiệp vụ thường được lưu trữ tập trung tại CSDL thay vì cố định trên máy cá nhân."
   },
   {
     "id": "it3120_old_211",
@@ -3827,7 +3827,7 @@ window.STUDY_HUB_IT3120_DATA.oldExams = [
       3
     ],
     "hint": "Tầng DAM/DAO/Repository đóng vai trò lớp đệm che giấu chi tiết CSDL.",
-    "exp": "Các đáp án đúng: <b>Nới lỏng phụ thuộc giữa tầng lĩnh vực ứng dụng và cơ sở dữ liệu.</b> và <b>Có thể thay đổi cơ sở dữ liệu mà không phải thay đổi các lớp lĩnh vực.</b>"
+    "exp": "Các đáp án đúng: <b>Nới lỏng phụ thuộc giữa tầng lĩnh vực ứng dụng và cơ sở dữ liệu.</b> và <b>Có thể thay đổi cơ sở dữ liệu mà không phải thay đổi các lớp lĩnh vực.</b> Tầng DAM (tương tự DAO/Repository) che giấu chi tiết lưu trữ nên tránh được việc phải sửa lớp nghiệp vụ khi đổi DBMS; bản thân lớp đệm trừu tượng này phục vụ tính bảo trì chứ không rút ngắn thời gian thực thi truy vấn của DBMS."
   },
   {
     "id": "it3120_old_213",
@@ -3847,7 +3847,7 @@ window.STUDY_HUB_IT3120_DATA.oldExams = [
       3
     ],
     "hint": "Phân biệt GUI (hộp thoại, chuột, cảm ứng) với CLI (gõ câu lệnh) và API/giao thức mạng.",
-    "exp": "Các đáp án đúng: <b>Hệ thống hiển thị các hộp thoại, người dùng sử dụng con trỏ chuột để lựa chọn, nhấn nút và tùy chỉnh.</b> và <b>Trên màn hình cảm ứng, người dùng có thể chạm trực tiếp vào thành phần giao diện để thực hiện lựa chọn.</b>"
+    "exp": "Các đáp án đúng: <b>Hệ thống hiển thị các hộp thoại, người dùng sử dụng con trỏ chuột để lựa chọn, nhấn nút và tùy chỉnh.</b> và <b>Trên màn hình cảm ứng, người dùng có thể chạm trực tiếp vào thành phần giao diện để thực hiện lựa chọn.</b> Đây là các đặc trưng tương tác trực quan của GUI, phân biệt rõ với giao diện dòng lệnh (CLI - nhập câu lệnh) và giao tiếp mạng/API (gửi gói tin HTTP, TCP/IP)."
   },
   {
     "id": "it3120_old_214",
@@ -3924,7 +3924,7 @@ window.STUDY_HUB_IT3120_DATA.oldExams = [
       2
     ],
     "hint": "Nhớ chiều mũi tên ngược nhau: Base --&lt;&lt;include&gt;&gt;--&gt; Included; Extension --&lt;&lt;extend&gt;&gt;--&gt; Base.",
-    "exp": "Các đáp án đúng: <b>Đều là các cơ chế mở rộng phạm vi của 1 ca sử dụng.</b> và <b>Đối với quan hệ bao gồm (include) phần thêm vào luôn được kích hoạt. Còn đối với quan hệ nới rộng (extend), phần thêm vào chỉ được kích hoạt nếu điều kiện bảo vệ đúng.</b>"
+    "exp": "Các đáp án đúng: <b>Đều là các cơ chế mở rộng phạm vi của 1 ca sử dụng.</b> và <b>Đối với quan hệ bao gồm (include) phần thêm vào luôn được kích hoạt. Còn đối với quan hệ nới rộng (extend), phần thêm vào chỉ được kích hoạt nếu điều kiện bảo vệ đúng.</b> Hai quan hệ khác nhau rõ rệt cả về tính bắt buộc lẫn chiều mũi tên: <code>&lt;&lt;include&gt;&gt;</code> trỏ từ ca cơ sở sang ca được bao gồm, còn <code>&lt;&lt;extend&gt;&gt;</code> trỏ từ ca mở rộng về ca cơ sở."
   },
   {
     "id": "it3120_old_218",
@@ -4035,7 +4035,7 @@ window.STUDY_HUB_IT3120_DATA.oldExams = [
       2
     ],
     "hint": "Theo đáp án chính thức CK 20242 (TS. Nguyễn Bá Ngọc): thông điệp SSD biểu diễn ở mức nghiệp vụ (không gói gọn trong 1 cú click GUI) và các tác nhân có thể phối hợp trực tiếp với nhau.",
-    "exp": "Các đáp án đúng: <b>Thông điệp tác nhân gửi đến hệ thống biểu diễn 1 hoạt động mà tác nhân thực hiện với sự trợ giúp của hệ thống.</b> và <b>Các tác nhân có thể gửi thông điệp cho nhau, biểu diễn sự phối hợp tương tác trong công việc.</b>"
+    "exp": "Các đáp án đúng: <b>Thông điệp tác nhân gửi đến hệ thống biểu diễn 1 hoạt động mà tác nhân thực hiện với sự trợ giúp của hệ thống.</b> và <b>Các tác nhân có thể gửi thông điệp cho nhau, biểu diễn sự phối hợp tương tác trong công việc.</b> Theo đáp án chính thức CK 20242 của môn học, thông điệp SSD được trừu tượng ở mức hoạt động nghiệp vụ (không bó hẹp vào một thao tác nhấp chuột trên GUI) và có thể mô tả thêm tương tác phối hợp trực tiếp giữa các tác nhân."
   },
   {
     "id": "it3120_old_224",
@@ -4209,7 +4209,7 @@ window.STUDY_HUB_IT3120_DATA.oldExams = [
       2
     ],
     "hint": "Thác nước đi tuần tự từng bước, khó quay lui và kém thích hợp khi yêu cầu hay thay đổi.",
-    "exp": "Các đáp án đúng: <b>Khoảng thời gian từ lúc bắt đầu dự án cho đến lúc thử nghiệm hệ thống thường dài hơn so với các mô hình linh hoạt.</b> và <b>Có tính tuần tự cao, kết quả đầu ra của 1 pha được sử dụng làm đầu vào cho pha tiếp theo.</b>"
+    "exp": "Các đáp án đúng: <b>Khoảng thời gian từ lúc bắt đầu dự án cho đến lúc thử nghiệm hệ thống thường dài hơn so với các mô hình linh hoạt.</b> và <b>Có tính tuần tự cao, kết quả đầu ra của 1 pha được sử dụng làm đầu vào cho pha tiếp theo.</b> Vì các pha nối tiếp chặt chẽ và kiểm thử diễn ra muộn, mô hình thác nước không cho tự do quay lại điều chỉnh kế hoạch giữa chừng và kém phù hợp với dự án thường xuyên thay đổi yêu cầu."
   },
   {
     "id": "it3120_old_233",

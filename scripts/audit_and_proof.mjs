@@ -492,8 +492,13 @@ for (const subj of Registry.getSubjects()) {
     const qExpRaw = String(q.exp || "").trim();
     if (!qExpRaw) {
       fail(`${subj.code} ${q.id}: missing exp`);
-    } else if (!isQaOnly && et !== "essay" && /^Đáp án (?:chính xác|đúng)(?: là)?:\s*<b>[\s\S]*?<\/b>\.?\s*$/i.test(qExpRaw)) {
-      warn(`${subj.code} ${q.id}: stub-only exp (needs 1-2 sentence explanation)`);
+    } else if (
+      !isQaOnly && et !== "essay" && (
+        /^Đáp án (?:chính xác|đúng)(?: là)?:\s*<b>[\s\S]*?<\/b>\.?\s*$/i.test(qExpRaw) ||
+        /^Các đáp án đúng(?: gồm| là)?:\s*(?:<b>[\s\S]*?<\/b>[;, ]*)+\.?\s*$/i.test(qExpRaw)
+      )
+    ) {
+      fail(`${subj.code} ${q.id}: stub-only exp (needs 1-2 sentence explanation)`);
     }
     (q.opts || []).forEach((o, i) => checkText(o, `${q.id}.opts[${i}]`));
 
@@ -797,6 +802,7 @@ Nếu dữ liệu câu hỏi, \`grader.js\`, \`svg-renderer.js\` hoặc \`manife
 | IT4785 Compose Slide Notes \`ln01\`–\`ln05\` (2026-12-31) | 5 ch / 47 secs (337 slides) | 0 | 1 (\`ln01\` 4 escaped \`\\\\n\`) | 9 (\`examTraps[2]\`, 8 styled tables) | PASS |
 | IT4785 Compose Slide Notes \`ln06\`–\`ln09\` (2026-12-31) | 4 ch / 27 secs (333 slides) | 0 | 1 (\`ln07\` \`acitivity\` OCR typo) | 3 (\`ln08\` \`companition\`, \`ln07\` quote & M3 dp) | PASS |
 | IT4785 Ch.1–Ch.10 Short Explanations (\`exp\`, 2026-12-31) | 135 stub Qs → 387/387 full \`exp\` | 0 | 0 | 135 (1–2 sentence concise explanations added; 0 stubs) | PASS |
+| Cross-Subject Short Explanations (IT4785 20 MS, IT3120 10, IT3180 43, IT4172 1, 2026-12-31) | 74 Qs (all 5 full subjects → 0 stubs) | 0 | 0 | 74 (1–2 sentence explanations; audit upgraded to hard fail) | PASS |
 | **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\`; \`it3180/renderer.js\` AON edges; \`theory-view.js\` \`hasLectureNotes\` & cross-chapter jump fix + runtime smoke test (2026-12-31) | — | PASS |
 | **Total** | **2,246 Qs/gens + 46 short + 37 full LN ch + 176 FC** | **23 fixed → 0 remaining** | **126 fixed → 0 remaining** | **233 fixed → 0 remaining** | **ALL PASS** |
 

@@ -35,7 +35,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[8] = [
       1
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>ViewModel và dữ liệu có thể duy trì thay đổi hướng trong phần Hoạt động/Mảnh.</b>; <b>ViewModel cho phép bạn tách mã cập nhật giao diện người dùng khỏi mã không cần dựa vào giao diện người dùng hoặc vòng đời của mã.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>ViewModel và dữ liệu có thể duy trì thay đổi hướng trong phần Hoạt động/Mảnh.</b>; <b>ViewModel cho phép bạn tách mã cập nhật giao diện người dùng khỏi mã không cần dựa vào giao diện người dùng hoặc vòng đời của mã.</b>. Nhờ vòng đời độc lập với Activity/Fragment khi thay đổi cấu hình, <code>ViewModel</code> giúp giữ nguyên trạng thái và tách biệt trách nhiệm. Nó không ngăn cập nhật giao diện mà thường kết hợp với <code>LiveData</code>/<code>StateFlow</code> để giao diện tự động phản ánh dữ liệu mới.",
     "id": "it4785_ch08_003"
   },
   {

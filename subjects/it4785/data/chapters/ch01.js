@@ -225,7 +225,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[1] = [
       3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>một hàm main()</b>; <b>dấu ngoặc nhọn {} xung quanh hướng dẫn đến hệ thống</b>; <b>một lệnh gọi đến print() hoặc println()</b>.",
+    "exp": "Các đáp án đúng gồm: <b>một hàm main()</b>; <b>dấu ngoặc nhọn {} xung quanh hướng dẫn đến hệ thống</b>; <b>một lệnh gọi đến print() hoặc println()</b>. Mọi chương trình Kotlin đều bắt đầu thực thi từ hàm <code>main()</code> có thân lệnh đặt trong <code>{}</code>, và cần gọi <code>print()</code> hoặc <code>println()</code> để xuất văn bản. Nhận xét và vòng lặp <code>repeat()</code> chỉ là tuỳ chọn, không bắt buộc.",
     "id": "it4785_ch01_014"
   },
   {

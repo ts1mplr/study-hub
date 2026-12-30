@@ -43,7 +43,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
       4
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>val list = listOf(1, 2, 5)</b>; <b>val oddNumbers = mutableListOf(\"1\", \"9\", \"15\")</b>; <b>val words: List&lt;String&gt; = listOf(\"jump\", \"run\", \"skip\")</b>.",
+    "exp": "Các đáp án đúng gồm: <b>val list = listOf(1, 2, 5)</b>; <b>val oddNumbers = mutableListOf(\"1\", \"9\", \"15\")</b>; <b>val words: List&lt;String&gt; = listOf(\"jump\", \"run\", \"skip\")</b>. Trong Kotlin, danh sách bất biến và khả biến được tạo bằng <code>listOf()</code> và <code>mutableListOf()</code>. Lệnh <code>val listValues: MutableList&lt;Boolean&gt;</code> thiếu giá trị khởi tạo, còn <code>list()</code> không phải hàm khởi tạo hợp lệ.",
     "id": "it4785_ch05_015"
   },
   {
@@ -64,7 +64,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[5] = [
       3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Bạn có thể sử dụng gói để sắp xếp mã.</b>; <b>Để sử dụng lớp (class) qua một gói khác, bạn phải nhập rõ ràng lớp đó vào mã.</b>; <b>Bạn nên sử dụng các gói để nhóm các lớp (class) theo chức năng.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Bạn có thể sử dụng gói để sắp xếp mã.</b>; <b>Để sử dụng lớp (class) qua một gói khác, bạn phải nhập rõ ràng lớp đó vào mã.</b>; <b>Bạn nên sử dụng các gói để nhóm các lớp (class) theo chức năng.</b>. Gói (package) giúp tổ chức mã rõ ràng và tránh xung đột tên lớp bằng cách dùng lệnh <code>import</code> khi tham chiếu chéo. Theo quy ước tên miền đảo ngược (như <code>com.example.app</code>), tên gói đi từ <b>chung đến riêng</b> chứ không phải riêng đến chung.",
     "id": "it4785_ch05_018"
   },
   {

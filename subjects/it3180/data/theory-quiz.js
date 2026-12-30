@@ -42,7 +42,7 @@ window.STUDY_HUB_IT3180_DATA.theoryQuiz = [
     ],
     ans: 2,
     hint: "Mã nguồn không bị rỉ sét, nhưng sửa đổi nhiều dễ phát sinh lỗi hồi quy.",
-    exp: "<b>Phần mềm không hao mòn vật lý nhưng bị thoái hóa qua các lần thay đổi</b>."
+    exp: "Đáp án đúng: <b>Phần mềm không hao mòn vật lý nhưng bị thoái hóa qua các lần thay đổi</b>. Khác với phần cứng có đường cong hỏng hóc hình bồn tắm do mài mòn theo thời gian, phần mềm không bị rỉ sét nhưng mỗi bản vá hay nâng cấp dễ đưa thêm lỗi mới (lỗi hồi quy) và làm kiến trúc dần xuống cấp. Do đó, chi phí bảo trì và kiểm thử hồi quy thường chiếm tỷ trọng rất lớn trong vòng đời phần mềm."
   },
   {
     id: "it3180_tq01_004", chapter: 1, topic: "Chi phí phần mềm",
@@ -114,7 +114,7 @@ window.STUDY_HUB_IT3180_DATA.theoryQuiz = [
     ],
     ans: 3,
     hint: "Chức năng lõi được phát hành trước rồi mở rộng dần.",
-    exp: "Mô hình Incremental <b>Cung cấp các phiên bản phần mềm hoạt động được sau mỗi lần lặp</b>."
+    exp: "Đáp án đúng: <b>Cung cấp các phiên bản phần mềm hoạt động được sau mỗi lần lặp</b>. Mô hình Incremental ưu tiên xây dựng và bàn giao trước các chức năng cốt lõi thành từng phần chạy được, rồi mới mở rộng dần ở các vòng sau. Nhờ đó khách hàng có thể trải nghiệm sớm và giảm rủi ro sai lệch yêu cầu so với việc chờ kiểm thử duy nhất vào cuối dự án."
   },
 
   // Ch.3 (4)
@@ -158,7 +158,7 @@ window.STUDY_HUB_IT3180_DATA.theoryQuiz = [
     ],
     ans: 1,
     hint: "Liên quan trực tiếp đến tính minh bạch và khả năng phát hành.",
-    exp: "DoD <b>Xác lập tiêu chí chất lượng chung để công nhận một Increment hoàn thành</b>."
+    exp: "Đáp án đúng: <b>Xác lập tiêu chí chất lượng chung để công nhận một Increment hoàn thành</b>. Definition of Done (DoD) là thỏa thuận minh bạch của cả nhóm Scrum (ví dụ: đạt review mã, qua unit test, cập nhật tài liệu) giúp mọi người hiểu thống nhất khi nào công việc thực sự xong và sẵn sàng phát hành. DoD không thay thế Product Backlog và không cấm cải tiến mã nguồn."
   },
   {
     id: "it3180_tq03_004", chapter: 3, topic: "XP &amp; Kanban",
@@ -202,7 +202,7 @@ window.STUDY_HUB_IT3180_DATA.theoryQuiz = [
     ],
     ans: 1,
     hint: "Đường quyết định tổng thời gian tối thiểu hoàn thành dự án.",
-    exp: "Đường găng <b>Là đường dài nhất và mọi công việc trên đó có Slack bằng 0</b>."
+    exp: "Đáp án đúng: <b>Là đường dài nhất và mọi công việc trên đó có Slack bằng 0</b>. Trong phương pháp đường găng (CPM), tổng thời lượng của đường dài nhất từ nút đầu đến nút cuối quyết định thời gian tối thiểu để hoàn thành dự án. Do không có thời gian dự trữ (Slack = 0), bất kỳ sự chậm trễ nào trên đường găng cũng trực tiếp làm trễ ngày bàn giao chung."
   },
   {
     id: "it3180_tq04_003", chapter: 4, topic: "Ước lượng PERT",
@@ -246,7 +246,7 @@ window.STUDY_HUB_IT3180_DATA.theoryQuiz = [
     ],
     ans: 2,
     hint: "Muốn sửa sau mốc này phải đi qua quy trình Change Control.",
-    exp: "Baseline là <b>Mốc phiên bản đã được xét duyệt chính thức và kiểm soát thay đổi</b>."
+    exp: "Đáp án đúng: <b>Mốc phiên bản đã được xét duyệt chính thức và kiểm soát thay đổi</b>. Baseline là trạng thái chuẩn của một tạo tác (yêu cầu, thiết kế, mã nguồn) đã vượt qua rà soát và trở thành cơ sở chung cho toàn đội. Sau khi thiết lập baseline, mọi chỉnh sửa đều phải đi qua quy trình kiểm soát thay đổi (Change Control) để bảo đảm tính nhất quán và truy vết."
   },
   {
     id: "it3180_tq05_002", chapter: 5, topic: "Git",
@@ -260,7 +260,7 @@ window.STUDY_HUB_IT3180_DATA.theoryQuiz = [
     ],
     ans: 1,
     hint: "Lệnh git add đưa thay đổi vào vùng này trước khi git commit.",
-    exp: "Staging Area dùng để <b>Lưu tập các thay đổi đã chọn chuẩn bị cho lần commit tiếp theo</b>."
+    exp: "Đáp án đúng: <b>Lưu tập các thay đổi đã chọn chuẩn bị cho lần commit tiếp theo</b>. Staging Area (hay Index) nằm giữa Working Directory và kho Git cục bộ: lệnh <code>git add</code> đưa chính xác những phần thay đổi bạn muốn vào vùng đệm này để bạn gom thành một commit mạch lạc trước khi chạy <code>git commit</code>. Vùng này chưa đẩy dữ liệu lên kho từ xa."
   },
   {
     id: "it3180_tq05_003", chapter: 5, topic: "Git Flow",
@@ -318,7 +318,7 @@ window.STUDY_HUB_IT3180_DATA.theoryQuiz = [
     ],
     ans: 2,
     hint: "Hữu ích khi phân tích tác động mỗi khi yêu cầu thay đổi.",
-    exp: "Ma trận truy vết giúp <b>Liên kết hai chiều giữa yêu cầu, thiết kế, mã nguồn và ca kiểm thử</b>."
+    exp: "Đáp án đúng: <b>Liên kết hai chiều giữa yêu cầu, thiết kế, mã nguồn và ca kiểm thử</b>. Ma trận truy vết yêu cầu (RTM) giúp trả lời cả chiều xuôi (mỗi yêu cầu đã được thiết kế, lập trình và kiểm thử đủ chưa) lẫn chiều ngược (mỗi test case hay đoạn mã phục vụ yêu cầu nào). Nhờ đó nhóm dễ đánh giá tác động khi có thay đổi và tránh bỏ sót phạm vi."
   },
   {
     id: "it3180_tq06_003", chapter: 6, topic: "UML Use Case",
@@ -420,7 +420,7 @@ window.STUDY_HUB_IT3180_DATA.theoryQuiz = [
     ],
     ans: 2,
     hint: "Áp dụng khi gặp các code smells như mã trùng lặp hoặc phương thức quá dài.",
-    exp: "Refactoring nhằm <b>Cải thiện cấu trúc bên trong mà không đổi hành vi bên ngoài</b>."
+    exp: "Đáp án đúng: <b>Cải thiện cấu trúc bên trong mà không đổi hành vi bên ngoài</b>. Refactoring giúp mã nguồn sạch hơn, dễ đọc và dễ bảo trì hơn (loại bỏ trùng lặp, tách hàm dài) nhưng giữ nguyên kết quả đầu ra đối với người dùng và các ca kiểm thử hiện có. Việc thêm tính năng mới hay viết lại bằng ngôn ngữ khác không phải mục đích của refactoring."
   },
   {
     id: "it3180_tq08_002", chapter: 8, topic: "Rà soát mã",
@@ -448,7 +448,7 @@ window.STUDY_HUB_IT3180_DATA.theoryQuiz = [
     ],
     ans: 1,
     hint: "Chữ cái cuối cùng D trong bộ nguyên lý SOLID.",
-    exp: "Đây là nội dung của <b>Dependency Inversion Principle</b>."
+    exp: "Đáp án đúng: <b>Dependency Inversion Principle</b>. Nguyên lý đảo ngược phụ thuộc (chữ D trong SOLID) yêu cầu cả mô-đun cấp cao lẫn cấp thấp đều phụ thuộc vào trừu tượng hóa (interface/abstract class) thay vì phụ thuộc trực tiếp vào lớp cài đặt cụ thể. Nhờ vậy hệ thống giảm ghép nối chặt (coupling), dễ mở rộng và dễ thay thế thành phần khi kiểm thử."
   },
   {
     id: "it3180_tq08_004", chapter: 8, topic: "Phong cách lập trình",

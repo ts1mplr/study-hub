@@ -344,7 +344,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[6] = [
       3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Bạn có thể gọi onStart() nhiều lần, còn onCreate() chỉ gọi được một lần.</b>; <b>onResume() được gọi khi hoạt động nhận được tâm điểm.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Bạn có thể gọi onStart() nhiều lần, còn onCreate() chỉ gọi được một lần.</b>; <b>onResume() được gọi khi hoạt động nhận được tâm điểm.</b>. Trong vòng đời một thể hiện Activity, <code>onCreate()</code> chạy một lần khi khởi tạo, còn <code>onStart()</code>, <code>onResume()</code>, <code>onPause()</code> và <code>onStop()</code> đều có thể lặp lại nhiều lần. Khi ứng dụng vào chế độ nền, hệ thống gọi <code>onPause()</code> và <code>onStop()</code> chứ không mặc định gọi <code>onDestroy()</code>.",
     "id": "it4785_ch06_038"
   },
   {

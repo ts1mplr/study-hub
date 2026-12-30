@@ -247,7 +247,7 @@ window.STUDY_HUB_IT4172_DATA.oldExams = [
     ],
     ans: 0,
     hint: "Công thức tổng cấp số nhân $\\sum_{n=0}^{\\infty} (ae^{-j\\omega})^n$ chỉ hội tụ khi $|a| < 1$.",
-    exp: "Với $|a| < 1$, ta có <b>$X(e^{j\\omega}) = 1/(1 - a e^{-j\\omega})$ với $|a| < 1$</b>."
+    exp: "Đáp án chính xác: <b>$X(e^{j\\omega}) = 1/(1 - a e^{-j\\omega})$ với $|a| < 1$</b>. Áp dụng định nghĩa biến đổi Fourier rời rạc theo thời gian (DTFT) cho tín hiệu nhân quả $x(n) = a^n u(n)$, ta khai triển tổng cấp số nhân vô hạn: $$X(e^{j\\omega}) = \\sum_{n=0}^{\\infty} a^n e^{-j\\omega n} = \\sum_{n=0}^{\\infty} (a e^{-j\\omega})^n = \\frac{1}{1 - a e^{-j\\omega}}$$ Vì $|a e^{-j\\omega}| = |a|$, chuỗi chỉ hội tụ khi và chỉ khi $|a| < 1$. Các phương án có dấu cộng ở mẫu số hoặc điều kiện $|a| > 1$ đều sai."
   },
   {
     id: "it4172_gk241_aed4df",

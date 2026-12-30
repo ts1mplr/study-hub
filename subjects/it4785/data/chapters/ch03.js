@@ -307,7 +307,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
       2
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Có thể giúp bạn tránh lỗi chính tả và các lỗi khác trong mã của mình.</b>; <b>Đi kèm với thiết bị ảo có tên là trình mô phỏng với khả năng chạy ứng dụng của bạn.</b>; <b>Có thể cho bạn xem trước theo thời gian thực giao diện của ứng dụng trong khi bạn lập trình.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Có thể giúp bạn tránh lỗi chính tả và các lỗi khác trong mã của mình.</b>; <b>Đi kèm với thiết bị ảo có tên là trình mô phỏng với khả năng chạy ứng dụng của bạn.</b>; <b>Có thể cho bạn xem trước theo thời gian thực giao diện của ứng dụng trong khi bạn lập trình.</b>. IDE cung cấp gợi ý mã, kiểm tra lỗi tức thời, trình mô phỏng (Emulator) và cửa sổ xem trước giao diện. Android Studio không tự động dịch ứng dụng sang ngôn ngữ khác mà lập trình viên cần tự bản địa hoá tài nguyên chuỗi.",
     "id": "it4785_ch03_020"
   },
   {
@@ -363,7 +363,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[3] = [
       4
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Giúp bắt đầu xây dựng một ứng dụng mới nhanh hơn.</b>; <b>Cung cấp cấu trúc tuân theo các phương pháp hay nhất.</b>; <b>Giúp ít xảy ra lỗi trong quá trình xây dựng một ứng dụng mới bằng cách điền sẵn một số mã ứng dụng vào dự án.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Giúp bắt đầu xây dựng một ứng dụng mới nhanh hơn.</b>; <b>Cung cấp cấu trúc tuân theo các phương pháp hay nhất.</b>; <b>Giúp ít xảy ra lỗi trong quá trình xây dựng một ứng dụng mới bằng cách điền sẵn một số mã ứng dụng vào dự án.</b>. Mẫu dự án tạo sẵn cấu trúc thư mục chuẩn và mã khởi tạo để lập trình viên tập trung vào logic ứng dụng. Nó không làm tăng tốc độ tải tệp và không phải cách duy nhất để xem trước giao diện trong Android Studio.",
     "id": "it4785_ch03_023"
   },
   {

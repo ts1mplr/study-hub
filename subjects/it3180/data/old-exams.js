@@ -161,7 +161,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 2,
     "hint": "Cờ -p viết tắt của patch.",
-    "exp": "Lệnh <code>git log -p</code> <b>Hiển thị chi tiết từng lần commit kèm theo các thay đổi cụ thể trong nội dung code</b>."
+    "exp": "Đáp án đúng: <b>Hiển thị chi tiết từng lần commit kèm theo các thay đổi cụ thể trong nội dung code</b>. Cờ <code>-p</code> (viết tắt của <code>--patch</code>) yêu cầu Git xuất kèm phần diff dòng-theo-dòng của mỗi commit, khác với <code>git log</code> mặc định chỉ in metadata hoặc <code>git log --oneline</code> chỉ in tóm tắt. Lệnh này chỉ đọc lịch sử chứ không tạo branch hay xóa commit."
   },
   {
     "id": "old_m25_04",
@@ -549,7 +549,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 3,
     "hint": "So sánh thực tế với baseline và kiểm soát thay đổi.",
-    "exp": "Hoạt động này thuộc <b>Nhóm quy trình giám sát &amp; kiểm soát</b>."
+    "exp": "Đáp án đúng: <b>Nhóm quy trình giám sát &amp; kiểm soát</b>. Theo PMBOK, nhóm Giám sát và Kiểm soát (Monitoring &amp; Controlling) liên tục đo lường tiến độ, chi phí thực tế so với baseline để phát hiện sai lệch và phê duyệt thay đổi. Ngược lại, Khởi tạo mở dự án, Lập kế hoạch thiết lập baseline và Kết thúc nghiệm thu đóng dự án."
   },
   {
     "id": "old_m25_14",
@@ -567,7 +567,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 0,
     "hint": "Semantic versioning: thay đổi phá vỡ tương thích ngược.",
-    "exp": "Số major tăng khi có <b>Thay đổi lớn về chức năng hoặc cấu trúc API làm mất tương thích ngược với phiên bản trước</b>."
+    "exp": "Đáp án đúng: <b>Thay đổi lớn về chức năng hoặc cấu trúc API làm mất tương thích ngược với phiên bản trước</b>. Theo quy ước đánh số phiên bản (Semantic Versioning), số <code>major</code> chỉ tăng khi có breaking change làm mã khách hàng cũ không còn chạy được nếu không chỉnh sửa. Tối ưu hiệu năng giữ nguyên API thường tăng số <code>minor</code>, còn sửa lỗi nhỏ tăng số <code>build</code>/<code>revision</code> (hoặc <code>patch</code>)."
   },
   {
     "id": "old_m25_15",
@@ -585,7 +585,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 2,
     "hint": "Thay đổi không kiểm soát dễ gây trượt phạm vi và thất bại.",
-    "exp": "Cần quản lý thay đổi <b>Vì thay đổi và vấn đề phát sinh là hai lý do phổ biến dẫn đến thất bại dự án.</b>"
+    "exp": "Đáp án đúng: <b>Vì thay đổi và vấn đề phát sinh là hai lý do phổ biến dẫn đến thất bại dự án.</b> Khi yêu cầu thay đổi tự phát không được đánh giá tác động và kiểm soát, dự án dễ rơi vào trượt phạm vi (scope creep), đội chi phí và trễ tiến độ. Quản lý thay đổi không nhằm chặn khách hàng góp ý mà để cân bằng lợi ích với rủi ro dự án."
   },
   {
     "id": "old_m25_16",
@@ -1006,7 +1006,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 3,
     "hint": "Nguyên tắc ít gây bất ngờ (Least Astonishment).",
-    "exp": "Vi phạm rõ nhất là <b>Biểu tượng loa được dùng cho chức năng giải thích ngữ pháp thay vì phát âm, trái với kỳ vọng thông thường của người dùng</b>."
+    "exp": "Đáp án đúng: <b>Biểu tượng loa được dùng cho chức năng giải thích ngữ pháp thay vì phát âm, trái với kỳ vọng thông thường của người dùng</b>. Nguyên tắc ít gây bất ngờ (Principle of Least Astonishment) đòi hỏi giao diện hành xử đúng theo mô hình tư duy quen thuộc của người dùng để họ không bị bối rối. Các lỗi còn lại lần lượt liên quan đến khoảng cách/dễ bấm nhầm, thiếu dấu hiệu tương tác (affordance) và thiếu phản hồi hệ thống."
   },
   {
     "id": "old_m25_26",
@@ -1197,7 +1197,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 0,
     "hint": "Các vai trò và sự kiện đặc trưng của Scrum.",
-    "exp": "Phương pháp đó là <b>Scrum</b>."
+    "exp": "Đáp án đúng: <b>Scrum</b>. Scrum là framework Agile dựa trên các chu kỳ cố định (Sprint) với ba vai trò cốt lõi là Product Owner, Scrum Master, Developers cùng các sự kiện Sprint Planning, Daily Scrum, Sprint Review và Sprint Retrospective. Ngược lại, Kanban dùng bảng kéo liên tục không chia Sprint, FDD lập kế hoạch theo tính năng và XP tập trung vào thực hành kỹ thuật như TDD, pair programming."
   },
   {
     "id": "old_m25_30",
@@ -1215,7 +1215,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 2,
     "hint": "Nhấn mạnh phản hồi ngắn và thích ứng thay đổi.",
-    "exp": "Tinh thần Agile là <b>Ưu tiên phản hồi thường xuyên, thích ứng với thay đổi và bàn giao phần mềm hoạt động theo từng phần nhỏ</b>."
+    "exp": "Đáp án đúng: <b>Ưu tiên phản hồi thường xuyên, thích ứng với thay đổi và bàn giao phần mềm hoạt động theo từng phần nhỏ</b>. Theo Tuyên ngôn Agile, sản phẩm chạy được và sự cộng tác chặt chẽ với khách hàng quan trọng hơn việc đóng băng yêu cầu hay viết tài liệu đồ sộ ngay từ đầu. Nhờ các vòng lặp ngắn, nhóm nhận phản hồi sớm để điều chỉnh hướng đi kịp thời."
   },
   {
     "id": "old_m25_31",
@@ -1233,7 +1233,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 1,
     "hint": "Nguyên nhân gốc rễ nằm ở độ phức tạp và con người.",
-    "exp": "Bản chất vấn đề là <b>Độ phức tạp gia tăng, yêu cầu thay đổi liên tục và yếu tố con người vượt quá khả năng kiểm soát chỉ bằng công nghệ</b>."
+    "exp": "Đáp án đúng: <b>Độ phức tạp gia tăng, yêu cầu thay đổi liên tục và yếu tố con người vượt quá khả năng kiểm soát chỉ bằng công nghệ</b>. Khủng hoảng phần mềm xuất phát từ bản chất vô hình, phức tạp và dễ biến đổi của phần mềm cùng thách thức giao tiếp, quản lý trong đội ngũ phát triển. Vì vậy, công cụ hay phương pháp hiện đại chỉ giảm thiểu chứ không tự động triệt tiêu gốc rễ vấn đề nếu thiếu quy trình và kỷ luật kỹ thuật."
   },
   {
     "id": "old_m25_32",
@@ -1287,7 +1287,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 1,
     "hint": "Đường dài nhất quyết định tổng thời gian dự án.",
-    "exp": "Đường găng là <b>Chuỗi công việc có tổng thời lượng dài nhất trong mạng công việc, quyết định thời gian hoàn thành sớm nhất của dự án</b>."
+    "exp": "Đáp án đúng: <b>Chuỗi công việc có tổng thời lượng dài nhất trong mạng công việc, quyết định thời gian hoàn thành sớm nhất của dự án</b>. Mọi công việc trên đường găng đều có thời gian dự trữ (Slack/Float) bằng 0 nên chỉ cần trễ một bước sẽ kéo dài ngày kết thúc dự án. Chi phí, số lượng nhân sự hay mức độ rủi ro không phải tiêu chí định nghĩa đường găng trong phương pháp CPM."
   },
   {
     "id": "old_m25_35",
@@ -1305,7 +1305,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 0,
     "hint": "Catalog chứa CatalogItem; Order gồm OrderItem; PhoneOrder/MailOrder là Order.",
-    "exp": "Đáp án đúng là <b>A-Kết tập B-Khả điều hướng C-Tổng quát hóa D-Thành phần</b>.",
+    "exp": "Đáp án đúng: <b>A-Kết tập B-Khả điều hướng C-Tổng quát hóa D-Thành phần</b>. Trong sơ đồ lớp UML: A nối <code>Catalog</code> với <code>CatalogItem</code> là quan hệ Kết tập (Aggregation) vì mục hàng tồn tại độc lập với danh mục; B nối <code>CatalogItem</code> với <code>OrderItem</code> thể hiện Khả điều hướng (Navigability) khi chi tiết đơn hàng tham chiếu tới mục hàng. C nối <code>Order</code> với <code>PhoneOrder</code>/<code>MailOrder</code> là Tổng quát hóa (kế thừa), còn D nối <code>Order</code> với <code>OrderItem</code> là Thành phần (Composition) vì vòng đời chi tiết đơn hàng gắn chặt với đơn hàng.",
     "visual": {
       "kind": "html",
       "html": "<svg viewBox=\"0 0 426 218\" width=\"100%\" style=\"max-width:426px;display:block;margin:0 auto;background:var(--svg-bg);border-radius:10px\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"20\" width=\"88\" height=\"52\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><text x=\"64.0\" y=\"36\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ink)\">Catalog</text><line x1=\"20\" y1=\"42\" x2=\"108\" y2=\"42\" stroke=\"var(--ink)\" stroke-width=\"1\"/><rect x=\"176\" y=\"20\" width=\"88\" height=\"52\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><text x=\"220.0\" y=\"36\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ink)\">Order</text><line x1=\"176\" y1=\"42\" x2=\"264\" y2=\"42\" stroke=\"var(--ink)\" stroke-width=\"1\"/><rect x=\"316\" y=\"14\" width=\"92\" height=\"46\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><text x=\"362.0\" y=\"30\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ink)\">PhoneOrder</text><line x1=\"316\" y1=\"36\" x2=\"408\" y2=\"36\" stroke=\"var(--ink)\" stroke-width=\"1\"/><rect x=\"316\" y=\"86\" width=\"92\" height=\"46\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><text x=\"362.0\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ink)\">MailOrder</text><line x1=\"316\" y1=\"108\" x2=\"408\" y2=\"108\" stroke=\"var(--ink)\" stroke-width=\"1\"/><rect x=\"20\" y=\"148\" width=\"88\" height=\"52\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><text x=\"64.0\" y=\"164\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ink)\">CatalogItem</text><line x1=\"20\" y1=\"170\" x2=\"108\" y2=\"170\" stroke=\"var(--ink)\" stroke-width=\"1\"/><rect x=\"176\" y=\"148\" width=\"88\" height=\"52\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><text x=\"220.0\" y=\"164\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ink)\">OrderItem</text><line x1=\"176\" y1=\"170\" x2=\"264\" y2=\"170\" stroke=\"var(--ink)\" stroke-width=\"1\"/><line x1=\"108\" y1=\"46\" x2=\"176\" y2=\"46\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><text x=\"115\" y=\"40\" font-size=\"10.5\" fill=\"var(--ink)\">1</text><text x=\"163\" y=\"40\" font-size=\"10.5\" fill=\"var(--ink)\">*</text><line x1=\"64\" y1=\"72\" x2=\"64\" y2=\"148\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><text x=\"72\" y=\"88\" font-size=\"10.5\" fill=\"var(--ink)\">1</text><text x=\"72\" y=\"141\" font-size=\"10.5\" fill=\"var(--ink)\">*</text><line x1=\"220\" y1=\"72\" x2=\"220\" y2=\"148\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><text x=\"228\" y=\"88\" font-size=\"10.5\" fill=\"var(--ink)\">1</text><text x=\"228\" y=\"141\" font-size=\"10.5\" fill=\"var(--ink)\">*</text><line x1=\"108\" y1=\"174\" x2=\"176\" y2=\"174\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><text x=\"115\" y=\"168\" font-size=\"10.5\" fill=\"var(--ink)\">1</text><text x=\"163\" y=\"168\" font-size=\"10.5\" fill=\"var(--ink)\">*</text><polyline points=\"264,52 292,52 292,37 316,37\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><polyline points=\"292,52 292,109 316,109\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><rect x=\"43\" y=\"76\" width=\"18\" height=\"17\" rx=\"2\" fill=\"var(--warn-l)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><text x=\"52\" y=\"89\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--ink)\">A</text><rect x=\"113\" y=\"176\" width=\"18\" height=\"17\" rx=\"2\" fill=\"var(--warn-l)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><text x=\"122\" y=\"189\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--ink)\">B</text><rect x=\"269\" y=\"56\" width=\"18\" height=\"17\" rx=\"2\" fill=\"var(--warn-l)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><text x=\"278\" y=\"69\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--ink)\">C</text><rect x=\"199\" y=\"76\" width=\"18\" height=\"17\" rx=\"2\" fill=\"var(--warn-l)\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><text x=\"208\" y=\"89\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--ink)\">D</text></svg>",
@@ -1423,7 +1423,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 1,
     "hint": "Stage → Commit cục bộ → Push lên remote.",
-    "exp": "Thứ tự chuẩn là <b>git add → git commit → git push</b>."
+    "exp": "Đáp án đúng: <b>git add → git commit → git push</b>. Đầu tiên <code>git add</code> đưa các thay đổi từ Working Directory vào Staging Area, tiếp theo <code>git commit</code> đóng gói chúng thành một snapshot mới trong kho cục bộ (local repository). Cuối cùng <code>git push</code> đồng bộ các commit cục bộ đó lên kho từ xa (remote repository)."
   },
   {
     "id": "old_m25_42",
@@ -1459,7 +1459,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 3,
     "hint": "Vẽ CFG → chọn đường đi → tìm đầu vào → chạy test case.",
-    "exp": "Trình tự đúng là <b>Vẽ đồ thị CFG tương ứng với đoạn chương trình đã cho. Xác định các đường đi (nhánh rẽ/câu lệnh) tương ứng theo yêu cầu. Xác định các giá trị đầu vào tương ứng theo các đường đi (nhánh rẽ/câu lệnh). Thực hiện các test case.</b>"
+    "exp": "Đáp án đúng: <b>Vẽ đồ thị CFG tương ứng với đoạn chương trình đã cho. Xác định các đường đi (nhánh rẽ/câu lệnh) tương ứng theo yêu cầu. Xác định các giá trị đầu vào tương ứng theo các đường đi (nhánh rẽ/câu lệnh). Thực hiện các test case.</b> Kiểm thử hộp trắng theo luồng điều khiển luôn bắt đầu bằng mô hình hóa cấu trúc mã thành đồ thị CFG để chọn tập đường đi đạt độ bao phủ mong muốn (câu lệnh, nhánh hay đường cơ sở). Chỉ sau khi tìm ra dữ liệu đầu vào kích hoạt từng đường đi mới có thể hoàn thiện và thực thi bộ test case."
   },
   {
     "id": "old_m25_44",
@@ -1531,7 +1531,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 3,
     "hint": "DFD mô tả luồng dữ liệu nhưng không biểu diễn thời gian/đồng bộ.",
-    "exp": "Hạn chế trực tiếp là <b>DFD không xác định sự đồng bộ giữa các chức năng/mô-đun xử lý và nhận dữ liệu</b>."
+    "exp": "Đáp án đúng: <b>DFD không xác định sự đồng bộ giữa các chức năng/mô-đun xử lý và nhận dữ liệu</b>. Biểu đồ luồng dữ liệu (DFD) chỉ mô tả dữ liệu đi qua các tiến trình nào chứ không thể hiện trình tự thời gian, điều kiện kích hoạt hay cơ chế phối hợp tốc độ giữa bên gửi và bên nhận. Vì vậy, khi thiết kế hệ thống thực tế, nhóm phải bổ sung sơ đồ điều khiển, trình tự hoặc cơ chế hàng đợi/bộ đệm."
   },
   {
     "id": "old_m25_48",
@@ -1621,7 +1621,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 3,
     "hint": "Chia hệ thống thành nhiều phần nhỏ phát triển dần.",
-    "exp": "Đáp án đúng là <b>Mô hình tăng trưởng</b>."
+    "exp": "Đáp án đúng: <b>Mô hình tăng trưởng</b>. Mô hình tăng trưởng (Incremental) chia hệ thống thành các phần nhỏ (increments) rồi xây dựng, kiểm thử và bàn giao lần lượt từng phần nối tiếp nhau. Khác với thác nước bàn giao một lần vào cuối dự án hay xoắn ốc nhấn mạnh vòng lặp phân tích rủi ro, mô hình này giúp đưa chức năng lõi vào sử dụng sớm."
   },
   {
     "id": "old_m25_53",
@@ -1657,7 +1657,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 0,
     "hint": "Tài liệu nằm ngay bên trong file source code.",
-    "exp": "Tài liệu nội bộ gồm <b>Các chú thích trực tiếp trong mã nguồn.</b>"
+    "exp": "Đáp án đúng: <b>Các chú thích trực tiếp trong mã nguồn.</b> Tài liệu nội bộ (in-line/internal documentation) nằm ngay bên trong mã nguồn như comment giải thích logic phức tạp, docstring mô tả hàm hoặc quy ước tham số nhằm hỗ trợ lập trình viên bảo trì. Sách hướng dẫn người dùng, hợp đồng hay báo cáo tiến độ đều là tài liệu bên ngoài mã nguồn."
   },
   {
     "id": "old_g24_01",
@@ -1771,7 +1771,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 3,
     "hint": "Yếu tố không chắc chắn ảnh hưởng mục tiêu dự án.",
-    "exp": "Khái niệm này là <b>Rủi ro dự án</b>."
+    "exp": "Đáp án đúng: <b>Rủi ro dự án</b>. Rủi ro (risk) là sự kiện hoặc điều kiện không chắc chắn nhưng nếu xảy ra sẽ gây tác động tích cực hoặc tiêu cực đến các mục tiêu như tiến độ, chi phí hay chất lượng. Do đó, quản lý dự án cần nhận diện, đánh giá xác suất – mức độ ảnh hưởng và chuẩn bị phương án ứng phó từ sớm."
   },
   {
     "id": "old_g24_07",
@@ -1950,7 +1950,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 1,
     "hint": "Ba ràng buộc kinh điển của quản lý dự án.",
-    "exp": "Đó là <b>Cân bằng giữa các yếu tố: thời gian, chi phí, chất lượng sản phẩm.</b>"
+    "exp": "Đáp án đúng: <b>Cân bằng giữa các yếu tố: thời gian, chi phí, chất lượng sản phẩm.</b> Đây là bộ ba ràng buộc kinh điển (Triple Constraint / tam giác quản lý dự án): thay đổi một yếu tố như rút ngắn thời gian hoặc nâng chuẩn chất lượng thường buộc phải điều chỉnh chi phí hoặc phạm vi tương ứng. Các lựa chọn còn lại chỉ là mong muốn nhân sự hay phong cách quản trị chứ không phải ràng buộc cốt lõi."
   },
   {
     "id": "old_g24_17",
@@ -2060,7 +2060,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 1,
     "hint": "Scrum Master điều phối, hỗ trợ nhóm tuân thủ quy trình Scrum.",
-    "exp": "Định nghĩa đúng là <b>Là một thành viên của đội dự án, có am hiểu về quy trình Agile Scrum, đóng vai trò điều phối, tương tác với các thành viên khác để hoàn thành kế hoạch</b>."
+    "exp": "Đáp án đúng: <b>Là một thành viên của đội dự án, có am hiểu về quy trình Agile Scrum, đóng vai trò điều phối, tương tác với các thành viên khác để hoàn thành kế hoạch</b>. Scrum Master là người lãnh đạo phục vụ (servant-leader) giúp đội hiểu đúng Scrum, tháo gỡ trở ngại và tạo môi trường làm việc hiệu quả. Vai trò này không phải PM chỉ huy truyền thống, không phải QA Leader và cũng không phải đại diện khách hàng (Product Owner mới đại diện tiếng nói nghiệp vụ)."
   },
   {
     "id": "old_g24_23",
@@ -2096,7 +2096,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 0,
     "hint": "Từ ý tưởng ban đầu cho tới khi ngừng hỗ trợ.",
-    "exp": "Vòng đời phần mềm <b>Là một giai đoạn bắt đầu từ ý tưởng ban đầu về sản phẩm phần mềm đến việc vận hành và bảo trì phần mềm và kết thúc nếu phần mềm không được hỗ trợ</b>."
+    "exp": "Đáp án đúng: <b>Là một giai đoạn bắt đầu từ ý tưởng ban đầu về sản phẩm phần mềm đến việc vận hành và bảo trì phần mềm và kết thúc nếu phần mềm không được hỗ trợ</b>. Vòng đời phần mềm (SDLC) bao trùm toàn bộ hành trình từ lúc hình thành ý tưởng, khảo sát, phân tích, thiết kế, cài đặt, kiểm thử, triển khai vận hành, bảo trì cho tới khi ngừng hỗ trợ (retire). Ba phương án còn lại chỉ đề cập một phần nhỏ của vòng đời."
   },
   {
     "id": "old_g24_25",
@@ -2114,7 +2114,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 1,
     "hint": "Phải biết ai liên quan trước khi phỏng vấn/thu thập.",
-    "exp": "Bước đầu tiên là <b>Xác định các bên liên quan trong hệ thống</b>."
+    "exp": "Đáp án đúng: <b>Xác định các bên liên quan trong hệ thống</b>. Trước khi thu thập hay liệt kê yêu cầu, nhóm phân tích phải biết rõ những ai bị ảnh hưởng hoặc có quyền quyết định đối với hệ thống (stakeholders: người dùng cuối, quản lý, vận hành, khách hàng). Xác định thiếu stakeholder dễ dẫn tới bỏ sót yêu cầu nghiệp vụ quan trọng ngay từ đầu."
   },
   {
     "id": "old_g24_26",
@@ -2132,7 +2132,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 1,
     "hint": "Yêu cầu nghiệp vụ, kế hoạch và tài liệu đều biến đổi theo thời gian.",
-    "exp": "Đáp án đúng là <b>Tất cả các thành phần trên</b>."
+    "exp": "Đáp án đúng: <b>Tất cả các thành phần trên</b>. Trong thực tế, tiến hóa phần mềm không chỉ xoay quanh việc sửa mã nguồn mà kéo theo thay đổi đồng bộ ở yêu cầu nghiệp vụ, công nghệ, kế hoạch dự án, dữ liệu và tài liệu liên quan. Vì vậy các kỹ thuật quản lý thay đổi và quản lý cấu hình phải bao quát mọi tạo tác của dự án."
   },
   {
     "id": "old_g24_27",
@@ -2168,7 +2168,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 2,
     "hint": "Gồm cả nghiên cứu quy trình, phương pháp luận và áp dụng có hệ thống.",
-    "exp": "Đáp án đúng là <b>Tất cả các đáp án</b>."
+    "exp": "Đáp án đúng: <b>Tất cả các đáp án</b>. Theo IEEE/Pressman, Công nghệ phần mềm vừa nghiên cứu các quy trình, phương pháp, kỹ thuật mới, vừa áp dụng chúng một cách có hệ thống, có kỷ luật để phát triển và bảo trì phần mềm chất lượng cao trong giới hạn thời gian và chi phí. Cả ba ý đều phản ánh một khía cạnh không thể tách rời của lĩnh vực này."
   },
   {
     "id": "old_g24_30",
@@ -2186,7 +2186,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 2,
     "hint": "Kiểm soát thay đổi diễn ra cả trong và sau khi xây dựng.",
-    "exp": "SCM <b>Gồm các nguyên tắc và kỹ thuật đánh giá và kiểm soát sự thay đổi đối với các sản phẩm phần mềm trong và sau quá trình kỹ thuật phần mềm.</b>"
+    "exp": "Đáp án đúng: <b>Gồm các nguyên tắc và kỹ thuật đánh giá và kiểm soát sự thay đổi đối với các sản phẩm phần mềm trong và sau quá trình kỹ thuật phần mềm.</b> Quản lý cấu hình phần mềm (SCM) không kết thúc khi bàn giao sản phẩm mà tiếp tục theo dõi phiên bản, baseline và yêu cầu thay đổi suốt giai đoạn vận hành và bảo trì. Hai phương án chỉ nói riêng “trong” hoặc chỉ “sau” đều bỏ sót một phần vòng đời."
   },
   {
     "id": "old_c19_01",
@@ -2330,7 +2330,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 2,
     "hint": "Use Case gắn liền với tương tác giữa actor và hệ thống.",
-    "exp": "Use Case là <b>Tập hợp các kịch bản mô tả việc sử dụng hệ thống dưới góc nhìn của tác nhân.</b>"
+    "exp": "Đáp án đúng: <b>Tập hợp các kịch bản mô tả việc sử dụng hệ thống dưới góc nhìn của tác nhân.</b> Use Case tập trung vào yêu cầu chức năng thông qua chuỗi tương tác giữa tác nhân (actor) bên ngoài và hệ thống để đạt được một mục tiêu cụ thể. Biến đổi trạng thái được mô tả bằng State Diagram, còn môi trường kỹ thuật thuộc phần yêu cầu phi chức năng/kiến trúc."
   },
   {
     "id": "old_c19_09",
@@ -2474,7 +2474,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 2,
     "hint": "Sản phẩm chính của Structured Design là Structure Chart.",
-    "exp": "Đáp án đúng là <b>Mô hình đặc tả là biểu đồ cấu trúc hiển thị phân cấp gọi và phân luồng dữ liệu đến và đi của các thủ tục</b>."
+    "exp": "Đáp án đúng: <b>Mô hình đặc tả là biểu đồ cấu trúc hiển thị phân cấp gọi và phân luồng dữ liệu đến và đi của các thủ tục</b>. Trong thiết kế cấu trúc (Structured Design), sản phẩm cốt lõi là biểu đồ cấu trúc (Structure Chart) giúp chuyển hóa đặc tả chức năng thành kiến trúc các mô-đun có quan hệ gọi phân cấp kèm cặp dữ liệu/cờ điều khiển trao đổi. Còn DFD và các “bubbles” là công cụ của giai đoạn phân tích có cấu trúc."
   },
   {
     "id": "old_c19_17",
@@ -2510,7 +2510,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 3,
     "hint": "Cả ba đều đúng về bản chất của pha thiết kế.",
-    "exp": "Đáp án đúng là <b>Tất cả những đáp án trên</b>."
+    "exp": "Đáp án đúng: <b>Tất cả những đáp án trên</b>. Thiết kế phần mềm luôn diễn ra trong các ràng buộc kỹ thuật và nguồn lực (ngân sách, hiệu năng, nền tảng), đồng thời đặc tả kiến trúc, thành phần, giao diện của sản phẩm nhằm thỏa mãn nhu cầu khách hàng. Ba phát biểu hợp lại mô tả đầy đủ bản chất của pha thiết kế."
   },
   {
     "id": "old_c19_19",
@@ -2546,7 +2546,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 3,
     "hint": "Tính sẵn có hướng tới người dùng vận hành; nhà phát triển quan tâm bảo trì &amp; chuyển đổi nền tảng.",
-    "exp": "Đáp án đúng là <b>Cả tính khả chuyển và khả năng bảo trì</b>."
+    "exp": "Đáp án đúng: <b>Cả tính khả chuyển và khả năng bảo trì</b>. Ở góc nhìn nhà phát triển, chất lượng mã nguồn thể hiện rõ nhất qua khả năng dễ sửa lỗi, nâng cấp (maintainability) và dễ chuyển sang môi trường/nền tảng khác (portability). Ngược lại, tính sẵn có (availability) chủ yếu là thuộc tính chất lượng được quan tâm ở góc nhìn người dùng cuối và vận hành."
   },
   {
     "id": "old_c22_102482",
@@ -2635,7 +2635,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 2,
     "hint": "Baseline không được sửa tự do mà cần xét duyệt thay đổi.",
-    "exp": "Định nghĩa đúng là <b>Baseline là cơ sở để phát triển hệ thống tại các cột mốc của quá trình phát triển, khi một thay đổi được tạo ra cần phải có sự đồng thuận của tất cả các bên trong dự án mới được cập nhật vào baseline.</b>"
+    "exp": "Đáp án đúng: <b>Baseline là cơ sở để phát triển hệ thống tại các cột mốc của quá trình phát triển, khi một thay đổi được tạo ra cần phải có sự đồng thuận của tất cả các bên trong dự án mới được cập nhật vào baseline.</b> Baseline đóng vai trò điểm neo ổn định đã được phê duyệt để nhóm tiếp tục phát triển, tránh việc sửa đổi tùy tiện gây mất nhất quán. Mọi thay đổi sau cột mốc này phải đi qua quy trình kiểm soát thay đổi và xét duyệt chính thức chứ không được cập nhật trực tiếp."
   },
   {
     "id": "old_c22_3cb884",
@@ -2867,7 +2867,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 1,
     "hint": "Quản lý cấu hình bao trùm toàn bộ vòng đời phần mềm.",
-    "exp": "Đáp án đúng là <b>Giúp xác định các tác động của thay đổi và kiểm soát trong tất cả các pha trong vòng đời phần mềm.</b>"
+    "exp": "Đáp án đúng: <b>Giúp xác định các tác động của thay đổi và kiểm soát trong tất cả các pha trong vòng đời phần mềm.</b> Điểm cốt lõi khiến SCM không thể thiếu là khả năng quản lý nhất quán thay đổi xuyên suốt mọi giai đoạn từ yêu cầu, thiết kế, cài đặt, kiểm thử đến bảo trì. Các mô tả chỉ giới hạn ở một vài pha đầu không phản ánh đủ phạm vi của SCM (dù việc tránh xung đột thay đổi cũng là một lợi ích cụ thể đi kèm)."
   },
   {
     "id": "old_c22_8b11d1",
@@ -2903,7 +2903,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 0,
     "hint": "Các cấp độ kiểm thử chính: Unit, Integration, System, Acceptance.",
-    "exp": "Đáp án đúng là <b>Kiểm thử hệ thống và kiểm thử tích hợp</b>."
+    "exp": "Đáp án đúng: <b>Kiểm thử hệ thống và kiểm thử tích hợp</b>. Theo mô hình chuẩn (như ISTQB và mô hình chữ V), các mức độ kiểm thử (test levels) gồm kiểm thử đơn vị, kiểm thử tích hợp, kiểm thử hệ thống và kiểm thử chấp nhận. Kiểm thử cấu trúc là kỹ thuật hộp trắng, còn kiểm thử hồi quy và kiểm thử vận hành thuộc phân loại mục đích/loại kiểm thử chứ không phải cặp mức độ chuẩn."
   },
   {
     "id": "old_c22_a37ae3",
@@ -2921,7 +2921,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 1,
     "hint": "Kết hợp phát triển lặp và tăng dần.",
-    "exp": "Agile dựa trên <b>Incremental &amp; Iterative</b>."
+    "exp": "Đáp án đúng: <b>Incremental &amp; Iterative</b>. Agile kết hợp cả tính tăng dần (Incremental — bổ sung dần từng nhóm tính năng hoạt động được) lẫn tính lặp (Iterative — tinh chỉnh, cải tiến sản phẩm qua phản hồi ở mỗi chu kỳ). Nếu chỉ tách riêng một yếu tố hoặc chọn tuyến tính (Linear) sẽ không đúng với cách tiếp cận thích ứng của Agile."
   },
   {
     "id": "old_c22_a6b301",
@@ -2993,7 +2993,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 0,
     "hint": "Chú thích dư thừa từng dòng làm rối mã nguồn.",
-    "exp": "Quy tắc SAI là <b>Chú thích cho từng dòng lệnh trong mã nguồn</b>."
+    "exp": "Đáp án đúng: <b>Chú thích cho từng dòng lệnh trong mã nguồn</b>. Comment chỉ nên giải thích “tại sao” (ý đồ, ràng buộc, thuật toán phức tạp) thay vì lặp lại “cái gì” ở từng dòng lệnh hiển nhiên, vì chú thích dư thừa làm rối mã và nhanh lỗi thời khi sửa code. Cấu trúc rõ ràng, hàm đơn nhiệm và đặt tên nhất quán đều là nguyên tắc cốt lõi của clean code."
   },
   {
     "id": "old_c22_ce86db",
@@ -3034,7 +3034,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 1,
     "hint": "Lập kế hoạch, QA và kiểm tra phạm vi đều nằm trong PM.",
-    "exp": "Đáp án đúng là <b>Tất cả các vấn đề liệt kê ở đây đều thuộc phạm vi quản trị dự án</b>."
+    "exp": "Đáp án đúng: <b>Tất cả các vấn đề liệt kê ở đây đều thuộc phạm vi quản trị dự án</b>. Theo các lĩnh vực tri thức của quản lý dự án (PMBOK), quản trị dự án bao gồm cả lập kế hoạch, kiểm tra phạm vi (Scope) lẫn đảm bảo chất lượng (Quality) để sản phẩm đạt đúng mục tiêu đã cam kết. Vì vậy không có hoạt động nào trong số đó nằm ngoài phạm vi này."
   },
   {
     "id": "old_c22_d8f768",
@@ -3106,7 +3106,7 @@ window.STUDY_HUB_IT3180_DATA.oldExams = [
     ],
     "ans": 3,
     "hint": "Tìm hiểu nghiệp vụ hiện tại và các vấn đề tồn tại.",
-    "exp": "Mục tiêu là <b>Xác định xem hệ thống hiện tại đã làm được những gì, làm như thế nào, còn tồn tại các vấn đề gì</b>."
+    "exp": "Đáp án đúng: <b>Xác định xem hệ thống hiện tại đã làm được những gì, làm như thế nào, còn tồn tại các vấn đề gì</b>. Giai đoạn phân tích yêu cầu tập trung khảo sát nghiệp vụ hiện trạng để làm rõ phạm vi, quy trình và điểm yếu cần giải quyết trước khi đặc tả hệ thống mới. Việc chuyển thành mã nguồn thuộc pha cài đặt, còn kiểm tra độ đúng của chương trình thuộc pha kiểm thử."
   },
   {
     "id": "old_g23_q1",

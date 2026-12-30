@@ -53,7 +53,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Cách này giúp việc dịch ứng dụng của bạn trở nên dễ dàng hơn.</b>; <b>Cách này cho phép bạn sử dụng lại cùng một chuỗi ở nhiều vị trí trong chương trình.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Cách này giúp việc dịch ứng dụng của bạn trở nên dễ dàng hơn.</b>; <b>Cách này cho phép bạn sử dụng lại cùng một chuỗi ở nhiều vị trí trong chương trình.</b>. Tách văn bản vào <code>strings.xml</code> giúp hỗ trợ đa ngôn ngữ bằng các thư mục tài nguyên riêng và chỉ cần sửa một nơi khi cập nhật nội dung. Nó không nhằm mục đích kéo dài chuỗi hay thêm thuộc tính màu đặc biệt.",
     "id": "it4785_ch04_037"
   },
   {
@@ -78,7 +78,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       4
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Lớp Ô tô có nhãn hiệu, mẫu xe và có thể lái</b>; <b>Lớp Hoa có mùi hương</b>; <b>Lớp Cún con có giống, cân nặng, tuổi và có thể sủa</b>; <b>Lớp Giỏ hàng có kích thước, giá trị của giỏ hàng và có thể đựng mặt hàng</b>; <b>Lớp Bài hát có lời</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Lớp Ô tô có nhãn hiệu, mẫu xe và có thể lái</b>; <b>Lớp Hoa có mùi hương</b>; <b>Lớp Cún con có giống, cân nặng, tuổi và có thể sủa</b>; <b>Lớp Giỏ hàng có kích thước, giá trị của giỏ hàng và có thể đựng mặt hàng</b>; <b>Lớp Bài hát có lời</b>. Tất cả năm mô tả đều định nghĩa một loại đối tượng kèm các thuộc tính (dữ liệu) và hành vi (phương thức) đặc trưng, nên đều là ví dụ hợp lệ của lớp (class).",
     "id": "it4785_ch04_038"
   },
   {
@@ -99,7 +99,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Bạn có thể coi lớp là bản vẽ và bản sao là \"sự vật\" thực tế.</b>; <b>Một lớp tương tự như thiết kế kiến trúc của một cây cầu và cây cầu Cổng Vàng là một ví dụ về các thiết kế đó.</b>; <b>Bạn có thể tạo nhiều bản sao của một lớp nhưng không thể tạo lớp từ các bản sao.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Bạn có thể coi lớp là bản vẽ và bản sao là \"sự vật\" thực tế.</b>; <b>Một lớp tương tự như thiết kế kiến trúc của một cây cầu và cây cầu Cổng Vàng là một ví dụ về các thiết kế đó.</b>; <b>Bạn có thể tạo nhiều bản sao của một lớp nhưng không thể tạo lớp từ các bản sao.</b>. Lớp đóng vai trò khuôn mẫu định nghĩa thuộc tính và hành vi, còn mỗi bản sao (instance) là một đối tượng cụ thể được tạo ra từ lớp và mang giá trị riêng cho các thuộc tính đó.",
     "id": "it4785_ch04_039"
   },
   {
@@ -134,7 +134,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Dùng // để chuyển phần còn lại của hàm thành nhận xét.</b>; <b>Dùng /* để bắt đầu một nhận xét dài một dòng.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Dùng // để chuyển phần còn lại của hàm thành nhận xét.</b>; <b>Dùng /* để bắt đầu một nhận xét dài một dòng.</b>. Trong Kotlin, <code>//</code> chỉ biến phần còn lại của <b>một dòng</b> (không phải cả hàm) thành nhận xét, còn nhận xét khối <code>/* ... */</code> hoặc <code>/** ... */</code> phải có cặp đóng mở rõ ràng để ghi chú nhiều dòng.",
     "id": "it4785_ch04_041"
   },
   {
@@ -154,7 +154,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Câu lệnh có điều kiện là phương thức để bạn thiết lập một điều kiện và đảm bảo mã tuân theo điều kiện chỉ thực thi nếu điều kiện đó được đáp ứng.</b>; <b>Có thể dùng câu lệnh có điều kiện trong các hàm để trả về dữ liệu đầu ra dựa trên những điều kiện đã xác định trong hàm.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Câu lệnh có điều kiện là phương thức để bạn thiết lập một điều kiện và đảm bảo mã tuân theo điều kiện chỉ thực thi nếu điều kiện đó được đáp ứng.</b>; <b>Có thể dùng câu lệnh có điều kiện trong các hàm để trả về dữ liệu đầu ra dựa trên những điều kiện đã xác định trong hàm.</b>. Các lệnh này luôn cần từ khoá (như <code>if</code>, <code>else</code>, <code>when</code>) và nhận biểu thức điều kiện <code>Boolean</code> hoặc nhiều kiểu dữ liệu khác, không chỉ riêng số nguyên.",
     "id": "it4785_ch04_042"
   },
   {
@@ -194,7 +194,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>IntRange</b>; <b>Int</b>; <b>Boolean (đúng hoặc sai)</b>.",
+    "exp": "Các đáp án đúng gồm: <b>IntRange</b>; <b>Int</b>; <b>Boolean (đúng hoặc sai)</b>. Ba kiểu này đều có sẵn trong thư viện chuẩn Kotlin để biểu diễn khoảng số nguyên, số nguyên và giá trị đúng/sai. <code>Num</code> không phải tên kiểu dữ liệu hợp lệ trong Kotlin (lớp cha số học là <code>Number</code>).",
     "id": "it4785_ch04_044"
   },
   {
@@ -214,7 +214,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       2
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>if, else</b>; <b>when</b>.",
+    "exp": "Các đáp án đúng gồm: <b>if, else</b>; <b>when</b>. Kotlin dùng <code>if</code>/<code>else</code> và <code>when</code> để rẽ nhánh theo điều kiện. Các từ <code>then</code>, <code>stop</code>, <code>finish</code> không phải từ khoá điều kiện của Kotlin, còn <code>repeat</code> dùng để lặp.",
     "id": "it4785_ch04_045"
   },
   {
@@ -255,7 +255,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       4
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Các lớp này có thể được mở rộng nhờ lớp con và cung cấp hoạt động triển khai cho thành phần trừu tượng của lớp.</b>; <b>Các lớp này có thể chứa thuộc tính trừu tượng hoặc hàm trừu tượng.</b>; <b>Các lớp này không được triển khai đầy đủ nên không thể tạo được bản sao.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Các lớp này có thể được mở rộng nhờ lớp con và cung cấp hoạt động triển khai cho thành phần trừu tượng của lớp.</b>; <b>Các lớp này có thể chứa thuộc tính trừu tượng hoặc hàm trừu tượng.</b>; <b>Các lớp này không được triển khai đầy đủ nên không thể tạo được bản sao.</b>. Vì lớp trừu tượng (<code>abstract class</code>) sinh ra để làm lớp cha nên mặc định đã kế thừa được mà không cần từ khoá <code>open</code>, đồng thời không bắt buộc triển khai sẵn toàn bộ thành phần.",
     "id": "it4785_ch04_047"
   },
   {
@@ -295,7 +295,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       3
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Gradle là một hệ thống xây dựng tự động mà Android Studio dùng để xây dựng ứng dụng của bạn.</b>; <b>Gradle xử lý việc cài đặt ứng dụng của bạn trên một thiết bị.</b>; <b>Bạn có thể định cấu hình các tuỳ chọn dành riêng cho Android cho dự án của mình trong tệp build.gradle .</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Gradle là một hệ thống xây dựng tự động mà Android Studio dùng để xây dựng ứng dụng của bạn.</b>; <b>Gradle xử lý việc cài đặt ứng dụng của bạn trên một thiết bị.</b>; <b>Bạn có thể định cấu hình các tuỳ chọn dành riêng cho Android cho dự án của mình trong tệp build.gradle .</b>. Tệp <code>build.gradle</code> được viết bằng Groovy hoặc Kotlin DSL (<code>build.gradle.kts</code>) chứ không phải XML, và lập trình viên vẫn có thể chỉnh sửa cấu hình Gradle bất cứ lúc nào sau khi tạo dự án.",
     "id": "it4785_ch04_051"
   },
   {
@@ -315,7 +315,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       2
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>mdpi, hdpi, xhdpi, xxhdpi và xxxhdpi là các bộ định tính mật độ cho thư mục tài nguyên để cho biết đây là tài nguyên dùng trên thiết bị có mật độ màn hình cụ thể.</b>; <b>Biểu tượng thích ứng bao gồm một lớp nền trước (foreground) và một lớp nền (background). Đồng thời, bạn sẽ áp dụng một mặt nạ OEM ở trên cùng.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>mdpi, hdpi, xhdpi, xxhdpi và xxxhdpi là các bộ định tính mật độ cho thư mục tài nguyên để cho biết đây là tài nguyên dùng trên thiết bị có mật độ màn hình cụ thể.</b>; <b>Biểu tượng thích ứng bao gồm một lớp nền trước (foreground) và một lớp nền (background). Đồng thời, bạn sẽ áp dụng một mặt nạ OEM ở trên cùng.</b>. Dùng một ảnh bitmap duy nhất dễ gây mờ/vỡ trên màn hình mật độ cao, còn ảnh vectơ (vector drawable) có thể co giãn sắc nét trên mọi mật độ màn hình.",
     "id": "it4785_ch04_052"
   },
   {
@@ -337,7 +337,7 @@ window.STUDY_HUB_IT4785_DATA.chapterQuestions[4] = [
       4
     ],
     "hint": "Chú ý chọn TẤT CẢ các phương án đúng.",
-    "exp": "Các đáp án đúng gồm: <b>Cung cấp các tiện ích tuân theo các nguyên tắc của Material Design, chẳng hạn như các trường văn bản và nút chuyển.</b>; <b>Cung cấp các giao diện (theme) Material mặc định mà bạn có thể dùng trực tiếp hoặc mở rộng, sau đó tuỳ chỉnh.</b>; <b>Giúp bạn xây dựng những trải nghiệm người dùng tuyệt đẹp nhanh chóng hơn.</b>.",
+    "exp": "Các đáp án đúng gồm: <b>Cung cấp các tiện ích tuân theo các nguyên tắc của Material Design, chẳng hạn như các trường văn bản và nút chuyển.</b>; <b>Cung cấp các giao diện (theme) Material mặc định mà bạn có thể dùng trực tiếp hoặc mở rộng, sau đó tuỳ chỉnh.</b>; <b>Giúp bạn xây dựng những trải nghiệm người dùng tuyệt đẹp nhanh chóng hơn.</b>. Đây là thư viện giao diện chuẩn giúp tái sử dụng widget và theme nhất quán. Nó không làm tăng tốc độ biên dịch mã và không tự đề xuất cách trang trí giao diện.",
     "id": "it4785_ch04_054"
   },
   {
