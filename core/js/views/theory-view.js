@@ -142,8 +142,9 @@ window.STUDY_HUB.Views.Theory = (function () {
     }
 
     const isDone = !!readMap[active.chapter];
-    const hasThQuiz = (state.subject.data.theoryQuiz || []).some(item => item.chapter === active.chapter);
-    const hasShortNotes = (state.subject.data.theoryNotes || []).some(item => item.chapter === active.chapter);
+    const hasThQuiz = (state.subject.data.theoryQuiz || []).length > 0;
+    const hasShortNotes = (state.subject.data.theoryNotes || []).length > 0;
+    const hasLectureNotes = (state.subject.data.lectureNotes || []).length > 0;
 
     const navHtml = filtered.map(n => {
       const done = !!readMap[n.chapter];

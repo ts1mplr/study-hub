@@ -130,6 +130,13 @@ const sandbox = {
   isFinite,
   encodeURIComponent,
   decodeURIComponent,
+  addEventListener: () => {},
+  scrollTo: () => {},
+  getComputedStyle: () => ({ position: "sticky" }),
+  document: {
+    getElementById: () => null,
+    querySelector: () => ({ getBoundingClientRect: () => ({ height: 56 }) }),
+  },
 };
 sandbox.window = sandbox;
 const ctx = vm.createContext(sandbox);
@@ -146,8 +153,12 @@ for (const rel of [
   "core/js/media-renderer.js",
   "shared/signal-kit/svg-renderer.js",
   "core/js/views/quiz-view.js",
+  "core/js/views/theory-view.js",
 ]) {
   vm.runInContext(fs.readFileSync(path.join(HUB, rel), "utf8"), ctx, { filename: rel });
+}
+if (!sandbox.STUDY_HUB.Drawer) {
+  sandbox.STUDY_HUB.Drawer = { syncChapter: () => {} };
 }
 for (const s of enabledSubjects) {
   for (const rel of s.scripts) {
@@ -589,6 +600,63 @@ for (const subj of Registry.getSubjects()) {
     }
   }
 
+  // Runtime smoke test: renderTheoryReader() across every chapter in BOTH "read" and "lecture" modes
+  for (const [subMode, noteList] of [
+    ["read", subj.data.theoryNotes || []],
+    ["lecture", subj.data.lectureNotes || []],
+  ]) {
+    for (const note of noteList) {
+      const theoryWrap = {
+        innerHTML: "",
+        style: { setProperty: () => {}, removeProperty: () => {} },
+        querySelector: () => null,
+        querySelectorAll: () => [],
+      };
+      const tState = {
+        subject: subj,
+        tab5Sub: subMode,
+        theoryCh: note.chapter,
+        lectureCh: note.chapter,
+        theoryRead: {},
+        lectureRead: {},
+        theoryQuery: "",
+        lectureQuery: "",
+        theoryTocOpen: true,
+      };
+      try {
+        sandbox.STUDY_HUB.Views.Theory.renderTheoryReader({
+          state: tState,
+          el: { theoryWrap },
+          E: () => null,
+          renderMath: () => {},
+          saveSubjectState: () => {},
+          renderTabs: () => {},
+          renderMain: () => {},
+          populateFilters: () => {},
+          closeSidePanel: () => {},
+        });
+        if (!theoryWrap.innerHTML || theoryWrap.innerHTML.length < 200) {
+          fail(`${subj.code} Theory.renderTheoryReader(${subMode}, ch=${note.chapter}): rendered unexpectedly short HTML (${theoryWrap.innerHTML.length})`);
+        }
+        if (noteList.length > 1 && (!theoryWrap.innerHTML.includes("theory-nav-btn") || !theoryWrap.innerHTML.includes('id="thNext"'))) {
+          fail(`${subj.code} Theory.renderTheoryReader(${subMode}, ch=${note.chapter}): missing chapter navigation controls`);
+        }
+        if (subMode === "lecture" && note.shortChapter !== undefined && note.shortChapter !== null) {
+          if (!theoryWrap.innerHTML.includes("btnTheoryJumpShort")) {
+            fail(`${subj.code} Theory.renderTheoryReader(lecture, ch=${note.chapter}): missing cross-chapter btnTheoryJumpShort`);
+          }
+        }
+        if (subMode === "lecture" && note.quizChapter !== undefined && note.quizChapter !== null) {
+          if (!theoryWrap.innerHTML.includes("btnTheoryJumpQuiz")) {
+            fail(`${subj.code} Theory.renderTheoryReader(lecture, ch=${note.chapter}): missing cross-chapter btnTheoryJumpQuiz`);
+          }
+        }
+      } catch (err) {
+        fail(`${subj.code} Theory.renderTheoryReader(${subMode}, ch=${note.chapter}): threw ${err && err.name}: ${err && err.message}`);
+      }
+    }
+  }
+
   subjectReports.push({
     code: subj.code,
     name: subj.name,
@@ -719,7 +787,7 @@ Nếu dữ liệu câu hỏi, \`grader.js\`, \`svg-renderer.js\` hoặc \`manife
 | IT4172 Chapters \`ch01\`–\`ch05\`, Old Exams & 10 Gens (2026-12-27) | 72 Qs + 91 old + 10 gens | 0 | 7 (\`ch03_003\` poles, \`gen_02\` \`r4\`, \`gen_05\` \`$\`, \`ch04\` \`\\\\;\`, \`dbbe7a\`, 4 spoilers, \`ck211_b1\`) | 6 (\`gen_07/08/09\`, \`e5e136/298e35\`, \`ck211_c4\`, \`ck221_c3\`, \`ch01_009\`) | PASS |
 | EM1180 VHKD \`qa_only\` \`ch01\`–\`ch06\` (LMS PDF, 2026-12-28) | 145 (151 refs − 6 dups) | 2 (\`ch04_008\`, \`ch04_013\` PDF key errors) | 1 (\`ch03_003\` Moodle-shuffled \`Cả A và C\`) | 5 (12 \`trên→còn lại\`, 6 errata notes, 20 \`.</b>.\`) | PASS |
 | IT3120 Full Slide Notes \`ln01\`–\`ln11\` (L01–L11, 1,029 slides, 2026-12-30) | 11 ch / 87 secs / 62 tables | 0 | 0 | 10 (minor polish: UML 1990/1994, counts, Slide 21/42–43/78/80, Step 5 note) | PASS |
-| **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\`; \`it3180/renderer.js\` AON edges | — | PASS |
+| **Core / Renderer Fixes** | — | — | \`grader.js\` relative tolerance floor (\`<1e-6\`); \`svg-renderer.js\` \`showNearest: false\`; \`it4785/renderer.js\` \`isHl\`; \`it3180/renderer.js\` AON edges; \`theory-view.js\` \`hasLectureNotes\` & cross-chapter jump fix + runtime smoke test (2026-12-31) | — | PASS |
 | **Total** | **2,305 Qs/gens + 36 short + 39 full LN ch + 116 FC** | **23 fixed → 0 remaining** | **118 fixed → 0 remaining** | **195 fixed → 0 remaining** | **ALL PASS** |
 
 ---
